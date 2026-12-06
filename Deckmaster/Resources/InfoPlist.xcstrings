@@ -27,7 +27,6 @@
     },
     "NSCameraUsageDescription" : {
       "comment" : "Shown when the app asks for camera access to scan cards.",
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
