@@ -5,8 +5,7 @@ struct MeasureImageCacheUseCase {
         self.images = images
     }
 
-    /// Bytes on disk.
-    func execute() async -> Int {
+    func execute() async -> ImageDiskUsage {
         await images.diskUsage()
     }
 }

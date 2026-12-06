@@ -68,6 +68,7 @@ struct RootSplitView: View {
             await viewModel.refreshIfStale()
         }
         .task { await viewModel.watchSyncedChanges() }
+        .task { await viewModel.keepImages() }
         .task(id: deckIndexKey) { await viewModel.reindexDecks() }
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active { viewModel.mergeDuplicates() }
