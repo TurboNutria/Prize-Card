@@ -83,8 +83,27 @@ struct DeckDetailViewDataTests {
         #expect(PTCGLCodec.encode(data.exportList) == "Pokémon: 4\n4 Dreepy TWM 128\n\nTrainer: 1\n1 Mystery\n\nTotal Cards: 5\n")
     }
 
-    private func make(cards: [DeckCard], catalog: [CatalogCard] = [], owned: [OwnedCard] = []) -> DeckDetailViewData {
-        DeckDetailViewData(cards: cards, catalog: catalog, sets: [], owned: owned, format: .standard, now: now)
+    @Test func sortingOrdersTheCardsInsideEachSection() {
+        let cards = [
+            deckCard("sv06-130", "Dragapult ex", 2, position: 0, section: .pokemon),
+            deckCard("sv02-185", "Iono", 4, position: 1, section: .trainer),
+            deckCard("sv01-166", "Arven", 4, position: 2, section: .trainer),
+            deckCard("sv06-128", "Dreepy", 4, position: 3, section: .pokemon),
+        ]
+
+        let byName = make(cards: cards, sort: .name)
+        #expect(byName.sections.map(\.category) == [.pokemon, .trainer])
+        #expect(byName.sections.map { $0.cells.map(\.name) } == [["Dragapult ex", "Dreepy"], ["Arven", "Iono"]])
+
+        let bySet = make(cards: cards, sort: .set)
+        #expect(bySet.sections.map { $0.cells.map(\.id) } == [["sv06-128", "sv06-130"], ["sv01-166", "sv02-185"]])
+
+        let asListed = make(cards: cards)
+        #expect(asListed.sections.map { $0.cells.map(\.id) } == [["sv06-130", "sv06-128"], ["sv02-185", "sv01-166"]])
+    }
+
+    private func make(cards: [DeckCard], catalog: [CatalogCard] = [], owned: [OwnedCard] = [], sort: CardSortOrder = .custom) -> DeckDetailViewData {
+        DeckDetailViewData(cards: cards, catalog: catalog, sets: [], owned: owned, format: .standard, now: now, sort: sort)
     }
 
     private func deckCard(_ id: String, _ name: String, _ count: Int, position: Int, section: CardCategory?) -> DeckCard {

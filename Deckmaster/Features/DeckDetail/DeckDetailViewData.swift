@@ -48,7 +48,8 @@ struct DeckDetailViewData {
     let reprintsNeedingDetails: [String]
 
     /// `sameName` holds the other printings of the deck's cards, for
-    /// Trainers and Energy that stay legal through a reprint.
+    /// Trainers and Energy that stay legal through a reprint. `sort` orders
+    /// the cards inside each section; custom keeps the list's order.
     init(
         cards: [DeckCard],
         catalog: [CatalogCard],
@@ -56,7 +57,8 @@ struct DeckDetailViewData {
         sets: [CatalogSet],
         owned: [OwnedCard],
         format: GameFormat,
-        now: Date
+        now: Date,
+        sort: CardSortOrder = .custom
     ) {
         let catalogByID = Dictionary(catalog.map { ($0.cardID, $0) }, uniquingKeysWith: { first, _ in first })
         let releaseDates = sets.reduce(into: [String: Date]()) { $0[$1.setID] = $1.releaseDate }
@@ -75,7 +77,7 @@ struct DeckDetailViewData {
         )
 
         let validation = DeckValidator.validate(entries, format: format)
-        var cellsByCategory: [CardCategory?: [Cell]] = [:]
+        var cellsByCategory: [CardCategory?: [(cell: Cell, sortable: SortableCard)]] = [:]
         for (card, entry) in zip(ordered, entries) {
             let cell = Cell(
                 id: entry.cardID,
@@ -86,11 +88,15 @@ struct DeckDetailViewData {
                 isNotLegal: validation.notLegalCardIDs.contains(entry.cardID)
             )
             // The list's section sorts a card until its details arrive.
-            cellsByCategory[entry.category ?? card.section, default: []].append(cell)
+            let category = entry.category ?? card.section
+            let sortable = SortableCard(cardID: entry.cardID, setID: catalogByID[entry.cardID]?.setID ?? "", name: entry.name, category: category)
+            cellsByCategory[category, default: []].append((cell, sortable))
         }
         let order: [CardCategory?] = CardCategory.allCases + [nil]
         sections = order.compactMap { category in
-            cellsByCategory[category].map { Section(category: category, cells: $0) }
+            cellsByCategory[category].map { cells in
+                Section(category: category, cells: CardSorting.sorted(cells, by: sort, releaseDates: releaseDates, card: \.sortable).map(\.cell))
+            }
         }
         self.entries = entries
         storedSections = ordered.reduce(into: [:]) { sections, card in
