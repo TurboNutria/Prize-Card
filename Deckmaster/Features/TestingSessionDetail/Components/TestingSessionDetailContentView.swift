@@ -1,12 +1,13 @@
 import SwiftUI
 
 /// The header, record and deck, the record by version, the matches with
-/// Log match, notes, Finish and Delete.
+/// Log match, notes, Finish and Delete; the toolbar shares the record as an image.
 struct TestingSessionDetailContentView: View {
     private enum Constants {
         static let addSymbol = "plus.circle.fill"
         static let finishSymbol = "flag.checkered"
         static let deleteSymbol = "trash"
+        static let shareSymbol = "square.and.arrow.up"
         static let headerPadding: CGFloat = 16
     }
 
@@ -72,6 +73,9 @@ struct TestingSessionDetailContentView: View {
         .inlineNavigationTitle()
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                Button(.deckImageTitle, systemImage: Constants.shareSymbol) { sheet = .shareImage }
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Button(.matchDetailEditButton) { sheet = .edit }
             }
         }
@@ -81,6 +85,8 @@ struct TestingSessionDetailContentView: View {
                 LogMatchView(viewModel: .new(dependencies: dependencies, testingSessionID: session.uuid))
             case .edit:
                 TestingSessionEditorView(viewModel: .edit(session, dependencies: dependencies))
+            case .shareImage:
+                PlayShareView(session: session)
             }
         }
         .confirmationDialog(.testingSessionDeleteConfirmTitle, isPresented: $isConfirmingDelete, titleVisibility: .visible) {

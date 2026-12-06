@@ -20,6 +20,7 @@ struct DeckDetailContentView: View {
         static let archiveSymbol = "archivebox"
         static let unarchiveSymbol = "tray.and.arrow.up"
         static let deleteSymbol = "trash"
+        static let sortStorageKey = "deckDetail.sortOrder"
     }
 
     let deck: Deck
@@ -36,6 +37,7 @@ struct DeckDetailContentView: View {
     @State private var headerGeometry = HeaderGeometry()
     @State private var sheet: DeckDetailSheet?
     @State private var isConfirmingDelete = false
+    @AppStorage(Constants.sortStorageKey) private var sort = CardSortOrder.custom
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
     @Environment(\.dependencies) private var dependencies
 
@@ -53,7 +55,7 @@ struct DeckDetailContentView: View {
     }
 
     var body: some View {
-        let data = DeckDetailViewData(cards: cards, catalog: catalog, sameName: sameName, sets: sets, owned: owned, format: deck.format, now: .now)
+        let data = DeckDetailViewData(cards: cards, catalog: catalog, sameName: sameName, sets: sets, owned: owned, format: deck.format, now: .now, sort: sort)
         let hero = card(deck.heroCardID)
         let theme = CardTheme(hue: hero?.hue ?? .colorless)
         ScrollView {
@@ -112,6 +114,7 @@ struct DeckDetailContentView: View {
                 .frame(maxWidth: .infinity)
             }
         }
+        .cardGridPinchToZoom()
         .borderTint(theme.accent)
         .background {
             CardArtBackdropView(imageBaseURL: card(deck.backdropCardID)?.imageBaseURL, theme: theme, headerGeometry: headerGeometry)
@@ -124,6 +127,9 @@ struct DeckDetailContentView: View {
             }
             ToolbarItem(placement: .primaryAction) {
                 Button(.deckDetailEditButton, systemImage: Constants.editSymbol) { sheet = .editList }
+            }
+            ToolbarItem(placement: .primaryAction) {
+                CardGridOptionsMenu(sort: $sort, customOrderTitle: .cardGridListOrderOption)
             }
             ToolbarItem(placement: .primaryAction) {
                 moreMenu(exportText: PTCGLCodec.encode(data.exportList))

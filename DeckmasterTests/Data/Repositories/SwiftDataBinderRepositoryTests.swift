@@ -68,22 +68,6 @@ struct SwiftDataBinderRepositoryTests {
         #expect(try binder(otherID).sortOrder < binder(binderID).sortOrder)
     }
 
-    @Test func sortingUsesSetReleaseThenNumber() throws {
-        for (setID, days) in [("sv01", 0.0), ("sv02", 100.0), ("sv06", 400.0)] {
-            let set = CatalogSet(setID: setID, name: setID)
-            set.releaseDate = Date(timeIntervalSince1970: days * 86_400)
-            context.insert(set)
-        }
-        try context.save()
-        let binderID = try repository.createBinder(name: "Favourites")
-        let ionoPromo = CollectibleCard(cardID: "sv02-9", setID: "sv02", name: "Iono", functionalKey: nil)
-        try repository.add([dreepy, iono, arven, ionoPromo], toBinder: binderID)
-
-        try repository.sortBySetAndNumber(binderID: binderID)
-
-        #expect(try binder(binderID).uniqueCardIDs == ["sv01-166", "sv02-9", "sv02-185", "sv06-128"])
-    }
-
     @Test func deletingTheBinderDeletesItsSlotsButNotTheCollection() throws {
         context.insert(OwnedCard(cardID: "sv02-185", variant: .normal, quantity: 2))
         try context.save()

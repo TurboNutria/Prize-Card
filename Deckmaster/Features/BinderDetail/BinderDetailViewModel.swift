@@ -17,7 +17,7 @@ final class BinderDetailViewModel {
     private let addCardsToBinder: AddCardsToBinderUseCase
     private let removeCardFromBinder: RemoveCardFromBinderUseCase
     private let reorderBinderCards: ReorderBinderCardsUseCase
-    private let sortBinderBySet: SortBinderBySetUseCase
+    private let loadCardDetails: LoadCardDetailsUseCase
 
     init(
         binderID: UUID,
@@ -27,7 +27,7 @@ final class BinderDetailViewModel {
         addCardsToBinder: AddCardsToBinderUseCase,
         removeCardFromBinder: RemoveCardFromBinderUseCase,
         reorderBinderCards: ReorderBinderCardsUseCase,
-        sortBinderBySet: SortBinderBySetUseCase
+        loadCardDetails: LoadCardDetailsUseCase
     ) {
         self.binderID = binderID
         self.renameBinder = renameBinder
@@ -36,7 +36,7 @@ final class BinderDetailViewModel {
         self.addCardsToBinder = addCardsToBinder
         self.removeCardFromBinder = removeCardFromBinder
         self.reorderBinderCards = reorderBinderCards
-        self.sortBinderBySet = sortBinderBySet
+        self.loadCardDetails = loadCardDetails
     }
 
     convenience init(binderID: UUID, dependencies: AppDependencies) {
@@ -49,7 +49,7 @@ final class BinderDetailViewModel {
             addCardsToBinder: AddCardsToBinderUseCase(binders: binders),
             removeCardFromBinder: RemoveCardFromBinderUseCase(binders: binders),
             reorderBinderCards: ReorderBinderCardsUseCase(binders: binders),
-            sortBinderBySet: SortBinderBySetUseCase(binders: binders)
+            loadCardDetails: LoadCardDetailsUseCase(cardDetails: dependencies.cardDetails)
         )
     }
 
@@ -87,8 +87,11 @@ final class BinderDetailViewModel {
         perform { try reorderBinderCards.execute(order, binderID: binderID) }
     }
 
-    func sortBySetAndNumber() {
-        perform { try sortBinderBySet.execute(binderID: binderID) }
+    /// Sorting groups the cards by category, which only their details know.
+    /// Best effort: offline, those cards wait at the end.
+    func loadDetails(for cardIDs: [String]) async {
+        guard !cardIDs.isEmpty else { return }
+        try? await loadCardDetails.execute(cardIDs: cardIDs)
     }
 
     /// False when deleting failed; the error is shown on the page.

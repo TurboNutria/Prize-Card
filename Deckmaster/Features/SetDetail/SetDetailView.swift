@@ -3,7 +3,6 @@ import SwiftUI
 
 struct SetDetailView: View {
     private enum Constants {
-        static let cellWidth: CGFloat = 100
         static let spacing: CGFloat = 16
         static let columnSpacing: CGFloat = 10
         static let rowSpacing: CGFloat = 14
@@ -15,7 +14,8 @@ struct SetDetailView: View {
     @Query private var owned: [OwnedCard]
     @State private var filter = OwnershipFilter.all
 
-    @ScaledMetric(relativeTo: .body) private var cellWidth = Constants.cellWidth
+    @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
+    @ScaledMetric(relativeTo: .body) private var textScale = 1.0
 
     init(setID: String) {
         _sets = Query(filter: #Predicate<CatalogSet> { $0.setID == setID })
@@ -35,7 +35,7 @@ struct SetDetailView: View {
                         }
                     }
                     .pickerStyle(.segmented)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: cellWidth), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: zoom.minimumWidth(scaledBy: textScale)), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing) {
                         ForEach(data.items) { item in
                             NavigationLink(value: Route.card(id: item.id)) {
                                 SetCardCell(item: item)
@@ -46,7 +46,13 @@ struct SetDetailView: View {
                 }
                 .padding()
             }
+            .cardGridPinchToZoom()
             .navigationTitle(set.name)
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    CardGridOptionsMenu()
+                }
+            }
         } else {
             ContentUnavailableView(.setDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
         }

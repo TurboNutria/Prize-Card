@@ -82,19 +82,6 @@ final class SwiftDataBinderRepository: BinderRepository {
         }
     }
 
-    func sortBySetAndNumber(binderID: UUID) throws {
-        guard let binder = try binders(binderID).first else { return }
-        let setIDs = Set((binder.cards ?? []).map(\.setID))
-        let sets = try context.fetch(FetchDescriptor<CatalogSet>(predicate: #Predicate { setIDs.contains($0.setID) }))
-        let releaseDates = Dictionary(
-            sets.compactMap { set in set.releaseDate.map { (set.setID, $0) } },
-            uniquingKeysWith: { first, _ in first }
-        )
-        let slots = binder.orderedCards.map { BinderSlot(cardID: $0.cardID, setID: $0.setID) }
-        let sorted = BinderSorting.bySetAndNumber(slots, releaseDates: releaseDates)
-        try reorderCards(sorted.map(\.cardID), inBinder: binderID)
-    }
-
     /// iCloud can bring the same binder twice; the edit goes to all of them.
     private func edit(_ binderID: UUID, _ change: (Binder) -> Void) throws {
         for binder in try binders(binderID) {

@@ -51,7 +51,7 @@ struct SettingsView: View {
                         CatalogRefreshRow(state: viewModel.catalogState, lastUpdated: viewModel.catalogLastUpdated) {
                             viewModel.updateCatalog()
                         }
-                        ImageCacheRow(size: viewModel.imageCacheSize) {
+                        ImageCacheRow(usage: viewModel.imageUsage) {
                             Task { await viewModel.clearImages() }
                         }
                     } header: {

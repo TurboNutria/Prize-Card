@@ -1,26 +1,31 @@
 import Observation
 
 /// The root's own work beyond navigation: the launch checks for new sets
-/// and for the week's archetypes, tidying what iCloud brings, and keeping
-/// Spotlight and Siri up to date with the decks.
+/// and for the week's archetypes, tidying what iCloud brings, keeping
+/// Spotlight and Siri up to date with the decks, and keeping the art of the
+/// trainer's cards on disk.
 @Observable
 final class RootViewModel {
     private let refreshCatalog: RefreshCatalogUseCase
     private let refreshArchetypes: RefreshArchetypesUseCase
     private let mergeSyncedDuplicates: MergeSyncedDuplicatesUseCase
     private let indexDecks: IndexDecksUseCase?
+    private let keepCardImages: KeepCardImagesUseCase?
 
-    /// Without `indexDecks`, nothing reaches Spotlight (tests and previews).
+    /// Without `indexDecks`, nothing reaches Spotlight; without `keepCardImages`,
+    /// no image is kept (tests and previews).
     init(
         refreshCatalog: RefreshCatalogUseCase,
         refreshArchetypes: RefreshArchetypesUseCase,
         mergeSyncedDuplicates: MergeSyncedDuplicatesUseCase,
-        indexDecks: IndexDecksUseCase? = nil
+        indexDecks: IndexDecksUseCase? = nil,
+        keepCardImages: KeepCardImagesUseCase? = nil
     ) {
         self.refreshCatalog = refreshCatalog
         self.refreshArchetypes = refreshArchetypes
         self.mergeSyncedDuplicates = mergeSyncedDuplicates
         self.indexDecks = indexDecks
+        self.keepCardImages = keepCardImages
     }
 
     convenience init(dependencies: AppDependencies) {
@@ -32,7 +37,8 @@ final class RootViewModel {
                 profiles: dependencies.profiles,
                 syncedChanges: dependencies.syncedChanges
             ),
-            indexDecks: IndexDecksUseCase(shortcuts: dependencies.shortcuts, indexer: dependencies.deckIndexer)
+            indexDecks: IndexDecksUseCase(shortcuts: dependencies.shortcuts, indexer: dependencies.deckIndexer),
+            keepCardImages: KeepCardImagesUseCase(cards: dependencies.keptCards, images: dependencies.images)
         )
     }
 
@@ -52,6 +58,11 @@ final class RootViewModel {
     /// return to the foreground as well as after each sync.
     func mergeDuplicates() {
         try? mergeSyncedDuplicates.execute()
+    }
+
+    /// At launch, then after every change to the trainer's cards, until cancelled.
+    func keepImages() async {
+        await keepCardImages?.watch()
     }
 
     func watchSyncedChanges() async {
