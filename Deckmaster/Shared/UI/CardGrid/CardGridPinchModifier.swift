@@ -6,6 +6,9 @@ struct CardGridPinchModifier: ViewModifier {
     private enum Constants {
         /// How far to pinch for each level.
         static let stepRatio: CGFloat = 1.4
+        /// A Mac trackpad can pinch past zero, where `log` has no answer.
+        /// This floor is still far enough in to reach the smallest cards.
+        static let minMagnification: CGFloat = 0.01
     }
 
     @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
@@ -16,9 +19,11 @@ struct CardGridPinchModifier: ViewModifier {
             .simultaneousGesture(
                 MagnifyGesture()
                     .onChanged { value in
+                        guard value.magnification.isFinite else { return }
                         let start = pinchStart ?? zoom
                         pinchStart = start
-                        let steps = Int((log(value.magnification) / log(Constants.stepRatio)).rounded(.towardZero))
+                        let magnification = max(value.magnification, Constants.minMagnification)
+                        let steps = Int((log(magnification) / log(Constants.stepRatio)).rounded(.towardZero))
                         let target = start.zoomed(by: steps)
                         if target != zoom {
                             withAnimation(.snappy) { zoom = target }

@@ -13,6 +13,8 @@ struct CardGridOptionsMenu: View {
     var sort: Binding<CardSortOrder>?
     /// What the page calls its own order: a binder's, or a deck list's.
     var customOrderTitle = LocalizedStringResource.cardGridCustomOrderOption
+    /// The orders the page offers, in menu order.
+    var sortOptions = CardSortOrder.allCases
 
     @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
 
@@ -27,7 +29,7 @@ struct CardGridOptionsMenu: View {
             .controlGroupStyle(.compactMenu)
             if let sort {
                 Picker(.cardGridSortPicker, selection: sort) {
-                    ForEach(CardSortOrder.allCases) { order in
+                    ForEach(sortOptions) { order in
                         Text(title(for: order)).tag(order)
                     }
                 }

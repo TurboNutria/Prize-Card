@@ -1,7 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// "All sets": featured cards, the binders, then every era with its sets. Searching
+/// "All sets": featured cards, the binders, the way into every card you own,
+/// then every era with its sets. Searching
 /// replaces the content with results from the whole catalog.
 struct CollectionView: View {
     private enum Constants {
@@ -28,6 +29,10 @@ struct CollectionView: View {
                             FeaturedCardsSection(cardIDs: featuredCardIDs)
                         }
                         BindersSection()
+                        NavigationLink(value: Route.allCards) {
+                            AllCardsTileView(cardCount: ownedCardCount)
+                        }
+                        .buttonStyle(.plain)
                         ForEach(series) { era in
                             if let sets = era.sets, !sets.isEmpty {
                                 SeriesSetsSection(name: era.name, sets: sets, progress: progress)
@@ -67,6 +72,11 @@ struct CollectionView: View {
     private var featuredCardIDs: [String] {
         var seen = Set<String>()
         return owned.filter { $0.isFeatured && seen.insert($0.cardID).inserted }.map(\.cardID)
+    }
+
+    /// Different printings, as the All cards page shows them.
+    private var ownedCardCount: Int {
+        Set(owned.filter { $0.quantity > 0 }.map(\.cardID)).count
     }
 
     private var progress: [String: SetProgress] {
