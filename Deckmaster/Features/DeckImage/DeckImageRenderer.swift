@@ -13,10 +13,11 @@ enum DeckImageRenderer {
         content: DeckImageContent,
         images: [URL: PlatformImage],
         includesRecord: Bool,
+        includesList: Bool,
         theme: AppTheme,
         colorScheme: ColorScheme
     ) -> PlatformImage? {
-        let canvas = DeckImageCanvas(content: content, images: images, includesRecord: includesRecord)
+        let canvas = DeckImageCanvas(content: content, images: images, includesRecord: includesRecord, includesList: includesList)
             .frame(width: Constants.width)
             .appTheme(theme)
             .environment(\.colorScheme, colorScheme)
