@@ -8,6 +8,8 @@ struct RouteDestinationView: View {
     var body: some View {
         Group {
             switch route {
+            case .allCards:
+                AllCardsView(viewModel: AllCardsViewModel(dependencies: dependencies))
             case .set(let id):
                 SetDetailView(setID: id)
             case .card(let id):

@@ -2,6 +2,7 @@ import Foundation
 
 /// Screens pushed on top of a sidebar selection.
 enum Route: Hashable, Codable {
+    case allCards
     case set(id: String)
     case card(id: String)
     case binder(id: UUID)
