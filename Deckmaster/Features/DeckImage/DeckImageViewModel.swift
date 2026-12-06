@@ -12,6 +12,8 @@ final class DeckImageViewModel {
     private(set) var images: [URL: PlatformImage] = [:]
     /// Off by default: the list is what's being shared.
     var includesRecord = false
+    /// A tournament's or session's image can be just the result.
+    var includesList = true
 
     private let loadCardImage: LoadCardImageUseCase
 
@@ -51,6 +53,7 @@ final class DeckImageViewModel {
             content: content,
             images: images,
             includesRecord: includesRecord,
+            includesList: includesList,
             theme: theme,
             colorScheme: colorScheme
         )

@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// The header, record and deck, the rounds with Add round, notes, Finish and Delete.
+/// The header, record and deck, the rounds with Add round, notes, Finish and
+/// Delete; the toolbar shares the result as an image.
 struct TournamentDetailContentView: View {
     private enum Constants {
         static let addSymbol = "plus.circle.fill"
         static let finishSymbol = "flag.checkered"
         static let deleteSymbol = "trash"
+        static let shareSymbol = "square.and.arrow.up"
         static let headerPadding: CGFloat = 16
     }
 
@@ -65,6 +67,9 @@ struct TournamentDetailContentView: View {
         .inlineNavigationTitle()
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                Button(.deckImageTitle, systemImage: Constants.shareSymbol) { sheet = .shareImage }
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Button(.matchDetailEditButton) { sheet = .edit }
             }
         }
@@ -78,6 +83,8 @@ struct TournamentDetailContentView: View {
                 FinishTournamentView { placing, playerCount in
                     viewModel.finish(placing: placing, playerCount: playerCount)
                 }
+            case .shareImage:
+                PlayShareView(tournament: tournament)
             }
         }
         .confirmationDialog(.tournamentDeleteConfirmTitle, isPresented: $isConfirmingDelete, titleVisibility: .visible) {

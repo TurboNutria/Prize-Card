@@ -39,7 +39,7 @@ struct DeckImageHeader: View {
 
     /// "Standard · Dragapult · 60 cards".
     private var details: String {
-        [String(localized: content.format.title), content.archetypeName, String(localized: .deckCardCountLabel(content.cardCount))]
+        [content.format.map { String(localized: $0.title) }, content.archetypeName, String(localized: .deckCardCountLabel(content.cardCount))]
             .compactMap(\.self)
             .joined(separator: TextSeparator.middleDot)
     }

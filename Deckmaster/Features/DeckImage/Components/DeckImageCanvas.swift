@@ -2,7 +2,8 @@ import SwiftUI
 
 /// The deck as an image: its hero card and name, then every card by section
 /// with its count, all in colour (the list is shared, not the collection),
-/// signed with the app's name and icon. Drawn in the environment's theme.
+/// signed with the app's name and icon. A tournament's or testing session's
+/// image leads with its result instead, and can leave the list out. Drawn in the environment's theme.
 /// Laid out without lazy stacks, which leave off-screen rows out of a render.
 struct DeckImageCanvas: View {
     private enum Constants {
@@ -21,11 +22,17 @@ struct DeckImageCanvas: View {
     let content: DeckImageContent
     let images: [URL: PlatformImage]
     let includesRecord: Bool
+    let includesList: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
-            DeckImageHeader(content: content, heroImage: image(for: content.heroImageBaseURL), includesRecord: includesRecord)
-            ForEach(content.sections) { section in
+            let heroImage = image(for: content.heroImageBaseURL)
+            if let event = content.event {
+                DeckImageEventHeader(content: content, event: event, heroImage: heroImage)
+            } else {
+                DeckImageHeader(content: content, heroImage: heroImage, includesRecord: includesRecord)
+            }
+            ForEach(includesList ? content.sections : []) { section in
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                     Text(title(of: section))
                         .font(.headline)

@@ -4057,6 +4057,23 @@
         }
       }
     },
+    "deckImage.list.toggle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include the deck list"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluir la lista"
+          }
+        }
+      }
+    },
     "deckImage.loading.label" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A preview of the deck's image, a switch for its record, and the share sheet.
+/// A preview of the image, a switch for the deck's record or, for a tournament
+/// or session, its list, and the share sheet.
 struct DeckImageView: View {
     private enum Constants {
         static let previewPadding: CGFloat = 16
@@ -9,7 +10,7 @@ struct DeckImageView: View {
     }
 
     @State private var viewModel: DeckImageViewModel
-    /// Rendered once loaded and again when the record switch changes, not on every redraw.
+    /// Rendered once loaded and again when a switch changes, not on every redraw.
     @State private var rendered: PlatformImage?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.appTheme) private var theme
@@ -23,8 +24,13 @@ struct DeckImageView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: Constants.previewPadding) {
-                    Toggle(.deckImageRecordToggle, isOn: $viewModel.includesRecord)
-                        .padding(.horizontal)
+                    if viewModel.content.event == nil {
+                        Toggle(.deckImageRecordToggle, isOn: $viewModel.includesRecord)
+                            .padding(.horizontal)
+                    } else if !viewModel.content.sections.isEmpty {
+                        Toggle(.deckImageListToggle, isOn: $viewModel.includesList)
+                            .padding(.horizontal)
+                    }
                     if let rendered {
                         Image(platformImage: rendered)
                             .resizable()
@@ -58,8 +64,8 @@ struct DeckImageView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if let rendered {
-                        let file = DeckImageFile(image: rendered, name: viewModel.content.name)
-                        ShareLink(item: file, preview: SharePreview(viewModel.content.name, image: Image(platformImage: rendered)))
+                        let title = viewModel.content.title
+                        ShareLink(item: DeckImageFile(image: rendered, name: title), preview: SharePreview(title, image: Image(platformImage: rendered)))
                     }
                 }
             }
@@ -68,6 +74,7 @@ struct DeckImageView: View {
                 render()
             }
             .onChange(of: viewModel.includesRecord) { render() }
+            .onChange(of: viewModel.includesList) { render() }
             .onChange(of: theme) { render() }
             .onChange(of: colorScheme) { render() }
         }
