@@ -3,8 +3,8 @@ import Observation
 
 @Observable
 final class SettingsViewModel {
-    /// Bytes on disk; nil until measured.
-    private(set) var imageCacheSize: Int?
+    /// Nil until measured.
+    private(set) var imageUsage: ImageDiskUsage?
     private(set) var appIcon: AppIcon
     private(set) var appIconError: LocalizedStringResource?
 
@@ -46,7 +46,7 @@ final class SettingsViewModel {
     }
 
     func measureImages() async {
-        imageCacheSize = await measureImageCache.execute()
+        imageUsage = await measureImageCache.execute()
     }
 
     func clearImages() async {

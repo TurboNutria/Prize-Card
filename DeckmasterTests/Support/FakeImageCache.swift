@@ -2,10 +2,11 @@ import Foundation
 import UIKit
 @testable import Deckmaster
 
-/// Serves a plain 2 × 3 image for any URL except the failing ones, and logs requests.
+/// Serves a plain 2 × 3 image for any URL except the failing ones, and logs requests and kept URLs.
 nonisolated final class FakeImageCache: ImageCaching {
     let requests = LockedBox<[URL]>([])
     let failing = LockedBox<Set<URL>>([])
+    let kept = LockedBox<Set<URL>?>(nil)
 
     func cachedImage(for url: URL) -> UIImage? { nil }
 
@@ -18,6 +19,10 @@ nonisolated final class FakeImageCache: ImageCaching {
         }
     }
 
-    func diskUsage() async -> Int { 0 }
-    func removeAll() {}
+    func keep(_ urls: Set<URL>) async {
+        kept.update { $0 = urls }
+    }
+
+    func diskUsage() async -> ImageDiskUsage { ImageDiskUsage(kept: 0, browsing: 0) }
+    func removeBrowsingImages() {}
 }

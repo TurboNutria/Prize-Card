@@ -1,4 +1,5 @@
-/// Images download again when needed; the collection is not affected.
+/// Browsing images download again when needed. The art of the trainer's own
+/// cards stays, and the collection is not affected.
 struct ClearImageCacheUseCase {
     private let images: any ImageCaching
 
@@ -7,6 +8,6 @@ struct ClearImageCacheUseCase {
     }
 
     func execute() {
-        images.removeAll()
+        images.removeBrowsingImages()
     }
 }

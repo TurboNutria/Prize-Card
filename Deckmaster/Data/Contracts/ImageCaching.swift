@@ -5,9 +5,12 @@ nonisolated protocol ImageCaching: Sendable {
     func cachedImage(for url: URL) -> PlatformImage?
     /// From memory, then disk, then the network.
     func image(for url: URL) async throws -> PlatformImage
-    /// Bytes on disk.
-    func diskUsage() async -> Int
-    func removeAll()
+    /// Holds these on disk for good, downloading what's missing. Images kept
+    /// before and not listed now go back to the browsing cache.
+    func keep(_ urls: Set<URL>) async
+    func diskUsage() async -> ImageDiskUsage
+    /// Empties the browsing cache; kept images stay.
+    func removeBrowsingImages()
 }
 
 extension ImageCache: ImageCaching {}

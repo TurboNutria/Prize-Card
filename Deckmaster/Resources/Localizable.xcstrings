@@ -8861,13 +8861,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "They download again when you open a set. Your collection isn’t affected."
+            "value" : "They download again when you open a set. Images of the cards in your collection, binders and decks stay."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se vuelven a descargar al abrir una expansión. Tu colección no cambia."
+            "value" : "Se vuelven a descargar al abrir una expansión. Las imágenes de las cartas de tu colección, carpetas y mazos se quedan."
           }
         }
       }
@@ -8902,6 +8902,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Borrar imágenes de cartas"
+          }
+        }
+      }
+    },
+    "settings.keptImages.label" : {
+      "comment" : "Under the card images size in Settings: space taken by images kept for the trainer's own cards. The argument is a size like 3 MB.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kept for your cards"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ guardados para tus cartas"
           }
         }
       }

@@ -1,5 +1,7 @@
 import SwiftUI
 
+/// The browsing cache's size and a way to clear it. The art kept for the
+/// trainer's own cards is shown apart, since clearing leaves it alone.
 struct ImageCacheRow: View {
     private enum Constants {
         static let spacing: CGFloat = 4
@@ -7,7 +9,7 @@ struct ImageCacheRow: View {
         static let emptySize = 0
     }
 
-    let size: Int?
+    let usage: ImageDiskUsage?
     let onClear: () -> Void
 
     @State private var isConfirming = false
@@ -18,16 +20,21 @@ struct ImageCacheRow: View {
                 isConfirming = true
             }
             .buttonStyle(.borderless)
-            .disabled(size == Constants.emptySize)
+            .disabled(usage?.browsing == Constants.emptySize)
         } label: {
             Label {
                 VStack(alignment: .leading, spacing: Constants.spacing) {
                     Text(.settingsCardImagesLabel)
-                    if let size {
-                        Text(Int64(size), format: .byteCount(style: .file))
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .monospacedDigit()
+                    if let usage {
+                        Group {
+                            Text(Int64(usage.browsing), format: .byteCount(style: .file))
+                            if usage.kept > Constants.emptySize {
+                                Text(.settingsKeptImagesLabel(Int64(usage.kept).formatted(.byteCount(style: .file))))
+                            }
+                        }
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
                     }
                 }
             } icon: {
