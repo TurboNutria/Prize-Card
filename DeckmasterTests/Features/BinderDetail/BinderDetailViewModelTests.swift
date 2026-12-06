@@ -23,7 +23,7 @@ struct BinderDetailViewModelTests {
             addCardsToBinder: AddCardsToBinderUseCase(binders: repository),
             removeCardFromBinder: RemoveCardFromBinderUseCase(binders: repository),
             reorderBinderCards: ReorderBinderCardsUseCase(binders: repository),
-            sortBinderBySet: SortBinderBySetUseCase(binders: repository)
+            loadCardDetails: LoadCardDetailsUseCase(cardDetails: FakeCardDetailsLoader())
         )
     }
 

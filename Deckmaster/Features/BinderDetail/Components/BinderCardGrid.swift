@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// The binder's cards in its order. Drag one to move it (iOS 27 and later);
-/// its menu puts it on the cover or takes it out of the binder.
+/// The binder's cards, at the chosen zoom. In the binder's own order, drag
+/// one to move it (iOS 27 and later); its menu puts it on the cover or takes
+/// it out of the binder.
 struct BinderCardGrid: View {
     private enum Constants {
-        static let cellWidth: CGFloat = 100
         static let columnSpacing: CGFloat = 10
         static let rowSpacing: CGFloat = 14
         static let addToCoverSymbol = "book.closed"
@@ -13,16 +13,19 @@ struct BinderCardGrid: View {
     }
 
     let items: [BinderDetailViewData.Item]
+    /// False while sorted: the order isn't the binder's.
+    let isReorderable: Bool
     let isCoverFull: Bool
     let onToggleCover: (String) -> Void
     let onRemove: (String) -> Void
     let onMove: ([String], String?) -> Void
 
-    @ScaledMetric(relativeTo: .body) private var cellWidth = Constants.cellWidth
+    @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
+    @ScaledMetric(relativeTo: .body) private var textScale = 1.0
 
     var body: some View {
         // Dragging to reorder needs iOS 27 or macOS 27; before that the order is fixed.
-        if #available(iOS 27, macOS 27, *) {
+        if #available(iOS 27, macOS 27, *), isReorderable {
             grid { cells.reorderable() }
                 .reorderContainer(for: BinderDetailViewData.Item.self) { difference in
                     switch difference.destination.position {
@@ -36,7 +39,7 @@ struct BinderCardGrid: View {
     }
 
     private func grid(@ViewBuilder content: () -> some View) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: cellWidth), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing, content: content)
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: zoom.minimumWidth(scaledBy: textScale)), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing, content: content)
     }
 
     private var cells: ForEach<[BinderDetailViewData.Item], BinderDetailViewData.Item.ID, some View> {

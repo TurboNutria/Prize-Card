@@ -19,6 +19,4 @@ protocol BinderRepository {
     func remove(cardID: String, fromBinder binderID: UUID) throws
     /// Binder order: `cardIDs` first to last.
     func reorderCards(_ cardIDs: [String], inBinder binderID: UUID) throws
-    /// Orders the cards by set release, then collector number.
-    func sortBySetAndNumber(binderID: UUID) throws
 }

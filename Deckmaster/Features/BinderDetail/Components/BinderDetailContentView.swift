@@ -10,7 +10,7 @@ struct BinderDetailContentView: View {
         static let moreSymbol = "ellipsis"
         static let renameSymbol = "pencil"
         static let coverSymbol = "book.closed"
-        static let sortSymbol = "arrow.up.arrow.down"
+        static let sortStorageKey = "binderDetail.sortOrder"
         static let deleteSymbol = "trash"
         static let emptySymbol = "rectangle.stack.badge.plus"
     }
@@ -20,6 +20,8 @@ struct BinderDetailContentView: View {
 
     @Query private var catalog: [CatalogCard]
     @Query private var owned: [OwnedCard]
+    @Query private var sets: [CatalogSet]
+    @AppStorage(Constants.sortStorageKey) private var sort = CardSortOrder.custom
     @State private var sheet: BinderDetailSheet?
     @State private var isRenaming = false
     @State private var isConfirmingDelete = false
@@ -32,6 +34,8 @@ struct BinderDetailContentView: View {
         let cardIDs = (binder.cards ?? []).map(\.cardID)
         _catalog = Query(filter: #Predicate<CatalogCard> { cardIDs.contains($0.cardID) })
         _owned = Query(filter: #Predicate<OwnedCard> { cardIDs.contains($0.cardID) })
+        let setIDs = Array(Set((binder.cards ?? []).map(\.setID)))
+        _sets = Query(filter: #Predicate<CatalogSet> { setIDs.contains($0.setID) })
     }
 
     var body: some View {
@@ -42,7 +46,7 @@ struct BinderDetailContentView: View {
     }
 
     private var page: some View {
-        let data = BinderDetailViewData(binder: binder, catalog: catalog, owned: owned)
+        let data = BinderDetailViewData(binder: binder, catalog: catalog, owned: owned, sets: sets, sort: sort)
         let coverCardIDs = binder.displayedCoverCardIDs
         let coverCards = coverCards(for: coverCardIDs)
         let theme = CardHue.dominant(among: coverCards.map(\.hue)).map(CardTheme.init(hue:))
@@ -72,6 +76,7 @@ struct BinderDetailContentView: View {
                 } else {
                     BinderCardGrid(
                         items: data.items,
+                        isReorderable: sort == .custom,
                         isCoverFull: binder.coverCardIDs.count >= Constants.coverLimit,
                         onToggleCover: { viewModel.toggleCover($0, chosen: binder.coverCardIDs) },
                         onRemove: viewModel.remove,
@@ -83,6 +88,7 @@ struct BinderDetailContentView: View {
             .frame(maxWidth: Constants.maxContentWidth)
             .frame(maxWidth: .infinity)
         }
+        .cardGridPinchToZoom()
         .background {
             if let theme {
                 BinderCoverBackdropView(imageBaseURLs: coverCards.compactMap(\.imageBaseURL), theme: theme, headerGeometry: headerGeometry)
@@ -97,12 +103,18 @@ struct BinderDetailContentView: View {
                 Button(.binderDetailAddCardsButton, systemImage: Constants.addSymbol) { sheet = .addCards }
             }
             ToolbarItem(placement: .primaryAction) {
+                CardGridOptionsMenu(sort: $sort)
+            }
+            ToolbarItem(placement: .primaryAction) {
                 moreMenu(isEmpty: data.items.isEmpty)
             }
         }
         // The cover cards' colours theme the page on the classic base;
         // what it presents follows the chosen theme.
         .appTheme(.classic)
+        .task(id: cardIDsToSort) {
+            await viewModel.loadDetails(for: cardIDsToSort)
+        }
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .addCards:
@@ -123,6 +135,12 @@ struct BinderDetailContentView: View {
         }
     }
 
+    /// While sorted, the cards whose category, which sorting groups by, hasn't arrived.
+    private var cardIDsToSort: [String] {
+        guard sort != .custom else { return [] }
+        return catalog.filter { $0.category == nil }.map(\.cardID).sorted()
+    }
+
     /// In cover order, leaving out cards the catalog doesn't have yet.
     private func coverCards(for cardIDs: [String]) -> [CatalogCard] {
         let byID = Dictionary(catalog.map { ($0.cardID, $0) }, uniquingKeysWith: { first, _ in first })
@@ -134,8 +152,6 @@ struct BinderDetailContentView: View {
             Section {
                 Button(.binderDetailRenameButton, systemImage: Constants.renameSymbol) { isRenaming = true }
                 Button(.binderDetailCoverButton, systemImage: Constants.coverSymbol) { sheet = .cover }
-                    .disabled(isEmpty)
-                Button(.binderDetailSortButton, systemImage: Constants.sortSymbol) { viewModel.sortBySetAndNumber() }
                     .disabled(isEmpty)
             }
             Section {

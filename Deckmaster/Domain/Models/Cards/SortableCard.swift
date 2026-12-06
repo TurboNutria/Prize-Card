@@ -1,9 +1,12 @@
 import Foundation
 
-/// What sorting a binder needs to know about one of its cards.
-nonisolated struct BinderSlot: Hashable, Sendable {
+/// What sorting needs to know about a card in a binder or deck.
+nonisolated struct SortableCard: Hashable, Sendable {
     var cardID: String
     var setID: String
+    var name: String
+    /// Nil until the card's details arrive.
+    var category: CardCategory?
 
     /// TCGdex card ids are "<set id>-<number>".
     var number: CardNumber {

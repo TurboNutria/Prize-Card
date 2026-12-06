@@ -1,6 +1,6 @@
 import Foundation
 
-/// A binder's cards in its order, with what the collection holds of each.
+/// A binder's cards in its order, or sorted, with what the collection holds of each.
 struct BinderDetailViewData {
     struct Item: Identifiable, Hashable {
         /// The card id.
@@ -13,20 +13,24 @@ struct BinderDetailViewData {
 
     let items: [Item]
 
-    init(binder: Binder, catalog: [CatalogCard], owned: [OwnedCard]) {
+    init(binder: Binder, catalog: [CatalogCard], owned: [OwnedCard], sets: [CatalogSet] = [], sort: CardSortOrder = .custom) {
         let cardsByID = Dictionary(catalog.map { ($0.cardID, $0) }, uniquingKeysWith: { first, _ in first })
         let quantities = owned.reduce(into: [String: Int]()) { $0[$1.cardID, default: 0] += $1.quantity }
-        let names = Dictionary((binder.cards ?? []).map { ($0.cardID, $0.name) }, uniquingKeysWith: { first, _ in first })
+        let slots = Dictionary((binder.cards ?? []).map { ($0.cardID, $0) }, uniquingKeysWith: { first, _ in first })
+        let releaseDates = sets.reduce(into: [String: Date]()) { $0[$1.setID] = $1.releaseDate }
         let cover = Set(binder.coverCardIDs)
-        items = binder.uniqueCardIDs.map { cardID in
+        let entries = binder.uniqueCardIDs.map { cardID in
             let card = cardsByID[cardID]
-            return Item(
+            let item = Item(
                 id: cardID,
-                name: card?.name ?? names[cardID] ?? cardID,
+                name: card?.name ?? slots[cardID]?.name ?? cardID,
                 imageBaseURL: card?.imageBaseURL,
                 quantity: quantities[cardID, default: 0],
                 isOnCover: cover.contains(cardID)
             )
+            let sortable = SortableCard(cardID: cardID, setID: card?.setID ?? slots[cardID]?.setID ?? "", name: item.name, category: card?.category)
+            return (item: item, sortable: sortable)
         }
+        items = CardSorting.sorted(entries, by: sort, releaseDates: releaseDates, card: \.sortable).map(\.item)
     }
 }
