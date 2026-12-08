@@ -8,6 +8,7 @@ nonisolated struct NetworkClient: Sendable {
         /// One delay per retry.
         static let retryDelays: [Duration] = [.milliseconds(500), .seconds(1), .seconds(2)]
         static let transientURLErrors: Set<URLError.Code> = [.timedOut, .networkConnectionLost, .cannotConnectToHost]
+        static let relativeSegments: Set<String> = ["", ".", ".."]
     }
 
     var baseURL: URL
@@ -16,7 +17,13 @@ nonisolated struct NetworkClient: Sendable {
 
     @concurrent
     func get<Response: Decodable & Sendable>(_ endpoint: some Endpoint) async throws -> Response {
-        var url = baseURL.appending(path: endpoint.path)
+        var url = baseURL
+        for component in endpoint.pathComponents {
+            // Escaping keeps "/" inside a segment, but "." and ".." would still
+            // be resolved as relative steps.
+            guard !Constants.relativeSegments.contains(component) else { throw NetworkError.notFound }
+            url.append(component: component)
+        }
         if !endpoint.queryItems.isEmpty {
             url.append(queryItems: endpoint.queryItems)
         }

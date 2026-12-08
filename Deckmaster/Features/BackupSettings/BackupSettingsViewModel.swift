@@ -62,6 +62,9 @@ final class BackupSettingsViewModel {
         let isScoped = url.startAccessingSecurityScopedResource()
         defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
         do {
+            // Checked before reading, so picking a huge file doesn't load it all.
+            let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? .zero
+            guard size <= BackupFile.Limits.fileBytes else { throw BackupError.unreadable }
             let (file, summary) = try readBackup.execute(data: try Data(contentsOf: url))
             pendingImport = PendingImport(file: file, summary: summary)
             error = nil

@@ -1,3 +1,4 @@
+import OSLog
 import SwiftData
 import SwiftUI
 
@@ -72,7 +73,7 @@ final class AppDependencies {
         self.shortcuts = SwiftDataShortcutsReader(context: modelContainer.mainContext)
         self.deckIndexer = deckIndexer
         self.backups = SwiftDataBackupRepository(context: modelContainer.mainContext)
-        self.keptCards = SwiftDataKeptCardsReader(context: modelContainer.mainContext)
+        self.keptCards = SwiftDataKeptCardsReader(modelContainer: modelContainer)
     }
 
     static func live() throws -> AppDependencies {
@@ -105,5 +106,24 @@ extension UserDefaults {
 }
 
 extension EnvironmentValues {
-    @Entry var dependencies: AppDependencies = .inMemory
+    @Entry var dependencies: AppDependencies = .unset
+}
+
+extension AppDependencies {
+    /// What a view gets when nothing above it set the dependencies: a scene
+    /// or window that forgot `.environment(\.dependencies, …)`. Its saves
+    /// would go to a store that's thrown away, so Debug builds say so.
+    /// Previews, which rely on this, stay quiet.
+    static var unset: AppDependencies {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment[Constants.previewsKey] != "1" {
+            Logger.data.fault("A view read the dependencies without any set: its saves go to an in-memory store.")
+        }
+        #endif
+        return .inMemory
+    }
+
+    private enum Constants {
+        static let previewsKey = "XCODE_RUNNING_FOR_PREVIEWS"
+    }
 }

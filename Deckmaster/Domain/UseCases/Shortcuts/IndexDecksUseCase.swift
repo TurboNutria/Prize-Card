@@ -1,3 +1,5 @@
+import OSLog
+
 /// Puts the decks in Spotlight, archived ones left out.
 struct IndexDecksUseCase {
     private let shortcuts: any ShortcutsReading
@@ -9,7 +11,11 @@ struct IndexDecksUseCase {
     }
 
     func execute() async {
-        guard let decks = try? shortcuts.decks(matching: nil, limit: nil) else { return }
-        await indexer.reindex(decks)
+        do {
+            await indexer.reindex(try shortcuts.decks(matching: nil, limit: nil))
+        } catch {
+            // Spotlight keeps what it had; the next change to the decks tries again.
+            Logger.shortcuts.error("Reading decks for Spotlight failed: \(String(describing: error), privacy: .public)")
+        }
     }
 }

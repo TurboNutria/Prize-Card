@@ -2,22 +2,26 @@ import CoreData
 import Foundation
 import SwiftData
 
-/// Finds the trainer's own cards in the main context, and their art in the catalog.
-final class SwiftDataKeptCardsReader: KeptCardsReading {
-    private let context: ModelContext
+/// Finds the trainer's own cards, and their art in the catalog, on a context
+/// of its own: a pass runs after every burst of saves, catalog downloads
+/// included, and would otherwise hold up the main thread each time.
+actor SwiftDataKeptCardsReader: ModelActor, KeptCardsReading {
+    nonisolated let modelContainer: ModelContainer
+    nonisolated let modelExecutor: any ModelExecutor
 
-    init(context: ModelContext) {
-        self.context = context
+    init(modelContainer: ModelContainer) {
+        self.modelContainer = modelContainer
+        self.modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(modelContainer))
     }
 
     func keptCardArt() throws -> KeptCardArt {
-        let owned = try context.fetch(FetchDescriptor<OwnedCard>(predicate: #Predicate { $0.quantity > 0 })).map(\.cardID)
-        let inBinders = try context.fetch(FetchDescriptor<BinderCard>()).map(\.cardID)
-        let covers = try context.fetch(FetchDescriptor<Binder>()).flatMap(\.coverCardIDs)
-        let inDecks = try context.fetch(FetchDescriptor<DeckCard>()).map(\.cardID)
-        let decks = try context.fetch(FetchDescriptor<Deck>())
-        let avatars = try context.fetch(FetchDescriptor<TrainerProfile>()).map(\.avatarCardID)
-        let icons = try context.fetch(FetchDescriptor<CustomArchetype>()).map(\.iconCardID)
+        let owned = try cardIDs(FetchDescriptor<OwnedCard>(predicate: #Predicate { $0.quantity > 0 }), \.cardID)
+        let inBinders = try cardIDs(FetchDescriptor<BinderCard>(), \.cardID)
+        let inDecks = try cardIDs(FetchDescriptor<DeckCard>(), \.cardID)
+        let covers = try modelContext.fetch(FetchDescriptor<Binder>()).flatMap(\.coverCardIDs)
+        let decks = try modelContext.fetch(FetchDescriptor<Deck>())
+        let avatars = try modelContext.fetch(FetchDescriptor<TrainerProfile>()).map(\.avatarCardID)
+        let icons = try modelContext.fetch(FetchDescriptor<CustomArchetype>()).map(\.iconCardID)
 
         let featured = Set((decks.flatMap { [$0.heroCardID, $0.backgroundCardID] } + avatars + icons).compactMap { $0 })
         // Featured cards show in grids and blurred backdrops too, which use low quality.
@@ -29,9 +33,10 @@ final class SwiftDataKeptCardsReader: KeptCardsReading {
         )
     }
 
-    /// Any context's save, which covers edits here and catalog updates, and
-    /// any write from outside the app's contexts, which is how iCloud imports arrive.
-    func changes() -> AsyncStream<Void> {
+    /// Any context's save, which covers edits and catalog updates (a card's
+    /// art is only known once its set is indexed), and iCloud imports into
+    /// the trainer's store. The catalog never syncs, so its imports are skipped.
+    nonisolated func changes() -> AsyncStream<Void> {
         AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let saves = Task {
                 for await _ in NotificationCenter.default.notifications(named: ModelContext.didSave) {
@@ -39,7 +44,9 @@ final class SwiftDataKeptCardsReader: KeptCardsReading {
                 }
             }
             let imports = Task {
-                for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange) {
+                for await notification in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange) {
+                    let url = notification.userInfo?[NSPersistentStoreURLKey] as? URL
+                    guard url?.deletingPathExtension().lastPathComponent == StoreFactory.userDataName else { continue }
                     continuation.yield()
                 }
             }
@@ -50,10 +57,19 @@ final class SwiftDataKeptCardsReader: KeptCardsReading {
         }
     }
 
+    /// Only the card id is read from each row: decks keep every version's cards.
+    private func cardIDs<Model: PersistentModel>(_ descriptor: FetchDescriptor<Model>, _ cardID: KeyPath<Model, String>) throws -> Set<String> {
+        var descriptor = descriptor
+        descriptor.propertiesToFetch = [cardID]
+        return Set(try modelContext.fetch(descriptor).map { $0[keyPath: cardID] })
+    }
+
     /// Cards with no art on TCGdex, such as recent basic Energy, are left out.
     private func imageBaseURLs(for cardIDs: Set<String>) throws -> [String: URL] {
         let ids = Array(cardIDs)
-        let cards = try context.fetch(FetchDescriptor<CatalogCard>(predicate: #Predicate { ids.contains($0.cardID) }))
+        var descriptor = FetchDescriptor<CatalogCard>(predicate: #Predicate { ids.contains($0.cardID) })
+        descriptor.propertiesToFetch = [\.cardID, \.imageBaseURL]
+        let cards = try modelContext.fetch(descriptor)
         return Dictionary(cards.compactMap { card in card.imageBaseURL.map { (card.cardID, $0) } }, uniquingKeysWith: { first, _ in first })
     }
 }

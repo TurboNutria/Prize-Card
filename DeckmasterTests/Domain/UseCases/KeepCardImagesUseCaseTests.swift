@@ -29,6 +29,16 @@ struct KeepCardImagesUseCaseTests {
         #expect(images.kept.value == [TCGdexAssets.cardImage(base, quality: .low)])
     }
 
+    @Test func unchangedArtIsNotKeptAgain() async {
+        let images = CountingImageCache()
+        let cards = FakeKeptCards(art: KeptCardArt(lowQuality: [base], highQuality: []), changeCount: 3)
+
+        await KeepCardImagesUseCase(cards: cards, images: images, settleDelay: .zero).watch()
+
+        #expect(cards.reads.value == 4)
+        #expect(images.keepCalls.value == 1, "Read after every change, kept again only when it differs or a minute has passed")
+    }
+
     @Test func aFailedReadKeepsWhatIsAlreadyKept() async {
         let images = FakeImageCache()
         let cards = FakeKeptCards(art: nil)
@@ -40,7 +50,7 @@ struct KeepCardImagesUseCaseTests {
 }
 
 /// Serves fixed art, or fails without it, then sends a set number of changes and ends.
-private final class FakeKeptCards: KeptCardsReading {
+private nonisolated final class FakeKeptCards: KeptCardsReading {
     let art: KeptCardArt?
     let changeCount: Int
     let reads = LockedBox(0)
@@ -62,4 +72,16 @@ private final class FakeKeptCards: KeptCardsReading {
             continuation.finish()
         }
     }
+}
+
+/// Counts how often the cache is asked to keep, which `FakeImageCache` doesn't.
+private nonisolated final class CountingImageCache: ImageCaching {
+    private let inner = FakeImageCache()
+    let keepCalls = LockedBox(0)
+
+    func cachedImage(for url: URL) -> PlatformImage? { nil }
+    func image(for url: URL) async throws -> PlatformImage { try await inner.image(for: url) }
+    func keep(_ urls: Set<URL>) async { keepCalls.update { $0 += 1 } }
+    func diskUsage() async -> ImageDiskUsage { await inner.diskUsage() }
+    func removeBrowsingImages() {}
 }

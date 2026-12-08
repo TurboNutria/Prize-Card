@@ -5,12 +5,12 @@ nonisolated enum TCGdexEndpoint: Endpoint {
     case set(id: String)
     case card(id: String)
 
-    var path: String {
+    var pathComponents: [String] {
         switch self {
-        case .seriesList: "series"
-        case .series(let id): "series/\(id)"
-        case .set(let id): "sets/\(id)"
-        case .card(let id): "cards/\(id)"
+        case .seriesList: ["series"]
+        case .series(let id): ["series", id]
+        case .set(let id): ["sets", id]
+        case .card(let id): ["cards", id]
         }
     }
 }

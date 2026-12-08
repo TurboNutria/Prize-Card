@@ -2564,6 +2564,29 @@
         }
       }
     },
+    "binders.saveError.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No s’ha pogut desar la carpeta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save the binder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido guardar la carpeta"
+          }
+        }
+      }
+    },
     "cardDetail.addToBinder.button" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10580,6 +10603,22 @@
         }
       }
     },
+    "Prize Card couldn't open your data. Open the app to fix it." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card no ha pogut obrir les teves dades. Obre l’app per arreglar-ho."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card no ha podido abrir tus datos. Abre la app para arreglarlo."
+          }
+        }
+      }
+    },
     "profile.cardSearch.prompt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13174,6 +13213,236 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Consulta las victorias, derrotas y empates de un mazo."
+          }
+        }
+      }
+    },
+    "storeRecovery.details.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalls"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalles"
+          }
+        }
+      }
+    },
+    "storeRecovery.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card no ha pogut obrir els fitxers amb la teva col·lecció, les teves baralles i les teves partides. No s’ha esborrat res. Primer torna-ho a provar; si continua fallant, les opcions de sota ho poden arreglar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card couldn’t open the files with your collection, decks and matches. Nothing has been deleted. Try again first; if it still fails, the options below can fix it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card no ha podido abrir los archivos con tu colección, tus mazos y tus partidas. No se ha borrado nada. Primero vuelve a intentarlo; si sigue fallando, las opciones de abajo pueden arreglarlo."
+          }
+        }
+      }
+    },
+    "storeRecovery.rebuildCatalog.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconstrueix el catàleg de cartes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebuild card catalog"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconstruir el catálogo de cartas"
+          }
+        }
+      }
+    },
+    "storeRecovery.rebuildCatalog.footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esborra el catàleg de cartes descarregat i el torna a descarregar. La teva col·lecció, les teves baralles i les teves partides no es toquen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletes the downloaded card catalog and downloads it again. Your collection, decks and matches aren’t touched."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borra el catálogo de cartas descargado y lo vuelve a descargar. Tu colección, tus mazos y tus partidas no se tocan."
+          }
+        }
+      }
+    },
+    "storeRecovery.restore.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaura des d’iCloud"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore from iCloud"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar desde iCloud"
+          }
+        }
+      }
+    },
+    "storeRecovery.restore.confirmMessage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si l’iCloud està desactivat en aquest dispositiu, l’app començarà buida. El teu fitxer actual no s’esborra."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If iCloud is off on this device, the app starts empty. Your current file isn’t deleted."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si iCloud está desactivado en este dispositivo, la app empezará vacía. Tu archivo actual no se borra."
+          }
+        }
+      }
+    },
+    "storeRecovery.restore.confirmTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vols restaurar les teves dades des d’iCloud?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore your data from iCloud?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Restaurar tus datos desde iCloud?"
+          }
+        }
+      }
+    },
+    "storeRecovery.restore.footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparta el teu fitxer de dades i recupera les teves dades des d’iCloud. Els canvis que encara no s’havien sincronitzat es queden al fitxer apartat, que es conserva en aquest dispositiu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moves your data file aside and brings your data back from iCloud. Changes that hadn’t synced yet stay in the moved file, which is kept on this device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparta tu archivo de datos y recupera tus datos desde iCloud. Los cambios que aún no se habían sincronizado se quedan en el archivo apartado, que se conserva en este dispositivo."
+          }
+        }
+      }
+    },
+    "storeRecovery.stillFailing.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encara no s’ha pogut obrir."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It still couldn’t be opened."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue sin poder abrirse."
+          }
+        }
+      }
+    },
+    "storeRecovery.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No s’han pogut obrir les teves dades"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data couldn’t be opened"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido abrir tus datos"
           }
         }
       }

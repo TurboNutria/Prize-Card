@@ -12,9 +12,13 @@ struct BindersSection: View {
 
     @Query(sort: [SortDescriptor(\Binder.sortOrder), SortDescriptor(\Binder.createdAt)]) private var binders: [Binder]
     @State private var isCreating = false
+    @State private var viewModel: BinderActionsViewModel
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
-    @Environment(\.dependencies) private var dependencies
     @ScaledMetric(relativeTo: .body) private var tileWidth = Constants.tileWidth
+
+    init(viewModel: BinderActionsViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
@@ -38,9 +42,9 @@ struct BindersSection: View {
             .scrollIndicators(.hidden)
         }
         .binderNameAlert(.bindersNewTitle, confirmLabel: .bindersCreateButton, isPresented: $isCreating) { name in
-            // A failed save leaves the shelf as it was; there's nothing to show it on.
-            guard let binderID = try? CreateBinderUseCase(binders: dependencies.binders).execute(name: name) else { return }
+            guard let binderID = viewModel.create(named: name) else { return }
             navigation?.path.append(.binder(id: binderID))
         }
+        .binderActionErrorAlert($viewModel.actionError)
     }
 }

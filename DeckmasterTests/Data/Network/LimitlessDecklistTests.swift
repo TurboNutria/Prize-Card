@@ -26,6 +26,15 @@ struct LimitlessDecklistTests {
         #expect(PTCGLCodec.decode(PTCGLCodec.encode(list)).list == list, "Cached as text, read back the same")
     }
 
+    @Test func impossibleCountsAreLeftOut() throws {
+        let json = """
+        {"pokemon": [{"count": 0, "name": "Dreepy"}, {"count": -4, "name": "Drakloak"},
+                     {"count": 9223372036854775807, "name": "Dragapult ex"}, {"count": 2, "name": "Duskull"}]}
+        """
+        let list = try JSONDecoder().decode(LimitlessDecklist.self, from: Data(json.utf8)).deckList
+        #expect(list.entries.map(\.name) == ["Duskull"])
+    }
+
     @Test func aListInAnotherShapeDoesNotFailTheStanding() throws {
         let json = """
         {"placing": null, "deck": {"id": "other", "name": "Other"}, "decklist": "4 Dreepy TWM 128"}

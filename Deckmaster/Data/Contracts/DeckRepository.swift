@@ -26,6 +26,10 @@ protocol DeckRepository {
     func mergeArchetype(_ archetypeID: String, into targetID: String) throws
     /// Decks lose it; matches keep it with the name they were logged with.
     func deleteArchetype(_ archetypeID: String) throws
+    /// Two devices that edit a deck offline each save the next version under
+    /// the same number, and iCloud brings both. This numbers a deck's
+    /// versions again in the order they were made, so every device agrees.
+    func renumberClashingVersions() throws
 }
 
 extension DeckRepository {

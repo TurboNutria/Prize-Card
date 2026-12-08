@@ -39,3 +39,18 @@ extension View {
         ))
     }
 }
+
+extension View {
+    /// A binder change that couldn't be saved. Done clears it.
+    func binderActionErrorAlert(_ error: Binding<LocalizedStringResource?>) -> some View {
+        alert(
+            Text(.bindersSaveErrorTitle),
+            isPresented: Binding { error.wrappedValue != nil } set: { if !$0 { error.wrappedValue = nil } },
+            presenting: error.wrappedValue
+        ) { _ in
+            Button(.commonDoneButton) {}
+        } message: { message in
+            Text(message)
+        }
+    }
+}

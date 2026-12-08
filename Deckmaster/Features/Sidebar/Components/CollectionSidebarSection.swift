@@ -23,8 +23,12 @@ struct CollectionSidebarSection: View {
     @State private var isCreating = false
     @State private var renaming: BinderTarget?
     @State private var deleting: BinderTarget?
+    @State private var viewModel: BinderActionsViewModel
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
-    @Environment(\.dependencies) private var dependencies
+
+    init(viewModel: BinderActionsViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
 
     var body: some View {
         // Captured now: closing the alert clears `renaming` around the time its button runs.
@@ -53,8 +57,7 @@ struct CollectionSidebarSection: View {
             Button(.sidebarNewBinderButton, systemImage: Constants.newBinderSymbol) { isCreating = true }
         }
         .binderNameAlert(.bindersNewTitle, confirmLabel: .bindersCreateButton, isPresented: $isCreating) { name in
-            // A failed save leaves the sidebar as it was; there's nothing to show it on.
-            guard let binderID = try? CreateBinderUseCase(binders: dependencies.binders).execute(name: name) else { return }
+            guard let binderID = viewModel.create(named: name) else { return }
             navigation?.show(.binder(id: binderID))
         }
         .binderNameAlert(
@@ -64,8 +67,9 @@ struct CollectionSidebarSection: View {
             initialName: renameTarget?.name ?? ""
         ) { name in
             guard let binderID = renameTarget?.id else { return }
-            try? RenameBinderUseCase(binders: dependencies.binders).execute(name, binderID: binderID)
+            viewModel.rename(binderID, to: name)
         }
+        .binderActionErrorAlert($viewModel.actionError)
     }
 
     @ViewBuilder
@@ -81,7 +85,7 @@ struct CollectionSidebarSection: View {
 
     private func delete(_ target: BinderTarget) {
         // A failed delete leaves the binder in the list, where it can be tried again.
-        guard (try? DeleteBinderUseCase(binders: dependencies.binders).execute(binderID: target.id)) != nil else { return }
+        guard viewModel.delete(target.id) else { return }
         // Its page was open: the detail column goes back to the collection, as deleting from the page does.
         if navigation?.selection == .binder(id: target.id) {
             navigation?.show(.allSets)
@@ -91,7 +95,7 @@ struct CollectionSidebarSection: View {
     private func move(from offsets: IndexSet, to destination: Int) {
         var binderIDs = binders.map(\.uuid)
         binderIDs.move(fromOffsets: offsets, toOffset: destination)
-        try? ReorderBindersUseCase(binders: dependencies.binders).execute(binderIDs)
+        viewModel.reorder(binderIDs)
     }
 
     /// The delete question, open on the row of the binder it asks about.

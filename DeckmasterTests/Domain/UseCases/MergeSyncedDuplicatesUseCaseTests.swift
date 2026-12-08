@@ -32,6 +32,40 @@ struct MergeSyncedDuplicatesUseCaseTests {
         #expect(try context.fetch(FetchDescriptor<TrainerProfile>()).map(\.name) == ["From the phone"])
     }
 
+    @Test func versionsSavedOnTwoDevicesAreNumberedInTheOrderTheyWereMade() async throws {
+        let deck = Deck(name: "Dragapult", format: .standard)
+        context.insert(deck)
+        for (number, minutes) in [(1, 0), (2, 10), (2, 5), (3, 20)] {
+            let version = DeckVersion(number: number)
+            version.createdAt = Date(timeIntervalSince1970: TimeInterval(minutes * 60))
+            context.insert(version)
+            version.deck = deck
+        }
+        try context.save()
+
+        await makeUseCase(changes: FakeSyncedChanges()).watch()
+
+        let versions = (deck.versions ?? []).sorted { $0.createdAt < $1.createdAt }
+        #expect(versions.map(\.number) == [1, 2, 3, 4], "The older of the two 2s stays 2")
+        #expect(deck.currentVersion?.createdAt == Date(timeIntervalSince1970: 1_200))
+    }
+
+    @Test func versionsWithoutAClashKeepTheirNumbers() async throws {
+        let deck = Deck(name: "Dragapult", format: .standard)
+        context.insert(deck)
+        for number in [1, 3] {
+            let version = DeckVersion(number: number)
+            context.insert(version)
+            version.deck = deck
+        }
+        try context.save()
+
+        await makeUseCase(changes: FakeSyncedChanges()).watch()
+
+        #expect((deck.versions ?? []).map(\.number).sorted() == [1, 3])
+        #expect(!context.hasChanges)
+    }
+
     @Test func nothingChangesWithoutDuplicates() async throws {
         insertRow(quantity: 2, addedAt: .now)
 
@@ -44,6 +78,7 @@ struct MergeSyncedDuplicatesUseCaseTests {
         MergeSyncedDuplicatesUseCase(
             collection: SwiftDataCollectionRepository(context: context),
             profiles: SwiftDataProfileRepository(context: context),
+            decks: SwiftDataDeckRepository(context: context),
             syncedChanges: changes,
             settleDelay: .zero
         )

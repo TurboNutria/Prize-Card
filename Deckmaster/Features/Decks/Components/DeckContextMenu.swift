@@ -1,3 +1,4 @@
+import OSLog
 import SwiftData
 import SwiftUI
 
@@ -20,8 +21,12 @@ struct DeckContextMenu: View {
     var body: some View {
         Section {
             DeckFavoriteButton(isFavorite: deck.isFavorite) { isFavorite in
-                // A failed save leaves the deck as it was; the menu has nowhere to show it.
-                try? SetDeckFavoriteUseCase(decks: dependencies.decks).execute(isFavorite, deckID: deck.uuid)
+                // A failed save leaves the deck as it was; the menu has nowhere to show it, so it's logged.
+                do {
+                    try SetDeckFavoriteUseCase(decks: dependencies.decks).execute(isFavorite, deckID: deck.uuid)
+                } catch {
+                    Logger.data.error("Favorite deck failed: \(String(describing: error), privacy: .public)")
+                }
             }
         }
         let list = DeckList(exporting: deck.currentVersion?.cards ?? [], catalog: catalog, sets: sets, now: .now)
