@@ -52,7 +52,7 @@ Unfolded, the app shows the sidebar and the detail side by side. Folded, it swit
 - On the Mac, a menu bar extra logs a match without opening the app.
 
 **Platform**
-- iPhone, iPad, iPhone Duo and native Mac. English and Spanish interface.
+- iPhone, iPad, iPhone Duo and native Mac. English, Spanish and Catalan interface.
 - SwiftData with iCloud sync, plus full data export and import.
 - No prices or trading: this is a player's tool, not a marketplace.
 

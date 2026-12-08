@@ -146,6 +146,7 @@
 			knownRegions = (
 				en,
 				es,
+				ca,
 				Base,
 			);
 			mainGroup = 000000000000000000000001;
