@@ -46,6 +46,11 @@ struct CollectionView: View {
                 SearchView(query: query, filter: searchFilter)
             }
         }
+        #if os(iOS)
+        .safeAreaInset(edge: .top, spacing: .zero) {
+            SearchScopePicker(filter: $searchFilter)
+        }
+        #endif
         .navigationTitle(.collectionRootTitle)
         #if os(iOS)
         .toolbar {
@@ -62,11 +67,13 @@ struct CollectionView: View {
         .searchable(text: $searchText, prompt: Text(.collectionSearchPrompt))
         .searchFocused($isSearchFocused)
         .onChange(of: navigation?.searchRequests) { isSearchFocused = true }
+        #if os(macOS)
         .searchScopes($searchFilter, activation: .onSearchPresentation) {
             ForEach(OwnershipFilter.allCases) { option in
                 Text(option.title).tag(option)
             }
         }
+        #endif
     }
 
     private var featuredCardIDs: [String] {
