@@ -13,8 +13,9 @@ nonisolated struct SetProgress: Hashable, Sendable {
         officialCards == 0 ? 0 : min(1, Double(ownedCards) / Double(officialCards))
     }
 
+    /// Every official card owned. A set with no official count is never complete.
     var isComplete: Bool {
-        ownedCards >= officialCards
+        officialCards > 0 && ownedCards >= officialCards
     }
 
     /// One owned row, reduced to what progress needs.

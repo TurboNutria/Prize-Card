@@ -4388,6 +4388,30 @@
         }
       }
     },
+    "common.setComplete.badge" : {
+      "comment" : "Ribbon on a set once every official card in it is owned.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completado"
+          }
+        }
+      }
+    },
     "common.tryAgain.button" : {
       "extractionState" : "manual",
       "localizations" : {

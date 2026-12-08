@@ -9,6 +9,8 @@ struct SetDetailHeaderView: View {
     let progress: SetProgress?
     let secretRareCount: Int
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         let owned = progress?.ownedCards ?? .zero
         let fraction = progress?.fraction ?? .zero
@@ -17,10 +19,16 @@ struct SetDetailHeaderView: View {
                 Text(.setDetailProgressLabel(owned, set.officialCardCount))
                     .font(.title3.bold())
                     .monospacedDigit()
+                if isComplete, !dynamicTypeSize.isAccessibilitySize {
+                    ribbon
+                }
                 Spacer()
                 Text(summary(fraction: fraction))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+            }
+            if isComplete, dynamicTypeSize.isAccessibilitySize {
+                ribbon
             }
             ProgressBarView(fraction: fraction)
             if secretRareCount > 0 {
@@ -30,6 +38,16 @@ struct SetDetailHeaderView: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var isComplete: Bool {
+        progress?.isComplete == true
+    }
+
+    /// Beside the count; on its own line at accessibility sizes, where it won't fit.
+    private var ribbon: some View {
+        SetCompleteRibbon()
+            .font(.subheadline)
     }
 
     private func summary(fraction: Double) -> String {
