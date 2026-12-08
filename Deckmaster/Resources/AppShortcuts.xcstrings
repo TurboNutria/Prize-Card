@@ -4,6 +4,16 @@
     "Log a ${result} in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ca" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Registra ${result} a ${applicationName}",
+              "Registra una partida amb ${deck} a ${applicationName}",
+              "Registra una partida a ${applicationName}"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -29,6 +39,14 @@
     "Open ${target} in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ca" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Obre ${target} a ${applicationName}"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -50,6 +68,15 @@
     "What's my record with ${deck} in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ca" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Quin balanç tinc amb ${deck} a ${applicationName}",
+              "El meu balanç a ${applicationName}"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",

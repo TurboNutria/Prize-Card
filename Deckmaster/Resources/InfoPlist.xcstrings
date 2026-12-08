@@ -28,6 +28,12 @@
     "NSCameraUsageDescription" : {
       "comment" : "Shown when the app asks for camera access to scan cards.",
       "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card llegeix el codi d’expansió i el número impresos a les teves cartes per afegir-les a la teva col·lecció."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46,6 +52,12 @@
       "comment" : "Shown when the app asks for location to list nearby tournament venues first.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card et mostra primer els llocs propers quan afegeixes un torneig."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -63,6 +75,12 @@
     "Prize Card Backup" : {
       "comment" : "The name of the .deckmaster backup file type, shown in Files.",
       "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còpia de Prize Card"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
