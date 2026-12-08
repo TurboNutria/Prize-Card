@@ -6,8 +6,15 @@ import OSLog
 
 /// Turns what the camera reads into a recognised card, and keeps track of
 /// what was added in this session so it can be reviewed and adjusted.
+/// Cards go into the collection, or into a binder, which holds each card once.
 @Observable
 final class ScannerViewModel {
+    enum Destination {
+        case collection(AddCardCopiesUseCase)
+        /// `containing`: the cards already in it, which can't be added again.
+        case binder(UUID, containing: Set<String>, add: AddCardsToBinderUseCase, remove: RemoveCardFromBinderUseCase)
+    }
+
     enum Status: Equatable {
         case lookingForCard
         /// A number was read but no card in the index matches it yet.
@@ -41,8 +48,8 @@ final class ScannerViewModel {
     /// Nil until the person has answered, or the system has.
     private(set) var isCameraAllowed: Bool?
 
+    private let destination: Destination
     private let matchScannedCard: MatchScannedCardUseCase
-    private let addCardCopies: AddCardCopiesUseCase
     private let loadCardDetails: LoadCardDetailsUseCase
     private let requestCameraAccess: RequestCameraAccessUseCase
     private var pendingLines: [String]?
@@ -50,26 +57,57 @@ final class ScannerViewModel {
     private var candidate: ScanMatch?
     private var readingsWithoutCard = 0
     private var lastAutoAddedCardID: String?
+    private var binderCardIDs: Set<String>
 
     init(
+        destination: Destination,
         matchScannedCard: MatchScannedCardUseCase,
-        addCardCopies: AddCardCopiesUseCase,
         loadCardDetails: LoadCardDetailsUseCase,
         requestCameraAccess: RequestCameraAccessUseCase
     ) {
+        self.destination = destination
         self.matchScannedCard = matchScannedCard
-        self.addCardCopies = addCardCopies
         self.loadCardDetails = loadCardDetails
         self.requestCameraAccess = requestCameraAccess
+        if case .binder(_, let cardIDs, _, _) = destination {
+            binderCardIDs = cardIDs
+        } else {
+            binderCardIDs = []
+        }
     }
 
     convenience init(dependencies: AppDependencies) {
+        self.init(destination: .collection(AddCardCopiesUseCase(collection: dependencies.collection)), dependencies: dependencies)
+    }
+
+    convenience init(binderID: UUID, containing cardIDs: Set<String>, dependencies: AppDependencies) {
+        let binders = dependencies.binders
+        let destination = Destination.binder(
+            binderID,
+            containing: cardIDs,
+            add: AddCardsToBinderUseCase(binders: binders),
+            remove: RemoveCardFromBinderUseCase(binders: binders)
+        )
+        self.init(destination: destination, dependencies: dependencies)
+    }
+
+    private convenience init(destination: Destination, dependencies: AppDependencies) {
         self.init(
+            destination: destination,
             matchScannedCard: MatchScannedCardUseCase(matcher: dependencies.matcher),
-            addCardCopies: AddCardCopiesUseCase(collection: dependencies.collection),
             loadCardDetails: LoadCardDetailsUseCase(cardDetails: dependencies.cardDetails),
             requestCameraAccess: RequestCameraAccessUseCase(camera: dependencies.camera)
         )
+    }
+
+    /// A binder holds one of each card, in no particular variant.
+    var addsCopies: Bool {
+        if case .collection = destination { true } else { false }
+    }
+
+    /// Only a binder turns a card away: it's already there.
+    func canAdd(_ cardID: String) -> Bool {
+        !binderCardIDs.contains(cardID)
     }
 
     func checkCameraAccess() async {
@@ -119,10 +157,17 @@ final class ScannerViewModel {
     }
 
     func addCurrentCard() {
-        guard case .matched(let match) = status else { return }
+        guard case .matched(let match) = status, canAdd(match.card.cardID) else { return }
         do {
-            try addCardCopies.execute(Constants.copiesPerAdd, of: match.card, variant: selectedVariant)
-            record(match.card, variant: selectedVariant)
+            switch destination {
+            case .collection(let addCardCopies):
+                try addCardCopies.execute(Constants.copiesPerAdd, of: match.card, variant: selectedVariant)
+                record(match.card, variant: selectedVariant)
+            case .binder(let binderID, _, let add, _):
+                try add.execute([match.card], binderID: binderID)
+                binderCardIDs.insert(match.card.cardID)
+                record(match.card, variant: .normal)
+            }
             actionError = nil
             completeDetails(of: match.card)
         } catch {
@@ -132,6 +177,7 @@ final class ScannerViewModel {
 
     /// One more copy of a card already added this session.
     func addCopy(of entry: SessionEntry) {
+        guard addsCopies else { return }
         change(entry, by: Constants.copiesPerAdd)
     }
 
@@ -149,8 +195,17 @@ final class ScannerViewModel {
     private func change(_ entry: SessionEntry, by delta: Int) {
         guard let index = session.firstIndex(where: { $0.id == entry.id }) else { return }
         do {
-            try addCardCopies.execute(delta, of: entry.card, variant: entry.variant)
-            session[index].count += delta
+            switch destination {
+            case .collection(let addCardCopies):
+                try addCardCopies.execute(delta, of: entry.card, variant: entry.variant)
+                session[index].count += delta
+            case .binder(let binderID, _, _, let remove):
+                // Only ever one, so any step down takes the card back out.
+                guard delta < .zero else { return }
+                try remove.execute(cardID: entry.card.cardID, binderID: binderID)
+                binderCardIDs.remove(entry.card.cardID)
+                session[index].count = .zero
+            }
             if session[index].count <= .zero { session.remove(at: index) }
             actionError = nil
         } catch {

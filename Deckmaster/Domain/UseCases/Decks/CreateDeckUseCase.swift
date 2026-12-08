@@ -8,8 +8,8 @@ struct CreateDeckUseCase {
         self.decks = decks
     }
 
-    func execute(name: String, format: GameFormat) throws -> UUID {
-        try decks.createDeck(name: name, format: format, heroCardID: nil, cards: [])
+    func execute(name: String, format: GameFormat, archetypeID: String? = nil) throws -> UUID {
+        try decks.createDeck(name: name, format: format, heroCardID: nil, archetypeID: archetypeID, cards: [])
     }
 
     /// Lines that weren't found are left out. A card without details is stored

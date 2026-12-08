@@ -1,12 +1,14 @@
 import Foundation
 import Observation
 
-/// The New deck sheet: a name and format, then an empty deck, a pasted list
-/// or a community one.
+/// The New deck sheet: a name, format and archetype, then an empty deck, a
+/// pasted list or a community one.
 @Observable
 final class NewDeckViewModel {
     var name = ""
     var format: GameFormat = .standard
+    /// Picked or created in the sheet; a community list's own one stands in when nil.
+    var archetypeID: String?
     var pastedText = ""
     private(set) var createError: LocalizedStringResource?
 
@@ -40,7 +42,7 @@ final class NewDeckViewModel {
         do {
             let name = trimmedName ?? String(localized: .newDeckDefaultNameLabel)
             createError = nil
-            return try createDeck.execute(name: name, format: format)
+            return try createDeck.execute(name: name, format: format, archetypeID: archetypeID)
         } catch {
             createError = userMessage(for: error)
             return nil
@@ -52,6 +54,7 @@ final class NewDeckViewModel {
             decoded: decodedList,
             name: trimmedName,
             format: format,
+            archetypeID: archetypeID,
             createDeck: createDeck,
             resolveDeckList: resolveDeckList
         )
@@ -61,6 +64,7 @@ final class NewDeckViewModel {
         CommunityListsViewModel(
             format: format,
             deckName: trimmedName,
+            archetypeID: archetypeID,
             refreshArchetypes: refreshArchetypes,
             createDeck: createDeck,
             resolveDeckList: resolveDeckList

@@ -4,7 +4,8 @@ import SwiftData
 import SwiftUI
 
 /// The recognised card: its art to confirm at a glance, the strip as printed
-/// on it, how many are owned, and the variant to add.
+/// on it, how many are owned, and the variant to add. A binder takes no
+/// variant, and turns away a card it already holds.
 struct ScanMatchView: View {
     private enum Constants {
         static let artWidth: CGFloat = 76
@@ -16,6 +17,8 @@ struct ScanMatchView: View {
     }
 
     @Binding var selectedVariant: CardVariant
+    let showsVariants: Bool
+    let isAlreadyAdded: Bool
     let onAdd: () -> Void
 
     @Query private var cards: [CatalogCard]
@@ -24,8 +27,10 @@ struct ScanMatchView: View {
 
     @ScaledMetric(relativeTo: .body) private var artWidth = Constants.artWidth
 
-    init(cardID: String, selectedVariant: Binding<CardVariant>, onAdd: @escaping () -> Void) {
+    init(cardID: String, selectedVariant: Binding<CardVariant>, showsVariants: Bool, isAlreadyAdded: Bool, onAdd: @escaping () -> Void) {
         _selectedVariant = selectedVariant
+        self.showsVariants = showsVariants
+        self.isAlreadyAdded = isAlreadyAdded
         self.onAdd = onAdd
         _cards = Query(filter: #Predicate<CatalogCard> { $0.cardID == cardID })
         _owned = Query(filter: #Predicate<OwnedCard> { $0.cardID == cardID })
@@ -62,7 +67,7 @@ struct ScanMatchView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                if variants.count > 1 {
+                if showsVariants, variants.count > 1 {
                     Picker(.scannerVariantPicker, selection: $selectedVariant) {
                         ForEach(variants, id: \.self) { variant in
                             Text(variant.displayName).tag(variant)
@@ -72,10 +77,11 @@ struct ScanMatchView: View {
                     .labelsHidden()
                 }
                 Button(action: onAdd) {
-                    Text(.scannerAddButton)
+                    Text(isAlreadyAdded ? .scannerInBinderButton : .scannerAddButton)
                         .frame(maxWidth: .infinity)
                 }
                 .themedProminentButtonStyle()
+                .disabled(isAlreadyAdded)
                 .controlSize(.large)
             }
             .accessibilityElement(children: .contain)

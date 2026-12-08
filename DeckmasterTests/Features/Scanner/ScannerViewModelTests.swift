@@ -16,8 +16,8 @@ struct ScannerViewModelTests {
     init() throws {
         context = ModelContext(try StoreFactory.makeContainer(at: .inMemory))
         viewModel = ScannerViewModel(
+            destination: .collection(AddCardCopiesUseCase(collection: SwiftDataCollectionRepository(context: context))),
             matchScannedCard: MatchScannedCardUseCase(matcher: matcher),
-            addCardCopies: AddCardCopiesUseCase(collection: SwiftDataCollectionRepository(context: context)),
             loadCardDetails: LoadCardDetailsUseCase(cardDetails: loader),
             requestCameraAccess: RequestCameraAccessUseCase(camera: camera)
         )
@@ -157,8 +157,67 @@ struct ScannerViewModelTests {
         #expect(viewModel.selectedVariant == .normal)
     }
 
-    private func read(_ match: ScanMatch?) async {
+    @Test func aBinderGetsEachCardOnceAndNotTheCollection() async throws {
+        let (binderID, scanner) = try makeBinderScanner(containing: [])
+        await read(ScanMatch(card: masquerain, isExact: true), into: scanner)
+        scanner.addCurrentCard()
+        scanner.addCurrentCard()
+
+        #expect(scanner.addedCount == 1)
+        #expect(!scanner.canAdd(masquerain.cardID))
+        #expect(try binder(binderID).uniqueCardIDs == [masquerain.cardID])
+        #expect(try context.fetchCount(FetchDescriptor<OwnedCard>()) == 0)
+    }
+
+    @Test func aBinderTurnsAwayACardItAlreadyHolds() async throws {
+        let (binderID, scanner) = try makeBinderScanner(containing: [masquerain])
+        scanner.isContinuous = true
+        await read(ScanMatch(card: masquerain, isExact: true), into: scanner)
+
+        #expect(scanner.session.isEmpty)
+        #expect(try binder(binderID).uniqueCardIDs == [masquerain.cardID])
+    }
+
+    @Test func undoTakesTheCardBackOutOfTheBinder() async throws {
+        let (binderID, scanner) = try makeBinderScanner(containing: [iono])
+        await read(ScanMatch(card: masquerain, isExact: true), into: scanner)
+        scanner.addCurrentCard()
+        let entry = try #require(scanner.session.first)
+
+        scanner.addCopy(of: entry)
+        #expect(scanner.session.first?.count == 1)
+
+        scanner.undo(entry)
+        #expect(scanner.session.isEmpty)
+        #expect(scanner.canAdd(masquerain.cardID))
+        #expect(try binder(binderID).uniqueCardIDs == [iono.cardID])
+    }
+
+    private func makeBinderScanner(containing cards: [CollectibleCard]) throws -> (UUID, ScannerViewModel) {
+        let binders = SwiftDataBinderRepository(context: context)
+        let binderID = try binders.createBinder(name: "Favourites")
+        try binders.add(cards, toBinder: binderID)
+        let scanner = ScannerViewModel(
+            destination: .binder(
+                binderID,
+                containing: Set(cards.map(\.cardID)),
+                add: AddCardsToBinderUseCase(binders: binders),
+                remove: RemoveCardFromBinderUseCase(binders: binders)
+            ),
+            matchScannedCard: MatchScannedCardUseCase(matcher: matcher),
+            loadCardDetails: LoadCardDetailsUseCase(cardDetails: loader),
+            requestCameraAccess: RequestCameraAccessUseCase(camera: camera)
+        )
+        return (binderID, scanner)
+    }
+
+    private func binder(_ binderID: UUID) throws -> Binder {
+        let binders = try context.fetch(FetchDescriptor<Binder>(predicate: #Predicate { $0.uuid == binderID }))
+        return try #require(binders.first)
+    }
+
+    private func read(_ match: ScanMatch?, into scanner: ScannerViewModel? = nil) async {
         matcher.results.value = [match]
-        await viewModel.process(["any text"])
+        await (scanner ?? viewModel).process(["any text"])
     }
 }

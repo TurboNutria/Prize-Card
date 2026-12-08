@@ -62,7 +62,12 @@ struct ScanTrayView: View {
                 .foregroundStyle(.red)
             }
             if case .matched(let match) = viewModel.status {
-                ScanMatchView(cardID: match.card.cardID, selectedVariant: $viewModel.selectedVariant) {
+                ScanMatchView(
+                    cardID: match.card.cardID,
+                    selectedVariant: $viewModel.selectedVariant,
+                    showsVariants: viewModel.addsCopies,
+                    isAlreadyAdded: !viewModel.canAdd(match.card.cardID)
+                ) {
                     viewModel.addCurrentCard()
                 }
                 .id(match.card.cardID)

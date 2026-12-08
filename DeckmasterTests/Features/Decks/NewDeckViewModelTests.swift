@@ -29,6 +29,15 @@ struct NewDeckViewModelTests {
         #expect(deck.format == .expanded)
     }
 
+    @Test func anEmptyDeckTakesThePickedArchetype() throws {
+        viewModel.archetypeID = "custom-gholdengo"
+
+        let id = try #require(viewModel.createEmptyDeck())
+
+        let deck = try #require(try ModelContext(container).fetch(FetchDescriptor<Deck>(predicate: #Predicate { $0.uuid == id })).first)
+        #expect(deck.archetypeID == "custom-gholdengo")
+    }
+
     @Test func onlyAListWithCardsCanBeReviewed() {
         #expect(!viewModel.canReview)
         viewModel.pastedText = "Pokémon: 0\nTotal Cards: 0\n"

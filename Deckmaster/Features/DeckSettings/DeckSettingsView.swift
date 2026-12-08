@@ -8,7 +8,6 @@ struct DeckSettingsView: View {
 
     @State private var viewModel: DeckSettingsViewModel
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dependencies) private var dependencies
     @ScaledMetric(relativeTo: .body) private var avatarSide = Constants.avatarSide
 
     init(viewModel: DeckSettingsViewModel) {
@@ -28,26 +27,11 @@ struct DeckSettingsView: View {
                         }
                     }
                     Section(.deckSettingsArchetypeHeader) {
-                        NavigationLink {
-                            ArchetypePickerView(
-                                title: .deckSettingsArchetypeLabel,
-                                format: viewModel.settings.format,
-                                selectedID: viewModel.settings.archetypeID,
-                                noneTitle: .deckSettingsNoArchetypeOption,
-                                newIconCardID: viewModel.settings.heroCardID,
-                                viewModel: ArchetypePickerViewModel(dependencies: dependencies)
-                            ) { choice in
-                                viewModel.settings.archetypeID = choice?.id
-                            }
-                        } label: {
-                            LabeledContent(.deckSettingsArchetypeLabel) {
-                                if let archetypeID = viewModel.settings.archetypeID {
-                                    ArchetypeNameText(archetypeID: archetypeID, fallback: "")
-                                } else {
-                                    Text(.deckSettingsNoArchetypeOption)
-                                }
-                            }
-                        }
+                        DeckArchetypeLink(
+                            format: viewModel.settings.format,
+                            archetypeID: $viewModel.settings.archetypeID,
+                            newIconCardID: viewModel.settings.heroCardID
+                        )
                     }
                     Section(.deckSettingsArtworkHeader) {
                         NavigationLink {

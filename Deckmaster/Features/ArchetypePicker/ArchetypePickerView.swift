@@ -3,12 +3,14 @@ import SwiftUI
 
 /// Every archetype to choose from: recent opponents, your own and the
 /// Limitless ones played lately in the format. Searching reaches every cached
-/// one and offers to create a new one. Pushed inside a sheet's stack.
+/// one. A new archetype can be named from the top row, or created straight
+/// from a search nothing matches. Pushed inside a sheet's stack.
 struct ArchetypePickerView: View {
     private enum Constants {
         /// Matches read for the Recent section.
         static let recentMatchWindow = 50
         static let createSymbol = "plus.circle.fill"
+        static let newSymbol = "plus"
     }
 
     let title: LocalizedStringResource
@@ -25,6 +27,8 @@ struct ArchetypePickerView: View {
 
     @State private var viewModel: ArchetypePickerViewModel
     @State private var searchText = ""
+    @State private var isNaming = false
+    @State private var newName = ""
     @Query(sort: \CustomArchetype.name) private var custom: [CustomArchetype]
     @Query private var cached: [CachedArchetype]
     @Query private var recentMatches: [Match]
@@ -62,9 +66,19 @@ struct ArchetypePickerView: View {
         let sections = sections
         List {
             Group {
-                if let noneTitle, searchText.isEmpty {
-                    Button { pick(nil) } label: {
-                        ArchetypeNoneRow(title: noneTitle, isSelected: selectedID == nil)
+                if searchText.isEmpty {
+                    Section {
+                        if let noneTitle {
+                            Button { pick(nil) } label: {
+                                ArchetypeNoneRow(title: noneTitle, isSelected: selectedID == nil)
+                            }
+                        }
+                        Button(.archetypesNewButton, systemImage: Constants.newSymbol) {
+                            newName = ""
+                            isNaming = true
+                        }
+                    } footer: {
+                        createErrorFooter
                     }
                 }
                 choices(sections.recent, header: .archetypePickerRecentHeader)
@@ -81,14 +95,10 @@ struct ArchetypePickerView: View {
                 if let newName = sections.newName {
                     Section {
                         Button(.archetypePickerCreateButton(newName), systemImage: Constants.createSymbol) {
-                            if let created = viewModel.create(named: newName, iconCardID: newIconCardID) {
-                                pick(created)
-                            }
+                            create(named: newName)
                         }
                     } footer: {
-                        if let createError = viewModel.createError {
-                            Text(createError).foregroundStyle(.red)
-                        }
+                        createErrorFooter
                     }
                 }
             }
@@ -98,6 +108,30 @@ struct ArchetypePickerView: View {
         .searchableAlwaysVisible(text: $searchText, prompt: Text(.archetypePickerSearchPrompt))
         .navigationTitle(title)
         .inlineNavigationTitle()
+        .alert(.archetypesNewButton, isPresented: $isNaming) {
+            TextField(.archetypesNamePlaceholder, text: $newName)
+            Button(.commonCancelButton, role: .cancel) {}
+            Button(.archetypesCreateButton) { create(named: newName) }
+        }
+    }
+
+    @ViewBuilder
+    private var createErrorFooter: some View {
+        if let createError = viewModel.createError {
+            Text(createError).foregroundStyle(.red)
+        }
+    }
+
+    /// An existing name picks that archetype instead of making a twin.
+    private func create(named name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let existing = (custom.map(\.choice) + cached.map { $0.choice(in: format) })
+            .first { $0.id != excludedID && $0.name.compare(trimmed, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame }
+        if let existing {
+            pick(existing)
+        } else if let created = viewModel.create(named: trimmed, iconCardID: newIconCardID) {
+            pick(created)
+        }
     }
 
     private var sections: ArchetypePickerSections {
