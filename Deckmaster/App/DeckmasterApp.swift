@@ -12,13 +12,15 @@ struct DeckmasterApp: App {
         static let sampleDataKey = "DeckmasterSampleData"
         /// Launch with `-DeckmasterInitializeCloudKitSchema YES` after changing the synced models.
         static let initializeCloudKitSchemaKey = "DeckmasterInitializeCloudKitSchema"
+        /// Launch with `-DeckmasterSimulateStoreFailure YES` to open on the recovery screen.
+        static let simulateStoreFailureKey = "DeckmasterSimulateStoreFailure"
         #if os(macOS)
         static let defaultWindowSize = CGSize(width: 1200, height: 800)
         static let menuBarSymbol = "rectangle.portrait.on.rectangle.portrait.angled"
         #endif
     }
 
-    @State private var dependencies: AppDependencies
+    @State private var stores: AppStores
     @State private var navigation: NavigationModel
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .classic
     #if os(macOS)
@@ -26,22 +28,27 @@ struct DeckmasterApp: App {
     #endif
 
     init() {
-        let dependencies = Self.makeDependencies()
+        let stores = AppStores(open: Self.makeDependencies)
         let navigation = NavigationModel()
-        _dependencies = State(initialValue: dependencies)
+        _stores = State(initialValue: stores)
         _navigation = State(initialValue: navigation)
         // Siri and Shortcuts can launch the app without showing it, so intents
-        // find these before any view appears.
-        AppDependencyManager.shared.add(dependency: dependencies)
+        // find these before any view appears. Asked for each time, so stores
+        // the recovery screen opens later reach them too.
+        AppDependencyManager.shared.add(dependency: { @Sendable in try await stores.requireDependencies() })
         AppDependencyManager.shared.add(dependency: navigation)
     }
 
-    private static func makeDependencies() -> AppDependencies {
+    /// Throws when the stores won't open; the recovery screen takes over.
+    private static func makeDependencies() throws -> AppDependencies {
         // Hosted unit tests launch the app too; keep them off the real stores.
         if ProcessInfo.processInfo.environment[Constants.testConfigurationKey] != nil {
             return .inMemory
         }
         #if DEBUG
+        if UserDefaults.standard.bool(forKey: Constants.simulateStoreFailureKey) {
+            throw CocoaError(.fileReadCorruptFile)
+        }
         if UserDefaults.standard.bool(forKey: Constants.sampleDataKey) {
             return SampleData.makeDependencies()
         }
@@ -54,21 +61,24 @@ struct DeckmasterApp: App {
             }
         }
         #endif
-        do {
-            return try .live()
-        } catch {
-            fatalError("Could not open the stores: \(error)")
-        }
+        return try .live()
     }
 
     var body: some Scene {
         WindowGroup(id: MainWindow.id) {
-            RootSplitView(navigation: navigation, viewModel: RootViewModel(dependencies: dependencies))
-                .environment(navigation)
-                .environment(\.dependencies, dependencies)
-                .appTheme(theme)
+            Group {
+                switch stores.state {
+                case .open(let dependencies):
+                    RootSplitView(navigation: navigation, viewModel: RootViewModel(dependencies: dependencies))
+                        .environment(navigation)
+                        .environment(\.dependencies, dependencies)
+                        .modelContainer(dependencies.modelContainer)
+                case .failed:
+                    StoreRecoveryView(viewModel: StoreRecoveryViewModel(stores: stores))
+                }
+            }
+            .appTheme(theme)
         }
-        .modelContainer(dependencies.modelContainer)
         #if os(macOS)
         .defaultSize(Constants.defaultWindowSize)
         #endif
@@ -76,25 +86,34 @@ struct DeckmasterApp: App {
 
         #if os(macOS)
         Settings {
-            MacSettingsView(viewModel: SettingsViewModel(dependencies: dependencies))
-                .environment(navigation)
-                .environment(\.dependencies, dependencies)
-                .appTheme(theme)
+            Group {
+                if let dependencies = stores.dependencies {
+                    MacSettingsView(viewModel: SettingsViewModel(dependencies: dependencies))
+                        .environment(navigation)
+                        .environment(\.dependencies, dependencies)
+                        .modelContainer(dependencies.modelContainer)
+                } else {
+                    StoreRecoveryView(viewModel: StoreRecoveryViewModel(stores: stores))
+                }
+            }
+            .appTheme(theme)
         }
-        .modelContainer(dependencies.modelContainer)
 
         // Read-only: the status item reports its visibility back on every
         // update, and writing that to the setting re-runs the scenes forever.
-        MenuBarExtra(isInserted: .constant(showsQuickLog)) {
-            QuickLogView(viewModel: QuickLogViewModel(dependencies: dependencies))
-                .environment(navigation)
-                .environment(\.dependencies, dependencies)
-                .appTheme(theme)
+        // Hidden while the stores are closed: it would log into nothing.
+        MenuBarExtra(isInserted: .constant(showsQuickLog && stores.dependencies != nil)) {
+            if let dependencies = stores.dependencies {
+                QuickLogView(viewModel: QuickLogViewModel(dependencies: dependencies))
+                    .environment(navigation)
+                    .environment(\.dependencies, dependencies)
+                    .modelContainer(dependencies.modelContainer)
+                    .appTheme(theme)
+            }
         } label: {
             Label(.quickLogTitle, systemImage: Constants.menuBarSymbol)
         }
         .menuBarExtraStyle(.window)
-        .modelContainer(dependencies.modelContainer)
         #endif
     }
 }

@@ -145,6 +145,22 @@ final class SwiftDataDeckRepository: DeckRepository {
         try context.fetch(FetchDescriptor<Match>(predicate: #Predicate { $0.opponentArchetypeID == archetypeID }))
     }
 
+    func renumberClashingVersions() throws {
+        var renumbered = false
+        for deck in try context.fetch(FetchDescriptor<Deck>()) {
+            // By number, then age: the same order on every device, so they all
+            // reach the same numbers and the change syncs without clashing again.
+            let versions = (deck.versions ?? []).sorted { ($0.number, $0.createdAt) < ($1.number, $1.createdAt) }
+            guard Set(versions.map(\.number)).count < versions.count, let first = versions.first?.number else { continue }
+            for (offset, version) in versions.enumerated() where version.number != first + offset {
+                version.number = first + offset
+                renumbered = true
+            }
+        }
+        // Saving only when something changed keeps the sync watcher from waking itself.
+        if renumbered { try context.save() }
+    }
+
     private func deck(_ uuid: UUID) throws -> Deck {
         var descriptor = FetchDescriptor<Deck>(predicate: #Predicate { $0.uuid == uuid })
         descriptor.fetchLimit = 1

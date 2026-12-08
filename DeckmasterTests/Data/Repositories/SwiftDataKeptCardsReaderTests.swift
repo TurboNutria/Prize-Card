@@ -8,11 +8,12 @@ struct SwiftDataKeptCardsReaderTests {
     private let reader: SwiftDataKeptCardsReader
 
     init() throws {
-        context = ModelContext(try StoreFactory.makeContainer(at: .inMemory))
-        reader = SwiftDataKeptCardsReader(context: context)
+        let container = try StoreFactory.makeContainer(at: .inMemory)
+        context = ModelContext(container)
+        reader = SwiftDataKeptCardsReader(modelContainer: container)
     }
 
-    @Test func keepsOwnedBinderAndDeckCardsAtLowQuality() throws {
+    @Test func keepsOwnedBinderAndDeckCardsAtLowQuality() async throws {
         for id in ["owned", "sold", "inBinder", "inDeck", "elsewhere"] { insertCatalogCard(id) }
         context.insert(OwnedCard(cardID: "owned", variant: .normal, quantity: 2))
         context.insert(OwnedCard(cardID: "sold", variant: .normal, quantity: 0))
@@ -26,13 +27,13 @@ struct SwiftDataKeptCardsReaderTests {
         version.cards = [DeckCard(cardID: "inDeck", name: "", count: 4, position: 0)]
         try context.save()
 
-        let art = try reader.keptCardArt()
+        let art = try await reader.keptCardArt()
 
         #expect(art.lowQuality == Set(["owned", "inBinder", "inDeck"].map(baseURL)))
         #expect(art.highQuality.isEmpty)
     }
 
-    @Test func keepsCardsThatStandForSomethingAtBothQualities() throws {
+    @Test func keepsCardsThatStandForSomethingAtBothQualities() async throws {
         for id in ["hero", "backdrop", "avatar", "icon"] { insertCatalogCard(id) }
         let deck = Deck(name: "Dragapult", format: .standard)
         deck.heroCardID = "hero"
@@ -46,20 +47,20 @@ struct SwiftDataKeptCardsReaderTests {
         context.insert(archetype)
         try context.save()
 
-        let art = try reader.keptCardArt()
+        let art = try await reader.keptCardArt()
 
         let expected = Set(["hero", "backdrop", "avatar", "icon"].map(baseURL))
         #expect(art.highQuality == expected)
         #expect(art.lowQuality == expected)
     }
 
-    @Test func cardsWithoutArtAreLeftOut() throws {
+    @Test func cardsWithoutArtAreLeftOut() async throws {
         let energy = CatalogCard(cardID: "energy", setID: "sv", localID: "1", name: "Basic Fire Energy", sortIndex: 0)
         context.insert(energy)
         context.insert(OwnedCard(cardID: "energy", variant: .normal, quantity: 10))
         try context.save()
 
-        #expect(try reader.keptCardArt().lowQuality.isEmpty)
+        #expect(try await reader.keptCardArt().lowQuality.isEmpty)
     }
 
     private func insertCatalogCard(_ id: String) {

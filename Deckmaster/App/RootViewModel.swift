@@ -1,3 +1,4 @@
+import OSLog
 import Observation
 
 /// The root's own work beyond navigation: the launch checks for new sets
@@ -35,6 +36,7 @@ final class RootViewModel {
             mergeSyncedDuplicates: MergeSyncedDuplicatesUseCase(
                 collection: dependencies.collection,
                 profiles: dependencies.profiles,
+                decks: dependencies.decks,
                 syncedChanges: dependencies.syncedChanges
             ),
             indexDecks: IndexDecksUseCase(shortcuts: dependencies.shortcuts, indexer: dependencies.deckIndexer),
@@ -57,7 +59,11 @@ final class RootViewModel {
     /// Duplicates can arrive while the app is closed, so this runs on every
     /// return to the foreground as well as after each sync.
     func mergeDuplicates() {
-        try? mergeSyncedDuplicates.execute()
+        do {
+            try mergeSyncedDuplicates.execute()
+        } catch {
+            Logger.sync.error("Merging synced duplicates failed: \(String(describing: error), privacy: .public)")
+        }
     }
 
     /// At launch, then after every change to the trainer's cards, until cancelled.

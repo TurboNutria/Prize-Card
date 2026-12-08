@@ -31,6 +31,8 @@ struct DeckDetailContentView: View {
     /// Other printings of the deck's Trainers and Energy, for reprints that keep them legal.
     @Query private var sameName: [CatalogCard]
     @Query private var sets: [CatalogSet]
+    /// The collection's copies of these cards and their reprints, not the
+    /// whole collection: the page is rebuilt from it on every change.
     @Query private var owned: [OwnedCard]
     /// The archetype's community lists in the deck's format, for staples.
     @Query private var communityLists: [CachedDeckList]
@@ -49,6 +51,14 @@ struct DeckDetailContentView: View {
         _catalog = Query(filter: #Predicate<CatalogCard> { cardIDs.contains($0.cardID) })
         let names = Array(Set(cards.filter { $0.section != .pokemon }.map { NameNormalizer.normalize($0.name) }))
         _sameName = Query(filter: #Predicate<CatalogCard> { names.contains($0.normalizedName) })
+        // A reprint counts by functional key; a card saved before its details
+        // arrived has none yet, and its reprints share its name.
+        let ownedCardIDs = cards.map(\.cardID)
+        let ownedKeys = cards.compactMap(\.functionalKey)
+        let ownedNames = Array(Set(cards.map(\.name)))
+        _owned = Query(filter: #Predicate<OwnedCard> {
+            ownedCardIDs.contains($0.cardID) || ownedKeys.contains($0.functionalKey ?? "") || ownedNames.contains($0.name)
+        })
         let archetypeID = deck.archetypeID ?? ""
         let formatRaw = deck.formatRaw
         _communityLists = Query(filter: #Predicate<CachedDeckList> { $0.archetypeID == archetypeID && $0.formatRaw == formatRaw })

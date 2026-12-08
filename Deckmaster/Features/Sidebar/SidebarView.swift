@@ -24,7 +24,7 @@ struct SidebarView: View {
     var body: some View {
         List(selection: $selection) {
             Group {
-                CollectionSidebarSection()
+                CollectionSidebarSection(viewModel: BinderActionsViewModel(dependencies: dependencies))
                     .listSectionSeparator(.visible, edges: .bottom)
                 DecksSidebarSection()
                     .listSectionSeparator(.visible, edges: .bottom)

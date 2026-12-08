@@ -28,7 +28,7 @@ struct CollectionView: View {
                         if !featuredCardIDs.isEmpty {
                             FeaturedCardsSection(cardIDs: featuredCardIDs)
                         }
-                        BindersSection()
+                        BindersSection(viewModel: BinderActionsViewModel(dependencies: dependencies))
                         NavigationLink(value: Route.allCards) {
                             AllCardsTileView(cardCount: ownedCardCount)
                         }
