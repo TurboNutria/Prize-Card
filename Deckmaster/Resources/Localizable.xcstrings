@@ -462,7 +462,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les baralles es queden sense arquetip. Les partides contra ell en conserven el nom."
+            "value" : "Els decks es queden sense arquetip. Les partides contra ell en conserven el nom."
           }
         },
         "en" : {
@@ -474,7 +474,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los mazos se quedan sin arquetipo. Las partidas contra él conservan su nombre."
+            "value" : "Los decks se quedan sin arquetipo. Las partidas contra él conservan su nombre."
           }
         }
       }
@@ -623,7 +623,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les seves baralles i partides passen a «%@» i s’elimina."
+            "value" : "Els seus decks i partides passen a «%@» i s’elimina."
           }
         },
         "en" : {
@@ -635,7 +635,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sus mazos y partidas pasan a «%@» y se elimina."
+            "value" : "Sus decks y partidas pasan a «%@» y se elimina."
           }
         }
       }
@@ -1060,7 +1060,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un fitxer .deckmaster amb el teu perfil, col·lecció, baralles, partides, tornejos i sessions de proves. Les dades de les cartes no hi van: es tornen a baixar."
+            "value" : "Un fitxer .deckmaster amb el teu perfil, col·lecció, decks, partides, tornejos i sessions de proves. Les dades de les cartes no hi van: es tornen a baixar."
           }
         },
         "en" : {
@@ -1072,7 +1072,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un archivo .deckmaster con tu perfil, colección, mazos, partidas, torneos y sesiones de testing. Los datos de las cartas no van: se vuelven a descargar."
+            "value" : "Un archivo .deckmaster con tu perfil, colección, decks, partidas, torneos y sesiones de testing. Los datos de las cartas no van: se vuelven a descargar."
           }
         }
       }
@@ -1260,13 +1260,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carpeta"
+                  "value" : "%lld binder"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carpetes"
+                  "value" : "%lld binders"
                 }
               }
             }
@@ -1296,13 +1296,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carpeta"
+                  "value" : "%lld binder"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carpetas"
+                  "value" : "%lld binders"
                 }
               }
             }
@@ -1437,13 +1437,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld baralla"
+                  "value" : "%lld deck"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld baralles"
+                  "value" : "%lld decks"
                 }
               }
             }
@@ -1473,13 +1473,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld mazo"
+                  "value" : "%lld deck"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld mazos"
+                  "value" : "%lld decks"
                 }
               }
             }
@@ -1900,7 +1900,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elimina la carpeta"
+            "value" : "Elimina el binder"
           }
         },
         "en" : {
@@ -1912,7 +1912,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar carpeta"
+            "value" : "Eliminar binder"
           }
         }
       }
@@ -1946,7 +1946,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vols eliminar aquesta carpeta?"
+            "value" : "Vols eliminar aquest binder?"
           }
         },
         "en" : {
@@ -1958,7 +1958,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Eliminar esta carpeta?"
+            "value" : "¿Eliminar este binder?"
           }
         }
       }
@@ -2038,7 +2038,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aquesta carpeta s’ha eliminat"
+            "value" : "Aquest binder s’ha eliminat"
           }
         },
         "en" : {
@@ -2050,7 +2050,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta carpeta se eliminó"
+            "value" : "Este binder se eliminó"
           }
         }
       }
@@ -2084,7 +2084,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Treu de la carpeta"
+            "value" : "Treu del binder"
           }
         },
         "en" : {
@@ -2096,7 +2096,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quitar de la carpeta"
+            "value" : "Quitar del binder"
           }
         }
       }
@@ -2153,7 +2153,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Canvia el nom de la carpeta"
+            "value" : "Canvia el nom del binder"
           }
         },
         "en" : {
@@ -2165,7 +2165,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renombrar carpeta"
+            "value" : "Renombrar binder"
           }
         }
       }
@@ -2373,7 +2373,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ja és a la carpeta"
+            "value" : "Ja és al binder"
           }
         },
         "en" : {
@@ -2385,7 +2385,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ya está en la carpeta"
+            "value" : "Ya está en el binder"
           }
         }
       }
@@ -2547,7 +2547,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carpeta nova"
+            "value" : "Binder nou"
           }
         },
         "en" : {
@@ -2559,7 +2559,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nueva carpeta"
+            "value" : "Nuevo binder"
           }
         }
       }
@@ -2570,7 +2570,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No s’ha pogut desar la carpeta"
+            "value" : "No s’ha pogut desar el binder"
           }
         },
         "en" : {
@@ -2582,7 +2582,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se ha podido guardar la carpeta"
+            "value" : "No se ha podido guardar el binder"
           }
         }
       }
@@ -2593,7 +2593,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afegeix a una carpeta"
+            "value" : "Afegeix a un binder"
           }
         },
         "en" : {
@@ -2605,7 +2605,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añadir a una carpeta"
+            "value" : "Añadir a un binder"
           }
         }
       }
@@ -2662,7 +2662,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expandit"
+            "value" : "Expanded"
           }
         },
         "en" : {
@@ -2674,7 +2674,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expandido"
+            "value" : "Expanded"
           }
         }
       }
@@ -2708,7 +2708,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En carpetes"
+            "value" : "En binders"
           }
         },
         "en" : {
@@ -2720,7 +2720,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En carpetas"
+            "value" : "En binders"
           }
         }
       }
@@ -2731,7 +2731,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En baralles"
+            "value" : "En decks"
           }
         },
         "en" : {
@@ -2743,7 +2743,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En mazos"
+            "value" : "En decks"
           }
         }
       }
@@ -2800,7 +2800,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carpeta nova…"
+            "value" : "Binder nou…"
           }
         },
         "en" : {
@@ -2812,7 +2812,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nueva carpeta…"
+            "value" : "Nuevo binder…"
           }
         }
       }
@@ -2823,7 +2823,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No és a cap carpeta"
+            "value" : "No és a cap binder"
           }
         },
         "en" : {
@@ -2835,7 +2835,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En ninguna carpeta"
+            "value" : "En ningún binder"
           }
         }
       }
@@ -2846,7 +2846,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No és a cap baralla"
+            "value" : "No és a cap deck"
           }
         },
         "en" : {
@@ -2858,7 +2858,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No está en ningún mazo"
+            "value" : "No está en ningún deck"
           }
         }
       }
@@ -3066,7 +3066,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estàndard"
+            "value" : "Standard"
           }
         },
         "en" : {
@@ -3078,7 +3078,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estándar"
+            "value" : "Standard"
           }
         }
       }
@@ -3480,7 +3480,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A PTCGL, exporta la baralla i torna-ho a provar."
+            "value" : "A PTCGL, exporta el deck i torna-ho a provar."
           }
         },
         "en" : {
@@ -3492,7 +3492,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En PTCGL, exporta el mazo y vuelve a intentarlo."
+            "value" : "En PTCGL, exporta el deck y vuelve a intentarlo."
           }
         }
       }
@@ -3608,7 +3608,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carpetes"
+            "value" : "Binders"
           }
         },
         "en" : {
@@ -3620,7 +3620,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carpetas"
+            "value" : "Binders"
           }
         }
       }
@@ -3839,7 +3839,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla"
+            "value" : "Deck"
           }
         },
         "en" : {
@@ -3851,7 +3851,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mazo"
+            "value" : "Deck"
           }
         }
       }
@@ -3862,7 +3862,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuració de la baralla…"
+            "value" : "Configuració del deck…"
           }
         },
         "en" : {
@@ -3874,7 +3874,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajustes del mazo…"
+            "value" : "Ajustes del deck…"
           }
         }
       }
@@ -3885,7 +3885,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elimina la baralla…"
+            "value" : "Elimina el deck…"
           }
         },
         "en" : {
@@ -3897,7 +3897,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar mazo…"
+            "value" : "Eliminar deck…"
           }
         }
       }
@@ -3931,7 +3931,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afegeix a preferides"
+            "value" : "Afegeix a preferits"
           }
         },
         "en" : {
@@ -3977,7 +3977,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla nova…"
+            "value" : "Deck nou…"
           }
         },
         "en" : {
@@ -3989,7 +3989,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuevo mazo…"
+            "value" : "Nuevo deck…"
           }
         }
       }
@@ -4000,7 +4000,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla nova des del porta-retalls"
+            "value" : "Deck nou des del porta-retalls"
           }
         },
         "en" : {
@@ -4012,7 +4012,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuevo mazo desde el portapapeles"
+            "value" : "Nuevo deck desde el portapapeles"
           }
         }
       }
@@ -4115,7 +4115,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Treu de preferides"
+            "value" : "Treu de preferits"
           }
         },
         "en" : {
@@ -4741,13 +4741,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla"
+            "value" : "Deck"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mazo"
+            "value" : "Deck"
           }
         }
       }
@@ -4757,13 +4757,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Balanç de la baralla"
+            "value" : "Balanç del deck"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Récord del mazo"
+            "value" : "Récord del deck"
           }
         }
       }
@@ -4833,7 +4833,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expandit"
+            "value" : "Expanded"
           }
         },
         "en" : {
@@ -4845,7 +4845,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expandido"
+            "value" : "Expanded"
           }
         }
       }
@@ -4856,7 +4856,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estàndard"
+            "value" : "Standard"
           }
         },
         "en" : {
@@ -4868,7 +4868,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estándar"
+            "value" : "Standard"
           }
         }
       }
@@ -4948,7 +4948,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arxivada"
+            "value" : "Arxivat"
           }
         },
         "en" : {
@@ -4971,7 +4971,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld a la baralla, en tens %2$lld"
+            "value" : "%1$lld al deck, en tens %2$lld"
           }
         },
         "en" : {
@@ -4983,7 +4983,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld en el mazo, tienes %2$lld"
+            "value" : "%1$lld en el deck, tienes %2$lld"
           }
         }
       }
@@ -5063,7 +5063,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elimina la baralla"
+            "value" : "Elimina el deck"
           }
         },
         "en" : {
@@ -5075,7 +5075,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar mazo"
+            "value" : "Eliminar deck"
           }
         }
       }
@@ -5086,7 +5086,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "S’eliminen la baralla i totes les seves versions. No es pot desfer."
+            "value" : "S’eliminen el deck i totes les seves versions. No es pot desfer."
           }
         },
         "en" : {
@@ -5098,7 +5098,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se eliminan el mazo y todas sus versiones. No se puede deshacer."
+            "value" : "Se eliminan el deck y todas sus versiones. No se puede deshacer."
           }
         }
       }
@@ -5109,7 +5109,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vols eliminar aquesta baralla?"
+            "value" : "Vols eliminar aquest deck?"
           }
         },
         "en" : {
@@ -5121,7 +5121,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Eliminar este mazo?"
+            "value" : "¿Eliminar este deck?"
           }
         }
       }
@@ -5224,7 +5224,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encara no hi ha partides amb aquesta baralla"
+            "value" : "Encara no hi ha partides amb aquest deck"
           }
         },
         "en" : {
@@ -5236,7 +5236,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todavía no hay partidas con este mazo"
+            "value" : "Todavía no hay partidas con este deck"
           }
         }
       }
@@ -5247,7 +5247,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aquesta baralla s’ha eliminat"
+            "value" : "Aquest deck s’ha eliminat"
           }
         },
         "en" : {
@@ -5259,7 +5259,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este mazo se eliminó"
+            "value" : "Este deck se eliminó"
           }
         }
       }
@@ -5454,7 +5454,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regles de la baralla"
+            "value" : "Regles del deck"
           }
         },
         "en" : {
@@ -5466,7 +5466,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reglas del mazo"
+            "value" : "Reglas del deck"
           }
         }
       }
@@ -5733,13 +5733,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carta · una baralla en té 60"
+                  "value" : "%lld carta · un deck en té 60"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld cartes · una baralla en té 60"
+                  "value" : "%lld cartes · un deck en té 60"
                 }
               }
             }
@@ -5769,13 +5769,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carta · un mazo tiene 60"
+                  "value" : "%lld carta · un deck tiene 60"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld cartas · un mazo tiene 60"
+                  "value" : "%lld cartas · un deck tiene 60"
                 }
               }
             }
@@ -5815,13 +5815,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carta no és legal en Expandit"
+                  "value" : "%lld carta no és legal en Expanded"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld cartes no són legals en Expandit"
+                  "value" : "%lld cartes no són legals en Expanded"
                 }
               }
             }
@@ -5851,13 +5851,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carta no es legal en Expandido"
+                  "value" : "%lld carta no es legal en Expanded"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld cartas no son legales en Expandido"
+                  "value" : "%lld cartas no son legales en Expanded"
                 }
               }
             }
@@ -5874,13 +5874,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carta no és legal en Estàndard"
+                  "value" : "%lld carta no és legal en Standard"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld cartes no són legals en Estàndard"
+                  "value" : "%lld cartes no són legals en Standard"
                 }
               }
             }
@@ -5910,13 +5910,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld carta no es legal en Estándar"
+                  "value" : "%lld carta no es legal en Standard"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld cartas no son legales en Estándar"
+                  "value" : "%lld cartas no son legales en Standard"
                 }
               }
             }
@@ -5930,7 +5930,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld cartes AS TÀCTIC, 1 com a màxim"
+            "value" : "%lld cartes ACE SPEC, 1 com a màxim"
           }
         },
         "en" : {
@@ -5942,7 +5942,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld cartas AS TÁCTICO, 1 como máximo"
+            "value" : "%lld cartas ACE SPEC, 1 como máximo"
           }
         }
       }
@@ -6022,7 +6022,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comença’n una des de zero, enganxa una llista de Pokémon TCG Live o copia una llista top de la comunitat."
+            "value" : "Comença’n un des de zero, enganxa una llista de Pokémon TCG Live o copia una llista top de la comunitat."
           }
         },
         "en" : {
@@ -6045,7 +6045,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encara no tens baralles"
+            "value" : "Encara no tens decks"
           }
         },
         "en" : {
@@ -6057,7 +6057,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aún no tienes mazos"
+            "value" : "Aún no tienes decks"
           }
         }
       }
@@ -6068,7 +6068,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afegeix a preferides"
+            "value" : "Afegeix a preferits"
           }
         },
         "en" : {
@@ -6091,7 +6091,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preferida"
+            "value" : "Preferit"
           }
         },
         "en" : {
@@ -6114,7 +6114,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Totes"
+            "value" : "Tots"
           }
         },
         "en" : {
@@ -6137,7 +6137,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arxivades"
+            "value" : "Arxivats"
           }
         },
         "en" : {
@@ -6160,7 +6160,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cap baralla no coincideix amb aquest filtre"
+            "value" : "Cap deck no coincideix amb aquest filtre"
           }
         },
         "en" : {
@@ -6172,7 +6172,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ningún mazo coincide con este filtro"
+            "value" : "Ningún deck coincide con este filtro"
           }
         }
       }
@@ -6183,7 +6183,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla nova"
+            "value" : "Deck nou"
           }
         },
         "en" : {
@@ -6195,7 +6195,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuevo mazo"
+            "value" : "Nuevo deck"
           }
         }
       }
@@ -6206,7 +6206,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralles"
+            "value" : "Decks"
           }
         },
         "en" : {
@@ -6218,7 +6218,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mazos"
+            "value" : "Decks"
           }
         }
       }
@@ -6229,7 +6229,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Treu de preferides"
+            "value" : "Treu de preferits"
           }
         },
         "en" : {
@@ -6413,7 +6413,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuració de la baralla"
+            "value" : "Configuració del deck"
           }
         },
         "en" : {
@@ -6425,7 +6425,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajustes del mazo"
+            "value" : "Ajustes del deck"
           }
         }
       }
@@ -6758,7 +6758,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registra una partida amb aquesta baralla per veure’n les estadístiques."
+            "value" : "Registra una partida amb aquest deck per veure’n les estadístiques."
           }
         },
         "en" : {
@@ -6770,7 +6770,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registra una partida con este mazo para ver sus estadísticas."
+            "value" : "Registra una partida con este deck para ver sus estadísticas."
           }
         }
       }
@@ -6965,7 +6965,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cartes que juguen algunes llistes de la comunitat d’aquest arquetip i aquesta baralla no."
+            "value" : "Cartes que juguen algunes llistes de la comunitat d’aquest arquetip i aquest deck no."
           }
         },
         "en" : {
@@ -6977,7 +6977,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cartas que juegan algunas listas de la comunidad de este arquetipo y este mazo no."
+            "value" : "Cartas que juegan algunas listas de la comunidad de este arquetipo y este deck no."
           }
         }
       }
@@ -7356,7 +7356,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Evoluciona de %@, que no és a la baralla."
+            "value" : "Evoluciona de %@, que no és al deck."
           }
         },
         "en" : {
@@ -7368,7 +7368,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Evoluciona de %@, que no está en el mazo."
+            "value" : "Evoluciona de %@, que no está en el deck."
           }
         }
       }
@@ -7425,7 +7425,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Posa un arquetip de Limitless a la configuració de la baralla per comparar-la amb les llistes de la comunitat."
+            "value" : "Posa un arquetip de Limitless a la configuració del deck per comparar-lo amb les llistes de la comunitat."
           }
         },
         "en" : {
@@ -7437,7 +7437,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pon un arquetipo de Limitless en los ajustes del mazo para compararlo con las listas de la comunidad."
+            "value" : "Pon un arquetipo de Limitless en los ajustes del deck para compararlo con las listas de la comunidad."
           }
         }
       }
@@ -7471,7 +7471,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld de %2$lld llistes de la comunitat en juguen %3$lld; aquesta baralla en juga %4$lld."
+            "value" : "%1$lld de %2$lld llistes de la comunitat en juguen %3$lld; aquest deck en juga %4$lld."
           }
         },
         "en" : {
@@ -7483,7 +7483,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld de %2$lld listas de la comunidad juegan %3$lld; este mazo juega %4$lld."
+            "value" : "%1$lld de %2$lld listas de la comunidad juegan %3$lld; este deck juega %4$lld."
           }
         }
       }
@@ -8186,13 +8186,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consulta el balanç de la baralla"
+            "value" : "Consulta el balanç del deck"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consultar récord del mazo"
+            "value" : "Consultar récord del deck"
           }
         }
       }
@@ -8596,7 +8596,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla"
+            "value" : "Deck"
           }
         },
         "en" : {
@@ -8608,7 +8608,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mazo"
+            "value" : "Deck"
           }
         }
       }
@@ -8619,7 +8619,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La baralla la fixa el torneig. Canvia-la des del torneig."
+            "value" : "El deck el fixa el torneig. Canvia’l des del torneig."
           }
         },
         "en" : {
@@ -8631,7 +8631,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El mazo lo fija el torneo. Cámbialo desde el torneo."
+            "value" : "El deck lo fija el torneo. Cámbialo desde el torneo."
           }
         }
       }
@@ -8734,7 +8734,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sense baralla"
+            "value" : "Sense deck"
           }
         },
         "en" : {
@@ -8746,7 +8746,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin mazo"
+            "value" : "Sin deck"
           }
         }
       }
@@ -8895,7 +8895,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La baralla la fixa la sessió. Tria la versió que vas jugar."
+            "value" : "El deck el fixa la sessió. Tria la versió que vas jugar."
           }
         },
         "en" : {
@@ -8907,7 +8907,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El mazo lo fija la sesión. Elige la versión que jugaste."
+            "value" : "El deck lo fija la sesión. Elige la versión que jugaste."
           }
         }
       }
@@ -9055,13 +9055,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registra una victòria, derrota o empat amb una de les teves baralles."
+            "value" : "Registra una victòria, derrota o empat amb un dels teus decks."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registra una victoria, derrota o empate con uno de tus mazos."
+            "value" : "Registra una victoria, derrota o empate con uno de tus decks."
           }
         }
       }
@@ -9173,7 +9173,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les estadístiques de la baralla canvien. No es pot desfer."
+            "value" : "Les estadístiques del deck canvien. No es pot desfer."
           }
         },
         "en" : {
@@ -9185,7 +9185,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambian las estadísticas del mazo. No se puede deshacer."
+            "value" : "Cambian las estadísticas del deck. No se puede deshacer."
           }
         }
       }
@@ -9603,7 +9603,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla nova"
+            "value" : "Deck nou"
           }
         },
         "en" : {
@@ -9615,7 +9615,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuevo mazo"
+            "value" : "Nuevo deck"
           }
         }
       }
@@ -9626,7 +9626,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla buida"
+            "value" : "Deck buit"
           }
         },
         "en" : {
@@ -9638,7 +9638,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mazo vacío"
+            "value" : "Deck vacío"
           }
         }
       }
@@ -9741,7 +9741,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla nova"
+            "value" : "Deck nou"
           }
         },
         "en" : {
@@ -9753,7 +9753,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuevo mazo"
+            "value" : "Nuevo deck"
           }
         }
       }
@@ -10018,13 +10018,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obre una baralla"
+            "value" : "Obre un deck"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir mazo"
+            "value" : "Abrir deck"
           }
         }
       }
@@ -10034,13 +10034,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obre una baralla a Prize Card."
+            "value" : "Obre un deck a Prize Card."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre un mazo en Prize Card."
+            "value" : "Abre un deck en Prize Card."
           }
         }
       }
@@ -10878,7 +10878,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Canvia a Baralla sencera per imprimir-la tota."
+            "value" : "Canvia a Deck sencer per imprimir-lo tot."
           }
         },
         "en" : {
@@ -10890,7 +10890,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambia a Mazo entero para imprimirlo todo."
+            "value" : "Cambia a Deck entero para imprimirlo todo."
           }
         }
       }
@@ -11190,7 +11190,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla sencera"
+            "value" : "Deck sencer"
           }
         },
         "en" : {
@@ -11202,7 +11202,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mazo entero"
+            "value" : "Deck entero"
           }
         }
       }
@@ -11374,7 +11374,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crea una baralla a Prize Card per registrar partides aquí"
+            "value" : "Crea un deck a Prize Card per registrar partides aquí"
           }
         },
         "en" : {
@@ -11386,7 +11386,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crea un mazo en Prize Card para registrar partidas aquí"
+            "value" : "Crea un deck en Prize Card para registrar partidas aquí"
           }
         }
       }
@@ -11612,13 +11612,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ronda %1$lld de %2$@. La baralla va %3$@."
+            "value" : "Ronda %1$lld de %2$@. El deck va %3$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ronda %1$lld de %2$@. El mazo va %3$@."
+            "value" : "Ronda %1$lld de %2$@. El deck va %3$@."
           }
         }
       }
@@ -11721,7 +11721,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ja és a la carpeta"
+            "value" : "Ja és al binder"
           }
         },
         "en" : {
@@ -11733,7 +11733,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ya está en la carpeta"
+            "value" : "Ya está en el binder"
           }
         }
       }
@@ -12516,7 +12516,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es tornen a baixar quan obres una expansió. Les imatges de les cartes de la teva col·lecció, carpetes i baralles es conserven."
+            "value" : "Es tornen a baixar quan obres una expansió. Les imatges de les cartes de la teva col·lecció, binders i decks es conserven."
           }
         },
         "en" : {
@@ -12528,7 +12528,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se vuelven a descargar al abrir una expansión. Las imágenes de las cartas de tu colección, carpetas y mazos se quedan."
+            "value" : "Se vuelven a descargar al abrir una expansión. Las imágenes de las cartas de tu colección, binders y decks se quedan."
           }
         }
       }
@@ -12977,7 +12977,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Totes les baralles"
+            "value" : "Tots els decks"
           }
         },
         "en" : {
@@ -12989,7 +12989,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos los mazos"
+            "value" : "Todos los decks"
           }
         }
       }
@@ -13069,7 +13069,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralles"
+            "value" : "Decks"
           }
         },
         "en" : {
@@ -13081,7 +13081,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mazos"
+            "value" : "Decks"
           }
         }
       }
@@ -13092,7 +13092,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carpeta nova"
+            "value" : "Binder nou"
           }
         },
         "en" : {
@@ -13104,7 +13104,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nueva carpeta"
+            "value" : "Nuevo binder"
           }
         }
       }
@@ -13206,13 +13206,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consulta les victòries, derrotes i empats d’una baralla."
+            "value" : "Consulta les victòries, derrotes i empats d’un deck."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consulta las victorias, derrotas y empates de un mazo."
+            "value" : "Consulta las victorias, derrotas y empates de un deck."
           }
         }
       }
@@ -13246,7 +13246,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prize Card no ha pogut obrir els fitxers amb la teva col·lecció, les teves baralles i les teves partides. No s’ha esborrat res. Primer torna-ho a provar; si continua fallant, les opcions de sota ho poden arreglar."
+            "value" : "Prize Card no ha pogut obrir els fitxers amb la teva col·lecció, els teus decks i les teves partides. No s’ha esborrat res. Primer torna-ho a provar; si continua fallant, les opcions de sota ho poden arreglar."
           }
         },
         "en" : {
@@ -13258,7 +13258,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prize Card no ha podido abrir los archivos con tu colección, tus mazos y tus partidas. No se ha borrado nada. Primero vuelve a intentarlo; si sigue fallando, las opciones de abajo pueden arreglarlo."
+            "value" : "Prize Card no ha podido abrir los archivos con tu colección, tus decks y tus partidas. No se ha borrado nada. Primero vuelve a intentarlo; si sigue fallando, las opciones de abajo pueden arreglarlo."
           }
         }
       }
@@ -13292,7 +13292,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esborra el catàleg de cartes descarregat i el torna a descarregar. La teva col·lecció, les teves baralles i les teves partides no es toquen."
+            "value" : "Esborra el catàleg de cartes descarregat i el torna a descarregar. La teva col·lecció, els teus decks i les teves partides no es toquen."
           }
         },
         "en" : {
@@ -13304,7 +13304,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Borra el catálogo de cartas descargado y lo vuelve a descargar. Tu colección, tus mazos y tus partidas no se tocan."
+            "value" : "Borra el catálogo de cartas descargado y lo vuelve a descargar. Tu colección, tus decks y tus partidas no se tocan."
           }
         }
       }
@@ -13453,7 +13453,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tria una baralla"
+            "value" : "Tria un deck"
           }
         },
         "en" : {
@@ -13465,7 +13465,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige un mazo"
+            "value" : "Elige un deck"
           }
         }
       }
@@ -13499,7 +13499,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Totes les partides es juguen amb aquesta baralla. La versió es tria en registrar cadascuna."
+            "value" : "Totes les partides es juguen amb aquest deck. La versió es tria en registrar cadascuna."
           }
         },
         "en" : {
@@ -13511,7 +13511,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todas las partidas se juegan con este mazo. La versión se elige al registrar cada una."
+            "value" : "Todas las partidas se juegan con este deck. La versión se elige al registrar cada una."
           }
         }
       }
@@ -13522,7 +13522,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La baralla no es pot canviar quan la sessió ja té partides."
+            "value" : "El deck no es pot canviar quan la sessió ja té partides."
           }
         },
         "en" : {
@@ -13534,7 +13534,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El mazo no se puede cambiar cuando la sesión ya tiene partidas."
+            "value" : "El deck no se puede cambiar cuando la sesión ya tiene partidas."
           }
         }
       }
@@ -13890,7 +13890,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baralla eliminada"
+            "value" : "Deck eliminat"
           }
         },
         "en" : {
@@ -13902,7 +13902,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mazo eliminado"
+            "value" : "Deck eliminado"
           }
         }
       }
@@ -13912,13 +13912,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La baralla va %@."
+            "value" : "El deck va %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El mazo va %@."
+            "value" : "El deck va %@."
           }
         }
       }
@@ -14135,13 +14135,13 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hi ha cap baralla amb què registrar-la. Tria’n una, o registra abans una partida a l’app."
+            "value" : "No hi ha cap deck amb què registrar-la. Tria’n un, o registra abans una partida a l’app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay ningún mazo con el que registrarla. Elige uno, o registra antes una partida en la app."
+            "value" : "No hay ningún deck con el que registrarla. Elige uno, o registra antes una partida en la app."
           }
         }
       }
@@ -14736,7 +14736,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Totes les rondes es juguen amb aquesta baralla i versió."
+            "value" : "Totes les rondes es juguen amb aquest deck i versió."
           }
         },
         "en" : {
@@ -14748,7 +14748,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todas las rondas se juegan con este mazo y versión."
+            "value" : "Todas las rondas se juegan con este deck y versión."
           }
         }
       }
