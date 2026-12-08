@@ -10,10 +10,10 @@ nonisolated enum LimitlessEndpoint: Endpoint {
         static let game = "PTCG"
     }
 
-    var path: String {
+    var pathComponents: [String] {
         switch self {
-        case .tournaments: "tournaments"
-        case .standings(let id): "tournaments/\(id)/standings"
+        case .tournaments: ["tournaments"]
+        case .standings(let id): ["tournaments", id, "standings"]
         }
     }
 

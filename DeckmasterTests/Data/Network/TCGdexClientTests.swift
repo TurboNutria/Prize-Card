@@ -28,6 +28,22 @@ struct TCGdexClientTests {
         #expect(stub.urls.value.count == 1)
     }
 
+    @Test func anIdStaysInsideItsOwnPathSegment() async throws {
+        let stub = TransportStub(statuses: [200])
+        _ = try await client(stub).set(id: "../cards/sv02?x#y")
+        #expect(stub.urls.value.first?.absoluteString == "https://api.tcgdex.net/v2/en/sets/..%2Fcards%2Fsv02%3Fx%23y")
+    }
+
+    @Test func aRelativeIdIsNeverRequested() async throws {
+        let stub = TransportStub(statuses: [])
+        for id in ["..", ".", ""] {
+            await #expect(throws: NetworkError.notFound) {
+                try await client(stub).card(id: id)
+            }
+        }
+        #expect(stub.urls.value.isEmpty)
+    }
+
     private func client(_ stub: TransportStub) -> TCGdexClient {
         TCGdexClient(network: NetworkClient(baseURL: TCGdexClient.baseURL, transport: stub.respond, retryDelays: [.zero, .zero, .zero]))
     }

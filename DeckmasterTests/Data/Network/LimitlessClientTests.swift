@@ -17,7 +17,7 @@ struct LimitlessClientTests {
     }
 
     @Test func standingsHaveAPath() {
-        #expect(LimitlessEndpoint.standings(tournamentID: "abc").path == "tournaments/abc/standings")
+        #expect(LimitlessEndpoint.standings(tournamentID: "abc").pathComponents == ["tournaments", "abc", "standings"])
         #expect(LimitlessEndpoint.standings(tournamentID: "abc").queryItems.isEmpty)
     }
 

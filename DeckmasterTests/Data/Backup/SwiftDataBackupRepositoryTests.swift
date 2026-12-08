@@ -116,6 +116,47 @@ struct SwiftDataBackupRepositoryTests {
         }
     }
 
+    @Test func aHandEditedFileImportsEachRecordOnceWithinTheAppsLimits() throws {
+        let source = try Store()
+        try source.fill(day: day)
+        var file = try source.backups.export(at: day)
+        file.profile?.avatarPhoto = Data(count: BackupFile.Limits.avatarBytes + 1)
+        file.decks += file.decks
+        file.matches += file.matches
+        file.tournaments += file.tournaments
+        file.testingSessions += file.testingSessions
+        file.customArchetypes += file.customArchetypes
+        file.binders = (file.binders ?? []) + (file.binders ?? [])
+        file.ownedCards[0].quantity = Int.max
+        file.ownedCards.append(file.ownedCards[1])
+        file.ownedCards[2].isFeatured = true
+        file.decks[0].versions[0].cards[0].count = -4
+        file.decks[0].versions[1].cards[0].count = 1_000
+
+        let read = try BackupCodec.decode(BackupCodec.encode(file))
+        let target = try Store()
+        let summary = try target.backups.importBackup(read)
+
+        #expect(summary == BackupImportSummary(
+            addsProfile: true, decks: 1, matches: 3, tournaments: 1, testingSessions: 1,
+            customArchetypes: 1, binders: 1, ownedCardsAdded: 2, ownedCardsRaised: 0
+        ))
+        let context = target.context
+        #expect(try context.fetch(FetchDescriptor<TrainerProfile>()).first?.avatarPhoto == nil)
+        let owned = try context.fetch(FetchDescriptor<OwnedCard>())
+        #expect(owned.map(\.quantity).sorted() == [3, BackupFile.Limits.ownedCopies])
+        #expect(owned.filter(\.isFeatured).count == 1, "A duplicate merges into the first record")
+        let deck = try #require(try context.fetch(FetchDescriptor<Deck>()).first)
+        let versions = (deck.versions ?? []).sorted { $0.number < $1.number }
+        #expect(versions.map(\.number) == [1, 2], "The duplicated deck is imported once")
+        #expect(versions[0].sortedCards.isEmpty, "A negative count is dropped")
+        #expect(versions[1].sortedCards.first?.count == BackupFile.Limits.deckCopies)
+    }
+
+    @Test func aFileLargerThanAnyBackupIsNotRead() {
+        #expect(throws: BackupError.unreadable) { try BackupCodec.decode(Data(count: BackupFile.Limits.fileBytes + 1)) }
+    }
+
     /// An in-memory store with its repositories.
     private struct Store {
         let context: ModelContext
