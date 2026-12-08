@@ -7,6 +7,8 @@ struct BinderDetailContentView: View {
         static let maxContentWidth: CGFloat = 900
         static let coverLimit = 4
         static let addSymbol = "plus"
+        static let searchSymbol = "magnifyingglass"
+        static let scanSymbol = "camera.viewfinder"
         static let moreSymbol = "ellipsis"
         static let renameSymbol = "pencil"
         static let coverSymbol = "book.closed"
@@ -25,8 +27,10 @@ struct BinderDetailContentView: View {
     @State private var sheet: BinderDetailSheet?
     @State private var isRenaming = false
     @State private var isConfirmingDelete = false
+    @State private var isScanning = false
     @State private var headerGeometry = HeaderGeometry()
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
+    @Environment(\.dependencies) private var dependencies
 
     init(binder: Binder, viewModel: BinderDetailViewModel) {
         self.binder = binder
@@ -72,6 +76,9 @@ struct BinderDetailContentView: View {
                     } actions: {
                         Button(.binderDetailAddCardsButton) { sheet = .addCards }
                             .themedProminentButtonStyle()
+                        if canScan {
+                            Button(.binderDetailScanButton) { isScanning = true }
+                        }
                     }
                 } else {
                     BinderCardGrid(
@@ -100,7 +107,7 @@ struct BinderDetailContentView: View {
         .inlineNavigationTitle()
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button(.binderDetailAddCardsButton, systemImage: Constants.addSymbol) { sheet = .addCards }
+                addMenu
             }
             ToolbarItem(placement: .primaryAction) {
                 CardGridOptionsMenu(sort: $sort)
@@ -123,6 +130,11 @@ struct BinderDetailContentView: View {
                 BinderCoverPickerView(items: data.items, chosen: binder.coverCardIDs) { viewModel.setCover($0) }
             }
         }
+        #if os(iOS)
+        .fullScreenCover(isPresented: $isScanning) {
+            ScannerView(viewModel: ScannerViewModel(binderID: binder.uuid, containing: Set(binder.uniqueCardIDs), dependencies: dependencies))
+        }
+        #endif
         .binderNameAlert(.binderDetailRenameTitle, confirmLabel: .binderDetailRenameButton, isPresented: $isRenaming, initialName: binder.name) {
             viewModel.rename($0)
         }
@@ -145,6 +157,27 @@ struct BinderDetailContentView: View {
     private func coverCards(for cardIDs: [String]) -> [CatalogCard] {
         let byID = Dictionary(catalog.map { ($0.cardID, $0) }, uniquingKeysWith: { first, _ in first })
         return cardIDs.compactMap { byID[$0] }
+    }
+
+    private var canScan: Bool {
+        #if os(iOS)
+        DataScannerView.isSupported
+        #else
+        false
+        #endif
+    }
+
+    /// Search, or the camera where there is one.
+    @ViewBuilder
+    private var addMenu: some View {
+        if canScan {
+            Menu(.binderDetailAddCardsButton, systemImage: Constants.addSymbol) {
+                Button(.binderDetailSearchButton, systemImage: Constants.searchSymbol) { sheet = .addCards }
+                Button(.binderDetailScanButton, systemImage: Constants.scanSymbol) { isScanning = true }
+            }
+        } else {
+            Button(.binderDetailAddCardsButton, systemImage: Constants.addSymbol) { sheet = .addCards }
+        }
     }
 
     private func moreMenu(isEmpty: Bool) -> some View {

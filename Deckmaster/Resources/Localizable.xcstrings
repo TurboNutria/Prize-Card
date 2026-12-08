@@ -1576,6 +1576,40 @@
         }
       }
     },
+    "binderDetail.scan.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan cards"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear cartas"
+          }
+        }
+      }
+    },
+    "binderDetail.search.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search cards"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar cartas"
+          }
+        }
+      }
+    },
     "binderPicker.add.button" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8494,6 +8528,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continuo"
+          }
+        }
+      }
+    },
+    "scanner.inBinder.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already in binder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya está en la carpeta"
           }
         }
       }

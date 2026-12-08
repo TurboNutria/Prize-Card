@@ -4,6 +4,7 @@ import SwiftData
 import SwiftUI
 
 /// "[art] Iono · Reverse   2  − +". Stepping to zero takes the line out.
+/// A binder's line is just the card: it holds one, in no variant.
 struct ScanSessionRow: View {
     private enum Constants {
         static let artWidth: CGFloat = 36
@@ -13,6 +14,7 @@ struct ScanSessionRow: View {
     }
 
     let entry: ScannerViewModel.SessionEntry
+    let showsCopies: Bool
     let onAddCopy: () -> Void
     let onRemoveCopy: () -> Void
     let onUndo: () -> Void
@@ -21,8 +23,15 @@ struct ScanSessionRow: View {
 
     @ScaledMetric(relativeTo: .body) private var artWidth = Constants.artWidth
 
-    init(entry: ScannerViewModel.SessionEntry, onAddCopy: @escaping () -> Void, onRemoveCopy: @escaping () -> Void, onUndo: @escaping () -> Void) {
+    init(
+        entry: ScannerViewModel.SessionEntry,
+        showsCopies: Bool,
+        onAddCopy: @escaping () -> Void,
+        onRemoveCopy: @escaping () -> Void,
+        onUndo: @escaping () -> Void
+    ) {
         self.entry = entry
+        self.showsCopies = showsCopies
         self.onAddCopy = onAddCopy
         self.onRemoveCopy = onRemoveCopy
         self.onUndo = onUndo
@@ -32,15 +41,17 @@ struct ScanSessionRow: View {
 
     var body: some View {
         LabeledContent {
-            HStack(spacing: Constants.spacing) {
-                Text(entry.count, format: .number)
-                    .monospacedDigit()
-                    .contentTransition(.numericText(value: Double(entry.count)))
-                    .animation(.default, value: entry.count)
-                Stepper(value: count, in: .zero...Constants.maxCopies) {
-                    Text(entry.card.name)
+            if showsCopies {
+                HStack(spacing: Constants.spacing) {
+                    Text(entry.count, format: .number)
+                        .monospacedDigit()
+                        .contentTransition(.numericText(value: Double(entry.count)))
+                        .animation(.default, value: entry.count)
+                    Stepper(value: count, in: .zero...Constants.maxCopies) {
+                        Text(entry.card.name)
+                    }
+                    .labelsHidden()
                 }
-                .labelsHidden()
             }
         } label: {
             HStack(spacing: Constants.spacing) {
@@ -49,9 +60,11 @@ struct ScanSessionRow: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Constants.titleSpacing) {
                     Text(entry.card.name)
-                    Text(entry.variant.displayName)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    if showsCopies {
+                        Text(entry.variant.displayName)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
         }

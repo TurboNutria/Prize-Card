@@ -18,6 +18,7 @@ struct ScanSessionReviewView: View {
                 ForEach(viewModel.session) { entry in
                     ScanSessionRow(
                         entry: entry,
+                        showsCopies: viewModel.addsCopies,
                         onAddCopy: { viewModel.addCopy(of: entry) },
                         onRemoveCopy: { viewModel.removeCopy(of: entry) },
                         onUndo: { viewModel.undo(entry) }
