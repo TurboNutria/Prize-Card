@@ -17,8 +17,8 @@ final class ImportReviewViewModel {
     private let createDeck: CreateDeckUseCase
     private let resolveDeckList: ResolveDeckListUseCase
 
-    /// `name` nil names the deck after its hero card. `archetypeID` comes
-    /// with community lists, which know theirs.
+    /// `name` nil names the deck after its hero card. `archetypeID` is the one
+    /// picked in New deck, or a community list's own.
     init(
         decoded: DecodedDeckList,
         name: String?,

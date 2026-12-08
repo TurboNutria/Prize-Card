@@ -37,6 +37,7 @@ struct NewDeckView: View {
                                 Text(format.title).tag(format)
                             }
                         }
+                        DeckArchetypeLink(format: viewModel.format, archetypeID: $viewModel.archetypeID)
                     }
                     Section {
                         Button(.newDeckEmptyButton, systemImage: Constants.emptySymbol) {

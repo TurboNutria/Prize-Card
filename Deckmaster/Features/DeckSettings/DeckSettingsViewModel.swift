@@ -2,7 +2,8 @@ import Foundation
 import Observation
 
 /// Name, format, archetype and artwork. Done saves them together.
-/// The archetype picker creates new archetypes itself.
+/// The archetype picker creates new archetypes itself, from its New archetype
+/// row or a search.
 @Observable
 final class DeckSettingsViewModel {
     var settings: DeckSettings
