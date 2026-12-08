@@ -36,6 +36,27 @@ struct SetProgressTests {
         #expect(!progress.isComplete)
     }
 
+    @Test func owningEveryOfficialCardIsComplete() throws {
+        let owned = [
+            entry("tst-1", "tst", "1", at: 1),
+            entry("tst-2", "tst", "2", at: 2),
+            entry("tst-3", "tst", "3", at: 3),
+        ]
+        let progress = try #require(SetProgress.compute(owned: owned, officialCounts: ["tst": 3])["tst"])
+        #expect(progress.isComplete)
+    }
+
+    @Test func missingOneOfficialCardIsNotComplete() throws {
+        let owned = [entry("tst-1", "tst", "1", at: 1), entry("tst-2", "tst", "2", at: 2), entry("tst-4", "tst", "4", at: 3)]
+        let progress = try #require(SetProgress.compute(owned: owned, officialCounts: ["tst": 3])["tst"])
+        #expect(!progress.isComplete)
+    }
+
+    @Test func setWithoutOfficialCountIsNeverComplete() throws {
+        let progress = try #require(SetProgress.compute(owned: [entry("tst-1", "tst", "1", at: 1)], officialCounts: ["tst": 0])["tst"])
+        #expect(!progress.isComplete)
+    }
+
     private func entry(_ cardID: String, _ setID: String, _ number: String, at days: Double) -> SetProgress.Entry {
         SetProgress.Entry(cardID: cardID, setID: setID, number: number, addedAt: date(days))
     }

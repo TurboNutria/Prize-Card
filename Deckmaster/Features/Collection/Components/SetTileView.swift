@@ -2,7 +2,8 @@ import SwiftUI
 
 /// A set on the collection page. The top line reads like the bottom of a card:
 /// the set's symbol and code, then how many of its cards you own, as "1/103".
-/// The set's logo fills the field under the bar. Place it inside a
+/// The set's logo fills the field under the bar, with a "Complete" ribbon in
+/// its corner once every official card is owned. Place it inside a
 /// `GlassEffectContainer` with the other tiles.
 struct SetTileView: View {
     private enum Constants {
@@ -31,6 +32,12 @@ struct SetTileView: View {
             .foregroundStyle(.secondary)
             ProgressBarView(fraction: fraction)
             SetLogoView(setID: set.setID, name: set.name, logoURL: set.logoURL)
+                .overlay(alignment: .bottomTrailing) {
+                    if progress?.isComplete == true {
+                        SetCompleteRibbon()
+                            .font(.caption2)
+                    }
+                }
                 .accessibilitySortPriority(1)
         }
         .padding(Constants.padding)
