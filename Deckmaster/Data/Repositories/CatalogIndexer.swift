@@ -20,7 +20,7 @@ actor CatalogIndexer: ModelActor {
 
     init(modelContainer: ModelContainer, client: any TCGdexFetching, maxConcurrentRequests: Int = Constants.maxConcurrentRequests) {
         self.modelContainer = modelContainer
-        self.modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(modelContainer))
+        self.modelExecutor = QueueModelExecutor(modelContainer: modelContainer, label: String(describing: Self.self))
         self.client = client
         self.maxConcurrentRequests = maxConcurrentRequests
     }

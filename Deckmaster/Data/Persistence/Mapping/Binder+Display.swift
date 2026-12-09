@@ -19,6 +19,12 @@ extension Binder {
         return orderedCards.map(\.cardID).filter { seen.insert($0).inserted }
     }
 
+    /// How many different cards, without sorting them: rows that only show
+    /// the number redraw with every change to the binder.
+    var uniqueCardCount: Int {
+        Set((cards ?? []).map(\.cardID)).count
+    }
+
     /// The chosen cover, or the first cards while none is chosen.
     var displayedCoverCardIDs: [String] {
         coverCardIDs.isEmpty ? Array(uniqueCardIDs.prefix(Constants.coverLimit)) : coverCardIDs

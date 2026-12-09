@@ -14,12 +14,12 @@ nonisolated struct CardNumber: Hashable, Sendable, CustomStringConvertible {
 
     init(_ raw: String) {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
-        if let match = text.wholeMatch(of: /([A-Z]*)([0-9]+)(.*)/) {
-            let digits = match.2.drop { $0 == "0" }
+        if let parts = Self.split(text) {
+            let digits = parts.digits.drop { $0 == "0" }
             let number = digits.isEmpty ? "0" : String(digits)
-            prefix = String(match.1)
+            prefix = String(parts.prefix)
             value = Int(number)
-            suffix = String(match.3)
+            suffix = String(parts.suffix)
             key = prefix + number + suffix
         } else {
             prefix = text
@@ -27,6 +27,18 @@ nonisolated struct CardNumber: Hashable, Sendable, CustomStringConvertible {
             suffix = ""
             key = text
         }
+    }
+
+    /// Capital letters, at least one digit, then the rest of the line: what
+    /// `/([A-Z]*)([0-9]+)(.*)/` matches whole. Scanned by hand because the set
+    /// page numbers every card on each update, and the regex cost it frames.
+    private static func split(_ text: String) -> (prefix: Substring, digits: Substring, suffix: Substring)? {
+        let prefix = text.prefix { $0.isASCII && $0.isUppercase }
+        let rest = text[prefix.endIndex...]
+        let digits = rest.prefix { $0.isASCII && $0.isWholeNumber }
+        let suffix = rest[digits.endIndex...]
+        guard !digits.isEmpty, !suffix.contains(where: \.isNewline) else { return nil }
+        return (prefix, digits, suffix)
     }
 
     var description: String { key }
