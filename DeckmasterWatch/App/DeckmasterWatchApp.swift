@@ -8,6 +8,7 @@ struct DeckmasterWatchApp: App {
         WindowGroup {
             HomeView()
                 .environment(session)
+                .fontDesign(.rounded)
         }
     }
 }

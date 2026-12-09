@@ -1,41 +1,38 @@
 import SwiftUI
 
-/// The tile between the binders and the sets that opens every card you own.
+/// The first tile on the binders shelf, which opens every card you own. It
+/// matches a binder tile's size, with a tinted cover so it doesn't read as one.
 struct AllCardsTileView: View {
     private enum Constants {
-        static let spacing: CGFloat = 12
+        static let spacing: CGFloat = 8
         static let textSpacing: CGFloat = 2
-        static let padding: CGFloat = 16
         static let symbol = "rectangle.stack.fill"
-        static let chevronSymbol = "chevron.right"
+        static let coverOpacity = 0.15
     }
 
     let cardCount: Int
+    let width: CGFloat
 
     var body: some View {
-        HStack(spacing: Constants.spacing) {
-            Image(systemName: Constants.symbol)
-                .font(.title2)
-                .foregroundStyle(.tint)
-                .accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: Constants.spacing) {
+            RoundedRectangle(cornerRadius: CardImageView.Constants.smallCornerRadius)
+                .fill(.tint.opacity(Constants.coverOpacity))
+                .aspectRatio(CardImageView.Constants.aspectRatio, contentMode: .fit)
+                .overlay {
+                    Image(systemName: Constants.symbol)
+                        .font(.title)
+                        .foregroundStyle(.tint)
+                        .accessibilityHidden(true)
+                }
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 Text(.collectionAllCardsTitle)
-                    .font(.headline)
+                    .font(.footnote.weight(.semibold))
                 Text(.collectionAllCardsCountLabel(cardCount))
-                    .font(.subheadline)
+                    .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            Spacer(minLength: Constants.spacing)
-            Image(systemName: Constants.chevronSymbol)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .accessibilityHidden(true)
         }
-        .padding(Constants.padding)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassEffect(.regular.interactive(), in: .tileRect)
-        .tintedBorder(.tileRect)
-        .contentShape(.tileRect)
+        .frame(width: width)
         .accessibilityElement(children: .combine)
     }
 }

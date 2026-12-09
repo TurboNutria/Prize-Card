@@ -25,7 +25,7 @@ struct TrainerHeaderView: View {
                 .frame(width: avatarSide, height: avatarSide)
                 .accessibilityHidden(true)
             Text(name)
-                .font(.title.bold())
+                .font(.display(.title))
                 .multilineTextAlignment(.center)
             Text(details)
                 .font(.subheadline)

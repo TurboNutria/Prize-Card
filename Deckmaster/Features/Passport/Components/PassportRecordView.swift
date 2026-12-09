@@ -15,7 +15,7 @@ struct PassportRecordView: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 Text(record.recordText)
-                    .font(.title.bold())
+                    .font(.display(.title, weight: .heavy))
                     .monospacedDigit()
                 Text(detailText)
                     .font(.caption)
@@ -25,7 +25,7 @@ struct PassportRecordView: View {
             if let winRate = record.winRate {
                 VStack(alignment: .trailing, spacing: Constants.spacing) {
                     Text(winRate, format: .wholePercent)
-                        .font(.title3.bold())
+                        .font(.display(.title3))
                         .foregroundStyle(.themeAccent)
                     Text(.passportWinRateCaption)
                         .font(.caption)

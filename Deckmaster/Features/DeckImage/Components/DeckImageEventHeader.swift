@@ -27,14 +27,14 @@ struct DeckImageEventHeader: View {
             VStack(alignment: .leading, spacing: Constants.lineSpacing) {
                 if let placing = event.placing {
                     Text(placing)
-                        .font(.largeTitle.bold())
+                        .font(.display(.largeTitle, weight: .black))
                         .monospacedDigit()
                 }
                 Text(content.record.recordText)
-                    .font(event.placing == nil ? .largeTitle.bold() : .title2.bold())
+                    .font(event.placing == nil ? .display(.largeTitle, weight: .black) : .display(.title2))
                     .monospacedDigit()
                 Text(event.name)
-                    .font(.title3.weight(.semibold))
+                    .font(.display(.title3, weight: .semibold))
                 VStack(alignment: .leading, spacing: Constants.groupSpacing) {
                     Text(event.date.formatted(.playDay))
                     if let venue = event.venue {
