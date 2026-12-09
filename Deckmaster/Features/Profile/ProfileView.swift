@@ -9,6 +9,7 @@ struct ProfileView: View {
                 .themedRowBackground()
         }
         .themedGroupedList()
+        .keyboardDoneButton()
         .navigationTitle(.profileRootTitle)
     }
 }

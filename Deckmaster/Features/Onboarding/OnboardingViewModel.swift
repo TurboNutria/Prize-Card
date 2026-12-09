@@ -21,6 +21,8 @@ final class OnboardingViewModel {
     }
 
     var name = ""
+    /// Optional; saved as digits only.
+    var playerID = ""
     private(set) var avatar: TrainerAvatar = .none
     /// True once the form shows a profile that already exists, from this
     /// device or from iCloud. Start then saves edits into it.
@@ -34,6 +36,7 @@ final class OnboardingViewModel {
     private let createProfile: CreateProfileIfMissingUseCase
     private let firstCloudImport: FirstCloudImportUseCase
     private let prepareAvatarPhoto: PrepareAvatarPhotoUseCase
+    private let savePlayerID: SavePlayerIDUseCase
     private var downloadTask: Task<Void, Never>?
 
     init(
@@ -41,8 +44,10 @@ final class OnboardingViewModel {
         saveProfile: SaveProfileUseCase,
         createProfile: CreateProfileIfMissingUseCase,
         firstCloudImport: FirstCloudImportUseCase,
+        savePlayerID: SavePlayerIDUseCase,
         prepareAvatarPhoto: PrepareAvatarPhotoUseCase = PrepareAvatarPhotoUseCase()
     ) {
+        self.savePlayerID = savePlayerID
         self.downloadCatalog = downloadCatalog
         self.saveProfile = saveProfile
         self.createProfile = createProfile
@@ -56,7 +61,8 @@ final class OnboardingViewModel {
             downloadCatalog: DownloadCatalogUseCase(indexer: dependencies.catalogUpdater),
             saveProfile: SaveProfileUseCase(profiles: dependencies.profiles),
             createProfile: CreateProfileIfMissingUseCase(profiles: dependencies.profiles),
-            firstCloudImport: FirstCloudImportUseCase(monitor: dependencies.cloudImport)
+            firstCloudImport: FirstCloudImportUseCase(monitor: dependencies.cloudImport),
+            savePlayerID: SavePlayerIDUseCase(profiles: dependencies.profiles)
         )
     }
 
@@ -102,10 +108,11 @@ final class OnboardingViewModel {
 
     /// Fills the form with a profile that exists already, unless the trainer
     /// has started on their own.
-    func showSavedProfile(name: String, avatar: TrainerAvatar) {
-        guard !isShowingSavedProfile, trimmedName.isEmpty, self.avatar == .none else { return }
+    func showSavedProfile(name: String, avatar: TrainerAvatar, playerID: String? = nil) {
+        guard !isShowingSavedProfile, trimmedName.isEmpty, self.avatar == .none, self.playerID.isEmpty else { return }
         self.name = name
         self.avatar = avatar
+        self.playerID = playerID ?? ""
         isShowingSavedProfile = true
     }
 
@@ -126,7 +133,8 @@ final class OnboardingViewModel {
     }
 
     /// Saves the profile. Returns whether onboarding is complete. A profile
-    /// that arrived after the trainer started typing is kept, not overwritten.
+    /// that arrived after the trainer started typing is kept, not overwritten,
+    /// though a Player ID typed here is added to it.
     @discardableResult
     func finish() -> Bool {
         guard canStart else { return false }
@@ -135,6 +143,9 @@ final class OnboardingViewModel {
                 try saveProfile.execute(name: trimmedName, avatar: avatar)
             } else {
                 try createProfile.execute(name: trimmedName, avatar: avatar)
+            }
+            if isShowingSavedProfile || PlayerIDFormat.normalized(playerID) != nil {
+                try savePlayerID.execute(playerID)
             }
             saveError = nil
             return true

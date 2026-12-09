@@ -30,6 +30,8 @@ struct RouteDestinationView: View {
                 TournamentDetailView(viewModel: TournamentDetailViewModel(tournamentID: id, dependencies: dependencies))
             case .testingSession(let id):
                 TestingSessionDetailView(viewModel: TestingSessionDetailViewModel(sessionID: id, dependencies: dependencies))
+            case .venueMap:
+                VenueMapView()
             }
         }
         .navigationBackground(.themeBackground)

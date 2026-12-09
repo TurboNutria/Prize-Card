@@ -38,6 +38,14 @@ struct PlayViewData {
         let id: UUID
         let name: String
         let coordinate: CLLocationCoordinate2D
+
+        /// Nil when the tournament has no place noted.
+        init?(tournament: Tournament) {
+            guard let latitude = tournament.latitude, let longitude = tournament.longitude else { return nil }
+            id = tournament.uuid
+            name = tournament.name
+            coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+        }
     }
 
     let inProgress: [Tournament]
@@ -72,13 +80,6 @@ struct PlayViewData {
             .map { Month(id: $0.key, items: $0.value.sorted { $0.date > $1.date }) }
             .sorted { $0.id > $1.id }
 
-        venues = shownTournaments.compactMap { tournament in
-            guard let latitude = tournament.latitude, let longitude = tournament.longitude else { return nil }
-            return Venue(
-                id: tournament.uuid,
-                name: tournament.name,
-                coordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-            )
-        }
+        venues = shownTournaments.compactMap(Venue.init(tournament:))
     }
 }

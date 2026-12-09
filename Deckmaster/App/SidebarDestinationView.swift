@@ -24,6 +24,8 @@ struct SidebarDestinationView: View {
                 PlayView()
             case .tournament(let id):
                 TournamentDetailView(viewModel: TournamentDetailViewModel(tournamentID: id, dependencies: dependencies))
+            case .trainer:
+                TrainerView()
             case nil:
                 ContentUnavailableView(.rootChooseSectionLabel, systemImage: Constants.chooseSectionSymbol)
             }

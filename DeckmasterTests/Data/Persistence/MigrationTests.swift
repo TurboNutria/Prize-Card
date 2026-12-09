@@ -116,12 +116,31 @@ struct MigrationTests {
         #expect(try context.fetchCount(FetchDescriptor<Deck>(predicate: #Predicate { $0.isFavorite })) == 1)
     }
 
+    @Test func aVersionSevenStoreKeepsItsProfileAndGainsPassportFields() throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let deckID = try writeVersionSevenStores()
+
+        let context = ModelContext(try StoreFactory.makeContainer(at: .directory(folder)))
+        let profile = try #require(try context.fetch(FetchDescriptor<TrainerProfile>()).first)
+        #expect(profile.name == "Aura")
+        #expect(profile.avatarCardID == "sv02-185")
+        #expect(profile.playerID == nil)
+        #expect(profile.signatureDeckID == nil)
+
+        profile.playerID = "2847193"
+        profile.signatureDeckID = deckID
+        try context.save()
+        #expect(try context.fetch(FetchDescriptor<TrainerProfile>()).first?.signatureDeckID == deckID)
+    }
+
     /// The container M1 shipped with, closed before returning.
     private func writeVersionOneStores() throws {
         let context = ModelContext(try container(for: SchemaV1.self, catalog: SchemaV1.catalogModels, userData: SchemaV1.userDataModels))
         context.insert(CatalogCard(cardID: "sv02-185", setID: "sv02", localID: "185", name: "Iono", sortIndex: 184))
         context.insert(OwnedCard(cardID: "sv02-185", variant: .normal, quantity: 3))
-        context.insert(TrainerProfile(name: "Aura"))
+        context.insert(SchemaV1.TrainerProfile(name: "Aura"))
         try context.save()
     }
 
@@ -210,6 +229,18 @@ struct MigrationTests {
         match.version = version
         context.insert(SchemaV6.Binder(name: "Favourites", sortOrder: 0))
         try context.save()
+    }
+
+    /// The container favorites shipped with: a profile and a deck to pick as signature.
+    private func writeVersionSevenStores() throws -> UUID {
+        let context = ModelContext(try container(for: SchemaV7.self, catalog: SchemaV7.catalogModels, userData: SchemaV7.userDataModels))
+        let profile = SchemaV1.TrainerProfile(name: "Aura")
+        profile.avatarCardID = "sv02-185"
+        context.insert(profile)
+        let deck = SchemaV7.Deck(name: "Zekrom", format: .standard)
+        context.insert(deck)
+        try context.save()
+        return deck.uuid
     }
 
     private func container(

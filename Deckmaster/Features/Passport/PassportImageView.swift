@@ -1,0 +1,86 @@
+import SwiftUI
+
+/// A preview of the passport, switches for what it shows, and the share sheet.
+struct PassportImageView: View {
+    private enum Constants {
+        static let previewPadding: CGFloat = 16
+        static let previewBorderWidth: CGFloat = 1
+        static let failedSymbol = "photo.badge.exclamationmark"
+    }
+
+    @State private var viewModel: PassportViewModel
+    /// Rendered once loaded and again when a switch changes, not on every redraw.
+    @State private var rendered: PlatformImage?
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.appTheme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+
+    init(viewModel: PassportViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: Constants.previewPadding) {
+                    PassportOptionsSection(viewModel: viewModel)
+                    if let rendered {
+                        Image(platformImage: rendered)
+                            .resizable()
+                            .scaledToFit()
+                            .clipShape(.containerRect)
+                            // The image is painted in the page's own colours, so its edge needs a line.
+                            .overlay {
+                                RoundedRectangle.containerRect
+                                    .strokeBorder(.separator, lineWidth: Constants.previewBorderWidth)
+                            }
+                            .accessibilityLabel(Text(.passportTitle))
+                    }
+                }
+                .padding(Constants.previewPadding)
+            }
+            .background(.themeGroupedBackground)
+            .overlay {
+                if rendered == nil {
+                    if viewModel.state == .loaded {
+                        ContentUnavailableView(.deckImageFailedLabel, systemImage: Constants.failedSymbol)
+                    } else {
+                        ProgressView(.deckImageLoadingLabel)
+                    }
+                }
+            }
+            .navigationTitle(.passportTitle)
+            .inlineNavigationTitle()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(.commonDoneButton) { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    if let rendered {
+                        let title = viewModel.content.title
+                        ShareLink(item: DeckImageFile(image: rendered, name: title), preview: SharePreview(title, image: Image(platformImage: rendered)))
+                    }
+                }
+            }
+            .task {
+                await viewModel.load()
+                render()
+            }
+            .onChange(of: viewModel.options) { render() }
+            .onChange(of: theme) { render() }
+            .onChange(of: colorScheme) { render() }
+        }
+        .sheetFrame()
+    }
+
+    private func render() {
+        guard viewModel.state == .loaded else { return }
+        rendered = PassportRenderer.render(
+            content: viewModel.content,
+            images: viewModel.images,
+            options: viewModel.options,
+            theme: theme,
+            colorScheme: colorScheme
+        )
+    }
+}

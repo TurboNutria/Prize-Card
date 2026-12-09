@@ -8,4 +8,6 @@ enum SidebarItem: Hashable, Codable {
     case deck(id: UUID)
     case allMatches
     case tournament(id: UUID)
+    /// The trainer page, from the avatar.
+    case trainer
 }

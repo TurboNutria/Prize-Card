@@ -11,11 +11,7 @@ struct MacGeneralSettingsTab: View {
         let profile = profiles.first
         Form {
             Group {
-                ProfileSections(viewModel: ProfileViewModel(
-                    dependencies: dependencies,
-                    name: profile?.name ?? "",
-                    avatar: profile?.avatar ?? .none
-                ))
+                ProfileSections(viewModel: ProfileViewModel(dependencies: dependencies, profile: profile))
                 ThemeSettingsSection(header: .settingsAppearanceHeader)
             }
             .themedRowBackground()

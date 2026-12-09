@@ -48,11 +48,16 @@ struct SidebarView: View {
         #if os(iOS)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                TrainerAvatarView(avatar: profiles.first?.avatar ?? .none)
-                    .frame(width: Constants.avatarSide, height: Constants.avatarSide)
-                    .accessibilityHidden(true)
+                Button {
+                    selection = .trainer
+                } label: {
+                    TrainerAvatarView(avatar: profiles.first?.avatar ?? .none)
+                        .frame(width: Constants.avatarSide, height: Constants.avatarSide)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(.sidebarTrainerButton))
             }
-            // Only a picture of the trainer: without the glass it doesn't look like a button.
+            // The trainer's picture is the button: glass around it would hide that it's them.
             .sharedBackgroundVisibility(.hidden)
             ToolbarItem(placement: .topBarTrailing) {
                 Button(.sidebarSettingsButton, systemImage: Constants.settingsSymbol) {
@@ -65,7 +70,13 @@ struct SidebarView: View {
         }
         #else
         .safeAreaInset(edge: .bottom) {
-            SidebarProfileFooter(name: trainerName, avatar: profiles.first?.avatar ?? .none)
+            SidebarProfileFooter(
+                name: trainerName,
+                avatar: profiles.first?.avatar ?? .none,
+                isSelected: selection == .trainer
+            ) {
+                selection = .trainer
+            }
         }
         #endif
     }

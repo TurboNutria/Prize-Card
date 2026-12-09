@@ -23,11 +23,7 @@ struct SettingsView: View {
                 Group {
                     Section {
                         NavigationLink {
-                            ProfileView(viewModel: ProfileViewModel(
-                                dependencies: dependencies,
-                                name: profile?.name ?? "",
-                                avatar: profile?.avatar ?? .none
-                            ))
+                            ProfileView(viewModel: ProfileViewModel(dependencies: dependencies, profile: profile))
                         } label: {
                             ProfileSettingsRow(name: profile?.name ?? "", avatar: profile?.avatar ?? .none)
                         }

@@ -12,7 +12,13 @@ struct ProfileViewModelTests {
         context = ModelContext(try StoreFactory.makeContainer(at: .inMemory))
         let profiles = SwiftDataProfileRepository(context: context)
         try profiles.saveProfile(name: "Aura", avatar: .card(id: "sv02-185"))
-        viewModel = ProfileViewModel(saveProfile: SaveProfileUseCase(profiles: profiles), name: "Aura", avatar: .card(id: "sv02-185"))
+        viewModel = ProfileViewModel(
+            saveProfile: SaveProfileUseCase(profiles: profiles),
+            savePlayerID: SavePlayerIDUseCase(profiles: profiles),
+            setSignatureDeck: SetSignatureDeckUseCase(profiles: profiles),
+            name: "Aura",
+            avatar: .card(id: "sv02-185")
+        )
     }
 
     @Test func aNewNameIsTrimmedAndSaved() throws {
@@ -62,6 +68,35 @@ struct ProfileViewModelTests {
 
         #expect(viewModel.saveError != nil)
         #expect(try profile().avatar == .card(id: "sv02-185"))
+    }
+
+    @Test func aPlayerIDKeepsOnlyItsDigits() throws {
+        viewModel.playerID = "2847 193"
+        viewModel.commitPlayerID()
+
+        #expect(viewModel.playerID == "2847193")
+        #expect(try profile().playerID == "2847193")
+        #expect(try profile().name == "Aura")
+    }
+
+    @Test func anEmptyPlayerIDClearsIt() throws {
+        viewModel.playerID = "2847193"
+        viewModel.commitPlayerID()
+        viewModel.playerID = "  "
+        viewModel.commitPlayerID()
+
+        #expect(viewModel.playerID.isEmpty)
+        #expect(try profile().playerID == nil)
+    }
+
+    @Test func theSignatureDeckIsSavedAndCanBeCleared() throws {
+        let deckID = UUID()
+        viewModel.chooseSignatureDeck(id: deckID)
+        #expect(viewModel.signatureDeckID == deckID)
+        #expect(try profile().signatureDeckID == deckID)
+
+        viewModel.chooseSignatureDeck(id: nil)
+        #expect(try profile().signatureDeckID == nil)
     }
 
     private func profile() throws -> TrainerProfile {

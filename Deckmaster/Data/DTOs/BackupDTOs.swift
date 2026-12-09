@@ -27,6 +27,9 @@ nonisolated struct BackupProfile: Codable, Sendable, Equatable {
     /// The photo's bytes; base64 in the JSON.
     var avatarPhoto: Data?
     var createdAt: Date
+    /// Added after format 1 shipped: nil in older files.
+    var playerID: String?
+    var signatureDeckID: UUID?
 }
 
 nonisolated struct BackupOwnedCard: Codable, Sendable, Equatable {

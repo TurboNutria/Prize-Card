@@ -11,4 +11,16 @@ nonisolated extension TournamentCategory {
         case .online: .tournamentCategoryOnlineLabel
         }
     }
+
+    /// The few letters a passport stamp has room for: "LC", "CUP".
+    var stampTitle: LocalizedStringResource {
+        switch self {
+        case .leagueChallenge: .tournamentCategoryLeagueChallengeStamp
+        case .leagueCup: .tournamentCategoryLeagueCupStamp
+        case .regional: .tournamentCategoryRegionalStamp
+        case .international: .tournamentCategoryInternationalStamp
+        case .worlds: .tournamentCategoryWorldsStamp
+        case .online: .tournamentCategoryOnlineStamp
+        }
+    }
 }
