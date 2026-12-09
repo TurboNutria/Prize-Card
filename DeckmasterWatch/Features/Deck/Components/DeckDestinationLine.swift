@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Where the match goes: "Mirror practice". A link to change it when the
-/// deck has a testing session, plain text otherwise. Its record shows once
-/// a match is logged.
+/// Where the match goes: "Mirror practice", or "Cup Madrid · R4". A link to
+/// change it when the deck has an event in progress, plain text otherwise.
+/// Its record shows once a match is logged.
 struct DeckDestinationLine: View {
     let viewModel: DeckViewModel
 
@@ -19,13 +19,26 @@ struct DeckDestinationLine: View {
         }
     }
 
+    private var symbol: String {
+        switch viewModel.destination {
+        case .casual: "rectangle.portrait.on.rectangle.portrait.fill"
+        case .testing: "flask.fill"
+        case .tournament: "trophy.fill"
+        }
+    }
+
     private func line(showsChevron: Bool) -> some View {
         HStack(spacing: 4) {
-            Image(systemName: viewModel.destination.isTesting ? "flask.fill" : "rectangle.portrait.on.rectangle.portrait.fill")
+            Image(systemName: symbol)
                 .foregroundStyle(.tint)
             if let event = viewModel.event(for: viewModel.destination) {
                 Text(verbatim: event.name)
                     .lineLimit(1)
+                if let round = event.nextRound {
+                    Text(.deckRoundNumberLabel(round))
+                        .monospacedDigit()
+                        .layoutPriority(1)
+                }
             } else {
                 Text(.deckCasualOption)
             }

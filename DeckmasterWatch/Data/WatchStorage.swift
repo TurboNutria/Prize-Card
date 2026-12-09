@@ -2,11 +2,13 @@ import Foundation
 import OSLog
 
 /// What the watch keeps between launches, as files: the last snapshot, the
-/// matches not yet counted by the iPhone, and the deck thumbnails.
+/// matches not yet counted by the iPhone, the rounds in progress, and the
+/// deck thumbnails.
 nonisolated final class WatchStorage: Sendable {
     private enum Constants {
         static let snapshotFileName = "snapshot.json"
         static let outboxFileName = "outbox.json"
+        static let roundsFileName = "rounds.json"
         static let thumbnailFolderName = "Thumbnails"
         static let thumbnailExtension = "jpg"
     }
@@ -31,6 +33,14 @@ nonisolated final class WatchStorage: Sendable {
 
     func save(_ outbox: WatchOutbox) {
         write(outbox, to: Constants.outboxFileName)
+    }
+
+    func loadRounds() -> [RoundProgress] {
+        (try? Data(contentsOf: file(Constants.roundsFileName))).flatMap { try? JSONDecoder().decode([RoundProgress].self, from: $0) } ?? []
+    }
+
+    func save(_ rounds: [RoundProgress]) {
+        write(rounds, to: Constants.roundsFileName)
     }
 
     func thumbnailCardIDs() -> Set<String> {

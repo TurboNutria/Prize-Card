@@ -1,8 +1,9 @@
 import Foundation
 import Observation
 
-/// One tap logs a match with the chosen destination, opponent and turn,
-/// then offers Undo while the match stays on the watch.
+/// Logs a deck's matches. Casual and testing take one tap; a tournament
+/// round is played game by game and saves itself once a side wins two.
+/// Either way Undo stands while the match is still on the watch.
 @Observable
 final class DeckViewModel {
     private enum Constants {
@@ -13,21 +14,25 @@ final class DeckViewModel {
         static let lockAfterConfirmation = Duration.milliseconds(700)
     }
 
-    /// What the banner says after a match is logged.
+    /// What the confirmation says after a match is logged.
     struct Logged: Equatable {
         let matchID: UUID
         let result: MatchResult
         /// The destination's record with the match in it.
         let record: WinLossRecord
+        /// A round's games: "2–1". Nil for a one-tap match.
+        let gameScore: WinLossRecord?
     }
 
     let deckID: UUID
     var destination: WatchDestination
-    var opponent: WatchArchetype?
-    var wentFirst: Bool?
     private(set) var logged: Logged?
     private(set) var resultsAreLocked = false
+    private var quickOpponent: WatchArchetype?
+    private var quickWentFirst: Bool?
     private let session: WatchSession
+    /// What a finished round goes back to if it's undone.
+    @ObservationIgnored private var roundBeforeLogging: RoundProgress?
     @ObservationIgnored private var dismissTask: Task<Void, Never>?
 
     init(deckID: UUID, destination: WatchDestination?, session: WatchSession) {
@@ -47,11 +52,9 @@ final class DeckViewModel {
         snapshot?.deck(deckID)
     }
 
-    /// Testing first, then casual. Tournaments come with their rounds, game by game.
+    /// Testing first, then the tournament, then casual.
     var destinations: [WatchDestination] {
-        (session.current?.destinations(for: deckID) ?? [.casual]).filter { destination in
-            if case .tournament = destination { false } else { true }
-        }
+        session.current?.destinations(for: deckID) ?? [.casual]
     }
 
     func event(for destination: WatchDestination) -> WatchEvent? {
@@ -59,15 +62,54 @@ final class DeckViewModel {
     }
 
     func title(for destination: WatchDestination) -> LocalizedStringResource {
-        switch destination {
+        let name = event(for: destination)?.name ?? ""
+        return switch destination {
         case .casual: .deckCasualOption
-        case .testing, .tournament: .deckTestingOption(event(for: destination)?.name ?? "")
+        case .testing: .deckTestingOption(name)
+        case .tournament: .deckTournamentOption(name)
         }
     }
 
-    /// The session's record for testing; the deck's otherwise.
+    /// The event's record for testing and tournaments; the deck's for casual.
     var destinationRecord: WinLossRecord? {
         event(for: destination)?.record ?? deck?.record
+    }
+
+    // MARK: - Round
+
+    private var tournamentID: UUID? {
+        if case .tournament(let id) = destination { id } else { nil }
+    }
+
+    /// The tournament's round in progress; nil for casual and testing.
+    var round: RoundProgress? {
+        tournamentID.map { session.round(tournamentID: $0, deckID: deckID) }
+    }
+
+    /// Kept in the round for a tournament, so it survives the app closing.
+    var opponent: WatchArchetype? {
+        get { round.map(\.opponent) ?? quickOpponent }
+        set {
+            if var round {
+                round.opponent = newValue
+                session.save(round)
+            } else {
+                quickOpponent = newValue
+            }
+        }
+    }
+
+    /// For a tournament, the next game's turn, guessed after each game.
+    var wentFirst: Bool? {
+        get { round.map(\.nextWentFirst) ?? quickWentFirst }
+        set {
+            if var round {
+                round.nextWentFirst = newValue
+                session.save(round)
+            } else {
+                quickWentFirst = newValue
+            }
+        }
     }
 
     /// The deck's record against the chosen opponent, when it has one.
@@ -75,6 +117,31 @@ final class DeckViewModel {
         guard let opponent else { return nil }
         return deck?.matchups[opponent.id]
     }
+
+    /// Ends the round when a side has two.
+    func logGame(_ result: MatchResult) {
+        guard var round else { return }
+        let before = round
+        round.add(result)
+        if round.isDecided {
+            finish(round, restoring: before)
+        } else {
+            session.save(round)
+        }
+    }
+
+    /// Ends the round with the games played, as time running out does.
+    func callTime() {
+        guard let round else { return }
+        finish(round, restoring: round)
+    }
+
+    func discardRound() {
+        guard let tournamentID else { return }
+        session.discardRound(tournamentID: tournamentID)
+    }
+
+    // MARK: - One tap
 
     func log(_ result: MatchResult) {
         guard let deck else { return }
@@ -84,23 +151,50 @@ final class DeckViewModel {
             deckID: deck.id,
             deckName: deck.name,
             destination: destination,
-            games: [GameRecord(result, wentFirst: wentFirst)],
+            games: [GameRecord(result, wentFirst: quickWentFirst)],
             result: result,
-            opponent: opponent
+            opponent: quickOpponent
         )
         session.log(match)
-        logged = Logged(matchID: match.id, result: result, record: destinationRecord ?? WinLossRecord([result]))
-        opponent = nil
-        wentFirst = nil
-        scheduleDismiss()
+        confirm(match, gameScore: nil)
+        quickOpponent = nil
+        quickWentFirst = nil
+    }
+
+    // MARK: - Undo
+
+    /// The logged match while it's still on the watch, or the round's last game.
+    var canUndo: Bool {
+        logged != nil || round?.games.isEmpty == false
     }
 
     func undo() {
-        guard let logged else { return }
-        session.undo(logged.matchID)
-        dismissTask?.cancel()
-        self.logged = nil
-        resultsAreLocked = false
+        if let logged {
+            if session.undo(logged.matchID), let roundBeforeLogging {
+                session.save(roundBeforeLogging)
+            }
+            roundBeforeLogging = nil
+            dismissTask?.cancel()
+            self.logged = nil
+            resultsAreLocked = false
+        } else if var round, !round.games.isEmpty {
+            round.removeLastGame()
+            session.save(round)
+        }
+    }
+
+    private func finish(_ round: RoundProgress, restoring before: RoundProgress) {
+        guard let deck else { return }
+        let match = round.match(id: UUID(), date: .now, deckName: deck.name)
+        session.discardRound(tournamentID: round.tournamentID)
+        session.log(match)
+        roundBeforeLogging = before
+        confirm(match, gameScore: round.score)
+    }
+
+    private func confirm(_ match: WatchLoggedMatch, gameScore: WinLossRecord?) {
+        logged = Logged(matchID: match.id, result: match.result, record: destinationRecord ?? WinLossRecord([match.result]), gameScore: gameScore)
+        scheduleDismiss()
     }
 
     /// The confirmation goes just before Undo can no longer stop the match leaving.
@@ -110,6 +204,7 @@ final class DeckViewModel {
             try? await Task.sleep(for: .seconds(WatchOutbox.Constants.undoWindow - Constants.undoMargin))
             guard !Task.isCancelled, let self else { return }
             logged = nil
+            roundBeforeLogging = nil
             resultsAreLocked = true
             try? await Task.sleep(for: Constants.lockAfterConfirmation)
             resultsAreLocked = false
