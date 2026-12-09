@@ -31,7 +31,7 @@ final class CommunityListsViewModel {
         self.resolveDeckList = resolveDeckList
     }
 
-    var refreshState: ArchetypeCatalogUpdater.State { refreshArchetypes.state }
+    var refreshState: ArchetypeRefreshState { refreshArchetypes.state }
     var lastUpdated: Date? { refreshArchetypes.lastUpdated }
 
     func loadIfNeeded(hasAnyLists: Bool) async {

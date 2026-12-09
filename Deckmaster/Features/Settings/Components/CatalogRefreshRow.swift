@@ -6,7 +6,7 @@ struct CatalogRefreshRow: View {
         static let symbol = "arrow.clockwise"
     }
 
-    let state: CatalogUpdater.State
+    let state: CatalogRefreshState
     let lastUpdated: Date?
     let onUpdate: () -> Void
 

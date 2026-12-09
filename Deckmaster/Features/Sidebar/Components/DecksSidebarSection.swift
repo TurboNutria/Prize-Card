@@ -15,6 +15,7 @@ struct DecksSidebarSection: View {
     )
     private var decks: [Deck]
     @SceneStorage(Constants.expandedKey) private var isExpanded = true
+    @Environment(\.dependencies) private var dependencies
     @State private var sharing: DeckShareRequest?
 
     var body: some View {
@@ -26,7 +27,10 @@ struct DecksSidebarSection: View {
                 DeckSidebarRow(deck: deck)
                     .tag(SidebarItem.deck(id: deck.uuid))
                     .contextMenu {
-                        DeckContextMenu(deck: deck) { sharing = DeckShareRequest(deck: deck, kind: $0) }
+                        DeckContextMenuView(
+                            deck: deck,
+                            viewModel: DeckContextMenuViewModel(deckID: deck.uuid, dependencies: dependencies)
+                        ) { sharing = DeckShareRequest(deck: deck, kind: $0) }
                     }
                     // On the row: a sheet on the section isn't presented inside the list.
                     .sheet(item: sharing(deck.uuid)) { request in

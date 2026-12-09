@@ -15,7 +15,7 @@ struct SetLogoView: View {
     let name: String
     let logoURL: URL?
 
-    @Environment(\.dependencies) private var dependencies
+    @Environment(\.artwork) private var artwork
     @ScaledMetric(relativeTo: .headline) private var height = Constants.height
     @State private var logo: PlatformImage?
     @State private var isLoading = false
@@ -53,14 +53,13 @@ struct SetLogoView: View {
                 logo = nil
                 return
             }
-            let loadSetImage = LoadSetImageUseCase(images: dependencies.images)
-            if let cached = loadSetImage.cached(baseURL: logoURL) {
+            if let cached = artwork.cachedSetImage(logoURL) {
                 logo = cached
                 return
             }
             isLoading = true
             // A failed load leaves the name in text; the next appearance tries again.
-            let loaded = try? await loadSetImage.execute(baseURL: logoURL)
+            let loaded = try? await artwork.setImage(logoURL)
             isLoading = false
             guard let loaded else { return }
             withAnimation(.easeOut(duration: Constants.appearDuration)) {

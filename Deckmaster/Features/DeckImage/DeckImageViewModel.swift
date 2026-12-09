@@ -1,10 +1,9 @@
 import Foundation
 import Observation
-import SwiftUI
 
 /// The shared image of a deck. Rendering doesn't wait for images to load,
 /// so every card's art is loaded first; a card whose art can't be had shows
-/// its name instead.
+/// its name instead. The view draws the image, in its own theme and appearance.
 @Observable
 final class DeckImageViewModel {
     let content: DeckImageContent
@@ -44,18 +43,5 @@ final class DeckImageViewModel {
         }
         images = loaded
         state = .loaded
-    }
-
-    /// The canvas as a PNG, at the size it's shared.
-    func renderedImage(theme: AppTheme, colorScheme: ColorScheme) -> PlatformImage? {
-        guard state == .loaded else { return nil }
-        return DeckImageRenderer.render(
-            content: content,
-            images: images,
-            includesRecord: includesRecord,
-            includesList: includesList,
-            theme: theme,
-            colorScheme: colorScheme
-        )
     }
 }

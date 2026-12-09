@@ -16,7 +16,7 @@ struct CardImageView: View {
     /// Where the placeholder's spinner or glyph sits, for views that show only part of the card.
     var placeholderAnchor: UnitPoint = .center
 
-    @Environment(\.dependencies) private var dependencies
+    @Environment(\.artwork) private var artwork
     /// Kept with its URL, so a view handed another card never shows the last one's art.
     @State private var loaded: (url: URL, image: PlatformImage)?
     @State private var failedURL: URL?
@@ -41,7 +41,7 @@ struct CardImageView: View {
             guard let imageBaseURL, shownImage == nil else { return }
             failedURL = nil
             do {
-                let image = try await loadCardImage.execute(baseURL: imageBaseURL, quality: quality)
+                let image = try await artwork.card(imageBaseURL, quality: quality)
                 loaded = (imageBaseURL, image)
             } catch {
                 // Retries already happened in the cache; the next appearance tries again.
@@ -50,15 +50,11 @@ struct CardImageView: View {
         }
     }
 
-    private var loadCardImage: LoadCardImageUseCase {
-        LoadCardImageUseCase(images: dependencies.images)
-    }
-
     /// Read from memory in the body, so a cell scrolling back in never shows its placeholder.
     private var shownImage: PlatformImage? {
         guard let imageBaseURL else { return nil }
         if let loaded, loaded.url == imageBaseURL { return loaded.image }
-        return loadCardImage.cached(baseURL: imageBaseURL, quality: quality)
+        return artwork.cachedCard(imageBaseURL, quality: quality)
     }
 
     /// TCGdex has no art for recent basic Energy, so it gets its type's token.

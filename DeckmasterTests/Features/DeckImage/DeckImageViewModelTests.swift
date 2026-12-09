@@ -44,16 +44,26 @@ struct DeckImageViewModelTests {
 
     @Test func rendersTwelveHundredPixelsWideAndTheRecordChangesIt() async throws {
         let viewModel = DeckImageViewModel(content: content(), loadCardImage: LoadCardImageUseCase(images: images))
-        #expect(viewModel.renderedImage(theme: .classic, colorScheme: .dark) == nil, "Nothing before the art is in")
         await viewModel.load()
 
-        let plain = try #require(viewModel.renderedImage(theme: .classic, colorScheme: .dark))
+        let plain = try #require(render(viewModel))
         viewModel.includesRecord = true
-        let withRecord = try #require(viewModel.renderedImage(theme: .classic, colorScheme: .dark))
+        let withRecord = try #require(render(viewModel))
 
         #expect(plain.size.width * plain.scale == 1200)
         // The hero card is taller than the text beside it, so the size stays; the pixels don't.
         #expect(withRecord.pngData() != plain.pngData())
+    }
+
+    private func render(_ viewModel: DeckImageViewModel) -> PlatformImage? {
+        DeckImageRenderer.render(
+            content: viewModel.content,
+            images: viewModel.images,
+            includesRecord: viewModel.includesRecord,
+            includesList: viewModel.includesList,
+            theme: .classic,
+            colorScheme: .dark
+        )
     }
 
     private func content() -> DeckImageContent {

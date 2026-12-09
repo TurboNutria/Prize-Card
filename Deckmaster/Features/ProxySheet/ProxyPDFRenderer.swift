@@ -7,9 +7,10 @@ import Foundation
 /// art gets a grey card with its name.
 ///
 /// Core Graphics and Core Text only, so iOS and the Mac print the same file.
-/// Pages are drawn top-down, as `ProxySheetLayout` measures them.
-enum ProxyPDFRenderer {
-    private enum Constants {
+/// Pages are drawn top-down, as `ProxySheetLayout` measures them. Nonisolated,
+/// so the pages can be drawn away from the main actor.
+nonisolated enum ProxyPDFRenderer {
+    private nonisolated enum Constants {
         static let cutMarkWidth: CGFloat = 0.5
         static let cutMarkGrey: CGFloat = 0.45
         static let placeholderGrey: CGFloat = 0.9
@@ -30,7 +31,7 @@ enum ProxyPDFRenderer {
     static func render(
         _ copies: [ProxyCopy],
         paper: PaperSize,
-        images: [URL: PlatformImage],
+        images: [URL: CGImage],
         playtestLabel: String
     ) -> Data {
         let layout = ProxySheetLayout(paper: paper)
@@ -44,7 +45,7 @@ enum ProxyPDFRenderer {
             context.scaleBy(x: 1, y: -1)
             for (index, copy) in page.enumerated() {
                 let rect = layout.cardRect(at: index)
-                if let bitmap = copy.imageBaseURL.flatMap({ images[$0]?.bitmap }) {
+                if let bitmap = copy.imageBaseURL.flatMap({ images[$0] }) {
                     withUpwardY(in: rect, context: context) { context.draw(bitmap, in: $0) }
                 } else {
                     drawPlaceholder(named: copy.name, in: rect, context: context)

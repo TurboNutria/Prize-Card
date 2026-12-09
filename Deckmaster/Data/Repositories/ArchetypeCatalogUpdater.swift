@@ -6,27 +6,13 @@ import Observation
 /// in user defaults.
 @Observable
 final class ArchetypeCatalogUpdater {
-    enum State: Equatable {
-        case idle
-        case updating
-        case failed(LocalizedStringResource)
-
-        static func == (lhs: State, rhs: State) -> Bool {
-            switch (lhs, rhs) {
-            case (.idle, .idle), (.updating, .updating): true
-            case let (.failed(left), .failed(right)): left.key == right.key
-            default: false
-            }
-        }
-    }
-
     nonisolated enum Constants {
         /// The metagame moves week to week, not day to day.
         static let maxAge: TimeInterval = .days(7)
         static let lastUpdatedKey = "archetypes.lastUpdated"
     }
 
-    private(set) var state = State.idle
+    private(set) var state = ArchetypeRefreshState.idle
     private(set) var lastUpdated: Date?
 
     private let indexer: any ArchetypeIndexing

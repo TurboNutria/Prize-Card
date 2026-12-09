@@ -35,7 +35,10 @@ struct DecksView: View {
                         }
                         .buttonStyle(.plain)
                         .contextMenu {
-                            DeckContextMenu(deck: deck) { sharing = DeckShareRequest(deck: deck, kind: $0) }
+                            DeckContextMenuView(
+                                deck: deck,
+                                viewModel: DeckContextMenuViewModel(deckID: deck.uuid, dependencies: dependencies)
+                            ) { sharing = DeckShareRequest(deck: deck, kind: $0) }
                         }
                     }
                 }
