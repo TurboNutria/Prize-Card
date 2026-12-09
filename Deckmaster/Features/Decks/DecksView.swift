@@ -2,12 +2,13 @@ import SwiftData
 import SwiftUI
 
 /// "All decks": archetype chips over a grid of hero cells, newest played first.
-/// Long-press a deck to favorite it or share it.
+/// Long-press a deck to favorite it or share it; print proxies of several from the toolbar.
 struct DecksView: View {
     private enum Constants {
         static let spacing: CGFloat = 16
         static let cellMinWidth: CGFloat = 300
         static let newDeckSymbol = "plus"
+        static let proxiesSymbol = "printer"
         static let emptySymbol = "rectangle.stack"
     }
 
@@ -19,6 +20,7 @@ struct DecksView: View {
     @Environment(\.dependencies) private var dependencies
     @State private var filter = DecksFilter.all
     @State private var isShowingNewDeck = false
+    @State private var isShowingProxies = false
     @State private var sharing: DeckShareRequest?
 
     var body: some View {
@@ -65,6 +67,10 @@ struct DecksView: View {
         .navigationTitle(.decksRootTitle)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                Button(.proxiesTitle, systemImage: Constants.proxiesSymbol) { isShowingProxies = true }
+                    .disabled(!decks.contains { !$0.isArchived })
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Button(.decksNewDeckButton, systemImage: Constants.newDeckSymbol) { isShowingNewDeck = true }
             }
         }
@@ -73,6 +79,9 @@ struct DecksView: View {
                 isShowingNewDeck = false
                 navigation?.path.append(.deck(id: id))
             }
+        }
+        .sheet(isPresented: $isShowingProxies) {
+            ProxyDeckPickerView()
         }
         .sheet(item: $sharing) { request in
             DeckShareView(deck: request.deck, kind: request.kind)

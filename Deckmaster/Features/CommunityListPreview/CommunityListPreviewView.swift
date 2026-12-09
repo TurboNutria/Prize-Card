@@ -50,7 +50,7 @@ struct CommunityListPreviewView: View {
     private var loaded: some View {
         let data = CommunityListPreviewData(
             lines: viewModel.lines,
-            owned: owned.map { OwnedCopies(cardID: $0.cardID, functionalKey: $0.functionalKey.map(FunctionalKey.init(rawValue:)), quantity: $0.quantity) },
+            owned: owned.map(\.copies),
             format: viewModel.format
         )
         GlassSection(title: Text(.deckDetailRulesHeader), titleStyle: .secondary) {

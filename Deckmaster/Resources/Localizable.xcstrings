@@ -10873,6 +10873,29 @@
         }
       }
     },
+    "proxies.allDecks.option" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tots els decks"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All decks"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los decks"
+          }
+        }
+      }
+    },
     "proxies.cards.label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10938,6 +10961,75 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tienes todas las cartas"
+          }
+        }
+      }
+    },
+    "proxies.completeBinder.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canvia a Binder sencer per imprimir-lo tot."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to Whole binder to print it all."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia a Binder entero para imprimirlo todo."
+          }
+        }
+      }
+    },
+    "proxies.completeDecks.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canvia a Tots els decks per imprimir-los tots."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to All decks to print them all."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia a Todos los decks para imprimirlos todos."
+          }
+        }
+      }
+    },
+    "proxies.decksFileName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxies de %lld decks"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxies for %lld decks"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxies de %lld decks"
           }
         }
       }
@@ -11204,6 +11296,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Imprimir proxies"
+          }
+        }
+      }
+    },
+    "proxies.wholeBinder.option" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binder sencer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole binder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binder entero"
           }
         }
       }
@@ -15104,6 +15219,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Victoria registrada con %@."
+          }
+        }
+      }
+    },
+    "proxyDeckPicker.next.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Següent"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
+          }
+        }
+      }
+    },
+    "proxyDeckPicker.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tria decks"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose decks"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige decks"
           }
         }
       }
