@@ -24,13 +24,13 @@ struct DeckImageHeader: View {
             }
             VStack(alignment: .leading, spacing: Constants.lineSpacing) {
                 Text(content.name)
-                    .font(.title.bold())
+                    .font(.display(.title))
                 Text(verbatim: details)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 if includesRecord {
                     Text(content.record.recordText)
-                        .font(.title3.bold())
+                        .font(.display(.title3))
                         .monospacedDigit()
                 }
             }

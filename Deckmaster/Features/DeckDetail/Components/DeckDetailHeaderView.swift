@@ -25,7 +25,7 @@ struct DeckDetailHeaderView: View {
                     .accessibilityHidden(true)
             }
             Text(deck.name)
-                .font(.title2.weight(.semibold))
+                .font(.display(.title2))
                 .multilineTextAlignment(.center)
             Text(subtitle)
                 .font(.subheadline)

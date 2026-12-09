@@ -16,7 +16,7 @@ struct MatchDetailHeaderView: View {
             MatchResultBadge(result: match.result)
                 .frame(width: badgeSide, height: badgeSide)
             Text(headline)
-                .font(.title2.weight(.semibold))
+                .font(.display(.title2, weight: .semibold))
                 .multilineTextAlignment(.center)
             Text(subtitle)
                 .font(.subheadline)

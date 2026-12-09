@@ -15,7 +15,7 @@ struct TestingSessionDetailHeaderView: View {
             status
                 .font(.subheadline.weight(.semibold))
             Text(session.name)
-                .font(.title.weight(.semibold))
+                .font(.display(.title, weight: .semibold))
             Text(session.date.formatted(.playDay))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

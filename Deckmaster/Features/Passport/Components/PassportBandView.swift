@@ -20,7 +20,7 @@ struct PassportBandView: View {
         HStack {
             VStack(alignment: .leading, spacing: Constants.lineSpacing) {
                 Text(.passportBandTitle)
-                    .font(.headline.weight(.heavy))
+                    .font(.display(.headline, weight: .heavy))
                     .tracking(Constants.titleTracking)
                     .textCase(.uppercase)
                 Text(verbatim: Constants.brand)

@@ -23,7 +23,7 @@ struct BindersSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             Text(.collectionBindersHeader)
-                .font(.title3.weight(.semibold))
+                .font(.display(.title3, weight: .semibold))
                 .accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: Constants.tileSpacing) {

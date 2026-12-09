@@ -16,10 +16,10 @@ struct TournamentDetailHeaderView: View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             if let placing {
                 Text(placing)
-                    .font(.largeTitle.weight(.semibold))
+                    .font(.display(.largeTitle, weight: .black))
                     .monospacedDigit()
                 Text(tournament.name)
-                    .font(.title3.weight(.semibold))
+                    .font(.display(.title3, weight: .semibold))
             } else {
                 if !tournament.isFinished {
                     Label(.tournamentInProgressLabel, systemImage: Constants.inProgressSymbol)
@@ -27,7 +27,7 @@ struct TournamentDetailHeaderView: View {
                         .foregroundStyle(.themeHighlight)
                 }
                 Text(tournament.name)
-                    .font(.title.weight(.semibold))
+                    .font(.display(.title, weight: .semibold))
             }
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 Text(tournament.date.formatted(.playDay))

@@ -18,7 +18,7 @@ struct SidebarSectionHeader: View {
         } label: {
             HStack {
                 Text(title)
-                    .font(.title3.bold())
+                    .font(.display(.title3))
                     .foregroundStyle(.themeText)
                 Spacer()
                 Image(systemName: Constants.chevronSymbol)
