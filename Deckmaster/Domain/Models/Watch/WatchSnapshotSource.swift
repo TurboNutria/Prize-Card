@@ -11,4 +11,6 @@ nonisolated struct WatchSnapshotSource: Hashable, Sendable {
     var customArchetypes: [ArchetypeChoice] = []
     /// Limitless archetypes with their player counts in each format.
     var limitlessArchetypes: [GameFormat: [ArchetypeChoice]] = [:]
+    /// The latest matches saved, newest first.
+    var recentMatchIDs: [UUID] = []
 }

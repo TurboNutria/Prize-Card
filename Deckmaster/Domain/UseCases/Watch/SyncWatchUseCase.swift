@@ -22,10 +22,12 @@ struct SyncWatchUseCase {
     }
 
     /// The current snapshot, sent if it changed. Nil when there's no watch
-    /// app to send it to, or the stores can't be read.
+    /// app to send it to, or the stores can't be read. Answering the watch,
+    /// it's built anyway: the watch asking proves its app is there, even when
+    /// WatchConnectivity hasn't caught up with the install yet.
     @discardableResult
-    func execute() async -> WatchSnapshot? {
-        guard link.canSend else { return nil }
+    func execute(answeringWatch: Bool = false) async -> WatchSnapshot? {
+        guard link.canSend || answeringWatch else { return nil }
         let snapshot: WatchSnapshot
         do {
             snapshot = WatchSnapshotBuilder.snapshot(from: try await reader.snapshotSource())
@@ -33,6 +35,7 @@ struct SyncWatchUseCase {
             Logger.watch.error("Reading the watch's snapshot failed: \(String(describing: error), privacy: .public)")
             return nil
         }
+        guard link.canSend else { return snapshot }
         if snapshot != link.lastSentSnapshot {
             do {
                 try link.send(snapshot)

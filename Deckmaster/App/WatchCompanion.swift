@@ -40,13 +40,13 @@ final class WatchCompanion: WatchLinkHandling {
         }
         guard let dependencies = stores.dependencies else { return (true, nil) }
         saveInbox(with: dependencies)
-        return (true, await sync(with: dependencies).execute())
+        return (true, await sync(with: dependencies).execute(answeringWatch: true))
     }
 
     func watchAskedForSnapshot(having thumbnailCardIDs: Set<String>) async -> WatchSnapshot? {
         guard let dependencies = stores.dependencies else { return nil }
         link.sentThumbnailCardIDs = thumbnailCardIDs
-        return await sync(with: dependencies).execute()
+        return await sync(with: dependencies).execute(answeringWatch: true)
     }
 
     /// A match that fails stays in the inbox for the next try.
