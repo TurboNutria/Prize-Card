@@ -122,6 +122,47 @@ struct OnboardingViewModelTests {
         #expect(try context.fetch(FetchDescriptor<TrainerProfile>()).map(\.name) == ["From the phone"])
     }
 
+    @Test func aPlayerIDIsOptionalAndSavedAsDigits() async throws {
+        let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)))
+        await viewModel.download()
+        viewModel.name = "Aura"
+        #expect(viewModel.canStart, "Starting doesn't wait for a Player ID")
+
+        viewModel.playerID = " 284-7193 "
+        #expect(viewModel.finish())
+
+        let saved = try #require(try context.fetch(FetchDescriptor<TrainerProfile>()).first)
+        #expect(saved.playerID == "2847193")
+    }
+
+    @Test func aSavedProfileShowsItsPlayerIDAndAnEmptyFieldClearsIt() async throws {
+        insertProfile("Aura", createdAt: .distantPast)
+        let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)))
+        await viewModel.download()
+        try SwiftDataProfileRepository(context: context).savePlayerID("2847193")
+
+        viewModel.showSavedProfile(name: "Aura", avatar: .none, playerID: "2847193")
+        #expect(viewModel.playerID == "2847193")
+
+        viewModel.playerID = ""
+        #expect(viewModel.finish())
+        #expect(try context.fetch(FetchDescriptor<TrainerProfile>()).first?.playerID == nil)
+    }
+
+    @Test func aPlayerIDTypedBeforeASyncedProfileArrivesIsAddedToIt() async throws {
+        let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)))
+        await viewModel.download()
+        viewModel.name = "Typed on the Mac"
+        viewModel.playerID = "2847193"
+
+        insertProfile("From the phone", createdAt: .distantPast)
+        #expect(viewModel.finish())
+
+        let saved = try #require(try context.fetch(FetchDescriptor<TrainerProfile>()).first)
+        #expect(saved.name == "From the phone")
+        #expect(saved.playerID == "2847193")
+    }
+
     @Test func checkingICloudLastsUntilTheImportEndsOrAProfileShows() {
         let monitor = FakeCloudImportMonitor(isFirstImportPending: true)
         let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)), monitor: monitor)
@@ -150,7 +191,8 @@ struct OnboardingViewModelTests {
             downloadCatalog: DownloadCatalogUseCase(indexer: indexer),
             saveProfile: SaveProfileUseCase(profiles: profiles),
             createProfile: CreateProfileIfMissingUseCase(profiles: profiles),
-            firstCloudImport: FirstCloudImportUseCase(monitor: monitor)
+            firstCloudImport: FirstCloudImportUseCase(monitor: monitor),
+            savePlayerID: SavePlayerIDUseCase(profiles: profiles)
         )
     }
 }

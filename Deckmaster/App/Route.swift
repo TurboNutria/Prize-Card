@@ -13,4 +13,6 @@ enum Route: Hashable, Codable {
     case match(id: UUID)
     case tournament(id: UUID)
     case testingSession(id: UUID)
+    /// Where the trainer has played tournaments.
+    case venueMap
 }

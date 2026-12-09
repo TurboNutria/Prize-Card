@@ -40,7 +40,9 @@ enum SampleData {
             }
         }
 
-        context.insert(TrainerProfile(name: "Aura"))
+        let profile = TrainerProfile(name: "Aura")
+        profile.playerID = "2847193"
+        context.insert(profile)
         try? context.save()
         seedDeck(context)
         seedBinders(context)
@@ -96,6 +98,34 @@ enum SampleData {
             }
         }
         seedEvents(play, deckID: deckID)
+        seedPastEvents(play, deckID: deckID)
+        try? SwiftDataProfileRepository(context: context).saveSignatureDeck(id: deckID)
+    }
+
+    /// Two finished events further back, so the trainer page and passport
+    /// show stamps of different kinds.
+    private static func seedPastEvents(_ play: SwiftDataPlayRepository, deckID: UUID) {
+        let day: TimeInterval = 86_400
+        let events: [(String, TournamentCategory, TournamentVenue?, TimeInterval, [MatchResult], Int, Int)] = [
+            ("Barcelona Regional", .regional, TournamentVenue(name: "Fira", city: "Barcelona", latitude: 41.3743, longitude: 2.1493), 60, [.win, .win, .loss, .win, .tie, .win, .loss], 48, 812),
+            ("Online Challenge", .online, nil, 35, [.win, .win, .loss], 3, 16),
+        ]
+        for (name, category, venue, daysAgo, results, placing, players) in events {
+            let date = Date.now.addingTimeInterval(-daysAgo * day)
+            guard let id = try? play.createTournament(TournamentDraft(name: name, date: date, category: category, venue: venue, deckID: deckID)) else { continue }
+            for (index, result) in results.enumerated() {
+                _ = try? play.logMatch(MatchDraft(
+                    date: date.addingTimeInterval(Double(index) * 3_600),
+                    result: result,
+                    games: [GameRecord(result, wentFirst: index.isMultiple(of: 2))],
+                    opponentArchetypeName: index.isMultiple(of: 2) ? "Gardevoir" : "Charizard",
+                    deckID: deckID,
+                    tournamentID: id,
+                    round: index + 1
+                ))
+            }
+            try? play.finishTournament(tournamentID: id, placing: placing, playerCount: players)
+        }
     }
 
     /// A finished League Cup last month with a venue for the map, a League

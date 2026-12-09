@@ -5,8 +5,6 @@ import SwiftUI
 struct PlayMapView: View {
     private enum Constants {
         static let height: CGFloat = 180
-        static let pinSymbol = "trophy.fill"
-        static let pinPadding: CGFloat = 8
         /// How much a lone venue shows around it; fitting one point zooms all the way in.
         static let singleVenueSpan: CLLocationDistance = 5_000
     }
@@ -20,17 +18,9 @@ struct PlayMapView: View {
         Map(initialPosition: initialPosition, interactionModes: [.pan, .zoom]) {
             ForEach(venues) { venue in
                 Annotation(venue.name, coordinate: venue.coordinate) {
-                    Button {
+                    VenuePinButton(name: venue.name) {
                         navigation?.path.append(.tournament(id: venue.id))
-                    } label: {
-                        Image(systemName: Constants.pinSymbol)
-                            .font(.caption)
-                            .foregroundStyle(.themeOnAccent)
-                            .padding(Constants.pinPadding)
-                            .background(.tint, in: .circle)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text(venue.name))
                 }
             }
         }

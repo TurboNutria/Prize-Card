@@ -28,6 +28,18 @@ final class SwiftDataProfileRepository: ProfileRepository {
         try saveProfile(name: name, avatar: avatar)
     }
 
+    func savePlayerID(_ playerID: String?) throws {
+        guard let profile = try oldestFirst().first, profile.playerID != playerID else { return }
+        profile.playerID = playerID
+        try context.save()
+    }
+
+    func saveSignatureDeck(id: UUID?) throws {
+        guard let profile = try oldestFirst().first, profile.signatureDeckID != id else { return }
+        profile.signatureDeckID = id
+        try context.save()
+    }
+
     func mergeDuplicates() throws {
         let duplicates = try oldestFirst().dropFirst()
         guard !duplicates.isEmpty else { return }

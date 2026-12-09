@@ -22,6 +22,8 @@ struct SwiftDataBackupRepositoryTests {
         let profile = try #require(try context.fetch(FetchDescriptor<TrainerProfile>()).first)
         #expect(profile.name == "Aura")
         #expect(profile.avatarPhoto == Data([1, 2, 3]))
+        #expect(profile.playerID == "2847193")
+        #expect(profile.signatureDeckID == deckID)
         #expect(try context.fetch(FetchDescriptor<OwnedCard>()).map(\.quantity).sorted() == [1, 3])
         #expect(try context.fetch(FetchDescriptor<CustomArchetype>()).map(\.archetypeID) == ["custom-zekrom"])
 
@@ -184,6 +186,8 @@ struct SwiftDataBackupRepositoryTests {
             let decks = SwiftDataDeckRepository(context: context)
             let play = SwiftDataPlayRepository(context: context)
             let deckID = try decks.createDeck(name: "Dragapult", format: .standard, cards: [.pokemon("Dreepy", 4, id: "sv06-128")])
+            profile.playerID = "2847193"
+            profile.signatureDeckID = deckID
             var settings = DeckSettings(name: "Dragapult", format: .standard)
             settings.archetypeID = "custom-zekrom"
             try decks.updateSettings(settings, deckID: deckID)

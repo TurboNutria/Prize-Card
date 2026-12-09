@@ -2,14 +2,14 @@ import SwiftData
 
 /// The schema the app opens. The rest of the app uses the names below;
 /// a new schema version only moves them.
-typealias CurrentSchema = SchemaV7
+typealias CurrentSchema = SchemaV8
 
 typealias CatalogSeries = SchemaV1.CatalogSeries
 typealias CatalogSet = SchemaV1.CatalogSet
 typealias CatalogCard = SchemaV1.CatalogCard
 typealias CachedArchetype = SchemaV3.CachedArchetype
 typealias CachedDeckList = SchemaV5.CachedDeckList
-typealias TrainerProfile = SchemaV1.TrainerProfile
+typealias TrainerProfile = SchemaV8.TrainerProfile
 typealias OwnedCard = SchemaV1.OwnedCard
 typealias Deck = SchemaV7.Deck
 typealias DeckVersion = SchemaV7.DeckVersion

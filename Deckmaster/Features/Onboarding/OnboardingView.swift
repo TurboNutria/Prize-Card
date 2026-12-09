@@ -47,6 +47,16 @@ struct OnboardingView: View {
                         )
                     }
                     Section {
+                        TextField(.onboardingPlayerIdPlaceholder, text: $viewModel.playerID)
+                            .autocorrectionDisabled()
+                            .numberPadKeyboard()
+                            .monospacedDigit()
+                    } header: {
+                        Text(.onboardingPlayerIdHeader)
+                    } footer: {
+                        Text(.onboardingPlayerIdFooter)
+                    }
+                    Section {
                         CatalogDownloadStatusView(state: viewModel.downloadState) {
                             viewModel.startDownload()
                         }
@@ -59,6 +69,7 @@ struct OnboardingView: View {
                 .themedRowBackground()
             }
             .themedGroupedList()
+            .keyboardDoneButton()
             .navigationTitle(.onboardingRootTitle)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -73,7 +84,7 @@ struct OnboardingView: View {
         .scrollDismissesKeyboard(.immediately)
         .onChange(of: profiles.first?.persistentModelID, initial: true) {
             if let profile = profiles.first {
-                viewModel.showSavedProfile(name: profile.name, avatar: profile.avatar)
+                viewModel.showSavedProfile(name: profile.name, avatar: profile.avatar, playerID: profile.playerID)
             }
         }
         .onAppear { viewModel.startDownload() }

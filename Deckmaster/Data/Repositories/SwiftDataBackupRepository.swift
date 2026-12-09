@@ -19,7 +19,10 @@ final class SwiftDataBackupRepository: BackupRepository {
         return BackupFile(
             exportedAt: date,
             profile: profile.map {
-                BackupProfile(name: $0.name, avatarCardID: $0.avatarCardID, avatarPhoto: $0.avatarPhoto, createdAt: $0.createdAt)
+                BackupProfile(
+                    name: $0.name, avatarCardID: $0.avatarCardID, avatarPhoto: $0.avatarPhoto, createdAt: $0.createdAt,
+                    playerID: $0.playerID, signatureDeckID: $0.signatureDeckID
+                )
             },
             ownedCards: try context.fetch(FetchDescriptor<OwnedCard>(sortBy: [SortDescriptor(\.cardID)])).map {
                 BackupOwnedCard(
@@ -112,6 +115,8 @@ final class SwiftDataBackupRepository: BackupRepository {
                 new.avatarCardID = profile.avatarCardID
                 new.avatarPhoto = profile.avatarPhoto
                 new.createdAt = profile.createdAt
+                new.playerID = profile.playerID
+                new.signatureDeckID = profile.signatureDeckID
                 context.insert(new)
             }
         }

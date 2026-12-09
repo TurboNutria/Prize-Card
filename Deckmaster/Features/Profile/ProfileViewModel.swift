@@ -5,29 +5,50 @@ import Observation
 @Observable
 final class ProfileViewModel {
     var name: String
+    /// As typed; saved as digits when the field is left.
+    var playerID: String
     private(set) var avatar: TrainerAvatar
+    private(set) var signatureDeckID: UUID?
     private(set) var isProcessingPhoto = false
     private(set) var saveError: LocalizedStringResource?
 
     private let saveProfile: SaveProfileUseCase
     private let prepareAvatarPhoto: PrepareAvatarPhotoUseCase
+    private let savePlayerID: SavePlayerIDUseCase
+    private let setSignatureDeck: SetSignatureDeckUseCase
     private var savedName: String
 
     init(
         saveProfile: SaveProfileUseCase,
         prepareAvatarPhoto: PrepareAvatarPhotoUseCase = PrepareAvatarPhotoUseCase(),
+        savePlayerID: SavePlayerIDUseCase,
+        setSignatureDeck: SetSignatureDeckUseCase,
         name: String,
-        avatar: TrainerAvatar
+        avatar: TrainerAvatar,
+        playerID: String? = nil,
+        signatureDeckID: UUID? = nil
     ) {
         self.saveProfile = saveProfile
         self.prepareAvatarPhoto = prepareAvatarPhoto
+        self.savePlayerID = savePlayerID
+        self.setSignatureDeck = setSignatureDeck
         self.name = name
         self.savedName = name
         self.avatar = avatar
+        self.playerID = playerID ?? ""
+        self.signatureDeckID = signatureDeckID
     }
 
-    convenience init(dependencies: AppDependencies, name: String, avatar: TrainerAvatar) {
-        self.init(saveProfile: SaveProfileUseCase(profiles: dependencies.profiles), name: name, avatar: avatar)
+    convenience init(dependencies: AppDependencies, profile: TrainerProfile?) {
+        self.init(
+            saveProfile: SaveProfileUseCase(profiles: dependencies.profiles),
+            savePlayerID: SavePlayerIDUseCase(profiles: dependencies.profiles),
+            setSignatureDeck: SetSignatureDeckUseCase(profiles: dependencies.profiles),
+            name: profile?.name ?? "",
+            avatar: profile?.avatar ?? .none,
+            playerID: profile?.playerID,
+            signatureDeckID: profile?.signatureDeckID
+        )
     }
 
     /// An empty name is not saved; the field goes back to the last one.
@@ -41,6 +62,27 @@ final class ProfileViewModel {
         guard trimmed != savedName else { return }
         if save(name: trimmed, avatar: avatar) {
             savedName = trimmed
+        }
+    }
+
+    /// Keeps only the digits; an empty field clears the ID.
+    func commitPlayerID() {
+        do {
+            playerID = try savePlayerID.execute(playerID) ?? ""
+            saveError = nil
+        } catch {
+            saveError = userMessage(for: error)
+        }
+    }
+
+    /// `nil` shows no deck.
+    func chooseSignatureDeck(id: UUID?) {
+        do {
+            try setSignatureDeck.execute(deckID: id)
+            signatureDeckID = id
+            saveError = nil
+        } catch {
+            saveError = userMessage(for: error)
         }
     }
 
