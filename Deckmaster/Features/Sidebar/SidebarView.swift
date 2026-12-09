@@ -16,8 +16,8 @@ struct SidebarView: View {
     @Binding var selection: SidebarItem?
 
     @Query(sort: \TrainerProfile.createdAt) private var profiles: [TrainerProfile]
-    #if os(iOS)
     @Environment(\.dependencies) private var dependencies
+    #if os(iOS)
     @State private var isShowingSettings = false
     #endif
 

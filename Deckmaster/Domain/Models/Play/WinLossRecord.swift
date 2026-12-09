@@ -1,5 +1,5 @@
 /// Wins, losses and ties, of matches (a deck's 7–3–0) or of games (a match's 2–1).
-nonisolated struct WinLossRecord: Hashable, Sendable {
+nonisolated struct WinLossRecord: Hashable, Codable, Sendable {
     var wins = 0
     var losses = 0
     var ties = 0
