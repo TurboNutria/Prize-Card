@@ -83,7 +83,7 @@ struct DeckmasterApp: App {
                 case .open(let dependencies):
                     RootSplitView(navigation: navigation, viewModel: RootViewModel(dependencies: dependencies))
                         .environment(navigation)
-                        .environment(\.dependencies, dependencies)
+                        .dependencies(dependencies)
                         .modelContainer(dependencies.modelContainer)
                 case .failed:
                     StoreRecoveryView(viewModel: StoreRecoveryViewModel(stores: stores))
@@ -102,7 +102,7 @@ struct DeckmasterApp: App {
                 if let dependencies = stores.dependencies {
                     MacSettingsView(viewModel: SettingsViewModel(dependencies: dependencies))
                         .environment(navigation)
-                        .environment(\.dependencies, dependencies)
+                        .dependencies(dependencies)
                         .modelContainer(dependencies.modelContainer)
                 } else {
                     StoreRecoveryView(viewModel: StoreRecoveryViewModel(stores: stores))
@@ -118,7 +118,7 @@ struct DeckmasterApp: App {
             if let dependencies = stores.dependencies {
                 QuickLogView(viewModel: QuickLogViewModel(dependencies: dependencies))
                     .environment(navigation)
-                    .environment(\.dependencies, dependencies)
+                    .dependencies(dependencies)
                     .modelContainer(dependencies.modelContainer)
                     .appTheme(theme)
             }

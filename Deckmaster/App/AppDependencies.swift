@@ -108,13 +108,24 @@ extension UserDefaults {
 }
 
 extension EnvironmentValues {
-    @Entry var dependencies: AppDependencies = .unset
+    /// Optional, so setting it never builds the fallback: a key-path write
+    /// reads the old value before replacing it.
+    @Entry fileprivate var storedDependencies: AppDependencies? = nil
+
+    /// Set with `.dependencies(_:)`.
+    var dependencies: AppDependencies { storedDependencies ?? .unset }
+}
+
+extension View {
+    func dependencies(_ dependencies: AppDependencies) -> some View {
+        environment(\.storedDependencies, dependencies)
+    }
 }
 
 extension AppDependencies {
     /// What a view gets when nothing above it set the dependencies: a scene
-    /// or window that forgot `.environment(\.dependencies, …)`. Its saves
-    /// would go to a store that's thrown away, so Debug builds say so.
+    /// or window that forgot `.dependencies(_:)`. Its saves would go to a
+    /// store that's thrown away, so Debug builds say so.
     /// Previews, which rely on this, stay quiet.
     static var unset: AppDependencies {
         #if DEBUG

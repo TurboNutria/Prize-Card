@@ -154,7 +154,7 @@ struct SampleDataPreview: PreviewModifier {
     func body(content: Content, context: AppDependencies) -> some View {
         content
             .modelContainer(context.modelContainer)
-            .environment(\.dependencies, context)
+            .dependencies(context)
             .environment(NavigationModel())
     }
 }
