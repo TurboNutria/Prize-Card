@@ -3,6 +3,12 @@ import SwiftData
 
 /// Finds the printing in the local index that the camera is looking at.
 actor CardMatcher: ModelActor, CardMatching {
+    enum Constants {
+        /// Older promos print only a prefixed number ("SWSH001"); the prefix
+        /// names the TCGdex set.
+        static let promoSetIDsByNumberPrefix = ["SWSH": "swshp", "SM": "smp", "XY": "xyp", "BW": "bwp", "DP": "dpp", "HGSS": "hgssp"]
+    }
+
     nonisolated let modelContainer: ModelContainer
     nonisolated let modelExecutor: any ModelExecutor
 
@@ -26,6 +32,13 @@ actor CardMatcher: ModelActor, CardMatching {
             if cards.count == 1, let card = cards.first {
                 return ScanMatch(card: card.collectible, isExact: true)
             }
+        }
+
+        // A prefixed promo number names its set by itself. A misread digit
+        // lands on another real promo, so a second reading has to agree.
+        if clues.officialCount == nil, let promoSetID = Constants.promoSetIDsByNumberPrefix[number.prefix] {
+            let cards = try cards(in: [promoSetID], numberKey: number.key)
+            return cards.count == 1 ? cards.first.map { ScanMatch(card: $0.collectible, isExact: false) } : nil
         }
 
         // No code, or one the camera misread: the official count narrows the
