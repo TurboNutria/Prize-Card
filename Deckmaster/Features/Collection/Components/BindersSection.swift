@@ -1,8 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// The binders shelf, between the featured cards and the sets. It ends on a
-/// tile that creates a binder, so the shelf is there before the first one.
+/// The binders shelf, between the featured cards and the sets. It starts on
+/// the tile that opens every card you own and ends on a tile that creates a
+/// binder, so the shelf is there before the first one.
 struct BindersSection: View {
     private enum Constants {
         static let tileWidth: CGFloat = 110
@@ -13,10 +14,12 @@ struct BindersSection: View {
     @Query(sort: [SortDescriptor(\Binder.sortOrder), SortDescriptor(\Binder.createdAt)]) private var binders: [Binder]
     @State private var isCreating = false
     @State private var viewModel: BinderActionsViewModel
+    private let ownedCardCount: Int
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
     @ScaledMetric(relativeTo: .body) private var tileWidth = Constants.tileWidth
 
-    init(viewModel: BinderActionsViewModel) {
+    init(ownedCardCount: Int, viewModel: BinderActionsViewModel) {
+        self.ownedCardCount = ownedCardCount
         _viewModel = State(initialValue: viewModel)
     }
 
@@ -27,6 +30,10 @@ struct BindersSection: View {
                 .accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: Constants.tileSpacing) {
+                    NavigationLink(value: Route.allCards) {
+                        AllCardsTileView(cardCount: ownedCardCount, width: tileWidth)
+                    }
+                    .buttonStyle(.plain)
                     ForEach(binders) { binder in
                         NavigationLink(value: Route.binder(id: binder.uuid)) {
                             BinderTileView(binder: binder, width: tileWidth)
