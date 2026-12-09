@@ -27,7 +27,8 @@ nonisolated enum WatchSnapshotBuilder {
                     .sorted { ($0.playerCount ?? 0) > ($1.playerCount ?? 0) }
                     .prefix(Constants.popularPerFormat)
                 return (format.rawValue, popular.map(archetype))
-            })
+            }),
+            recentMatchIDs: source.recentMatchIDs
         )
     }
 
