@@ -29,6 +29,7 @@ final class AppDependencies {
     let deckIndexer: any DeckIndexing
     let backups: any BackupRepository
     let keptCards: any KeptCardsReading
+    let watchReader: any WatchReading
 
     static let scratchSuiteName = "dev.byaura.Deckmaster.scratch"
 
@@ -74,6 +75,7 @@ final class AppDependencies {
         self.deckIndexer = deckIndexer
         self.backups = SwiftDataBackupRepository(context: modelContainer.mainContext)
         self.keptCards = SwiftDataKeptCardsReader(modelContainer: modelContainer)
+        self.watchReader = SwiftDataWatchReader(modelContainer: modelContainer)
     }
 
     static func live() throws -> AppDependencies {

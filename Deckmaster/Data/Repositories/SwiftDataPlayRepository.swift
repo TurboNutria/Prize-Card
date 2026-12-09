@@ -14,6 +14,7 @@ final class SwiftDataPlayRepository: PlayRepository {
 
     func logMatch(_ draft: MatchDraft) throws -> UUID {
         let match = Match(date: draft.date, result: draft.result)
+        if let id = draft.id { match.uuid = id }
         match.createdAt = now()
         context.insert(match)
         try fill(match, with: draft)
@@ -116,6 +117,22 @@ final class SwiftDataPlayRepository: PlayRepository {
         return try context.fetch(descriptor).first?.deckID
     }
 
+    func matchExists(matchID: UUID) throws -> Bool {
+        try context.fetchCount(FetchDescriptor<Match>(predicate: #Predicate { $0.uuid == matchID })) > 0
+    }
+
+    func deckExists(deckID: UUID) throws -> Bool {
+        try context.fetchCount(FetchDescriptor<Deck>(predicate: #Predicate { $0.uuid == deckID })) > 0
+    }
+
+    func isTournamentInProgress(tournamentID: UUID) throws -> Bool {
+        try context.fetchCount(FetchDescriptor<Tournament>(predicate: #Predicate { $0.uuid == tournamentID && !$0.isFinished })) > 0
+    }
+
+    func isTestingSessionInProgress(sessionID: UUID) throws -> Bool {
+        try context.fetchCount(FetchDescriptor<TestingSession>(predicate: #Predicate { $0.uuid == sessionID && !$0.isFinished })) > 0
+    }
+
     func testingSessionDefaults(sessionID: UUID) throws -> TestingSessionDefaults {
         let session = try testingSession(sessionID)
         let lastLogged = (session.matches ?? [])
@@ -157,6 +174,12 @@ final class SwiftDataPlayRepository: PlayRepository {
             return
         }
         match.testingSession = nil
+        if let name = draft.deckNameCopy, let deckID = draft.deckID, try !deckExists(deckID: deckID) {
+            match.version = nil
+            match.deckID = deckID
+            match.deckName = name
+            return
+        }
         try play(match, deckID: draft.deckID, versionNumber: draft.versionNumber)
     }
 

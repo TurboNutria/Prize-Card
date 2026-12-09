@@ -17,6 +17,12 @@ nonisolated struct MatchDraft: Hashable, Sendable {
     var testingSessionID: UUID?
     /// Nil on a tournament round takes the next one.
     var round: Int?
+    /// Set by the watch, so the saved match keeps the id it was logged with.
+    /// Nil makes a new one.
+    var id: UUID?
+    /// For a casual match on a deck that no longer exists: kept as the
+    /// match's copies of the deck, as a deleted deck's matches keep theirs.
+    var deckNameCopy: String?
 
     init(
         date: Date,

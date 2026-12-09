@@ -1,15 +1,10 @@
 import SwiftUI
 
-/// A circle over the upper half of a card, where the artwork is.
-///
-/// Artwork windows differ between eras, so this is a fixed crop rather than an
-/// exact one. Full-art cards look right with any crop.
+/// A circle over the card's artwork, cut as `CardArtworkCrop` says.
 struct CardArtworkCircleView: View {
     private enum Constants {
-        /// The circle's diameter as a share of the card's width.
-        static let circleWidthFraction: CGFloat = 0.5
-        /// How far above the card's centre the circle sits, as a share of the card's width.
-        static let artworkCentreOffset: CGFloat = 0.3
+        static let circleWidthFraction = CardArtworkCrop.sideFraction
+        static let artworkCentreOffset = CardArtworkCrop.centreOffsetFraction
         static let squareAspectRatio: CGFloat = 1
     }
 

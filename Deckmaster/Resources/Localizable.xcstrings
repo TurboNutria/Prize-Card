@@ -15007,6 +15007,75 @@
         }
       }
     },
+    "watch.relocatedDeck.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrada al rellotge amb un deck que ja s’havia eliminat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logged on the watch with a deck that had been deleted."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrada en el reloj con un deck que ya se había eliminado."
+          }
+        }
+      }
+    },
+    "watch.relocatedTesting.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrada al rellotge quan la sessió de proves ja havia acabat o s’havia eliminat, així que s’ha desat com a partida casual."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logged on the watch after the testing session had ended or been deleted, so it was saved as a casual match."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrada en el reloj cuando la sesión de testing ya había terminado o se había eliminado, así que se guardó como partida casual."
+          }
+        }
+      }
+    },
+    "watch.relocatedTournament.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrada al rellotge quan el torneig ja havia acabat o s’havia eliminat, així que s’ha desat com a partida casual."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logged on the watch after the tournament had ended or been deleted, so it was saved as a casual match."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrada en el reloj cuando el torneo ya había terminado o se había eliminado, así que se guardó como partida casual."
+          }
+        }
+      }
+    },
     "Win" : {
       "localizations" : {
         "ca" : {

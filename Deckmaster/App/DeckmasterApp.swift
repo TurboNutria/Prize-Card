@@ -26,6 +26,9 @@ struct DeckmasterApp: App {
     #if os(macOS)
     @AppStorage(QuickLogPreferences.isShownKey) private var showsQuickLog = true
     #endif
+    #if os(iOS)
+    private let watchCompanion: WatchCompanion?
+    #endif
 
     init() {
         let stores = AppStores(open: Self.makeDependencies)
@@ -37,12 +40,21 @@ struct DeckmasterApp: App {
         // the recovery screen opens later reach them too.
         AppDependencyManager.shared.add(dependency: { @Sendable in try await stores.requireDependencies() })
         AppDependencyManager.shared.add(dependency: navigation)
+        #if os(iOS)
+        // Started before any window, as messages from the watch can launch the
+        // app in the background. Hosted unit tests get no watch.
+        watchCompanion = Self.isHostingTests ? nil : WatchCompanion(stores: stores)
+        #endif
+    }
+
+    private static var isHostingTests: Bool {
+        ProcessInfo.processInfo.environment[Constants.testConfigurationKey] != nil
     }
 
     /// Throws when the stores won't open; the recovery screen takes over.
     private static func makeDependencies() throws -> AppDependencies {
         // Hosted unit tests launch the app too; keep them off the real stores.
-        if ProcessInfo.processInfo.environment[Constants.testConfigurationKey] != nil {
+        if isHostingTests {
             return .inMemory
         }
         #if DEBUG

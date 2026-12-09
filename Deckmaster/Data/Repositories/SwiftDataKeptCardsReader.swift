@@ -1,4 +1,3 @@
-import CoreData
 import Foundation
 import SwiftData
 
@@ -33,28 +32,9 @@ actor SwiftDataKeptCardsReader: ModelActor, KeptCardsReading {
         )
     }
 
-    /// Any context's save, which covers edits and catalog updates (a card's
-    /// art is only known once its set is indexed), and iCloud imports into
-    /// the trainer's store. The catalog never syncs, so its imports are skipped.
+    /// Any save, catalog downloads included: a card's art is only known once its set is indexed.
     nonisolated func changes() -> AsyncStream<Void> {
-        AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
-            let saves = Task {
-                for await _ in NotificationCenter.default.notifications(named: ModelContext.didSave) {
-                    continuation.yield()
-                }
-            }
-            let imports = Task {
-                for await notification in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange) {
-                    let url = notification.userInfo?[NSPersistentStoreURLKey] as? URL
-                    guard url?.deletingPathExtension().lastPathComponent == StoreFactory.userDataName else { continue }
-                    continuation.yield()
-                }
-            }
-            continuation.onTermination = { _ in
-                saves.cancel()
-                imports.cancel()
-            }
-        }
+        StoreSaves.changes()
     }
 
     /// Only the card id is read from each row: decks keep every version's cards.

@@ -30,6 +30,14 @@ protocol PlayRepository {
     func roundNumbers(tournamentID: UUID) throws -> [Int?]
     /// The deck of the most recent match, for a new match's default.
     func lastPlayedDeckID() throws -> UUID?
+    /// For matches from the watch, which can arrive twice or after their
+    /// deck, tournament or session changed on the iPhone.
+    func matchExists(matchID: UUID) throws -> Bool
+    func deckExists(deckID: UUID) throws -> Bool
+    /// False once finished, or when it no longer exists.
+    func isTournamentInProgress(tournamentID: UUID) throws -> Bool
+    /// False once finished, or when it no longer exists.
+    func isTestingSessionInProgress(sessionID: UUID) throws -> Bool
     /// The session's deck and the versions a new match picks from.
     func testingSessionDefaults(sessionID: UUID) throws -> TestingSessionDefaults
 }
