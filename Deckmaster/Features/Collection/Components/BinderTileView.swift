@@ -24,7 +24,7 @@ struct BinderTileView: View {
                 Text(binder.name)
                     .font(.footnote.weight(.semibold))
                     .lineLimit(Constants.nameLineLimit)
-                Text(.bindersCardCountLabel(binder.uniqueCardIDs.count))
+                Text(.bindersCardCountLabel(binder.uniqueCardCount))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

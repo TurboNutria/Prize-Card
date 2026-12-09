@@ -58,9 +58,9 @@
 
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* Deckmaster.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Deckmaster.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		000000000000000000000420 /* DeckmasterWatchComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DeckmasterWatchComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		000000000000000000000220 /* DeckmasterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DeckmasterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		000000000000000000000320 /* DeckmasterWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DeckmasterWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000420 /* DeckmasterWatchComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DeckmasterWatchComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -88,19 +88,19 @@
 			);
 			target = 000000000000000300000000 /* DeckmasterWatch */;
 		};
-		57251E7D30BE080000C529D1 /* Exceptions for "Deckmaster" folder in "Deckmaster" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 000000000000000100000000 /* Deckmaster */;
-		};
 		000000000000000000000070 /* Exceptions for "DeckmasterWatchComplication" folder in "DeckmasterWatchComplication" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
 			target = 000000000000000400000000 /* DeckmasterWatchComplication */;
+		};
+		57251E7D30BE080000C529D1 /* Exceptions for "Deckmaster" folder in "Deckmaster" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 000000000000000100000000 /* Deckmaster */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -114,14 +114,6 @@
 			path = Deckmaster;
 			sourceTree = "<group>";
 		};
-		000000000000000000000060 /* DeckmasterWatchComplication */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				000000000000000000000070 /* Exceptions for "DeckmasterWatchComplication" folder in "DeckmasterWatchComplication" target */,
-			);
-			path = DeckmasterWatchComplication;
-			sourceTree = "<group>";
-		};
 		000000000000000000000030 /* DeckmasterTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = DeckmasterTests;
@@ -130,6 +122,14 @@
 		000000000000000000000040 /* DeckmasterWatch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = DeckmasterWatch;
+			sourceTree = "<group>";
+		};
+		000000000000000000000060 /* DeckmasterWatchComplication */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				000000000000000000000070 /* Exceptions for "DeckmasterWatchComplication" folder in "DeckmasterWatchComplication" target */,
+			);
+			path = DeckmasterWatchComplication;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */

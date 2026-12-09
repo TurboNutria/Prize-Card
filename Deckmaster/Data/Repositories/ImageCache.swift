@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import Synchronization
 
@@ -20,6 +21,9 @@ nonisolated final class ImageCache: Sendable {
         static let legacyFolderName = "CardImages"
         static let browsingCapacity = 1 << 30
         static let decodedImageLimit = 400
+        /// Bytes of decoded pixels held in memory: high-quality art is about
+        /// six times a low-quality cell's, so a count alone doesn't bound it.
+        static let decodedByteLimit = 150 << 20
         /// Kept images downloaded at once, so a big collection doesn't crowd out what's on screen.
         static let keepConcurrency = 4
         /// Tries per image when the error can pass, such as a dropped connection.
@@ -60,6 +64,7 @@ nonisolated final class ImageCache: Sendable {
         configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
         session = URLSession(configuration: configuration)
         decoded.countLimit = Constants.decodedImageLimit
+        decoded.totalCostLimit = Constants.decodedByteLimit
     }
 
     /// Already decoded, so a cell that scrolls back in shows its image at once.
@@ -136,7 +141,8 @@ nonisolated final class ImageCache: Sendable {
 
     private func decode(_ data: Data, for url: URL) async -> PlatformImage? {
         guard let image = await PlatformImage.decoded(from: data) else { return nil }
-        decoded.setObject(image, forKey: url as NSURL)
+        let bitmap = image.bitmap
+        decoded.setObject(image, forKey: url as NSURL, cost: bitmap.map { $0.bytesPerRow * $0.height } ?? .zero)
         return image
     }
 

@@ -12,6 +12,8 @@ struct CardNumberTests {
         ("55a", "55A"),
         ("CC27", "CC27"),
         ("FOUR", "FOUR"),
+        ("SV-P", "SV-P"),
+        ("1/102", "1/102"),
     ])
     func normalizesKey(raw: String, key: String) {
         #expect(CardNumber(raw).key == key)

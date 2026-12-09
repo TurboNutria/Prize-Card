@@ -13,7 +13,7 @@ actor CardMatcher: ModelActor, CardMatching {
 
     init(modelContainer: ModelContainer) {
         self.modelContainer = modelContainer
-        self.modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(modelContainer))
+        self.modelExecutor = QueueModelExecutor(modelContainer: modelContainer, label: String(describing: Self.self))
     }
 
     func match(_ clues: PrintedCardClues) throws -> ScanMatch? {

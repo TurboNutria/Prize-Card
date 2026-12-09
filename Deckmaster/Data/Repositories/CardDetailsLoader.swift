@@ -25,7 +25,7 @@ actor CardDetailsLoader: ModelActor {
         maxConcurrentRequests: Int = Constants.maxConcurrentRequests
     ) {
         self.modelContainer = modelContainer
-        self.modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(modelContainer))
+        self.modelExecutor = QueueModelExecutor(modelContainer: modelContainer, label: String(describing: Self.self))
         self.client = client
         self.now = now
         self.maxConcurrentRequests = maxConcurrentRequests

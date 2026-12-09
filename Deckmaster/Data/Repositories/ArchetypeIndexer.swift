@@ -34,7 +34,7 @@ actor ArchetypeIndexer: ModelActor {
 
     init(modelContainer: ModelContainer, client: any LimitlessFetching, now: @escaping @Sendable () -> Date = { .now }) {
         self.modelContainer = modelContainer
-        self.modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(modelContainer))
+        self.modelExecutor = QueueModelExecutor(modelContainer: modelContainer, label: String(describing: Self.self))
         self.client = client
         self.now = now
     }

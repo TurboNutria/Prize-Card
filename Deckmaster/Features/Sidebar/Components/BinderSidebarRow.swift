@@ -21,7 +21,7 @@ struct BinderSidebarRow: View {
         Label {
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 Text(binder.name)
-                Text(.bindersCardCountLabel(binder.uniqueCardIDs.count))
+                Text(.bindersCardCountLabel(binder.uniqueCardCount))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
