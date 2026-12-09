@@ -14,4 +14,7 @@ nonisolated struct WatchSnapshot: Codable, Hashable, Sendable {
     var customArchetypes: [WatchArchetype] = []
     /// The most played Limitless archetypes, keyed by `GameFormat` raw value.
     var popularArchetypes: [String: [WatchArchetype]] = [:]
+    /// The latest matches saved on the iPhone, so the watch knows which of
+    /// its own it no longer needs to count.
+    var recentMatchIDs: [UUID] = []
 }

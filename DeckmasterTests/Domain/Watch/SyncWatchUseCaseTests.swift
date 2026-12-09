@@ -46,6 +46,14 @@ struct SyncWatchUseCaseTests {
         #expect(link.snapshotsSent == 0)
     }
 
+    @Test func theWatchGetsAnAnswerEvenBeforeItsAppIsConfirmed() async throws {
+        try decks.createDeck(name: "Zekrom", format: .standard, cards: [])
+        link.canSend = false
+
+        #expect(await sync.execute(answeringWatch: true)?.decks.map(\.name) == ["Zekrom"])
+        #expect(link.snapshotsSent == 0)
+    }
+
     @Test func archivedDecksStayOffTheWatch() async throws {
         let old = try decks.createDeck(name: "Old Box", format: .standard, cards: [])
         try decks.setArchived(true, deckID: old)

@@ -5,7 +5,8 @@ import SwiftData
 /// matches after each burst of saves, and would otherwise hold up the main thread.
 actor SwiftDataWatchReader: ModelActor, WatchReading {
     private enum Constants {
-        /// Matches read to find recent opponents, as for Siri.
+        /// Matches read to find recent opponents, as for Siri, and to tell
+        /// the watch which of its matches are saved.
         static let recentMatchWindow = 50
     }
 
@@ -61,8 +62,17 @@ actor SwiftDataWatchReader: ModelActor, WatchReading {
             customArchetypes: custom,
             limitlessArchetypes: Dictionary(uniqueKeysWithValues: GameFormat.allCases.map { format in
                 (format, cached.map { $0.choice(in: format) })
-            })
+            }),
+            recentMatchIDs: try recentMatchIDs()
         )
+    }
+
+    /// By when they were saved, so a match logged now for last week still shows.
+    private func recentMatchIDs() throws -> [UUID] {
+        var descriptor = FetchDescriptor<Match>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
+        descriptor.fetchLimit = Constants.recentMatchWindow
+        descriptor.propertiesToFetch = [\.uuid]
+        return try modelContext.fetch(descriptor).map(\.uuid)
     }
 
     func imageBaseURLs(cardIDs: Set<String>) throws -> [String: URL] {
