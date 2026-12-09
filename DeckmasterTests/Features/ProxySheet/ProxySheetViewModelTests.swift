@@ -29,12 +29,30 @@ struct ProxySheetViewModelTests {
 
         viewModel.onlyMissing = false
         viewModel.paper = .letter
+        await viewModel.rendered()
 
         #expect(viewModel.copies.count == 5)
         let pdf = try #require(viewModel.pdf)
         let document = try #require(PDFDocument(data: pdf))
         let page = try #require(document.page(at: 0))
         #expect(page.bounds(for: .mediaBox).size == PaperSize.letter.size)
+    }
+
+    @Test func onlyTheLastChoiceIsKept() async throws {
+        let viewModel = makeViewModel(cards: [card(count: 4, owned: 0, art: art)])
+        await viewModel.load()
+
+        viewModel.paper = .letter
+        #expect(viewModel.isRendering)
+        viewModel.paper = .a4
+        viewModel.paper = .letter
+        await viewModel.rendered()
+
+        #expect(!viewModel.isRendering)
+        let pdf = try #require(viewModel.pdf)
+        let page = try #require(PDFDocument(data: pdf)?.page(at: 0))
+        #expect(page.bounds(for: .mediaBox).size == PaperSize.letter.size)
+        #expect(try Data(contentsOf: try #require(viewModel.fileURL)) == pdf)
     }
 
     @Test func aCompleteDeckHasNothingMissingToPrint() async {

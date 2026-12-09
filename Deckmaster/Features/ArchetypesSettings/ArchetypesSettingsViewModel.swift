@@ -36,7 +36,7 @@ final class ArchetypesSettingsViewModel {
         )
     }
 
-    var refreshState: ArchetypeCatalogUpdater.State { refreshArchetypes.state }
+    var refreshState: ArchetypeRefreshState { refreshArchetypes.state }
     var lastUpdated: Date? { refreshArchetypes.lastUpdated }
 
     /// Keeps going if the screen closes: the refresh belongs to the updater.

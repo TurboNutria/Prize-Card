@@ -36,10 +36,10 @@ struct ProxySheetView: View {
                     Button(.commonDoneButton) { dismiss() }
                 }
                 ToolbarItemGroup(placement: .confirmationAction) {
-                    if let pdf = viewModel.pdf {
+                    if let pdf = viewModel.pdf, !viewModel.isRendering {
                         Button(.proxiesPrintButton, systemImage: Constants.printSymbol) { print(pdf) }
                     }
-                    if let fileURL = viewModel.fileURL {
+                    if let fileURL = viewModel.fileURL, !viewModel.isRendering {
                         ShareLink(item: fileURL)
                     }
                 }

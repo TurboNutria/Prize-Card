@@ -35,7 +35,7 @@ final class SettingsViewModel {
         )
     }
 
-    var catalogState: CatalogUpdater.State { refreshCatalog.state }
+    var catalogState: CatalogRefreshState { refreshCatalog.state }
     var catalogLastUpdated: Date? { refreshCatalog.lastUpdated }
     var canChangeAppIcon: Bool { changeAppIcon.isAvailable }
 

@@ -6,7 +6,7 @@ struct ArchetypeRefreshRow: View {
         static let symbol = "arrow.clockwise"
     }
 
-    let state: ArchetypeCatalogUpdater.State
+    let state: ArchetypeRefreshState
     let lastUpdated: Date?
     let onUpdate: () -> Void
 

@@ -10,7 +10,7 @@ struct SetSymbolView: View {
 
     let symbolURL: URL?
 
-    @Environment(\.dependencies) private var dependencies
+    @Environment(\.artwork) private var artwork
     @ScaledMetric(relativeTo: .caption) private var size = Constants.size
     @State private var image: PlatformImage?
 
@@ -31,11 +31,8 @@ struct SetSymbolView: View {
                 image = nil
                 return
             }
-            let loadSetImage = LoadSetImageUseCase(images: dependencies.images)
-            image = loadSetImage.cached(baseURL: symbolURL)
-            guard image == nil else { return }
             // A failed load leaves the space empty; the next appearance tries again.
-            image = try? await loadSetImage.execute(baseURL: symbolURL)
+            image = try? await artwork.setImage(symbolURL)
         }
     }
 }

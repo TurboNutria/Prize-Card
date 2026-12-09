@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct CatalogRefreshStatusView: View {
-    let state: CatalogUpdater.State
+    let state: CatalogRefreshState
     let lastUpdated: Date?
 
     var body: some View {

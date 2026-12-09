@@ -13,7 +13,7 @@ struct CardImageViewer: View {
     let cardName: String
     let imageBaseURL: URL?
 
-    @Environment(\.dependencies) private var dependencies
+    @Environment(\.artwork) private var artwork
     @Environment(\.dismiss) private var dismiss
     @State private var image: PlatformImage?
     @State private var failed = false
@@ -46,12 +46,11 @@ struct CardImageViewer: View {
         .sheetFrame()
         .task(id: imageBaseURL) {
             guard let imageBaseURL else { return }
-            let loadCardImage = LoadCardImageUseCase(images: dependencies.images)
-            image = loadCardImage.cached(baseURL: imageBaseURL, quality: .high)
+            image = artwork.cachedCard(imageBaseURL, quality: .high)
             guard image == nil else { return }
             failed = false
             do {
-                image = try await loadCardImage.execute(baseURL: imageBaseURL, quality: .high)
+                image = try await artwork.card(imageBaseURL, quality: .high)
             } catch {
                 failed = true
             }

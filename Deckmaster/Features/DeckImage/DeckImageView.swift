@@ -82,6 +82,14 @@ struct DeckImageView: View {
     }
 
     private func render() {
-        rendered = viewModel.renderedImage(theme: theme, colorScheme: colorScheme)
+        guard viewModel.state == .loaded else { return }
+        rendered = DeckImageRenderer.render(
+            content: viewModel.content,
+            images: viewModel.images,
+            includesRecord: viewModel.includesRecord,
+            includesList: viewModel.includesList,
+            theme: theme,
+            colorScheme: colorScheme
+        )
     }
 }

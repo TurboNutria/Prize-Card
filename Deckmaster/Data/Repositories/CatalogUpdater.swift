@@ -8,28 +8,13 @@ import Observation
 /// catalog store is lost, onboarding downloads it again and resets the date.
 @Observable
 final class CatalogUpdater {
-    enum State: Equatable {
-        case idle
-        case updating(fraction: Double)
-        case failed(LocalizedStringResource)
-
-        static func == (lhs: State, rhs: State) -> Bool {
-            switch (lhs, rhs) {
-            case (.idle, .idle): true
-            case let (.updating(left), .updating(right)): left == right
-            case let (.failed(left), .failed(right)): left.key == right.key
-            default: false
-            }
-        }
-    }
-
     nonisolated enum Constants {
         /// New sets come out every few months; a weekly check is plenty.
         static let maxAge: TimeInterval = .days(7)
         static let lastUpdatedKey = "catalog.lastUpdated"
     }
 
-    private(set) var state = State.idle
+    private(set) var state = CatalogRefreshState.idle
     private(set) var lastUpdated: Date?
 
     private let indexer: any CatalogIndexing

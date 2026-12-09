@@ -12,24 +12,14 @@ struct BinderCoverBackdropView: View {
     let theme: CardTheme
     let headerGeometry: HeaderGeometry
 
-    @Environment(\.dependencies) private var dependencies
+    @Environment(\.artwork) private var artwork
     @State private var backdrop: PlatformImage?
 
     var body: some View {
         HeaderBackdropView(backdrop: backdrop, theme: theme, headerGeometry: headerGeometry)
             .task(id: imageBaseURLs) {
-                let loadCardImage = LoadCardImageUseCase(images: dependencies.images)
-                var images: [PlatformImage] = []
-                for url in imageBaseURLs {
-                    let image: PlatformImage? = if let cached = loadCardImage.cached(baseURL: url, quality: .low) {
-                        cached
-                    } else {
-                        try? await loadCardImage.execute(baseURL: url, quality: .low)
-                    }
-                    if let image { images.append(image) }
-                }
+                let blurred = await artwork.cover(of: imageBaseURLs)
                 guard !Task.isCancelled else { return }
-                let blurred = await CardBackdrop.makeCover(from: images)
                 withAnimation(.easeOut(duration: Constants.appearDuration)) {
                     backdrop = blurred
                 }
