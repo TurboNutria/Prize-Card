@@ -54,11 +54,8 @@ struct SidebarView: View {
                     TrainerAvatarView(avatar: profiles.first?.avatar ?? .none)
                         .frame(width: Constants.avatarSide, height: Constants.avatarSide)
                 }
-                .buttonStyle(.plain)
                 .accessibilityLabel(Text(.sidebarTrainerButton))
             }
-            // The trainer's picture is the button: glass around it would hide that it's them.
-            .sharedBackgroundVisibility(.hidden)
             ToolbarItem(placement: .topBarTrailing) {
                 Button(.sidebarSettingsButton, systemImage: Constants.settingsSymbol) {
                     isShowingSettings = true
