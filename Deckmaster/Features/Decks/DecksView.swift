@@ -42,6 +42,7 @@ struct DecksView: View {
             }
             .padding()
         }
+        .keepsScrollPositionInBackground()
         .background(.themeGroupedBackground)
         .scrollLocked(when: shown.isEmpty)
         .overlay {

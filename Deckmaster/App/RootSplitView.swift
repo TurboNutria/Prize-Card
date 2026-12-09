@@ -19,6 +19,7 @@ struct RootSplitView: View {
     @State private var viewModel: RootViewModel
     @State private var isShowingOnboarding = false
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
+    @State private var isLandscape = false
 
     init(navigation: NavigationModel, viewModel: RootViewModel) {
         self.navigation = navigation
@@ -37,6 +38,19 @@ struct RootSplitView: View {
                     }
             }
         }
+        // Collapsing for a background snapshot would cost the sidebar and the
+        // page's scroll position.
+        .holdsSizeClassInBackground()
+        #if os(iOS)
+        // The split view writes back what it shows, so the binding keeps the
+        // portrait "hidden" through a turn to landscape. A turn hands the
+        // choice back to the system, as UIKit's split view does. Snapshot
+        // layouts in the background don't count.
+        .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isLandscape in
+            self.isLandscape = isLandscape
+            if scenePhase == .active { columnVisibility = .automatic }
+        }
+        #endif
         #if os(macOS)
         .frame(minWidth: Constants.minWindowSize.width, minHeight: Constants.minWindowSize.height)
         #endif
@@ -44,8 +58,11 @@ struct RootSplitView: View {
         // so `sheetFrame()` and `keyboardDoneButton()` set it again.
         .scrollDismissesKeyboard(.immediately)
         .onChange(of: columnVisibility) { _, visibility in
-            // In portrait the sidebar slides over the page, under a search keyboard.
-            if visibility != .detailOnly { Keyboard.dismiss() }
+            // In portrait the sidebar slides over the page, under a search
+            // keyboard. A turn's reset and the split view's answer to it leave
+            // the keyboard alone.
+            guard !isLandscape, visibility != .detailOnly, visibility != .automatic else { return }
+            Keyboard.dismiss()
         }
         .sheet(item: $navigation.sheet) { sheet in
             AppSheetView(sheet: sheet, navigation: navigation)

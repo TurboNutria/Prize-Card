@@ -46,6 +46,7 @@ struct SetDetailView: View {
                 }
                 .padding()
             }
+            .keepsScrollPositionInBackground()
             .cardGridPinchToZoom()
             .navigationTitle(set.name)
             .toolbar {

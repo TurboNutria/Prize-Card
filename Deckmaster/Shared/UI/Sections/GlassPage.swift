@@ -27,6 +27,7 @@ struct GlassPage<Content: View>: View {
                 .frame(maxWidth: .infinity)
             }
         }
+        .keepsScrollPositionInBackground()
         .background(.themeGroupedBackground)
     }
 }

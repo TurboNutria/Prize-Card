@@ -41,6 +41,7 @@ struct CollectionView: View {
                     }
                     .padding()
                 }
+                .keepsScrollPositionInBackground()
                 .background(.themeGroupedBackground)
             } else {
                 SearchView(query: query, filter: searchFilter)
