@@ -117,6 +117,7 @@ struct DeckDetailContentView: View {
                 .frame(maxWidth: .infinity)
             }
         }
+        .keepsScrollPositionInBackground()
         .cardGridPinchToZoom()
         .borderTint(theme.accent)
         .background {

@@ -95,6 +95,7 @@ struct BinderDetailContentView: View {
             .frame(maxWidth: Constants.maxContentWidth)
             .frame(maxWidth: .infinity)
         }
+        .keepsScrollPositionInBackground()
         .cardGridPinchToZoom()
         .background {
             if let theme {

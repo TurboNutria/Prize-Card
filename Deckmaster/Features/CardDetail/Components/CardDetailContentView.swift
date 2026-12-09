@@ -77,6 +77,7 @@ struct CardDetailContentView: View {
                 .frame(maxWidth: .infinity)
             }
         }
+        .keepsScrollPositionInBackground()
         .borderTint(theme.accent)
         .background {
             CardArtBackdropView(imageBaseURL: card.imageBaseURL, theme: theme, headerGeometry: headerGeometry)

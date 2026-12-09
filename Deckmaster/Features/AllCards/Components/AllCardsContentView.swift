@@ -43,6 +43,7 @@ struct AllCardsContentView: View {
                     }
                     .padding()
                 }
+                .keepsScrollPositionInBackground()
                 .cardGridPinchToZoom()
             }
         }
