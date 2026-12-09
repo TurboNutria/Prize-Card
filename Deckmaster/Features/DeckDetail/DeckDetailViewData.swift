@@ -73,7 +73,7 @@ struct DeckDetailViewData {
         })).sorted()
         let missing = MissingCards(
             deck: entries,
-            owned: owned.map { OwnedCopies(cardID: $0.cardID, functionalKey: $0.functionalKey.map(FunctionalKey.init(rawValue:)), quantity: $0.quantity) }
+            owned: owned.map(\.copies)
         )
 
         let validation = DeckValidator.validate(entries, format: format)

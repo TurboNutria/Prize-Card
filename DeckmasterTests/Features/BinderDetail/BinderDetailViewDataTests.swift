@@ -44,6 +44,18 @@ struct BinderDetailViewDataTests {
         #expect(ids(.set) == ["sv06-128", "sv01-166", "sv02-185", "sv06-172", "sve-5", "sv01-1"])
     }
 
+    @Test func oneProxyPerCardAndOnlyTheExactPrintingIsOwned() {
+        let dreepy = OwnedCard(cardID: "sv06-128", variant: .normal, quantity: 3)
+        // Another printing of Iono: the binder still shows its Iono greyed out.
+        let reprint = OwnedCard(cardID: "sv04-237", variant: .normal, quantity: 4)
+        reprint.functionalKey = FunctionalKey.trainer(name: "Iono").rawValue
+
+        let cards = BinderDetailViewData(binder: binder, catalog: catalog, owned: [dreepy, reprint], sets: sets).proxyCards
+
+        #expect(cards.map(\.count) == Array(repeating: 1, count: 6))
+        #expect(ProxyPrintList.copies(of: cards, onlyMissing: true).map(\.cardID) == ["sve-5", "sv02-185", "sv01-166", "sv01-1", "sv06-172"])
+    }
+
     private func ids(_ sort: CardSortOrder) -> [String] {
         BinderDetailViewData(binder: binder, catalog: catalog, owned: [], sets: sets, sort: sort).items.map(\.id)
     }

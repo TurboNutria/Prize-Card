@@ -2,16 +2,16 @@ import CoreGraphics
 import Foundation
 import Observation
 
-/// The proxy PDF for a deck: by default only the copies the collection
-/// doesn't cover, on the region's usual paper. The art is loaded at high
+/// The proxy PDF for a deck, several decks or a binder: by default only the
+/// copies the collection doesn't cover, on the region's usual paper. The art is loaded at high
 /// quality first; the pages are drawn again, off the main actor, when a
 /// choice changes.
 @Observable
 final class ProxySheetViewModel {
-    let deckName: String
+    let source: ProxySource
     private(set) var state: LoadState = .idle
     private(set) var pdf: Data?
-    /// Where the PDF was written, for sharing as a file named after the deck.
+    /// Where the PDF was written, for sharing as a file named after the source.
     private(set) var fileURL: URL?
     /// The pages shown are from an earlier choice until this turns false.
     private(set) var isRendering = false
@@ -27,15 +27,15 @@ final class ProxySheetViewModel {
     private let loadCardImage: LoadCardImageUseCase
     private var renderTask: Task<Void, Never>?
 
-    init(deckName: String, cards: [ProxyCard], paper: PaperSize = .regionDefault(), loadCardImage: LoadCardImageUseCase) {
-        self.deckName = deckName
+    init(source: ProxySource, cards: [ProxyCard], paper: PaperSize = .regionDefault(), loadCardImage: LoadCardImageUseCase) {
+        self.source = source
         self.cards = cards
         self.paper = paper
         self.loadCardImage = loadCardImage
     }
 
-    convenience init(deckName: String, cards: [ProxyCard], dependencies: AppDependencies) {
-        self.init(deckName: deckName, cards: cards, loadCardImage: LoadCardImageUseCase(images: dependencies.images))
+    convenience init(source: ProxySource, cards: [ProxyCard], dependencies: AppDependencies) {
+        self.init(source: source, cards: cards, loadCardImage: LoadCardImageUseCase(images: dependencies.images))
     }
 
     var copies: [ProxyCopy] {
@@ -46,8 +46,8 @@ final class ProxySheetViewModel {
         ProxySheetLayout.pages(of: copies).count
     }
 
-    /// Every card's art, whether or not it's missing, so switching to the
-    /// whole deck doesn't wait again.
+    /// Every card's art, whether or not it's missing, so switching to
+    /// everything doesn't wait again.
     func load() async {
         guard state == .idle else { return }
         state = .loading
@@ -88,7 +88,7 @@ final class ProxySheetViewModel {
         let paper = paper
         let images = images
         let label = String(localized: .proxiesPlaytestLabel)
-        let fileName = String(localized: .proxiesFileName(deckName))
+        let fileName = source.fileName
         renderTask = Task {
             let output = await Self.draw(copies, paper: paper, images: images, label: label, fileName: fileName)
             guard !Task.isCancelled else { return }

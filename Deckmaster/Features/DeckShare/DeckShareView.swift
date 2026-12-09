@@ -54,13 +54,18 @@ struct DeckShareView: View {
                 dependencies: dependencies
             ))
         case .proxies:
-            ProxySheetView(viewModel: ProxySheetViewModel(
-                deckName: deck.name,
-                cards: data.sections.flatMap(\.cells).map {
-                    ProxyCard(cardID: $0.id, name: $0.name, count: $0.count, owned: $0.owned, imageBaseURL: $0.imageBaseURL)
-                },
-                dependencies: dependencies
-            ))
+            NavigationStack {
+                ProxySheetView(
+                    viewModel: ProxySheetViewModel(
+                        source: .deck(name: deck.name),
+                        cards: data.sections.flatMap(\.cells).map {
+                            ProxyCard(cardID: $0.id, name: $0.name, count: $0.count, owned: $0.owned, imageBaseURL: $0.imageBaseURL)
+                        },
+                        dependencies: dependencies
+                    )
+                )
+            }
+            .sheetFrame()
         }
     }
 }

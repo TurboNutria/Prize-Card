@@ -12,6 +12,7 @@ struct BinderDetailContentView: View {
         static let moreSymbol = "ellipsis"
         static let renameSymbol = "pencil"
         static let coverSymbol = "book.closed"
+        static let proxiesSymbol = "printer"
         static let sortStorageKey = "binderDetail.sortOrder"
         static let deleteSymbol = "trash"
         static let emptySymbol = "rectangle.stack.badge.plus"
@@ -129,6 +130,11 @@ struct BinderDetailContentView: View {
                 BinderCardPickerView(binderCardIDs: Set(data.items.map(\.id))) { viewModel.add($0) }
             case .cover:
                 BinderCoverPickerView(items: data.items, chosen: binder.coverCardIDs) { viewModel.setCover($0) }
+            case .proxies:
+                NavigationStack {
+                    ProxySheetView(viewModel: ProxySheetViewModel(source: .binder(name: binder.name), cards: data.proxyCards, dependencies: dependencies))
+                }
+                .sheetFrame()
             }
         }
         #if os(iOS)
@@ -186,6 +192,10 @@ struct BinderDetailContentView: View {
             Section {
                 Button(.binderDetailRenameButton, systemImage: Constants.renameSymbol) { isRenaming = true }
                 Button(.binderDetailCoverButton, systemImage: Constants.coverSymbol) { sheet = .cover }
+                    .disabled(isEmpty)
+            }
+            Section {
+                Button(.proxiesTitle, systemImage: Constants.proxiesSymbol) { sheet = .proxies }
                     .disabled(isEmpty)
             }
             Section {

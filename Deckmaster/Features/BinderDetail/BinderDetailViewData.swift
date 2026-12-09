@@ -33,4 +33,10 @@ struct BinderDetailViewData {
         }
         items = CardSorting.sorted(entries, by: sort, releaseDates: releaseDates, card: \.sortable).map(\.item)
     }
+
+    /// One proxy per card, in the order shown. Only the exact printing counts
+    /// as owned, as in the grid: a card greyed out here is a card printed.
+    var proxyCards: [ProxyCard] {
+        items.map { ProxyCard(cardID: $0.id, name: $0.name, count: 1, owned: $0.quantity, imageBaseURL: $0.imageBaseURL) }
+    }
 }

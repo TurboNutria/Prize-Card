@@ -7,7 +7,8 @@ import AppKit
 #endif
 
 /// Real-size proxies to print: which cards, which paper, a preview, and
-/// Print or Share.
+/// Print or Share. It goes inside a navigation stack: its own in a sheet, or
+/// the deck picker's.
 struct ProxySheetView: View {
     private enum Constants {
         static let printSymbol = "printer"
@@ -17,43 +18,41 @@ struct ProxySheetView: View {
 
     @State private var viewModel: ProxySheetViewModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.closeProxySheet) private var closeProxySheet
 
     init(viewModel: ProxySheetViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: .zero) {
-                options
-                preview
-            }
-            .background(.themeGroupedBackground)
-            .navigationTitle(.proxiesTitle)
-            .inlineNavigationTitle()
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(.commonDoneButton) { dismiss() }
-                }
-                ToolbarItemGroup(placement: .confirmationAction) {
-                    if let pdf = viewModel.pdf, !viewModel.isRendering {
-                        Button(.proxiesPrintButton, systemImage: Constants.printSymbol) { print(pdf) }
-                    }
-                    if let fileURL = viewModel.fileURL, !viewModel.isRendering {
-                        ShareLink(item: fileURL)
-                    }
-                }
-            }
-            .task { await viewModel.load() }
+        VStack(spacing: .zero) {
+            options
+            preview
         }
-        .sheetFrame()
+        .background(.themeGroupedBackground)
+        .navigationTitle(.proxiesTitle)
+        .inlineNavigationTitle()
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button(.commonDoneButton) { (closeProxySheet ?? dismiss)() }
+            }
+            ToolbarItemGroup(placement: .confirmationAction) {
+                if let pdf = viewModel.pdf, !viewModel.isRendering {
+                    Button(.proxiesPrintButton, systemImage: Constants.printSymbol) { print(pdf) }
+                }
+                if let fileURL = viewModel.fileURL, !viewModel.isRendering {
+                    ShareLink(item: fileURL)
+                }
+            }
+        }
+        .task { await viewModel.load() }
     }
 
     private var options: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             Picker(.proxiesCardsLabel, selection: $viewModel.onlyMissing) {
                 Text(.proxiesMissingOption).tag(true)
-                Text(.proxiesWholeDeckOption).tag(false)
+                Text(viewModel.source.everythingOption).tag(false)
             }
             .pickerStyle(.segmented)
             HStack {
@@ -83,7 +82,7 @@ struct ProxySheetView: View {
             ContentUnavailableView {
                 Label(.proxiesCompleteLabel, systemImage: Constants.completeSymbol)
             } description: {
-                Text(.proxiesCompleteDescription)
+                Text(viewModel.source.completeDescription)
             }
         } else {
             ProgressView(.proxiesLoadingLabel)
@@ -98,7 +97,7 @@ struct ProxySheetView: View {
     }
 
     private func print(_ pdf: Data) {
-        let jobName = String(localized: .proxiesFileName(viewModel.deckName))
+        let jobName = viewModel.source.fileName
         #if canImport(UIKit)
         let controller = UIPrintInteractionController.shared
         let info = UIPrintInfo.printInfo()
@@ -119,4 +118,10 @@ struct ProxySheetView: View {
         }
         #endif
     }
+}
+
+extension EnvironmentValues {
+    /// Closes the sheet the proxies are in when they're pushed inside it,
+    /// where `dismiss` would only go back.
+    @Entry var closeProxySheet: DismissAction?
 }

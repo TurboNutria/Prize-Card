@@ -74,8 +74,24 @@ struct ProxySheetViewModelTests {
         #expect(try Data(contentsOf: url) == viewModel.pdf)
     }
 
-    private func makeViewModel(cards: [ProxyCard]) -> ProxySheetViewModel {
-        ProxySheetViewModel(deckName: "Dragapult", cards: cards, paper: .a4, loadCardImage: LoadCardImageUseCase(images: images))
+    @Test func severalDecksAreNamedByHowMany() async throws {
+        let viewModel = makeViewModel(source: .decks(count: 3), cards: [card(count: 1, owned: 0, art: art)])
+        await viewModel.load()
+
+        let url = try #require(viewModel.fileURL)
+        #expect(url.lastPathComponent.contains("3"))
+    }
+
+    @Test func aBinderIsNamedAfterIt() async throws {
+        let viewModel = makeViewModel(source: .binder(name: "To print"), cards: [card(count: 1, owned: 0, art: art)])
+        await viewModel.load()
+
+        let url = try #require(viewModel.fileURL)
+        #expect(url.lastPathComponent.contains("To print"))
+    }
+
+    private func makeViewModel(source: ProxySource = .deck(name: "Dragapult"), cards: [ProxyCard]) -> ProxySheetViewModel {
+        ProxySheetViewModel(source: source, cards: cards, paper: .a4, loadCardImage: LoadCardImageUseCase(images: images))
     }
 
     private func card(id: String = "dreepy", count: Int, owned: Int, art: URL?) -> ProxyCard {
