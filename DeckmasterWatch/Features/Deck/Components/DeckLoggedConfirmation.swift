@@ -13,6 +13,11 @@ struct DeckLoggedConfirmation: View {
                 .symbolEffect(.bounce, value: logged.matchID)
             Text(message)
                 .font(.headline)
+            if let gameScore = logged.gameScore {
+                Text(.roundGamesLabel(gameScore.scoreText))
+                    .font(.footnote)
+                    .monospacedDigit()
+            }
             Text(logged.record.recordText)
                 .font(.footnote)
                 .foregroundStyle(.secondary)

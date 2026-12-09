@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Testing sessions in progress, then the decks. Untitled, as watchOS lists
-/// go: the space goes to the rows. Tournaments join in with their rounds.
+/// Tournaments and testing sessions in progress, then the decks. Untitled,
+/// as watchOS lists go: the space goes to the rows.
 struct HomeView: View {
     @Environment(WatchSession.self) private var session
 
@@ -33,12 +33,16 @@ struct HomeView: View {
 
     private func list(_ snapshot: WatchSnapshot) -> some View {
         List {
-            let testing = snapshot.events.filter { $0.kind == .testing }
-            if !testing.isEmpty {
+            if !snapshot.events.isEmpty {
                 Section(.homeInProgressHeader) {
-                    ForEach(testing) { event in
-                        NavigationLink(value: WatchRoute.deck(event.deckID, destination: .testing(event.id))) {
-                            HomeEventRow(event: event, deck: snapshot.deck(event.deckID), thumbnailURL: session.thumbnailURL(for: snapshot.deck(event.deckID)?.heroCardID))
+                    ForEach(snapshot.events) { event in
+                        NavigationLink(value: WatchRoute.deck(event.deckID, destination: destination(for: event))) {
+                            HomeEventRow(
+                                event: event,
+                                deck: snapshot.deck(event.deckID),
+                                thumbnailURL: session.thumbnailURL(for: snapshot.deck(event.deckID)?.heroCardID),
+                                round: session.rounds.first { $0.tournamentID == event.id }
+                            )
                         }
                     }
                 }
@@ -57,5 +61,12 @@ struct HomeView: View {
             }
         }
         .refreshable { await session.refresh() }
+    }
+
+    private func destination(for event: WatchEvent) -> WatchDestination {
+        switch event.kind {
+        case .tournament: .tournament(event.id)
+        case .testing: .testing(event.id)
+        }
     }
 }

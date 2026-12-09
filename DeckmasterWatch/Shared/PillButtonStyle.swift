@@ -5,7 +5,7 @@ import SwiftUI
 struct PillButtonStyle: ButtonStyle {
     private enum Constants {
         static let height: CGFloat = 34
-        static let horizontalPadding: CGFloat = 10
+        static let horizontalPadding: CGFloat = 8
         static let fillOpacity = 0.16
         static let selectedFillOpacity = 0.3
         static let pressedOpacity = 0.6
