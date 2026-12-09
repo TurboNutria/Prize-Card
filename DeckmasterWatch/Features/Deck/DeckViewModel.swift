@@ -5,6 +5,14 @@ import Observation
 /// then offers Undo while the match stays on the watch.
 @Observable
 final class DeckViewModel {
+    private enum Constants {
+        /// Undo goes a little before the match leaves, so a last-moment tap still works.
+        static let undoMargin: TimeInterval = 0.5
+        /// The buttons come back ignoring taps this long, so a tap meant for
+        /// Undo doesn't log another match.
+        static let lockAfterConfirmation = Duration.milliseconds(700)
+    }
+
     /// What the banner says after a match is logged.
     struct Logged: Equatable {
         let matchID: UUID
@@ -18,6 +26,7 @@ final class DeckViewModel {
     var opponent: WatchArchetype?
     var wentFirst: Bool?
     private(set) var logged: Logged?
+    private(set) var resultsAreLocked = false
     private let session: WatchSession
     @ObservationIgnored private var dismissTask: Task<Void, Never>?
 
@@ -49,6 +58,18 @@ final class DeckViewModel {
         session.current?.event(destination.eventID)
     }
 
+    func title(for destination: WatchDestination) -> LocalizedStringResource {
+        switch destination {
+        case .casual: .deckCasualOption
+        case .testing, .tournament: .deckTestingOption(event(for: destination)?.name ?? "")
+        }
+    }
+
+    /// The session's record for testing; the deck's otherwise.
+    var destinationRecord: WinLossRecord? {
+        event(for: destination)?.record ?? deck?.record
+    }
+
     /// The deck's record against the chosen opponent, when it has one.
     var matchup: WinLossRecord? {
         guard let opponent else { return nil }
@@ -68,7 +89,7 @@ final class DeckViewModel {
             opponent: opponent
         )
         session.log(match)
-        logged = Logged(matchID: match.id, result: result, record: currentRecord ?? WinLossRecord([result]))
+        logged = Logged(matchID: match.id, result: result, record: destinationRecord ?? WinLossRecord([result]))
         opponent = nil
         wentFirst = nil
         scheduleDismiss()
@@ -79,20 +100,19 @@ final class DeckViewModel {
         session.undo(logged.matchID)
         dismissTask?.cancel()
         self.logged = nil
+        resultsAreLocked = false
     }
 
-    /// Testing goes to the session's record; the rest to the deck's.
-    private var currentRecord: WinLossRecord? {
-        event(for: destination)?.record ?? deck?.record
-    }
-
-    /// The banner goes when Undo can no longer stop the match leaving.
+    /// The confirmation goes just before Undo can no longer stop the match leaving.
     private func scheduleDismiss() {
         dismissTask?.cancel()
         dismissTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(WatchOutbox.Constants.undoWindow))
-            guard !Task.isCancelled else { return }
-            self?.logged = nil
+            try? await Task.sleep(for: .seconds(WatchOutbox.Constants.undoWindow - Constants.undoMargin))
+            guard !Task.isCancelled, let self else { return }
+            logged = nil
+            resultsAreLocked = true
+            try? await Task.sleep(for: Constants.lockAfterConfirmation)
+            resultsAreLocked = false
         }
     }
 }

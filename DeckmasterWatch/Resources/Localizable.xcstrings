@@ -24,25 +24,25 @@
         }
       }
     },
-    "deck.destination.label" : {
+    "deck.chooseOpponent.button" : {
       "extractionState" : "manual",
       "localizations" : {
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Va a"
+            "value" : "Tria rival"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Goes to"
+            "value" : "Choose opponent"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Va a"
+            "value" : "Elegir rival"
           }
         }
       }
@@ -53,19 +53,19 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Primer"
+            "value" : "1r"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "First"
+            "value" : "1st"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Primero"
+            "value" : "1.º"
           }
         }
       }
@@ -76,19 +76,19 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Derrota registrada · %@"
+            "value" : "Derrota registrada"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loss logged · %@"
+            "value" : "Loss logged"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Derrota registrada · %@"
+            "value" : "Derrota registrada"
           }
         }
       }
@@ -99,19 +99,19 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empat registrat · %@"
+            "value" : "Empat registrat"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tie logged · %@"
+            "value" : "Tie logged"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empate registrado · %@"
+            "value" : "Empate registrado"
           }
         }
       }
@@ -122,19 +122,19 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Victòria registrada · %@"
+            "value" : "Victòria registrada"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Win logged · %@"
+            "value" : "Win logged"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Victoria registrada · %@"
+            "value" : "Victoria registrada"
           }
         }
       }
@@ -185,71 +185,25 @@
         }
       }
     },
-    "deck.noOpponent.value" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tria"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elegir"
-          }
-        }
-      }
-    },
-    "deck.opponent.label" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rival"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opponent"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rival"
-          }
-        }
-      }
-    },
     "deck.second.option" : {
       "extractionState" : "manual",
       "localizations" : {
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Segon"
+            "value" : "2n"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Second"
+            "value" : "2nd"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Segundo"
+            "value" : "2.º"
           }
         }
       }
@@ -323,29 +277,6 @@
         }
       }
     },
-    "deck.turnUnset.option" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sense anotar"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not noted"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin anotar"
-          }
-        }
-      }
-    },
     "deck.undo.button" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -365,6 +296,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deshacer"
+          }
+        }
+      }
+    },
+    "deck.versus.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "contra %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vs %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "contra %@"
           }
         }
       }

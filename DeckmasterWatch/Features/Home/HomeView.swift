@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// Testing sessions in progress, then the decks. Tournaments join in with their rounds.
+/// Testing sessions in progress, then the decks. Untitled, as watchOS lists
+/// go: the space goes to the rows. Tournaments join in with their rounds.
 struct HomeView: View {
     @Environment(WatchSession.self) private var session
 
     var body: some View {
         NavigationStack {
             content
-                .navigationTitle(Text(verbatim: "Prize Card"))
                 .navigationDestination(for: WatchRoute.self) { route in
                     switch route {
                     case .deck(let deckID, let destination):
@@ -38,7 +38,7 @@ struct HomeView: View {
                 Section(.homeInProgressHeader) {
                     ForEach(testing) { event in
                         NavigationLink(value: WatchRoute.deck(event.deckID, destination: .testing(event.id))) {
-                            HomeEventRow(event: event)
+                            HomeEventRow(event: event, deck: snapshot.deck(event.deckID), thumbnailURL: session.thumbnailURL(for: snapshot.deck(event.deckID)?.heroCardID))
                         }
                     }
                 }

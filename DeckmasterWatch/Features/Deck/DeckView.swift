@@ -1,7 +1,12 @@
 import SwiftUI
 
-/// Logs a casual or testing match with one tap, as the Mac's quick log does.
+/// Logs a casual or testing match with one tap. Everything needed for a
+/// match fits the first screen, with Tie, the rare one, just below.
 struct DeckView: View {
+    private enum Constants {
+        static let spacing: CGFloat = 6
+    }
+
     @State private var viewModel: DeckViewModel
 
     init(deckID: UUID, destination: WatchDestination?, session: WatchSession) {
@@ -9,29 +14,40 @@ struct DeckView: View {
     }
 
     var body: some View {
-        List {
-            if viewModel.destinations.count > 1 {
-                DeckDestinationPicker(viewModel: viewModel)
-            }
-            if let deck = viewModel.deck {
-                NavigationLink {
-                    OpponentPickerView(deck: deck, snapshot: viewModel.snapshot, selection: $viewModel.opponent)
-                } label: {
-                    DeckOpponentRow(opponent: viewModel.opponent, matchup: viewModel.matchup)
+        ScrollView {
+            VStack(spacing: Constants.spacing) {
+                DeckDestinationLine(viewModel: viewModel)
+                if let deck = viewModel.deck {
+                    NavigationLink {
+                        OpponentPickerView(deck: deck, snapshot: viewModel.snapshot, selection: $viewModel.opponent)
+                    } label: {
+                        DeckOpponentLabel(opponent: viewModel.opponent, matchup: viewModel.matchup)
+                    }
+                    .buttonStyle(PillButtonStyle())
+                }
+                DeckTurnToggle(wentFirst: $viewModel.wentFirst)
+                if let logged = viewModel.logged {
+                    DeckLoggedConfirmation(logged: logged)
+                        .transition(.blurReplace)
+                } else {
+                    DeckResultButtons { viewModel.log($0) }
+                        .allowsHitTesting(!viewModel.resultsAreLocked)
+                        .transition(.blurReplace)
                 }
             }
-            DeckTurnPicker(wentFirst: $viewModel.wentFirst)
-            Section {
-                DeckResultButtons { viewModel.log($0) }
-            }
+            .scenePadding(.horizontal)
         }
         .navigationTitle(Text(verbatim: viewModel.deck?.name ?? ""))
-        .overlay(alignment: .bottom) {
-            if let logged = viewModel.logged {
-                DeckLoggedBanner(logged: logged) { viewModel.undo() }
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+        .toolbar {
+            if viewModel.logged != nil {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { viewModel.undo() } label: {
+                        Label { Text(.deckUndoButton) } icon: { Image(systemName: "arrow.uturn.backward") }
+                    }
+                }
             }
         }
         .animation(.snappy, value: viewModel.logged)
+        .sensoryFeedback(.success, trigger: viewModel.logged?.matchID) { _, new in new != nil }
     }
 }

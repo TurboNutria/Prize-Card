@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The archetype, with the deck's record against it when they've met.
+/// The archetype, with "Record 1–5–0", the deck's against it, when they've met.
 struct OpponentRow: View {
     let archetype: WatchArchetype
     let matchup: WinLossRecord?
@@ -12,7 +12,7 @@ struct OpponentRow: View {
                 Text(archetype.name)
                     .lineLimit(2)
                 if let matchup {
-                    Text(matchup.recordText)
+                    Text(.deckMatchupLabel(matchup.recordText))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()

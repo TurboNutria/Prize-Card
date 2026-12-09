@@ -1,7 +1,8 @@
 import SwiftUI
 import UIKit
 
-/// The hero card's artwork in a circle, or the deck's initials until it arrives.
+/// The hero card's artwork in a circle, or the deck's initial on the
+/// accent until it arrives from the iPhone.
 struct DeckThumbnailView: View {
     private enum Constants {
         static let size: CGFloat = 32
@@ -17,11 +18,11 @@ struct DeckThumbnailView: View {
                     .resizable()
                     .scaledToFill()
             } else {
-                Text(initials)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.tint)
+                Text(verbatim: initial)
+                    .font(.system(.body, design: .rounded, weight: .bold))
+                    .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(.tint.opacity(0.2))
+                    .background(Color.accentColor.gradient)
             }
         }
         .frame(width: Constants.size, height: Constants.size)
@@ -29,7 +30,7 @@ struct DeckThumbnailView: View {
         .accessibilityHidden(true)
     }
 
-    private var initials: String {
-        String(name.split(separator: " ").prefix(2).compactMap(\.first))
+    private var initial: String {
+        name.first.map { String($0).uppercased() } ?? ""
     }
 }
