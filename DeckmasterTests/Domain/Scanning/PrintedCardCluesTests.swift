@@ -53,6 +53,28 @@ struct PrintedCardCluesTests {
         #expect(clues.officialCount == 30)
     }
 
+    @Test(arguments: ["G SVP EN 085", "G SVPEN 085", "G SVP ES O85"])
+    func readsAPromoStripWithoutACount(line: String) {
+        let clues = PrintedCardClues.parse(["Pikachu", line])
+        #expect(clues.setCode == "SVP")
+        #expect(clues.regulationMark == "G")
+        #expect(clues.number == CardNumber("85"))
+        #expect(clues.officialCount == nil)
+    }
+
+    @Test(arguments: [("D SWSH001", "SWSH1"), ("SWSH 0O1", "SWSH1"), ("SM217", "SM217"), ("XY01", "XY1"), ("BW95", "BW95"), ("HGSS01", "HGSS1")])
+    func readsPrefixedPromoNumbers(line: String, key: String) {
+        let clues = PrintedCardClues.parse(["Pikachu", line])
+        #expect(clues.number?.key == key)
+        #expect(clues.officialCount == nil)
+    }
+
+    @Test func aSlashNumberBeatsAPromoLookalike() {
+        let clues = PrintedCardClues.parse(["Discard 2 cards por EN 30", "G SVI EN 003/198"])
+        #expect(clues.setCode == "SVI")
+        #expect(clues.number == CardNumber("3"))
+    }
+
     @Test func attackDamageIsNotANumber() {
         let clues = PrintedCardClues.parse(["Bug Out 50×", "Weakness ×2", "HP 110"])
         #expect(clues.number == nil)

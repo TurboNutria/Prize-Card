@@ -13,10 +13,14 @@ struct CardMatcherTests {
         Self.insertSet("sv02", code: "PAL", official: 193, released: 1, into: context)
         Self.insertSet("swsh9", code: "BRS", official: 172, released: 0, into: context)
         Self.insertSet("old", code: nil, official: 193, released: -1, into: context)
+        Self.insertSet("svp", code: "SVP", official: 225, released: 1, into: context)
+        Self.insertSet("swshp", code: "SP", official: 307, released: 0, into: context)
         context.insert(CatalogCard(cardID: "me06-003", setID: "me06", localID: "003", name: "Masquerain", sortIndex: 2))
         context.insert(CatalogCard(cardID: "sv02-185", setID: "sv02", localID: "185", name: "Iono", sortIndex: 184))
         context.insert(CatalogCard(cardID: "swsh9-151", setID: "swsh9", localID: "151", name: "Professor's Research", sortIndex: 150))
         context.insert(CatalogCard(cardID: "old-185", setID: "old", localID: "185", name: "Something Else", sortIndex: 184))
+        context.insert(CatalogCard(cardID: "svp-085", setID: "svp", localID: "085", name: "Pikachu", sortIndex: 84))
+        context.insert(CatalogCard(cardID: "swshp-SWSH001", setID: "swshp", localID: "SWSH001", name: "Grookey", sortIndex: 0))
         try context.save()
         matcher = CardMatcher(modelContainer: container)
     }
@@ -57,6 +61,22 @@ struct CardMatcherTests {
         let match = try await matcher.match(.parse(["Investigacion de Profesores", "151/172"]))
         #expect(match?.card.cardID == "swsh9-151")
         #expect(match?.isExact == false)
+    }
+
+    @Test func aPromoStripIsExact() async throws {
+        let match = try await matcher.match(.parse(["Pikachu", "G SVP EN 085"]))
+        #expect(match?.card.cardID == "svp-085")
+        #expect(match?.isExact == true)
+    }
+
+    @Test func aPrefixedPromoNumberFindsItsSet() async throws {
+        let match = try await matcher.match(.parse(["Grookey", "D SWSH001"]))
+        #expect(match?.card.cardID == "swshp-SWSH001")
+        #expect(match?.isExact == false)
+    }
+
+    @Test func anUnknownPromoNumberMatchesNothing() async throws {
+        #expect(try await matcher.match(.parse(["SWSH999"])) == nil)
     }
 
     @Test func nothingReadMatchesNothing() async throws {
