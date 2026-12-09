@@ -51,14 +51,7 @@ struct DeckDetailContentView: View {
         _catalog = Query(filter: #Predicate<CatalogCard> { cardIDs.contains($0.cardID) })
         let names = Array(Set(cards.filter { $0.section != .pokemon }.map { NameNormalizer.normalize($0.name) }))
         _sameName = Query(filter: #Predicate<CatalogCard> { names.contains($0.normalizedName) })
-        // A reprint counts by functional key; a card saved before its details
-        // arrived has none yet, and its reprints share its name.
-        let ownedCardIDs = cards.map(\.cardID)
-        let ownedKeys = cards.compactMap(\.functionalKey)
-        let ownedNames = Array(Set(cards.map(\.name)))
-        _owned = Query(filter: #Predicate<OwnedCard> {
-            ownedCardIDs.contains($0.cardID) || ownedKeys.contains($0.functionalKey ?? "") || ownedNames.contains($0.name)
-        })
+        _owned = Query(filter: OwnedCard.matching(cards))
         let archetypeID = deck.archetypeID ?? ""
         let formatRaw = deck.formatRaw
         _communityLists = Query(filter: #Predicate<CachedDeckList> { $0.archetypeID == archetypeID && $0.formatRaw == formatRaw })
