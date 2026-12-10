@@ -20,11 +20,4 @@ struct HingePostureTests {
         }
     }
 
-    @Test func onlyLaptopAndTentLogMatches() {
-        #expect(HingePosture.laptop.isTableMode)
-        #expect(HingePosture.tent.isTableMode)
-        #expect(!HingePosture.book.isTableMode)
-        #expect(!HingePosture.flat.isTableMode)
-        #expect(!HingePosture.closed.isTableMode)
-    }
 }

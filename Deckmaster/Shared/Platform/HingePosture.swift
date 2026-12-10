@@ -25,11 +25,6 @@ nonisolated enum HingePosture: Equatable, Sendable {
         case .halfOpen: windowSize.height > windowSize.width ? .laptop : .book
         }
     }
-
-    /// The postures that stand the phone on the table to log matches.
-    var isTableMode: Bool {
-        self == .laptop || self == .tent
-    }
 }
 
 /// What the hinge reports, before the window's shape is known.

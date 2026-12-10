@@ -23,7 +23,7 @@ struct RootSplitView: View {
     @State private var isShowingOnboarding = false
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
     @State private var isLandscape = false
-    @State private var tableMode: TableModeContext?
+    @State private var postureScreen: PostureScreen?
 
     init(navigation: NavigationModel, viewModel: RootViewModel) {
         self.navigation = navigation
@@ -80,27 +80,28 @@ struct RootSplitView: View {
             OnboardingView(viewModel: OnboardingViewModel(dependencies: dependencies))
         }
         #if os(iOS)
-        .fullScreenCover(item: $tableMode) { context in
-            TableModeHost(context: context)
+        .fullScreenCover(item: $postureScreen) { screen in
+            switch screen {
+            case .table(let context): TableModeHost(context: context)
+            case .binder(let id): BinderBookView(binderID: id)
+            }
         }
         // Folding into laptop or tent opens Table mode from Play, a deck or an
-        // event; any other posture closes it. Closed by hand, it waits for the
-        // next fold. A posture counts once it has held for a moment, as opening
-        // the phone from closed passes through tent on the way. Background
-        // snapshot layouts at other shapes don't count.
+        // event, and holding the phone as a book opens a binder's pages; a
+        // posture that doesn't suit what's open closes it. Closed by hand, it
+        // waits for the next fold. A posture counts once it has held for a
+        // moment, as opening the phone from closed passes through tent on the
+        // way. Background snapshot layouts at other shapes don't count.
         .task(id: hingePosture) {
             do {
                 try await Task.sleep(for: Constants.postureSettle)
             } catch {
                 return
             }
-            guard scenePhase == .active else { return }
-            guard hingePosture.isTableMode else {
-                tableMode = nil
-                return
-            }
-            guard tableMode == nil, !needsOnboarding, !isShowingOnboarding else { return }
-            tableMode = TableModeContext(selection: navigation.selection, path: navigation.path)
+            guard scenePhase == .active, postureScreen?.fits(hingePosture) != true else { return }
+            postureScreen = nil
+            guard !needsOnboarding, !isShowingOnboarding else { return }
+            postureScreen = PostureScreen(posture: hingePosture, selection: navigation.selection, path: navigation.path)
         }
         #endif
         .onChange(of: needsOnboarding, initial: true) { _, needed in
