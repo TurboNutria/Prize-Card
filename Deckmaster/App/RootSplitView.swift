@@ -12,6 +12,7 @@ struct RootSplitView: View {
     @Environment(\.dependencies) private var dependencies
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.hingePosture) private var hingePosture
 
     @Query(sort: \TrainerProfile.createdAt) private var profiles: [TrainerProfile]
     @Query(Self.anyIndexedSet) private var indexedSets: [CatalogSet]
@@ -20,6 +21,7 @@ struct RootSplitView: View {
     @State private var isShowingOnboarding = false
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
     @State private var isLandscape = false
+    @State private var tableMode: TableModeContext?
 
     init(navigation: NavigationModel, viewModel: RootViewModel) {
         self.navigation = navigation
@@ -75,6 +77,23 @@ struct RootSplitView: View {
         .sheet(isPresented: $isShowingOnboarding) {
             OnboardingView(viewModel: OnboardingViewModel(dependencies: dependencies))
         }
+        #if os(iOS)
+        .fullScreenCover(item: $tableMode) { context in
+            TableModeHost(context: context)
+        }
+        // Folding into laptop opens Table mode from Play, a deck or an event;
+        // any other posture closes it. Closed by hand, it waits for the next
+        // fold. Background snapshot layouts at other shapes don't count.
+        .onChange(of: hingePosture, initial: true) { _, posture in
+            guard scenePhase == .active else { return }
+            guard posture == .laptop else {
+                tableMode = nil
+                return
+            }
+            guard !needsOnboarding, !isShowingOnboarding else { return }
+            tableMode = TableModeContext(selection: navigation.selection, path: navigation.path)
+        }
+        #endif
         .onChange(of: needsOnboarding, initial: true) { _, needed in
             // Only opens it: the sheet closes itself when the trainer taps Start,
             // not when the first set lands mid-download.
