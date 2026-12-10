@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The header, record and deck, the record by version, the matches with
-/// Log match, notes, Finish and Delete; the toolbar shares the record as an image.
+/// Log match, notes, Finish and Delete; the toolbar shares the record as an
+/// image. On a wide page the matches get their own column beside the rest.
 struct TestingSessionDetailContentView: View {
     private enum Constants {
         static let addSymbol = "plus.circle.fill"
@@ -21,50 +22,25 @@ struct TestingSessionDetailContentView: View {
 
     var body: some View {
         let versions = session.versionRecords
-        GlassPage {
-            TestingSessionDetailHeaderView(session: session)
-                .padding(.horizontal, Constants.headerPadding)
-            GlassSection {
-                LabeledContent {
-                    Text(session.record.recordText).monospaced()
-                } label: {
-                    Text(.tournamentRecordLabel)
+        WideLayoutReader { isWide in
+            if isWide {
+                GlassColumnsPage {
+                    header
+                    summary
+                    versionsSection(versions)
+                    notes
+                    actions
+                } trailing: {
+                    matchesSection
                 }
-                deckRow
-            }
-            if !versions.isEmpty {
-                GlassSection(title: Text(.testingSessionByVersionHeader), titleStyle: .secondary) {
-                    ForEach(versions) { version in
-                        TestingVersionRow(version: version)
-                    }
-                } footer: {
-                    Text(.testingSessionByVersionFooter)
-                }
-            }
-            GlassSection(title: Text(.testingSessionMatchesHeader), titleStyle: .secondary) {
-                ForEach(sortedMatches) { match in
-                    GlassNavigationRow(value: .match(id: match.uuid)) {
-                        MatchRow(match: match, title: match.opponentTitle, detail: detail(of: match))
-                    }
-                }
-                Button(.logMatchTitle, systemImage: Constants.addSymbol) { sheet = .logMatch }
-            }
-            if !session.notes.isEmpty {
-                GlassSection(title: Text(.matchDetailNotesHeader), titleStyle: .secondary) {
-                    Text(session.notes)
-                }
-            }
-            GlassSection {
-                if !session.isFinished {
-                    Button(.testingSessionFinishButton, systemImage: Constants.finishSymbol, action: viewModel.finish)
-                }
-                Button(.testingSessionDeleteButton, systemImage: Constants.deleteSymbol, role: .destructive) {
-                    isConfirmingDelete = true
-                }
-                .foregroundStyle(.red)
-            } footer: {
-                if let actionError = viewModel.actionError {
-                    Text(actionError).foregroundStyle(.red)
+            } else {
+                GlassPage {
+                    header
+                    summary
+                    versionsSection(versions)
+                    matchesSection
+                    notes
+                    actions
                 }
             }
         }
@@ -95,6 +71,71 @@ struct TestingSessionDetailContentView: View {
             }
         } message: {
             Text(.testingSessionDeleteConfirmMessage)
+        }
+    }
+
+    private var header: some View {
+        TestingSessionDetailHeaderView(session: session)
+            .padding(.horizontal, Constants.headerPadding)
+    }
+
+    private var summary: some View {
+        GlassSection {
+            LabeledContent {
+                Text(session.record.recordText).monospaced()
+            } label: {
+                Text(.tournamentRecordLabel)
+            }
+            deckRow
+        }
+    }
+
+    @ViewBuilder
+    private func versionsSection(_ versions: [TestingVersionRecord]) -> some View {
+        if !versions.isEmpty {
+            GlassSection(title: Text(.testingSessionByVersionHeader), titleStyle: .secondary) {
+                ForEach(versions) { version in
+                    TestingVersionRow(version: version)
+                }
+            } footer: {
+                Text(.testingSessionByVersionFooter)
+            }
+        }
+    }
+
+    private var matchesSection: some View {
+        GlassSection(title: Text(.testingSessionMatchesHeader), titleStyle: .secondary) {
+            ForEach(sortedMatches) { match in
+                GlassNavigationRow(value: .match(id: match.uuid)) {
+                    MatchRow(match: match, title: match.opponentTitle, detail: detail(of: match))
+                }
+            }
+            Button(.logMatchTitle, systemImage: Constants.addSymbol) { sheet = .logMatch }
+        }
+    }
+
+    @ViewBuilder
+    private var notes: some View {
+        if !session.notes.isEmpty {
+            GlassSection(title: Text(.matchDetailNotesHeader), titleStyle: .secondary) {
+                Text(session.notes)
+            }
+        }
+    }
+
+    private var actions: some View {
+        GlassSection {
+            if !session.isFinished {
+                Button(.testingSessionFinishButton, systemImage: Constants.finishSymbol, action: viewModel.finish)
+            }
+            Button(.testingSessionDeleteButton, systemImage: Constants.deleteSymbol, role: .destructive) {
+                isConfirmingDelete = true
+            }
+            .foregroundStyle(.red)
+        } footer: {
+            if let actionError = viewModel.actionError {
+                Text(actionError).foregroundStyle(.red)
+            }
         }
     }
 

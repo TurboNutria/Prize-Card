@@ -2,10 +2,12 @@ import SwiftData
 import SwiftUI
 
 /// Searches the whole local index: card names, set names and codes, and
-/// "code number" as printed on the card ("DLR 11").
+/// "code number" as printed on the card ("DLR 11"). A list, or the cards
+/// as art on a wide page.
 struct SearchView: View {
     private enum Constants {
         static let resultLimit = 150
+        static let gridSpacing: CGFloat = 24
     }
 
     let query: CatalogSearchQuery
@@ -37,33 +39,55 @@ struct SearchView: View {
                 return (setsByID[lhs.setID]?.releaseDate ?? .distantPast) > (setsByID[rhs.setID]?.releaseDate ?? .distantPast)
             }
         let exactSetIDs = setsMatchingCode.map(\.setID)
-        List {
-            Group {
-                if let number = query.number, !exactSetIDs.isEmpty {
-                    ExactNumberMatchesSection(setIDs: exactSetIDs, numberKey: number.key, setsByID: setsByID, filter: filter)
+        WideLayoutReader { isWide in
+            if isWide {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Constants.gridSpacing) {
+                        if let number = query.number, !exactSetIDs.isEmpty {
+                            ExactNumberMatchesSection(setIDs: exactSetIDs, numberKey: number.key, setsByID: setsByID, filter: filter, isGrid: true)
+                        }
+                        if !cards.isEmpty {
+                            SearchCardGridSection(title: .searchCardsHeader, cards: cards, setsByID: setsByID, quantities: quantities)
+                        }
+                        if filter == .all, !setsMatchingName.isEmpty {
+                            SearchSetTilesSection(sets: setsMatchingName)
+                        }
+                    }
+                    .padding()
                 }
-                if !cards.isEmpty {
-                    Section(.searchCardsHeader) {
-                        ForEach(cards) { card in
-                            NavigationLink(value: Route.card(id: card.cardID)) {
-                                SearchCardRow(card: card, set: setsByID[card.setID], quantity: quantities[card.cardID, default: 0])
+                .keepsScrollPositionInBackground()
+                .cardGridPinchToZoom()
+                .background(.themeGroupedBackground)
+            } else {
+                List {
+                    Group {
+                        if let number = query.number, !exactSetIDs.isEmpty {
+                            ExactNumberMatchesSection(setIDs: exactSetIDs, numberKey: number.key, setsByID: setsByID, filter: filter)
+                        }
+                        if !cards.isEmpty {
+                            Section(.searchCardsHeader) {
+                                ForEach(cards) { card in
+                                    NavigationLink(value: Route.card(id: card.cardID)) {
+                                        SearchCardRow(card: card, set: setsByID[card.setID], quantity: quantities[card.cardID, default: 0])
+                                    }
+                                }
+                            }
+                        }
+                        if filter == .all, !setsMatchingName.isEmpty {
+                            Section(.searchSetsHeader) {
+                                ForEach(setsMatchingName) { set in
+                                    NavigationLink(value: Route.set(id: set.setID)) {
+                                        SearchSetRow(set: set)
+                                    }
+                                }
                             }
                         }
                     }
+                    .themedRowBackground()
                 }
-                if filter == .all, !setsMatchingName.isEmpty {
-                    Section(.searchSetsHeader) {
-                        ForEach(setsMatchingName) { set in
-                            NavigationLink(value: Route.set(id: set.setID)) {
-                                SearchSetRow(set: set)
-                            }
-                        }
-                    }
-                }
+                .themedGroupedList()
             }
-            .themedRowBackground()
         }
-        .themedGroupedList()
         .overlay {
             if cards.isEmpty, setsMatchingName.isEmpty || filter != .all, exactSetIDs.isEmpty {
                 ContentUnavailableView.search(text: query.text)

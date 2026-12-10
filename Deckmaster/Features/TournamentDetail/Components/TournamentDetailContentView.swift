@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The header, record and deck, the rounds with Add round, notes, Finish and
-/// Delete; the toolbar shares the result as an image.
+/// Delete; the toolbar shares the result as an image. On a wide page the
+/// rounds get their own column beside the rest.
 struct TournamentDetailContentView: View {
     private enum Constants {
         static let addSymbol = "plus.circle.fill"
@@ -21,44 +22,23 @@ struct TournamentDetailContentView: View {
 
     var body: some View {
         let rounds = sortedRounds
-        GlassPage {
-            TournamentDetailHeaderView(tournament: tournament)
-                .padding(.horizontal, Constants.headerPadding)
-            GlassSection {
-                LabeledContent {
-                    Text(tournament.record.recordText).monospaced()
-                } label: {
-                    Text(.tournamentRecordLabel)
+        WideLayoutReader { isWide in
+            if isWide {
+                GlassColumnsPage {
+                    header
+                    summary
+                    notes
+                    actions
+                } trailing: {
+                    roundsSection(rounds)
                 }
-                deckRow
-                LabeledContent(.tournamentEditorCategoryLabel) { Text(tournament.category.title) }
-            }
-            GlassSection(title: Text(.tournamentRoundsHeader), titleStyle: .secondary) {
-                ForEach(rounds) { match in
-                    GlassNavigationRow(value: .match(id: match.uuid)) {
-                        MatchRow(match: match, title: roundTitle(match), detail: match.opponentArchetypeName.map { String(localized: .playVersusLabel($0)) })
-                    }
-                }
-                Button(.tournamentAddRoundButton(nextRound(after: rounds)), systemImage: Constants.addSymbol) {
-                    sheet = .addRound
-                }
-            }
-            if !tournament.notes.isEmpty {
-                GlassSection(title: Text(.matchDetailNotesHeader), titleStyle: .secondary) {
-                    Text(tournament.notes)
-                }
-            }
-            GlassSection {
-                if !tournament.isFinished {
-                    Button(.tournamentFinishButton, systemImage: Constants.finishSymbol) { sheet = .finish }
-                }
-                Button(.tournamentDeleteButton, systemImage: Constants.deleteSymbol, role: .destructive) {
-                    isConfirmingDelete = true
-                }
-                .foregroundStyle(.red)
-            } footer: {
-                if let actionError = viewModel.actionError {
-                    Text(actionError).foregroundStyle(.red)
+            } else {
+                GlassPage {
+                    header
+                    summary
+                    roundsSection(rounds)
+                    notes
+                    actions
                 }
             }
         }
@@ -93,6 +73,61 @@ struct TournamentDetailContentView: View {
             }
         } message: {
             Text(.tournamentDeleteConfirmMessage)
+        }
+    }
+
+    private var header: some View {
+        TournamentDetailHeaderView(tournament: tournament)
+            .padding(.horizontal, Constants.headerPadding)
+    }
+
+    private var summary: some View {
+        GlassSection {
+            LabeledContent {
+                Text(tournament.record.recordText).monospaced()
+            } label: {
+                Text(.tournamentRecordLabel)
+            }
+            deckRow
+            LabeledContent(.tournamentEditorCategoryLabel) { Text(tournament.category.title) }
+        }
+    }
+
+    private func roundsSection(_ rounds: [Match]) -> some View {
+        GlassSection(title: Text(.tournamentRoundsHeader), titleStyle: .secondary) {
+            ForEach(rounds) { match in
+                GlassNavigationRow(value: .match(id: match.uuid)) {
+                    MatchRow(match: match, title: roundTitle(match), detail: match.opponentArchetypeName.map { String(localized: .playVersusLabel($0)) })
+                }
+            }
+            Button(.tournamentAddRoundButton(nextRound(after: rounds)), systemImage: Constants.addSymbol) {
+                sheet = .addRound
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var notes: some View {
+        if !tournament.notes.isEmpty {
+            GlassSection(title: Text(.matchDetailNotesHeader), titleStyle: .secondary) {
+                Text(tournament.notes)
+            }
+        }
+    }
+
+    private var actions: some View {
+        GlassSection {
+            if !tournament.isFinished {
+                Button(.tournamentFinishButton, systemImage: Constants.finishSymbol) { sheet = .finish }
+            }
+            Button(.tournamentDeleteButton, systemImage: Constants.deleteSymbol, role: .destructive) {
+                isConfirmingDelete = true
+            }
+            .foregroundStyle(.red)
+        } footer: {
+            if let actionError = viewModel.actionError {
+                Text(actionError).foregroundStyle(.red)
+            }
         }
     }
 

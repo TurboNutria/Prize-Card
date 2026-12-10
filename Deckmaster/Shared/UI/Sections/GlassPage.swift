@@ -6,12 +6,14 @@ private enum GlassPageConstants {
     static let horizontalPadding: CGFloat = 16
     static let topPadding: CGFloat = 16
     static let bottomPadding: CGFloat = 24
-    static let maxContentWidth: CGFloat = 900
+    static let defaultMaxContentWidth: CGFloat = 900
 }
 
 /// A scrolling page of `GlassSection`s sharing one `GlassEffectContainer`,
 /// for screens without card art behind them.
 struct GlassPage<Content: View>: View {
+    /// Wider for pages that lay sections side by side.
+    var maxContentWidth: CGFloat = GlassPageConstants.defaultMaxContentWidth
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -23,7 +25,7 @@ struct GlassPage<Content: View>: View {
                 .padding(.horizontal, GlassPageConstants.horizontalPadding)
                 .padding(.top, GlassPageConstants.topPadding)
                 .padding(.bottom, GlassPageConstants.bottomPadding)
-                .frame(maxWidth: GlassPageConstants.maxContentWidth)
+                .frame(maxWidth: maxContentWidth)
                 .frame(maxWidth: .infinity)
             }
         }
