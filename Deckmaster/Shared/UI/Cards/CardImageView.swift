@@ -15,6 +15,9 @@ struct CardImageView: View {
     var cardName: String?
     /// Where the placeholder's spinner or glyph sits, for views that show only part of the card.
     var placeholderAnchor: UnitPoint = .center
+    var showsPaperGrain = false
+    var detailVariant: CardVariant?
+    var allowsDetailTilt = true
 
     @Environment(\.artwork) private var artwork
     /// Kept with its URL, so a view handed another card never shows the last one's art.
@@ -24,19 +27,30 @@ struct CardImageView: View {
     var body: some View {
         Group {
             if let image = shownImage {
-                Image(platformImage: image)
+                let artwork = Image(platformImage: image)
                     .resizable()
                     .scaledToFit()
+                    .colorEffect(ShaderLibrary.missingCardPaperGrain(), isEnabled: showsPaperGrain)
+                if let detailVariant {
+                    artwork.modifier(CardDetailTiltModifier(
+                        variant: detailVariant,
+                        allowsTilt: allowsDetailTilt,
+                        cornerRadius: cornerRadius
+                    ))
+                } else {
+                    artwork
+                        .clipShape(.rect(cornerRadius: cornerRadius))
+                }
             } else {
                 CardPlaceholderView(
                     energyType: energyType,
                     isLoading: imageBaseURL != nil && failedURL != imageBaseURL,
                     contentAnchor: placeholderAnchor
                 )
+                .clipShape(.rect(cornerRadius: cornerRadius))
             }
         }
         .aspectRatio(Constants.aspectRatio, contentMode: .fit)
-        .clipShape(.rect(cornerRadius: quality == .high ? Constants.largeCornerRadius : Constants.smallCornerRadius))
         .task(id: imageBaseURL) {
             guard let imageBaseURL, shownImage == nil else { return }
             failedURL = nil
@@ -48,6 +62,10 @@ struct CardImageView: View {
                 failedURL = imageBaseURL
             }
         }
+    }
+
+    private var cornerRadius: CGFloat {
+        quality == .high ? Constants.largeCornerRadius : Constants.smallCornerRadius
     }
 
     /// Read from memory in the body, so a cell scrolling back in never shows its placeholder.

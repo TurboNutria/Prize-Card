@@ -10,12 +10,14 @@ struct CardDetailHeaderView: View {
     let card: CatalogCard
     let set: CatalogSet?
     let theme: CardTheme
+    let variants: [CardVariant]
+    @Binding var selectedVariant: CardVariant?
 
     @ScaledMetric(relativeTo: .body) private var imageWidth = Constants.imageWidth
 
     var body: some View {
         VStack(spacing: Constants.spacing) {
-            CardDetailArtView(card: card)
+            CardDetailArtView(card: card, variants: variants, selectedVariant: $selectedVariant)
                 .frame(maxWidth: imageWidth)
             CardDetailTitleView(card: card, set: set, theme: theme)
         }

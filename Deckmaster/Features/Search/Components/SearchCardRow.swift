@@ -17,7 +17,7 @@ struct SearchCardRow: View {
     var body: some View {
         HStack(spacing: Constants.spacing) {
             // The ×n badge sits at the end of the row, so the bare image is used here.
-            CardImageView(imageBaseURL: card.imageBaseURL, cardName: card.name)
+            CardImageView(imageBaseURL: card.imageBaseURL, cardName: card.name, showsPaperGrain: quantity <= 0)
                 .saturation(quantity > 0 ? CardThumbnailView.Constants.ownedSaturation : CardThumbnailView.Constants.missingSaturation)
                 .opacity(quantity > 0 ? CardThumbnailView.Constants.ownedOpacity : CardThumbnailView.Constants.missingOpacity)
                 .frame(width: thumbnailWidth)

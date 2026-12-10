@@ -14,7 +14,7 @@ struct DeckCardCell: View {
     let cell: DeckDetailViewData.Cell
 
     var body: some View {
-        CardImageView(imageBaseURL: cell.imageBaseURL, cardName: cell.name)
+        CardImageView(imageBaseURL: cell.imageBaseURL, cardName: cell.name, showsPaperGrain: !cell.isComplete)
             .overlay(alignment: .bottom) {
                 // TCGdex has no art for some cards, such as recent basic Energy.
                 if cell.imageBaseURL == nil {

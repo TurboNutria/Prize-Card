@@ -16,6 +16,9 @@ struct TableConfirmationLabel: View {
         } icon: {
             Image(systemName: Constants.symbol)
                 .foregroundStyle(confirmation.result.tint)
+                .background {
+                    TableSavedRipple(matchID: confirmation.matchID, tint: confirmation.result.tint, diameter: 58)
+                }
                 .accessibilityHidden(true)
         }
         .font(.callout.weight(.semibold))

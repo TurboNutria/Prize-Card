@@ -27,7 +27,14 @@ struct BinderBookContentView: View {
     @Query private var owned: [OwnedCard]
     @State private var spread = 0
     @State private var openCard: OpenCard?
+    @State private var sleeveLighting = BinderSleeveLighting()
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+
+    private var tracksSleeveTilt: Bool {
+        !reduceMotion && scenePhase == .active && openCard == nil
+    }
 
     init(binder: Binder) {
         self.binder = binder
@@ -41,7 +48,12 @@ struct BinderBookContentView: View {
         VStack(spacing: 0) {
             header(pageCount: pages.count)
             BinderPageCurl(pageCount: pages.count, spread: $spread) { index in
-                BinderBookPage(pockets: pages[index], number: index + 1, isLeft: index.isMultiple(of: BinderPages.Constants.pagesPerSpread)) {
+                BinderBookPage(
+                    pockets: pages[index],
+                    number: index + 1,
+                    isLeft: index.isMultiple(of: BinderPages.Constants.pagesPerSpread),
+                    lighting: sleeveLighting
+                ) {
                     openCard = OpenCard(id: $0)
                 }
             }
@@ -57,6 +69,12 @@ struct BinderBookContentView: View {
         }
         .background(.themeGroupedBackground)
         .statusBarHidden()
+        .task(id: tracksSleeveTilt) {
+            sleeveLighting.tilt = .zero
+            if tracksSleeveTilt {
+                await CardMotionTilt.track { sleeveLighting.tilt = $0 }
+            }
+        }
         .onChange(of: pages.count) { _, count in
             // Cards removed elsewhere can take the last spread away.
             spread = min(spread, count / BinderPages.Constants.pagesPerSpread - 1)

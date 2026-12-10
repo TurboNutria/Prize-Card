@@ -15,6 +15,7 @@ enum PassportRenderer {
             .frame(width: DeckImageRenderer.Constants.width)
             .appTheme(theme)
             .environment(\.colorScheme, colorScheme)
+            .environment(\.dynamicTypeSize, .large)
         let renderer = ImageRenderer(content: canvas)
         renderer.scale = DeckImageRenderer.Constants.scale
         return renderer.platformImage

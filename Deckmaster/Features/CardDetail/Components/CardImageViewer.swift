@@ -12,9 +12,12 @@ struct CardImageViewer: View {
 
     let cardName: String
     let imageBaseURL: URL?
+    let variant: CardVariant
 
     @Environment(\.artwork) private var artwork
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
     @State private var image: PlatformImage?
     @State private var failed = false
 
@@ -22,7 +25,12 @@ struct CardImageViewer: View {
         NavigationStack {
             Group {
                 if let image {
-                    ZoomableImageView(image: image, cornerRatio: Constants.cornerRatio)
+                    ZoomableImageView(
+                        image: image,
+                        cornerRatio: Constants.cornerRatio,
+                        variant: variant,
+                        allowsTilt: !reduceMotion && scenePhase == .active
+                    )
                         .ignoresSafeArea()
                         .accessibilityLabel(Text(cardName))
                         .accessibilityAddTraits(.isImage)

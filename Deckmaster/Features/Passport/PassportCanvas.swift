@@ -13,6 +13,7 @@ struct PassportCanvas: View {
     let content: PassportContent
     let images: [URL: PlatformImage]
     let options: PassportOptions
+    var animatesStamps = false
 
     var body: some View {
         VStack(spacing: .zero) {
@@ -23,7 +24,11 @@ struct PassportCanvas: View {
                     PassportRecordView(record: content.record, tournamentCount: content.tournamentCount)
                 }
                 if options.includesStamps {
-                    PassportStampsView(stamps: content.stamps, moreCount: content.moreStampCount)
+                    PassportStampsView(
+                        stamps: content.stamps,
+                        moreCount: content.moreStampCount,
+                        animatesFoil: animatesStamps
+                    )
                 }
                 if options.includesCollection {
                     PassportCollectionView(collection: content.collection, deckCount: content.deckCount)

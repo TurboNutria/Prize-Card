@@ -16,7 +16,7 @@ struct CardThumbnailView: View {
     var cardName: String?
 
     var body: some View {
-        CardImageView(imageBaseURL: imageBaseURL, cardName: cardName)
+        CardImageView(imageBaseURL: imageBaseURL, cardName: cardName, showsPaperGrain: quantity <= 0)
             .saturation(quantity > 0 ? Constants.ownedSaturation : Constants.missingSaturation)
             .opacity(quantity > 0 ? Constants.ownedOpacity : Constants.missingOpacity)
             .overlay(alignment: .topTrailing) {

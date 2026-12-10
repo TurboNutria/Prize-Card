@@ -18,6 +18,7 @@ struct CardDetailContentView: View {
     @Query private var sets: [CatalogSet]
     @Query private var sameName: [CatalogCard]
     @State private var headerGeometry = HeaderGeometry()
+    @State private var selectedVariant: CardVariant?
 
     init(card: CatalogCard, viewModel: CardDetailViewModel) {
         self.card = card
@@ -33,10 +34,11 @@ struct CardDetailContentView: View {
         let quantities = owned.reduce(into: [CardVariant: Int]()) { $0[$1.variant, default: 0] += $1.quantity }
         let total = quantities.values.reduce(0, +)
         let theme = CardTheme(hue: card.hue)
+        let variants = CardVariant.displayed(available: card.variants, owned: Array(quantities.keys))
         WideLayoutReader { isWide in
             if isWide {
                 CardDetailWideLayout {
-                    CardDetailArtView(card: card)
+                    CardDetailArtView(card: card, variants: variants, selectedVariant: $selectedVariant)
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
                             headerGeometry.bottom = $0
                         }
@@ -60,7 +62,7 @@ struct CardDetailContentView: View {
                 ScrollView {
                     GlassEffectContainer {
                         VStack(spacing: Constants.sectionSpacing) {
-                            CardDetailHeaderView(card: card, set: set, theme: theme)
+                            CardDetailHeaderView(card: card, set: set, theme: theme, variants: variants, selectedVariant: $selectedVariant)
                                 .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
                                     headerGeometry.bottom = $0
                                 }

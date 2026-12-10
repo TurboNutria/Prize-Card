@@ -8,12 +8,16 @@ struct BinderBookPage: View {
         static let spacing: CGFloat = 10
         static let padding: CGFloat = 20
         static let numberSpacing: CGFloat = 8
+        static let horizontalLightStep: CGFloat = 0.12
+        static let verticalLightStep: CGFloat = 0.07
+        static let spineLightOffset: CGFloat = 0.07
     }
 
     let pockets: [BinderDetailViewData.Item?]
     /// From 1.
     let number: Int
     let isLeft: Bool
+    let lighting: BinderSleeveLighting
     let onOpen: (String) -> Void
 
     var body: some View {
@@ -22,7 +26,12 @@ struct BinderBookPage: View {
                 ForEach(rows, id: \.self) { row in
                     HStack(spacing: Constants.spacing) {
                         ForEach(row, id: \.self) { index in
-                            BinderPocket(item: pockets[index], onOpen: onOpen)
+                            BinderPocket(
+                                item: pockets[index],
+                                lighting: lighting,
+                                reflectionOffset: reflectionOffset(at: index),
+                                onOpen: onOpen
+                            )
                         }
                     }
                 }
@@ -35,6 +44,13 @@ struct BinderBookPage: View {
         }
         .padding(Constants.padding)
         .background(.themeBackground)
+    }
+
+    private func reflectionOffset(at index: Int) -> CGFloat {
+        let column = CGFloat(index % Constants.columns - 1)
+        let row = CGFloat(index / Constants.columns - 1)
+        let pageOffset = isLeft ? -Constants.spineLightOffset : Constants.spineLightOffset
+        return column * Constants.horizontalLightStep + row * Constants.verticalLightStep + pageOffset
     }
 
     /// The pocket indices, a row at a time.

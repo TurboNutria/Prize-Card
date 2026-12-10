@@ -9,6 +9,8 @@ struct ZoomableImageView: NSViewRepresentable {
     let image: PlatformImage
     /// Corner radius as a fraction of the fitted width, so it scales with the zoom.
     var cornerRatio: CGFloat = .zero
+    let variant: CardVariant
+    let allowsTilt: Bool
 
     func makeNSView(context: Context) -> MacZoomingImageScrollView {
         MacZoomingImageScrollView()
@@ -18,7 +20,9 @@ struct ZoomableImageView: NSViewRepresentable {
         if scrollView.image !== image {
             scrollView.image = image
         }
-        scrollView.imageCornerRatio = cornerRatio
+        scrollView.presentation.cornerRatio = cornerRatio
+        scrollView.presentation.variant = variant
+        scrollView.presentation.allowsTilt = allowsTilt
     }
 }
 #endif

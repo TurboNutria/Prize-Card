@@ -2633,6 +2633,29 @@
         }
       }
     },
+    "cardDetail.art.finish.picker" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acabat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acabado"
+          }
+        }
+      }
+    },
     "cardDetail.banned.value" : {
       "extractionState" : "manual",
       "localizations" : {

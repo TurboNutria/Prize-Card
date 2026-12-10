@@ -25,16 +25,18 @@ struct PassportImageView: View {
                 VStack(spacing: Constants.previewPadding) {
                     PassportOptionsSection(viewModel: viewModel)
                     if let rendered {
-                        Image(platformImage: rendered)
-                            .resizable()
-                            .scaledToFit()
+                        PassportPreview(
+                            content: viewModel.content,
+                            images: viewModel.images,
+                            options: viewModel.options,
+                            imageSize: rendered.size
+                        )
                             .clipShape(.containerRect)
                             // The image is painted in the page's own colours, so its edge needs a line.
                             .overlay {
                                 RoundedRectangle.containerRect
                                     .strokeBorder(.separator, lineWidth: Constants.previewBorderWidth)
                             }
-                            .accessibilityLabel(Text(.passportTitle))
                     }
                 }
                 .padding(Constants.previewPadding)
