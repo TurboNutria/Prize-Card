@@ -7,7 +7,7 @@ struct CardDetailContentView: View {
         static let horizontalPadding: CGFloat = 16
         static let topPadding: CGFloat = 32
         static let bottomPadding: CGFloat = 24
-        /// Keeps rows readable on iPad and Mac, where a List would add margins.
+        /// Keeps rows readable on an iPad or Mac too narrow for the wide layout.
         static let maxContentWidth: CGFloat = 700
     }
 
@@ -33,51 +33,54 @@ struct CardDetailContentView: View {
         let quantities = owned.reduce(into: [CardVariant: Int]()) { $0[$1.variant, default: 0] += $1.quantity }
         let total = quantities.values.reduce(0, +)
         let theme = CardTheme(hue: card.hue)
-        ScrollView {
-            GlassEffectContainer {
-                VStack(spacing: Constants.sectionSpacing) {
-                    CardDetailHeaderView(card: card, set: set, theme: theme)
+        WideLayoutReader { isWide in
+            if isWide {
+                CardDetailWideLayout {
+                    CardDetailArtView(card: card)
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
                             headerGeometry.bottom = $0
                         }
-
-                    GlassSection(title: Text(.cardDetailOwnedCopiesHeader(total)), titleStyle: theme.secondaryText) {
-                        ForEach(CardVariant.displayed(available: card.variants, owned: Array(quantities.keys)), id: \.self) { variant in
-                            VariantStepperRow(variant: variant, quantity: quantities[variant, default: 0]) { quantity in
-                                viewModel.setQuantity(quantity, variant: variant, of: card.collectible)
+                } details: {
+                    GlassEffectContainer {
+                        VStack(spacing: Constants.sectionSpacing) {
+                            CardDetailTitleView(card: card, set: set, theme: theme, alignment: .leading, font: .largeTitle.bold())
+                            ownedSection(quantities: quantities, total: total, theme: theme)
+                            playabilitySection(set: set, theme: theme)
+                            SideBySideSections {
+                                CardDecksSection(card: card, theme: theme)
+                            } second: {
+                                CardBindersSection(card: card, theme: theme, viewModel: viewModel)
                             }
+                            printingsSection(theme: theme, wraps: true)
                         }
-                    } footer: {
-                        if let error = viewModel.actionError {
-                            Text(error).foregroundStyle(.red)
-                        }
-                    }
-
-                    GlassSection(title: Text(.cardDetailPlayabilityHeader), titleStyle: theme.secondaryText) {
-                        CardPlayabilityRows(card: card, set: set, reprints: reprints, state: viewModel.detailsState, theme: theme) {
-                            Task { await viewModel.loadDetails() }
-                        }
-                    }
-
-                    CardDecksSection(card: card, theme: theme)
-
-                    CardBindersSection(card: card, theme: theme, viewModel: viewModel)
-
-                    if !printings.isEmpty {
-                        GlassSection(title: Text(.cardDetailOtherPrintingsHeader), titleStyle: theme.secondaryText) {
-                            OtherPrintingsRow(cards: printings, setsByID: setsByID, labelStyle: theme.secondaryText)
-                        }
+                        .labeledContentStyle(RowLabeledContentStyle(valueStyle: theme.secondaryText))
                     }
                 }
-                .labeledContentStyle(RowLabeledContentStyle(valueStyle: theme.secondaryText))
-                .padding(.horizontal, Constants.horizontalPadding)
-                .padding(.top, Constants.topPadding)
-                .padding(.bottom, Constants.bottomPadding)
-                .frame(maxWidth: Constants.maxContentWidth)
-                .frame(maxWidth: .infinity)
+            } else {
+                ScrollView {
+                    GlassEffectContainer {
+                        VStack(spacing: Constants.sectionSpacing) {
+                            CardDetailHeaderView(card: card, set: set, theme: theme)
+                                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
+                                    headerGeometry.bottom = $0
+                                }
+                            ownedSection(quantities: quantities, total: total, theme: theme)
+                            playabilitySection(set: set, theme: theme)
+                            CardDecksSection(card: card, theme: theme)
+                            CardBindersSection(card: card, theme: theme, viewModel: viewModel)
+                            printingsSection(theme: theme, wraps: false)
+                        }
+                        .labeledContentStyle(RowLabeledContentStyle(valueStyle: theme.secondaryText))
+                        .padding(.horizontal, Constants.horizontalPadding)
+                        .padding(.top, Constants.topPadding)
+                        .padding(.bottom, Constants.bottomPadding)
+                        .frame(maxWidth: Constants.maxContentWidth)
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                .keepsScrollPositionInBackground()
             }
         }
-        .keepsScrollPositionInBackground()
         .borderTint(theme.accent)
         .background {
             CardArtBackdropView(imageBaseURL: card.imageBaseURL, theme: theme, headerGeometry: headerGeometry)
@@ -93,6 +96,37 @@ struct CardDetailContentView: View {
         }
         .task(id: printingCandidateIDs) {
             await viewModel.loadPrintings(printingCandidateIDs)
+        }
+    }
+
+    private func ownedSection(quantities: [CardVariant: Int], total: Int, theme: CardTheme) -> some View {
+        GlassSection(title: Text(.cardDetailOwnedCopiesHeader(total)), titleStyle: theme.secondaryText) {
+            ForEach(CardVariant.displayed(available: card.variants, owned: Array(quantities.keys)), id: \.self) { variant in
+                VariantStepperRow(variant: variant, quantity: quantities[variant, default: 0]) { quantity in
+                    viewModel.setQuantity(quantity, variant: variant, of: card.collectible)
+                }
+            }
+        } footer: {
+            if let error = viewModel.actionError {
+                Text(error).foregroundStyle(.red)
+            }
+        }
+    }
+
+    private func playabilitySection(set: CatalogSet?, theme: CardTheme) -> some View {
+        GlassSection(title: Text(.cardDetailPlayabilityHeader), titleStyle: theme.secondaryText) {
+            CardPlayabilityRows(card: card, set: set, reprints: reprints, state: viewModel.detailsState, theme: theme) {
+                Task { await viewModel.loadDetails() }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func printingsSection(theme: CardTheme, wraps: Bool) -> some View {
+        if !printings.isEmpty {
+            GlassSection(title: Text(.cardDetailOtherPrintingsHeader), titleStyle: theme.secondaryText) {
+                OtherPrintingsRow(cards: printings, setsByID: setsByID, labelStyle: theme.secondaryText, wraps: wraps)
+            }
         }
     }
 

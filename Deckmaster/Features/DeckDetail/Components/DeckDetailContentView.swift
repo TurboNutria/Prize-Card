@@ -2,7 +2,8 @@ import SwiftData
 import SwiftUI
 
 /// The hero header over the backdrop's art, the deck rules, how much of it
-/// the collection covers, and the cards by section.
+/// the collection covers, and the cards by section. With room for two
+/// columns the summary moves to a rail beside the cards.
 struct DeckDetailContentView: View {
     private enum Constants {
         static let sectionSpacing: CGFloat = 32
@@ -61,63 +62,44 @@ struct DeckDetailContentView: View {
         let data = DeckDetailViewData(cards: cards, catalog: catalog, sameName: sameName, sets: sets, owned: owned, format: deck.format, now: .now, sort: sort)
         let hero = card(deck.heroCardID)
         let theme = CardTheme(hue: hero?.hue ?? .colorless)
-        ScrollView {
-            GlassEffectContainer {
-                VStack(spacing: Constants.sectionSpacing) {
-                    DeckDetailHeaderView(deck: deck, hero: hero, cardCount: data.cardCount, theme: theme)
-                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
-                            headerGeometry.bottom = $0
+        WideLayoutReader { isWide in
+            if isWide {
+                DeckDetailWideLayout {
+                    GlassEffectContainer {
+                        VStack(spacing: Constants.sectionSpacing) {
+                            header(hero: hero, data: data, theme: theme)
+                            summary(data: data, theme: theme)
                         }
-                    if let actionError = viewModel.actionError {
-                        Text(actionError).foregroundStyle(.red)
                     }
-                    DeckRecordSection(deck: deck, titleStyle: theme.secondaryText) { sheet = .logMatch }
+                } cards: {
                     if data.sections.isEmpty {
-                        ContentUnavailableView {
-                            Label(.deckDetailEmptyLabel, systemImage: Constants.emptySymbol)
-                        } actions: {
-                            Button(.editDeckListAddButton) { sheet = .editList }
-                                .themedProminentButtonStyle()
-                        }
+                        emptyList
                     } else {
-                        GlassSection(title: Text(.deckDetailRulesHeader), titleStyle: theme.secondaryText) {
-                            DeckValidationRows(validation: data.validation)
-                        }
-                        GlassSection(title: Text(.deckDetailCollectionHeader), titleStyle: theme.secondaryText) {
-                            DeckCollectionRow(cardCount: data.cardCount, missingCount: data.missingCount)
-                        }
-                        let suggestions = DeckSuggestionsViewData(
-                            entries: data.entries,
-                            catalog: catalog,
-                            communityLists: communityLists,
-                            hasLimitlessArchetype: deck.archetypeID.map { !$0.hasPrefix(CustomArchetype.idPrefix) } ?? false
-                        )
-                        DeckSuggestionsSection(
-                            data: suggestions,
-                            explanations: viewModel.explanations,
-                            titleStyle: theme.secondaryText,
-                            applyingIDs: viewModel.applyingSuggestionIDs
-                        ) { suggestion in
-                            Task { await viewModel.apply(suggestion, to: listEntries, format: deck.format) }
-                        }
-                        .task(id: suggestions.suggestions) {
-                            await viewModel.explain(suggestions.suggestions, deckName: deck.name)
-                        }
-                        ForEach(data.sections) { section in
-                            DeckCardGridSection(section: section, titleStyle: theme.secondaryText) { action, cell in
-                                perform(action, on: cell)
-                            }
-                        }
+                        cardSections(data: data, theme: theme)
                     }
                 }
-                .padding(.horizontal, Constants.horizontalPadding)
-                .padding(.top, Constants.topPadding)
-                .padding(.bottom, Constants.bottomPadding)
-                .frame(maxWidth: Constants.maxContentWidth)
-                .frame(maxWidth: .infinity)
+            } else {
+                ScrollView {
+                    GlassEffectContainer {
+                        VStack(spacing: Constants.sectionSpacing) {
+                            header(hero: hero, data: data, theme: theme)
+                            summary(data: data, theme: theme)
+                            if data.sections.isEmpty {
+                                emptyList
+                            } else {
+                                cardSections(data: data, theme: theme)
+                            }
+                        }
+                        .padding(.horizontal, Constants.horizontalPadding)
+                        .padding(.top, Constants.topPadding)
+                        .padding(.bottom, Constants.bottomPadding)
+                        .frame(maxWidth: Constants.maxContentWidth)
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                .keepsScrollPositionInBackground()
             }
         }
-        .keepsScrollPositionInBackground()
         .cardGridPinchToZoom()
         .borderTint(theme.accent)
         .background {
@@ -160,6 +142,66 @@ struct DeckDetailContentView: View {
         }
         .task(id: data.reprintsNeedingDetails) {
             await viewModel.loadDetails(for: data.reprintsNeedingDetails)
+        }
+    }
+
+    private func header(hero: CatalogCard?, data: DeckDetailViewData, theme: CardTheme) -> some View {
+        DeckDetailHeaderView(deck: deck, hero: hero, cardCount: data.cardCount, theme: theme)
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
+                headerGeometry.bottom = $0
+            }
+    }
+
+    /// Record, rules, collection and suggestions: the wide layout's rail.
+    @ViewBuilder
+    private func summary(data: DeckDetailViewData, theme: CardTheme) -> some View {
+        if let actionError = viewModel.actionError {
+            Text(actionError).foregroundStyle(.red)
+        }
+        DeckRecordSection(deck: deck, titleStyle: theme.secondaryText) { sheet = .logMatch }
+        if !data.sections.isEmpty {
+            GlassSection(title: Text(.deckDetailRulesHeader), titleStyle: theme.secondaryText) {
+                DeckValidationRows(validation: data.validation)
+            }
+            GlassSection(title: Text(.deckDetailCollectionHeader), titleStyle: theme.secondaryText) {
+                DeckCollectionRow(cardCount: data.cardCount, missingCount: data.missingCount)
+            }
+            let suggestions = DeckSuggestionsViewData(
+                entries: data.entries,
+                catalog: catalog,
+                communityLists: communityLists,
+                hasLimitlessArchetype: deck.archetypeID.map { !$0.hasPrefix(CustomArchetype.idPrefix) } ?? false
+            )
+            DeckSuggestionsSection(
+                data: suggestions,
+                explanations: viewModel.explanations,
+                titleStyle: theme.secondaryText,
+                applyingIDs: viewModel.applyingSuggestionIDs
+            ) { suggestion in
+                Task { await viewModel.apply(suggestion, to: listEntries, format: deck.format) }
+            }
+            .task(id: suggestions.suggestions) {
+                await viewModel.explain(suggestions.suggestions, deckName: deck.name)
+            }
+        }
+    }
+
+    private var emptyList: some View {
+        ContentUnavailableView {
+            Label(.deckDetailEmptyLabel, systemImage: Constants.emptySymbol)
+        } actions: {
+            Button(.editDeckListAddButton) { sheet = .editList }
+                .themedProminentButtonStyle()
+        }
+    }
+
+    private func cardSections(data: DeckDetailViewData, theme: CardTheme) -> some View {
+        VStack(spacing: Constants.sectionSpacing) {
+            ForEach(data.sections) { section in
+                DeckCardGridSection(section: section, titleStyle: theme.secondaryText) { action, cell in
+                    perform(action, on: cell)
+                }
+            }
         }
     }
 

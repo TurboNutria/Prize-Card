@@ -2,9 +2,13 @@ import SwiftData
 import SwiftUI
 
 /// The trainer's page: who they are, and everything they've played and
-/// collected. Shares the passport; on iOS it also opens Settings.
+/// collected. Shares the passport; on iOS it also opens Settings. On a wide
+/// page the header turns into a row and the sections take two columns.
 struct TrainerView: View {
     private enum Constants {
+        static let columnSpacing: CGFloat = 16
+        static let sectionSpacing: CGFloat = 32
+        static let wideMaxContentWidth: CGFloat = 1200
         static let passportSymbol = "person.text.rectangle"
         static let settingsSymbol = "gearshape"
     }
@@ -33,13 +37,28 @@ struct TrainerView: View {
             binderCount: binders.count,
             sets: sets
         )
-        GlassPage {
-            TrainerHeaderView(profile: profile)
-            TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck)
-            if !data.stats.stamps.isEmpty {
-                TrainerTournamentsSection(stats: data.stats, hasVenues: data.hasVenues)
+        WideLayoutReader { isWide in
+            if isWide {
+                GlassPage(maxContentWidth: Constants.wideMaxContentWidth) {
+                    TrainerHeaderView(profile: profile, axis: .horizontal)
+                    HStack(alignment: .top, spacing: Constants.columnSpacing) {
+                        TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck)
+                            .frame(maxWidth: .infinity)
+                        VStack(spacing: Constants.sectionSpacing) {
+                            tournamentsSection(data)
+                            TrainerCollectionSection(collection: data.stats.collection, decks: data.stats.decks)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+            } else {
+                GlassPage {
+                    TrainerHeaderView(profile: profile)
+                    TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck)
+                    tournamentsSection(data)
+                    TrainerCollectionSection(collection: data.stats.collection, decks: data.stats.decks)
+                }
             }
-            TrainerCollectionSection(collection: data.stats.collection, decks: data.stats.decks)
         }
         .navigationTitle(.trainerRootTitle)
         .inlineNavigationTitle()
@@ -64,6 +83,13 @@ struct TrainerView: View {
         #endif
         .sheet(isPresented: $isShowingPassport) {
             PassportView(profile: profile, stats: data.stats, signatureDeck: data.signatureDeck)
+        }
+    }
+
+    @ViewBuilder
+    private func tournamentsSection(_ data: TrainerViewData) -> some View {
+        if !data.stats.stamps.isEmpty {
+            TrainerTournamentsSection(stats: data.stats, hasVenues: data.hasVenues)
         }
     }
 }

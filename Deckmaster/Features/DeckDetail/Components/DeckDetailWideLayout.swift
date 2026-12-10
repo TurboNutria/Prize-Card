@@ -1,0 +1,39 @@
+import SwiftUI
+
+/// Generic types cannot hold static stored properties.
+private enum DeckDetailWideLayoutConstants {
+    static let railWidth: CGFloat = 340
+    static let maxRailFraction: CGFloat = 0.45
+    static let columnSpacing: CGFloat = 8
+    static let horizontalPadding: CGFloat = 16
+    static let topPadding: CGFloat = 16
+    static let bottomPadding: CGFloat = 24
+}
+
+/// The deck page with room to spare: a rail with the deck's summary, and the
+/// list filling the rest of the width. Each scrolls on its own.
+struct DeckDetailWideLayout<Rail: View, Cards: View>: View {
+    private typealias Constants = DeckDetailWideLayoutConstants
+
+    @ViewBuilder let rail: Rail
+    @ViewBuilder let cards: Cards
+
+    @ScaledMetric(relativeTo: .body) private var railWidth = Constants.railWidth
+
+    var body: some View {
+        TwoColumnLayout(leadingFraction: Constants.maxRailFraction, maxLeadingWidth: railWidth, spacing: Constants.columnSpacing) {
+            column { rail }
+            column { cards }
+        }
+    }
+
+    private func column(@ViewBuilder _ content: () -> some View) -> some View {
+        ScrollView {
+            content()
+                .padding(.horizontal, Constants.horizontalPadding)
+                .padding(.top, Constants.topPadding)
+                .padding(.bottom, Constants.bottomPadding)
+        }
+        .keepsScrollPositionInBackground()
+    }
+}

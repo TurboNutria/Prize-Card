@@ -1,7 +1,8 @@
 import MapKit
 import SwiftUI
 
-/// The venues of tournaments played, each opening its tournament.
+/// The venues of tournaments played, each opening its tournament. A strip
+/// over the list, or the full height beside it on a wide page.
 struct PlayMapView: View {
     private enum Constants {
         static let height: CGFloat = 180
@@ -10,6 +11,7 @@ struct PlayMapView: View {
     }
 
     let venues: [PlayViewData.Venue]
+    var fillsHeight = false
 
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
     @ScaledMetric(relativeTo: .body) private var height = Constants.height
@@ -25,7 +27,7 @@ struct PlayMapView: View {
             }
         }
         .mapStyle(.standard(pointsOfInterest: .excludingAll))
-        .frame(height: height)
+        .frame(height: fillsHeight ? nil : height)
         .clipShape(.containerRect)
     }
 
