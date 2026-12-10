@@ -9,6 +9,13 @@ struct CardGridPinchModifier: ViewModifier {
         /// A Mac trackpad can pinch past zero, where `log` has no answer.
         /// This floor is still far enough in to reach the smallest cards.
         static let minMagnification: CGFloat = 0.01
+        /// The Mac's trackpad only plays a few patterns; `levelChange` is the
+        /// one meant for zoom steps. A touch screen has no haptics, so it stays silent.
+        #if os(macOS)
+        static let levelFeedback = SensoryFeedback.levelChange
+        #else
+        static let levelFeedback = SensoryFeedback.selection
+        #endif
     }
 
     @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
@@ -31,7 +38,7 @@ struct CardGridPinchModifier: ViewModifier {
                     }
                     .onEnded { _ in pinchStart = nil }
             )
-            .sensoryFeedback(.selection, trigger: zoom)
+            .sensoryFeedback(Constants.levelFeedback, trigger: zoom)
     }
 }
 
