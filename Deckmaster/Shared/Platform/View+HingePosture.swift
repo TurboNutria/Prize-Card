@@ -7,6 +7,12 @@ import UIKit
 /// iOS 27.1 and later. Devices without a hinge never call back with one.
 @available(iOS 27.1, *)
 private struct HingeReader: UIViewRepresentable {
+    private enum Constants {
+        /// 20°, in radians: past the slack of a closed phone, so a tent
+        /// isn't mistaken for one lying shut.
+        static let ajarAngle: CGFloat = .pi / 9
+    }
+
     @Binding var fold: HingeFold
 
     func makeUIView(context: Context) -> UIView {
@@ -14,19 +20,20 @@ private struct HingeReader: UIViewRepresentable {
         view.isUserInteractionEnabled = false
         let fold = $fold
         view.addInteraction(UIHingeInteraction { _, update in
-            fold.wrappedValue = Self.fold(update.hinge?.status)
+            fold.wrappedValue = Self.fold(update.hinge)
         })
         return view
     }
 
     func updateUIView(_ uiView: UIView, context: Context) {}
 
-    private static func fold(_ status: UIHinge.Status?) -> HingeFold {
-        switch status {
-        case .closed: .closed
-        case .partiallyOpen: .halfOpen
-        case .fullyOpen: .open
-        default: .none
+    private static func fold(_ hinge: UIHinge?) -> HingeFold {
+        guard let hinge else { return .none }
+        switch hinge.status {
+        case .closed: return hinge.angle > Constants.ajarAngle ? .ajar : .closed
+        case .partiallyOpen: return .halfOpen
+        case .fullyOpen: return .open
+        default: return .none
         }
     }
 }
@@ -34,12 +41,18 @@ private struct HingeReader: UIViewRepresentable {
 
 private struct HingePostureModifier: ViewModifier {
     @State private var fold = HingeFold.none
-    @State private var isTall = false
+    @State private var windowSize = CGSize.zero
 
     func body(content: Content) -> some View {
         content
-            .environment(\.hingePosture, HingePosture(fold: fold, isTall: isTall))
-            .onGeometryChange(for: Bool.self) { $0.size.height > $0.size.width } action: { isTall = $0 }
+            .environment(\.hingePosture, HingePosture(fold: fold, windowSize: windowSize))
+            // The whole window, so the keyboard or the safe area can't make
+            // the inner screen look like the outer one.
+            .background {
+                Color.clear
+                    .ignoresSafeArea()
+                    .onGeometryChange(for: CGSize.self) { $0.size } action: { windowSize = $0 }
+            }
             #if os(iOS)
             .background {
                 if #available(iOS 27.1, *) {

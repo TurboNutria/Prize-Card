@@ -5,6 +5,8 @@ struct RootSplitView: View {
     private enum Constants {
         /// Room for the sidebar and a two-column detail page.
         static let minWindowSize = CGSize(width: 900, height: 600)
+        /// How long a posture holds before Table mode follows it.
+        static let postureSettle = Duration.milliseconds(500)
     }
 
     let navigation: NavigationModel
@@ -81,16 +83,23 @@ struct RootSplitView: View {
         .fullScreenCover(item: $tableMode) { context in
             TableModeHost(context: context)
         }
-        // Folding into laptop opens Table mode from Play, a deck or an event;
-        // any other posture closes it. Closed by hand, it waits for the next
-        // fold. Background snapshot layouts at other shapes don't count.
-        .onChange(of: hingePosture, initial: true) { _, posture in
+        // Folding into laptop or tent opens Table mode from Play, a deck or an
+        // event; any other posture closes it. Closed by hand, it waits for the
+        // next fold. A posture counts once it has held for a moment, as opening
+        // the phone from closed passes through tent on the way. Background
+        // snapshot layouts at other shapes don't count.
+        .task(id: hingePosture) {
+            do {
+                try await Task.sleep(for: Constants.postureSettle)
+            } catch {
+                return
+            }
             guard scenePhase == .active else { return }
-            guard posture == .laptop else {
+            guard hingePosture.isTableMode else {
                 tableMode = nil
                 return
             }
-            guard !needsOnboarding, !isShowingOnboarding else { return }
+            guard tableMode == nil, !needsOnboarding, !isShowingOnboarding else { return }
             tableMode = TableModeContext(selection: navigation.selection, path: navigation.path)
         }
         #endif

@@ -14,7 +14,7 @@ struct TableDestinationMenu: View {
         Menu {
             Picker(.tableModeDestinationLabel, selection: $selection) {
                 ForEach(destinations, id: \.self) { destination in
-                    Text(title(of: destination)).tag(destination)
+                    Text(Self.title(of: destination)).tag(destination)
                 }
             }
             .pickerStyle(.inline)
@@ -28,7 +28,7 @@ struct TableDestinationMenu: View {
             .labelStyle(.titleAndIcon)
         }
         .accessibilityLabel(Text(.tableModeDestinationLabel))
-        .accessibilityValue(Text(title(of: selection)))
+        .accessibilityValue(Text(Self.title(of: selection)))
     }
 
     private var shortTitle: String {
@@ -39,7 +39,8 @@ struct TableDestinationMenu: View {
         }
     }
 
-    private func title(of destination: QuickLogDestination) -> LocalizedStringResource {
+    /// What each destination does: "League Cup, next round".
+    static func title(of destination: QuickLogDestination) -> LocalizedStringResource {
         switch destination {
         case .testing(let session): .quickLogDestinationTestingOption(session.name)
         case .tournament(let tournament): .quickLogDestinationTournamentOption(tournament.name)
