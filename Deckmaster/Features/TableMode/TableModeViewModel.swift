@@ -151,6 +151,17 @@ final class TableModeViewModel {
         }
     }
 
+    /// Moves on from a saved round's confirmation to the next round. The
+    /// match stays saved; only Undo's hold on it goes.
+    func startNextRound() {
+        confirmation = nil
+    }
+
+    /// A round was just saved and the next one hasn't started.
+    var isBetweenRounds: Bool {
+        confirmation?.gameScore != nil && round?.progress.isUntouched != false
+    }
+
     // MARK: - Timer
 
     func startTimer() {

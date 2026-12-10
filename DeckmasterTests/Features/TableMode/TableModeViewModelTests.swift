@@ -131,3 +131,17 @@ struct TableModeViewModelTests {
         #expect(viewModel.round != nil)
     }
 }
+
+extension TableModeViewModelTests {
+    @Test func aSavedRoundWaitsForTheNextOneToStart() throws {
+        let viewModel = makeViewModel(deckID: zekrom, preferred: try startTournament())
+        viewModel.log(.win)
+        viewModel.log(.win)
+        #expect(viewModel.isBetweenRounds)
+
+        viewModel.startNextRound()
+
+        #expect(!viewModel.isBetweenRounds)
+        #expect(try matches().count == 1, "The round stays saved")
+    }
+}

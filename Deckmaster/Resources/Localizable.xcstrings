@@ -14739,6 +14739,29 @@
         }
       }
     },
+    "tableMode.roundSaved.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desada a %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved to %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardada en %@"
+          }
+        }
+      }
+    },
     "tableMode.roundTied.label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14804,6 +14827,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2.º"
+          }
+        }
+      }
+    },
+    "tableMode.startRound.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comença la ronda %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start round %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar ronda %lld"
           }
         }
       }

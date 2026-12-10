@@ -12,7 +12,7 @@ struct TableConfirmationLabel: View {
 
     var body: some View {
         Label {
-            Text(text)
+            Text(confirmation.title)
         } icon: {
             Image(systemName: Constants.symbol)
                 .foregroundStyle(confirmation.result.tint)
@@ -22,21 +22,5 @@ struct TableConfirmationLabel: View {
         .padding(.horizontal, Constants.horizontalPadding)
         .padding(.vertical, Constants.verticalPadding)
         .glassEffect()
-    }
-
-    private var text: LocalizedStringResource {
-        if let score = confirmation.gameScore?.scoreText {
-            switch confirmation.result {
-            case .win: .tableModeRoundWonLabel(score)
-            case .loss: .tableModeRoundLostLabel(score)
-            case .tie: .tableModeRoundTiedLabel(score)
-            }
-        } else {
-            switch confirmation.result {
-            case .win: .tableModeLoggedWinLabel
-            case .loss: .tableModeLoggedLossLabel
-            case .tie: .tableModeLoggedTieLabel
-            }
-        }
     }
 }

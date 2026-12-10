@@ -8,19 +8,27 @@ nonisolated enum HingePosture: Equatable, Sendable {
     case none
     case closed
     case flat
-    /// Half open with the fold across the screen: the top half stands up,
-    /// the bottom half lies on the table.
+    /// Half open with the fold across the inner screen: the top half stands
+    /// up, the bottom half lies on the table.
     case laptop
-    /// Half open with the fold down the middle, held like a book.
+    /// Half open with the fold down the middle of the inner screen, held like a book.
     case book
+    /// Standing on its edges, barely open, with the outer screen lit.
+    case tent
 
-    init(fold: HingeFold, isTall: Bool) {
+    init(fold: HingeFold, windowSize: CGSize) {
         self = switch fold {
         case .none: .none
         case .closed: .closed
+        case .ajar: .tent
         case .open: .flat
-        case .halfOpen: isTall ? .laptop : .book
+        case .halfOpen: windowSize.height > windowSize.width ? .laptop : .book
         }
+    }
+
+    /// The postures that stand the phone on the table to log matches.
+    var isTableMode: Bool {
+        self == .laptop || self == .tent
     }
 }
 
@@ -28,6 +36,9 @@ nonisolated enum HingePosture: Equatable, Sendable {
 nonisolated enum HingeFold: Equatable, Sendable {
     case none
     case closed
+    /// Open some way while the system still keeps the outer screen lit, which
+    /// it reports as closed with an angle.
+    case ajar
     case halfOpen
     case open
 }

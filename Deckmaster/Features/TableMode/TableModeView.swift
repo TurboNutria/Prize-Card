@@ -3,7 +3,8 @@ import SwiftUI
 
 /// The Duo half open like a laptop: the scoreboard stands up on the top half,
 /// the buttons lie on the table on the bottom half. Each half is exactly half
-/// the window, so the fold falls between them.
+/// the window, so the fold falls between them. Standing as a tent, the outer
+/// screen gets a smaller layout of the same controls.
 struct TableModeView: View {
     private enum Constants {
         static let closePadding: CGFloat = 20
@@ -16,6 +17,7 @@ struct TableModeView: View {
     @Query private var decks: [Deck]
     @Environment(\.dependencies) private var dependencies
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.hingePosture) private var hingePosture
 
     init(viewModel: TableModeViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -30,14 +32,20 @@ struct TableModeView: View {
     var body: some View {
         Group {
             if let deck = decks.first {
-                VStack(spacing: 0) {
-                    TableScoreboard(viewModel: viewModel, deck: deck)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    TableControls(viewModel: viewModel) { isPickingOpponent = true }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(.themeSurface)
+                Group {
+                    if hingePosture == .tent {
+                        TableTentLayout(viewModel: viewModel) { isPickingOpponent = true }
+                    } else {
+                        VStack(spacing: 0) {
+                            TableScoreboard(viewModel: viewModel, deck: deck)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            TableControls(viewModel: viewModel) { isPickingOpponent = true }
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .background(.themeSurface)
+                        }
+                        .ignoresSafeArea()
+                    }
                 }
-                .ignoresSafeArea()
                 .sheet(isPresented: $isPickingOpponent) {
                     opponentPicker(format: deck.format)
                 }

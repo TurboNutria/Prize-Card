@@ -1,17 +1,30 @@
+import CoreGraphics
 import Testing
 @testable import Deckmaster
 
 struct HingePostureTests {
-    @Test func halfOpenTellsLaptopFromBookByTheWindowsShape() {
-        #expect(HingePosture(fold: .halfOpen, isTall: true) == .laptop)
-        #expect(HingePosture(fold: .halfOpen, isTall: false) == .book)
+    private let wide = CGSize(width: 951, height: 669)
+    private let tall = CGSize(width: 669, height: 951)
+
+    @Test func halfOpenTellsLaptopFromBookByTheInnerScreensShape() {
+        #expect(HingePosture(fold: .halfOpen, windowSize: tall) == .laptop)
+        #expect(HingePosture(fold: .halfOpen, windowSize: wide) == .book)
     }
 
-    @Test func otherFoldsIgnoreTheShape() {
-        for isTall in [true, false] {
-            #expect(HingePosture(fold: .open, isTall: isTall) == .flat)
-            #expect(HingePosture(fold: .closed, isTall: isTall) == .closed)
-            #expect(HingePosture(fold: .none, isTall: isTall) == .none)
+    @Test func otherFoldsIgnoreTheWindow() {
+        for size in [wide, tall] {
+            #expect(HingePosture(fold: .ajar, windowSize: size) == .tent)
+            #expect(HingePosture(fold: .open, windowSize: size) == .flat)
+            #expect(HingePosture(fold: .closed, windowSize: size) == .closed)
+            #expect(HingePosture(fold: .none, windowSize: size) == .none)
         }
+    }
+
+    @Test func onlyLaptopAndTentLogMatches() {
+        #expect(HingePosture.laptop.isTableMode)
+        #expect(HingePosture.tent.isTableMode)
+        #expect(!HingePosture.book.isTableMode)
+        #expect(!HingePosture.flat.isTableMode)
+        #expect(!HingePosture.closed.isTableMode)
     }
 }
