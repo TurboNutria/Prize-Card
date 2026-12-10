@@ -81,7 +81,7 @@ struct DeckmasterApp: App {
             Group {
                 switch stores.state {
                 case .open(let dependencies):
-                    RootSplitView(navigation: navigation, viewModel: RootViewModel(dependencies: dependencies))
+                    RootView(navigation: navigation, viewModel: RootViewModel(dependencies: dependencies))
                         .readsHingePosture()
                         .environment(navigation)
                         .dependencies(dependencies)

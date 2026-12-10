@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A sidebar section that folds. On iOS its title is large and tappable;
-/// on the Mac it's the system's small header, with the chevron that shows on hover.
+/// A titled group of sidebar rows. The title says what it lists. On the Mac
+/// it folds, with the chevron that shows on hover; on iOS it doesn't.
 struct SidebarSection<Content: View>: View {
     let title: LocalizedStringResource
     @Binding var isExpanded: Bool
@@ -16,11 +16,13 @@ struct SidebarSection<Content: View>: View {
         }
         #else
         Section {
-            if isExpanded {
-                content
-            }
+            content
         } header: {
-            SidebarSectionHeader(title: title, isExpanded: $isExpanded)
+            Text(title)
+                .font(.display(.title3))
+                .foregroundStyle(.themeText)
+                .textCase(nil)
+                .accessibilityAddTraits(.isHeader)
         }
         #endif
     }

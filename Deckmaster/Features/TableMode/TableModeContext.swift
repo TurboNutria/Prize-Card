@@ -11,7 +11,7 @@ enum TableModeContext: Hashable, Identifiable {
     var id: Self { self }
 
     /// The screen on top: the last pushed page, else the sidebar's choice.
-    init?(selection: SidebarItem?, path: [Route]) {
+    init?(selection: SidebarItem, path: [Route]) {
         if let route = path.last {
             switch route {
             case .deck(let id), .deckStats(let id): self = .deck(id)
@@ -22,7 +22,7 @@ enum TableModeContext: Hashable, Identifiable {
             return
         }
         switch selection {
-        case .allMatches: self = .play
+        case .section(.play): self = .play
         case .deck(let id): self = .deck(id)
         case .tournament(let id): self = .tournament(id)
         default: return nil

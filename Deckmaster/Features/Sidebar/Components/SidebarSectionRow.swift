@@ -1,0 +1,28 @@
+import SwiftUI
+
+/// One of the sections at the top of the sidebar. Trainer shows the
+/// trainer's avatar.
+struct SidebarSectionRow: View {
+    private enum Constants {
+        static let avatarSide: CGFloat = 24
+    }
+
+    let section: AppSection
+    let avatar: TrainerAvatar
+
+    @ScaledMetric(relativeTo: .body) private var avatarSide = Constants.avatarSide
+
+    var body: some View {
+        if section == .trainer {
+            Label {
+                Text(section.title)
+            } icon: {
+                TrainerAvatarView(avatar: avatar)
+                    .frame(width: avatarSide, height: avatarSide)
+                    .accessibilityHidden(true)
+            }
+        } else {
+            Label(section.title, systemImage: section.symbol)
+        }
+    }
+}

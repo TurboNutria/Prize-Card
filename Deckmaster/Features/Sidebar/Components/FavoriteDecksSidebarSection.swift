@@ -1,12 +1,12 @@
 import SwiftData
 import SwiftUI
 
-/// "All decks", then the favorite decks that aren't archived, most recently played first.
-/// A long press on a deck offers what the Decks grid does: unfavorite it, or share it.
-struct DecksSidebarSection: View {
+/// The favorite decks that aren't archived, most recently played first;
+/// hidden until there's one. A long press on a deck offers what the Decks grid
+/// does: unfavorite it, or share it.
+struct FavoriteDecksSidebarSection: View {
     private enum Constants {
-        static let expandedKey = "sidebar.decks.expanded"
-        static let allDecksSymbol = "rectangle.stack"
+        static let expandedKey = "sidebar.favoriteDecks.expanded"
     }
 
     @Query(
@@ -19,13 +19,16 @@ struct DecksSidebarSection: View {
     @State private var sharing: DeckShareRequest?
 
     var body: some View {
-        SidebarSection(title: .sidebarDecksHeader, isExpanded: $isExpanded) {
-            NavigationLink(value: SidebarItem.allDecks) {
-                Label(.sidebarAllDecksLink, systemImage: Constants.allDecksSymbol)
-            }
+        if !decks.isEmpty {
+            section
+        }
+    }
+
+    private var section: some View {
+        SidebarSection(title: .sidebarFavoriteDecksHeader, isExpanded: $isExpanded) {
             ForEach(decks) { deck in
                 DeckSidebarRow(deck: deck)
-                    .tag(SidebarItem.deck(id: deck.uuid))
+                    .sidebarRow(.deck(id: deck.uuid))
                     .contextMenu {
                         DeckContextMenuView(
                             deck: deck,

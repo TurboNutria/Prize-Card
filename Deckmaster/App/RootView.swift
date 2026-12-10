@@ -1,10 +1,10 @@
 import SwiftData
 import SwiftUI
 
-struct RootSplitView: View {
+/// Tabs on compact width, the sidebar on regular width, and what both share:
+/// sheets, onboarding, the Duo's postures and the background work.
+struct RootView: View {
     private enum Constants {
-        /// Room for the sidebar and a two-column detail page.
-        static let minWindowSize = CGSize(width: 900, height: 600)
         /// How long the hinge holds still before a posture counts.
         static let postureSettle = Duration.milliseconds(500)
     }
@@ -22,8 +22,6 @@ struct RootSplitView: View {
     @Query private var decks: [Deck]
     @State private var viewModel: RootViewModel
     @State private var isShowingOnboarding = false
-    @State private var columnVisibility = NavigationSplitViewVisibility.automatic
-    @State private var isLandscape = false
     @State private var postureScreen: PostureScreen?
 
     init(navigation: NavigationModel, viewModel: RootViewModel) {
@@ -33,42 +31,19 @@ struct RootSplitView: View {
 
     var body: some View {
         @Bindable var navigation = navigation
-        NavigationSplitView(columnVisibility: $columnVisibility) {
-            SidebarView(selection: Binding { navigation.selection } set: { navigation.select($0) })
-        } detail: {
-            NavigationStack(path: $navigation.path) {
-                SidebarDestinationView(item: navigation.selection)
-                    .navigationDestination(for: Route.self) { route in
-                        RouteDestinationView(route: route)
-                    }
+        Group {
+            if horizontalSizeClass == .compact {
+                CompactRootView(navigation: navigation)
+            } else {
+                RegularRootView(navigation: navigation)
             }
         }
-        // Collapsing for a background snapshot would cost the sidebar and the
-        // page's scroll position.
+        // Changing width for a background snapshot would rebuild the root and
+        // cost the page's scroll position.
         .holdsSizeClassInBackground()
-        #if os(iOS)
-        // The split view writes back what it shows, so the binding keeps the
-        // portrait "hidden" through a turn to landscape. A turn hands the
-        // choice back to the system, as UIKit's split view does. Snapshot
-        // layouts in the background don't count.
-        .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isLandscape in
-            self.isLandscape = isLandscape
-            if scenePhase == .active { columnVisibility = .automatic }
-        }
-        #endif
-        #if os(macOS)
-        .frame(minWidth: Constants.minWindowSize.width, minHeight: Constants.minWindowSize.height)
-        #endif
         // Every page: scrolling closes the keyboard. Sheets don't inherit it,
         // so `sheetFrame()` and `keyboardDoneButton()` set it again.
         .scrollDismissesKeyboard(.immediately)
-        .onChange(of: columnVisibility) { _, visibility in
-            // In portrait the sidebar slides over the page, under a search
-            // keyboard. A turn's reset and the split view's answer to it leave
-            // the keyboard alone.
-            guard !isLandscape, visibility != .detailOnly, visibility != .automatic else { return }
-            Keyboard.dismiss()
-        }
         .sheet(item: $navigation.sheet) { sheet in
             AppSheetView(sheet: sheet, navigation: navigation)
         }
@@ -122,11 +97,7 @@ struct RootSplitView: View {
             if phase == .active { viewModel.mergeDuplicates() }
         }
         .onChange(of: horizontalSizeClass, initial: true) { _, sizeClass in
-            // Regular width always shows a detail column, so it starts on Collection.
-            // Compact width starts on the sidebar, which is the home screen.
-            if sizeClass == .regular, navigation.selection == nil {
-                navigation.selection = .allSets
-            }
+            navigation.setCompact(sizeClass == .compact)
         }
     }
 
@@ -154,7 +125,7 @@ struct RootSplitView: View {
 #Preview(traits: .sampleData) {
     @Previewable @Environment(\.dependencies) var dependencies
     @Previewable @State var navigation = NavigationModel()
-    RootSplitView(navigation: navigation, viewModel: RootViewModel(dependencies: dependencies))
+    RootView(navigation: navigation, viewModel: RootViewModel(dependencies: dependencies))
         .environment(navigation)
 }
 #endif
