@@ -20,11 +20,9 @@ struct HingePostureTests {
         }
     }
 
-    @Test func onlyLaptopAndTentLogMatches() {
-        #expect(HingePosture.laptop.isTableMode)
-        #expect(HingePosture.tent.isTableMode)
-        #expect(!HingePosture.book.isTableMode)
-        #expect(!HingePosture.flat.isTableMode)
-        #expect(!HingePosture.closed.isTableMode)
+    @Test func halfOpenOnTheOuterScreenIsStillClosed() {
+        let cover = CGSize(width: 678, height: 466)
+        #expect(HingePosture(fold: .halfOpen, windowSize: cover, coverSize: cover) == .closed)
+        #expect(HingePosture(fold: .halfOpen, windowSize: wide, coverSize: cover) == .book)
     }
 }

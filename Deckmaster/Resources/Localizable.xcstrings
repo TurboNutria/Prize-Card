@@ -1756,6 +1756,29 @@
         }
       }
     },
+    "binderBook.pages.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pàgines %1$lld–%2$lld de %3$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pages %1$lld–%2$lld of %3$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páginas %1$lld–%2$lld de %3$lld"
+          }
+        }
+      }
+    },
     "binderCover.footer" : {
       "extractionState" : "manual",
       "localizations" : {
