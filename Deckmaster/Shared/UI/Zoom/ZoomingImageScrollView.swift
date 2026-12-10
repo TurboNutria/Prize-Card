@@ -1,9 +1,10 @@
 #if os(iOS)
+import SwiftUI
 import UIKit
 
 /// Fits an image inside the safe area, then lets it be pinched, panned and
 /// double-tapped like Photos.
-final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate {
+final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate, UIGestureRecognizerDelegate {
     private enum Constants {
         static let maximumZoomScale: CGFloat = 4
         static let doubleTapZoomScale: CGFloat = 2.5
@@ -13,17 +14,15 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate {
 
     var image: UIImage? {
         didSet {
-            imageView.image = image
+            presentation.image = image
             fittedArea = .zero
             setNeedsLayout()
         }
     }
 
-    var imageCornerRatio: CGFloat = .zero {
-        didSet { setNeedsLayout() }
-    }
-
-    private let imageView = UIImageView()
+    let presentation = ZoomCardPresentation()
+    private let cardView = UIView()
+    private lazy var tiltPan = UIPanGestureRecognizer(target: self, action: #selector(didDragCard(_:)))
     private var fittedArea: CGRect = .zero
 
     override init(frame: CGRect) {
@@ -36,9 +35,24 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate {
         decelerationRate = .fast
         backgroundColor = .clear
 
-        imageView.contentMode = .scaleAspectFit
-        imageView.clipsToBounds = true
-        addSubview(imageView)
+        let surface = UIHostingConfiguration {
+            ZoomCardSurface(presentation: presentation)
+        }
+        .margins(.all, 0)
+        .background(.clear)
+        .makeContentView()
+        surface.frame = cardView.bounds
+        surface.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        surface.clipsToBounds = false
+        surface.isUserInteractionEnabled = false
+        surface.accessibilityElementsHidden = true
+        cardView.addSubview(surface)
+        addSubview(cardView)
+
+        tiltPan.maximumNumberOfTouches = 1
+        tiltPan.delegate = self
+        addGestureRecognizer(tiltPan)
+        panGestureRecognizer.require(toFail: tiltPan)
 
         let doubleTap = UITapGestureRecognizer(target: self, action: #selector(didDoubleTap(_:)))
         doubleTap.numberOfTapsRequired = Constants.doubleTapCount
@@ -61,11 +75,41 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate {
     }
 
     func viewForZooming(in scrollView: UIScrollView) -> UIView? {
-        imageView
+        cardView
     }
 
     func scrollViewDidZoom(_ scrollView: UIScrollView) {
+        if zoomScale > minimumZoomScale { presentation.dragTilt = nil }
         center()
+    }
+
+    override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        guard gestureRecognizer === tiltPan else { return super.gestureRecognizerShouldBegin(gestureRecognizer) }
+        let location = tiltPan.location(in: cardView)
+        let translation = tiltPan.translation(in: cardView)
+        let start = CGPoint(x: location.x - translation.x, y: location.y - translation.y)
+        return presentation.allowsTilt && zoomScale <= minimumZoomScale && cardView.bounds.contains(start)
+    }
+
+    func gestureRecognizer(
+        _ gestureRecognizer: UIGestureRecognizer,
+        shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+    ) -> Bool {
+        otherGestureRecognizer === pinchGestureRecognizer
+    }
+
+    @objc private func didDragCard(_ recognizer: UIPanGestureRecognizer) {
+        switch recognizer.state {
+        case .began, .changed:
+            guard presentation.allowsTilt, zoomScale <= minimumZoomScale, !isZooming else { return }
+            let translation = recognizer.translation(in: cardView)
+            presentation.dragTilt = CardTilt.drag(
+                CGSize(width: translation.x, height: translation.y),
+                in: cardView.bounds.size
+            )
+        default:
+            withAnimation(.smooth(duration: 0.25)) { presentation.dragTilt = nil }
+        }
     }
 
     /// Resets the zoom and sizes the image to the largest fit inside `area`.
@@ -77,8 +121,7 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate {
         }
         let scale = min(area.width / size.width, area.height / size.height)
         let fitted = CGSize(width: size.width * scale, height: size.height * scale)
-        imageView.frame = CGRect(origin: .zero, size: fitted)
-        imageView.layer.cornerRadius = fitted.width * imageCornerRatio
+        cardView.frame = CGRect(origin: .zero, size: fitted)
         contentSize = fitted
     }
 
@@ -103,7 +146,7 @@ final class ZoomingImageScrollView: UIScrollView, UIScrollViewDelegate {
             setZoomScale(minimumZoomScale, animated: true)
             return
         }
-        let point = recognizer.location(in: imageView)
+        let point = recognizer.location(in: cardView)
         let size = CGSize(width: bounds.width / Constants.doubleTapZoomScale, height: bounds.height / Constants.doubleTapZoomScale)
         let target = CGRect(
             x: point.x - size.width / Constants.half,

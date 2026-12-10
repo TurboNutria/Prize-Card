@@ -72,6 +72,29 @@
         }
       }
     },
+    "NSMotionUsageDescription" : {
+      "comment" : "Explains why card and binder sleeve reflections respond to device tilt.",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card mou els reflexos de les cartes hologràfiques i de les fundes de l’àlbum quan inclines el dispositiu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card uses device tilt to move reflections on foil cards and binder sleeves."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize Card mueve los reflejos de las cartas holográficas y de las fundas del álbum al inclinar el dispositivo."
+          }
+        }
+      }
+    },
     "Prize Card Backup" : {
       "comment" : "The name of the .deckmaster backup file type, shown in Files.",
       "localizations" : {

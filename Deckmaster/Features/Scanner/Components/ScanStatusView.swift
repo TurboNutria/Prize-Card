@@ -14,6 +14,8 @@ struct ScanStatusView: View {
         static let cornerLength: CGFloat = 20
         static let cornerRadius: CGFloat = 8
         static let lineWidth: CGFloat = 3
+        static let lensPadding: CGFloat = 4
+        static let lensSampleOffset = CGSize(width: 3, height: 3)
         /// White reads over any camera image, where the theme's tint may not.
         static let idleOpacity: CGFloat = 0.6
         static let matchedScale: CGFloat = 0.96
@@ -26,11 +28,17 @@ struct ScanStatusView: View {
 
     var body: some View {
         VStack(spacing: Constants.spacing) {
-            ScanStripBrackets(cornerLength: Constants.cornerLength, cornerRadius: Constants.cornerRadius)
-                .stroke(style: StrokeStyle(lineWidth: Constants.lineWidth, lineCap: .round))
+            brackets
                 .foregroundStyle(.white.opacity(isMatched ? 1 : Constants.idleOpacity))
                 .aspectRatio(Constants.stripAspectRatio, contentMode: .fit)
                 .frame(maxWidth: Constants.maxWidth)
+                .background {
+                    brackets
+                        .foregroundStyle(.cyan.opacity(isMatched ? 0.5 : 0.32))
+                        .padding(Constants.lensPadding)
+                        .distortionEffect(ShaderLibrary.scanGuideLens(.boundingRect), maxSampleOffset: Constants.lensSampleOffset)
+                        .padding(-Constants.lensPadding)
+                }
                 .scaleEffect(isMatched ? Constants.matchedScale : 1)
                 .accessibilityHidden(true)
             Text(hint)
@@ -46,6 +54,11 @@ struct ScanStatusView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .animation(Constants.animation, value: status)
         .allowsHitTesting(false)
+    }
+
+    private var brackets: some View {
+        ScanStripBrackets(cornerLength: Constants.cornerLength, cornerRadius: Constants.cornerRadius)
+            .stroke(style: StrokeStyle(lineWidth: Constants.lineWidth, lineCap: .round))
     }
 
     private var isMatched: Bool {

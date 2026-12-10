@@ -11,6 +11,8 @@ struct BinderPocket: View {
     }
 
     let item: BinderDetailViewData.Item?
+    let lighting: BinderSleeveLighting
+    let reflectionOffset: CGFloat
     let onOpen: (String) -> Void
 
     var body: some View {
@@ -19,15 +21,23 @@ struct BinderPocket: View {
                 Button { onOpen(item.id) } label: {
                     BinderCardCell(item: item)
                         .padding(Constants.inset)
-                        .background(.themeSurface, in: .rect(cornerRadius: Constants.cornerRadius))
+                        .background(.themeSurface, in: .rect(cornerRadius: Constants.cornerRadius, style: .circular))
                 }
                 .buttonStyle(.plain)
             } else {
-                RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                RoundedRectangle(cornerRadius: Constants.cornerRadius, style: .circular)
                     .strokeBorder(.tertiary, style: StrokeStyle(lineWidth: Constants.lineWidth, dash: Constants.dash))
                     .accessibilityHidden(true)
             }
         }
         .aspectRatio(CardImageView.Constants.aspectRatio, contentMode: .fit)
+        .overlay {
+            BinderSleeveShine(
+                lighting: lighting,
+                cornerRadius: Constants.cornerRadius,
+                reflectionOffset: reflectionOffset,
+                isEmpty: item == nil
+            )
+        }
     }
 }

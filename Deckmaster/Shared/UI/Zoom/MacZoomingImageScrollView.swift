@@ -19,17 +19,15 @@ final class MacZoomingImageScrollView: NSScrollView {
 
     var image: NSImage? {
         didSet {
-            imageView.image = image
+            presentation.image = image
             fittedSize = .zero
             needsLayout = true
         }
     }
 
-    var imageCornerRatio: CGFloat = .zero {
-        didSet { needsLayout = true }
-    }
+    var presentation: ZoomCardPresentation { cardView.presentation }
 
-    private let imageView = NSImageView()
+    private let cardView = MacZoomCardView(frame: .zero)
     private var fittedSize: CGSize = .zero
 
     override init(frame frameRect: NSRect) {
@@ -43,10 +41,7 @@ final class MacZoomingImageScrollView: NSScrollView {
         minMagnification = Constants.minimumMagnification
         maxMagnification = Constants.maximumMagnification
 
-        imageView.imageScaling = .scaleProportionallyUpOrDown
-        imageView.wantsLayer = true
-        imageView.layer?.masksToBounds = true
-        documentView = imageView
+        documentView = cardView
 
         let doubleClick = NSClickGestureRecognizer(target: self, action: #selector(didDoubleClick(_:)))
         doubleClick.numberOfClicksRequired = Constants.doubleClickCount
@@ -107,19 +102,18 @@ final class MacZoomingImageScrollView: NSScrollView {
         fittedSize = area
         magnification = Constants.minimumMagnification
         guard let size = image?.size, size.width > .zero, size.height > .zero, area.width > .zero, area.height > .zero else {
-            imageView.frame = .zero
+            cardView.frame = .zero
             return
         }
         let scale = min(area.width / size.width, area.height / size.height)
         let fitted = CGSize(width: size.width * scale, height: size.height * scale)
-        imageView.frame = CGRect(origin: .zero, size: fitted)
-        imageView.layer?.cornerRadius = fitted.width * imageCornerRatio
+        cardView.frame = CGRect(origin: .zero, size: fitted)
     }
 
     @objc private func didDoubleClick(_ recognizer: NSClickGestureRecognizer) {
         let zoomedIn = magnification > Constants.minimumMagnification + Constants.levelTolerance
         let target = zoomedIn ? Constants.minimumMagnification : Constants.doubleClickMagnification
-        let point = recognizer.location(in: imageView)
+        let point = recognizer.location(in: cardView)
         NSAnimationContext.runAnimationGroup { _ in
             animator().setMagnification(target, centeredAt: point)
         }

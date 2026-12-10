@@ -22,12 +22,20 @@ struct TournamentStampView: View {
 
     let stamp: TournamentStamp
     let side: CGFloat
+    var passportFoilPhase: Float?
 
     var body: some View {
         let color = stamp.category.stampColor
         ZStack {
             outline
                 .strokeBorder(color, lineWidth: side * Constants.borderFraction)
+            if let passportFoilPhase {
+                outline.strokeBorder(
+                    ShaderLibrary.passportStampFoil(.boundingRect, .float(passportFoilPhase)),
+                    lineWidth: side * Constants.borderFraction
+                )
+                .accessibilityHidden(true)
+            }
             outline
                 .strokeBorder(color, style: StrokeStyle(lineWidth: side * Constants.innerBorderFraction, dash: Constants.dash))
                 .padding(side * Constants.innerInsetFraction)

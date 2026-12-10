@@ -29,6 +29,9 @@ struct TableTentRoundSaved: View {
                     .foregroundStyle(.black.opacity(Constants.markOpacity))
                     .frame(width: Constants.symbolSize, height: Constants.symbolSize)
                     .background(confirmation.result.tint, in: .circle)
+                    .background {
+                        TableSavedRipple(matchID: confirmation.matchID, tint: confirmation.result.tint, diameter: 112)
+                    }
                     .accessibilityHidden(true)
                 Text(confirmation.title)
                     .font(.display(.title2))
