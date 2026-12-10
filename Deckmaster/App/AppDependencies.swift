@@ -30,6 +30,7 @@ final class AppDependencies {
     let backups: any BackupRepository
     let keptCards: any KeptCardsReading
     let watchReader: any WatchReading
+    let tableRounds: any TableRoundStoring
 
     static let scratchSuiteName = "dev.byaura.Deckmaster.scratch"
 
@@ -76,6 +77,7 @@ final class AppDependencies {
         self.backups = SwiftDataBackupRepository(context: modelContainer.mainContext)
         self.keptCards = SwiftDataKeptCardsReader(modelContainer: modelContainer)
         self.watchReader = SwiftDataWatchReader(modelContainer: modelContainer)
+        self.tableRounds = UserDefaultsTableRoundStore(defaults: defaults)
     }
 
     static func live() throws -> AppDependencies {
