@@ -1,12 +1,11 @@
 import SwiftData
 import SwiftUI
 
-/// "All sets", then the binders in the trainer's order. Drag a binder to move it;
-/// long-press it to rename or delete it, as its page's menu does.
-struct CollectionSidebarSection: View {
+/// Every binder, in the trainer's order. Drag a binder to move it; long-press
+/// it to rename or delete it, as its page's menu does.
+struct BindersSidebarSection: View {
     private enum Constants {
-        static let expandedKey = "sidebar.collection.expanded"
-        static let allSetsSymbol = "square.grid.2x2"
+        static let expandedKey = "sidebar.binders.expanded"
         static let newBinderSymbol = "plus"
         static let renameSymbol = "pencil"
         static let deleteSymbol = "trash"
@@ -33,13 +32,10 @@ struct CollectionSidebarSection: View {
     var body: some View {
         // Captured now: closing the alert clears `renaming` around the time its button runs.
         let renameTarget = renaming
-        SidebarSection(title: .sidebarCollectionHeader, isExpanded: $isExpanded) {
-            NavigationLink(value: SidebarItem.allSets) {
-                Label(.sidebarAllSetsLink, systemImage: Constants.allSetsSymbol)
-            }
+        SidebarSection(title: .sidebarBindersHeader, isExpanded: $isExpanded) {
             ForEach(binders) { binder in
                 BinderSidebarRow(binder: binder)
-                    .tag(SidebarItem.binder(id: binder.uuid))
+                    .sidebarRow(.binder(id: binder.uuid))
                     .contextMenu { menu(for: binder) }
                     // On the row, so its popover points at the binder, not the middle of the section.
                     .confirmationDialog(
@@ -88,7 +84,7 @@ struct CollectionSidebarSection: View {
         guard viewModel.delete(target.id) else { return }
         // Its page was open: the detail column goes back to the collection, as deleting from the page does.
         if navigation?.selection == .binder(id: target.id) {
-            navigation?.show(.allSets)
+            navigation?.show(.section(.collection))
         }
     }
 

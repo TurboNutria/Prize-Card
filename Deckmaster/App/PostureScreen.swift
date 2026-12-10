@@ -9,7 +9,7 @@ enum PostureScreen: Hashable, Identifiable {
 
     var id: Self { self }
 
-    init?(posture: HingePosture, selection: SidebarItem?, path: [Route]) {
+    init?(posture: HingePosture, selection: SidebarItem, path: [Route]) {
         switch posture {
         case .laptop, .tent:
             guard let context = TableModeContext(selection: selection, path: path) else { return nil }

@@ -1,11 +1,12 @@
 import SwiftData
 import SwiftUI
 
-/// The trainer's page, from the avatar: who they are, and everything they've
-/// played and collected. Shares the passport, and opens the profile to edit.
+/// The trainer's page: who they are, and everything they've played and
+/// collected. Shares the passport; on iOS it also opens Settings.
 struct TrainerView: View {
     private enum Constants {
         static let passportSymbol = "person.text.rectangle"
+        static let settingsSymbol = "gearshape"
     }
 
     @Query(sort: \TrainerProfile.createdAt) private var profiles: [TrainerProfile]
@@ -16,6 +17,10 @@ struct TrainerView: View {
     @Query private var binders: [Binder]
     @Query private var sets: [CatalogSet]
     @State private var isShowingPassport = false
+    @Environment(\.dependencies) private var dependencies
+    #if os(iOS)
+    @State private var isShowingSettings = false
+    #endif
 
     var body: some View {
         let profile = profiles.first
@@ -44,7 +49,19 @@ struct TrainerView: View {
                     isShowingPassport = true
                 }
             }
+            #if os(iOS)
+            ToolbarItem(placement: .primaryAction) {
+                Button(.sidebarSettingsButton, systemImage: Constants.settingsSymbol) {
+                    isShowingSettings = true
+                }
+            }
+            #endif
         }
+        #if os(iOS)
+        .sheet(isPresented: $isShowingSettings) {
+            SettingsView(viewModel: SettingsViewModel(dependencies: dependencies))
+        }
+        #endif
         .sheet(isPresented: $isShowingPassport) {
             PassportView(profile: profile, stats: data.stats, signatureDeck: data.signatureDeck)
         }

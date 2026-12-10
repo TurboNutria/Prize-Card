@@ -1,38 +1,37 @@
 import SwiftData
 import SwiftUI
 
-/// The home screen: on compact width it is what the app opens on.
+/// The sidebar on regular width: the sections, then the binders, the favorite
+/// decks and the recent events, each group titled by what it lists.
 struct SidebarView: View {
+    #if os(macOS)
     private enum Constants {
-        static let avatarSide: CGFloat = 32
-        static let settingsSymbol = "gearshape"
-        #if os(macOS)
         static let minWidth: CGFloat = 240
         static let idealWidth: CGFloat = 280
         static let maxWidth: CGFloat = 360
-        #endif
     }
+    #endif
 
     @Binding var selection: SidebarItem?
 
     @Query(sort: \TrainerProfile.createdAt) private var profiles: [TrainerProfile]
     @Environment(\.dependencies) private var dependencies
-    #if os(iOS)
-    @State private var isShowingSettings = false
-    #endif
 
     var body: some View {
         List(selection: $selection) {
             Group {
-                CollectionSidebarSection(viewModel: BinderActionsViewModel(dependencies: dependencies))
-                    .listSectionSeparator(.visible, edges: .bottom)
-                DecksSidebarSection()
-                    .listSectionSeparator(.visible, edges: .bottom)
-                PlaySidebarSection()
-                    .listSectionSeparator(.hidden)
+                Section {
+                    ForEach(AppSection.allCases) { section in
+                        SidebarSectionRow(section: section, avatar: profiles.first?.avatar ?? .none)
+                            .sidebarRow(.section(section))
+                    }
+                }
+                BindersSidebarSection(viewModel: BinderActionsViewModel(dependencies: dependencies))
+                FavoriteDecksSidebarSection()
+                RecentEventsSidebarSection()
             }
             .listRowSeparator(.hidden)
-            .listSectionSeparator(.hidden, edges: .top)
+            .listSectionSeparator(.hidden)
             .listRowBackground(Color.clear)
         }
         #if os(macOS)
@@ -41,41 +40,11 @@ struct SidebarView: View {
         .navigationSplitViewColumnWidth(min: Constants.minWidth, ideal: Constants.idealWidth, max: Constants.maxWidth)
         #else
         .listStyle(.plain)
+        .navigationTitle(trainerName)
         #endif
+        .environment(\.sidebarSelection, selection)
         .scrollContentBackground(.hidden)
         .background(.themeSidebar)
-        .navigationTitle(trainerName)
-        #if os(iOS)
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button {
-                    selection = .trainer
-                } label: {
-                    TrainerAvatarView(avatar: profiles.first?.avatar ?? .none)
-                        .frame(width: Constants.avatarSide, height: Constants.avatarSide)
-                }
-                .accessibilityLabel(Text(.sidebarTrainerButton))
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(.sidebarSettingsButton, systemImage: Constants.settingsSymbol) {
-                    isShowingSettings = true
-                }
-            }
-        }
-        .sheet(isPresented: $isShowingSettings) {
-            SettingsView(viewModel: SettingsViewModel(dependencies: dependencies))
-        }
-        #else
-        .safeAreaInset(edge: .bottom) {
-            SidebarProfileFooter(
-                name: trainerName,
-                avatar: profiles.first?.avatar ?? .none,
-                isSelected: selection == .trainer
-            ) {
-                selection = .trainer
-            }
-        }
-        #endif
     }
 
     private var trainerName: String {

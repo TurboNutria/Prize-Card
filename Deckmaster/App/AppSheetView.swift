@@ -35,6 +35,6 @@ struct AppSheetView: View {
 
     private func showDeck(_ id: UUID) {
         navigation.sheet = nil
-        navigation.show(.allDecks, then: [.deck(id: id)])
+        navigation.show(.deck(id: id))
     }
 }

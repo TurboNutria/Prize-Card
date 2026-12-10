@@ -147,7 +147,7 @@ struct BinderDetailContentView: View {
         }
         .confirmationDialog(.binderDetailDeleteTitle, isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button(.binderDetailDeleteButton, role: .destructive) {
-                if viewModel.delete() { navigation?.show(.allSets) }
+                if viewModel.delete() { navigation?.show(.section(.collection)) }
             }
         } message: {
             Text(.binderDetailDeleteMessage)

@@ -147,7 +147,7 @@ struct DeckDetailContentView: View {
         .appTheme(.classic)
         .confirmationDialog(.deckDetailDeleteTitle, isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button(.deckDetailDeleteButton, role: .destructive) {
-                if viewModel.delete() { navigation?.show(.allDecks) }
+                if viewModel.delete() { navigation?.show(.section(.decks)) }
             }
         } message: {
             Text(.deckDetailDeleteMessage)

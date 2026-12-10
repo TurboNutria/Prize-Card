@@ -2,8 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// "All sets": featured cards, the binders shelf (which starts with the way
-/// into every card you own), then every era with its sets. Searching
-/// replaces the content with results from the whole catalog.
+/// into every card you own), then every era with its sets.
 struct CollectionView: View {
     private enum Constants {
         static let sectionSpacing: CGFloat = 28
@@ -13,44 +12,28 @@ struct CollectionView: View {
     @Query(sort: \CatalogSeries.releaseDate, order: .reverse) private var series: [CatalogSeries]
     @Query private var owned: [OwnedCard]
     @Environment(\.dependencies) private var dependencies
-    @Environment(NavigationModel.self) private var navigation: NavigationModel?
-    @FocusState private var isSearchFocused: Bool
-    @State private var searchText = ""
     @State private var isScanning = false
-    @State private var searchFilter = OwnershipFilter.all
 
     var body: some View {
-        let query = CatalogSearchQuery(searchText)
-        Group {
-            if query.isEmpty {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-                        if !featuredCardIDs.isEmpty {
-                            FeaturedCardsSection(cardIDs: featuredCardIDs)
-                        }
-                        BindersSection(
-                            ownedCardCount: ownedCardCount,
-                            viewModel: BinderActionsViewModel(dependencies: dependencies)
-                        )
-                        ForEach(series) { era in
-                            if let sets = era.sets, !sets.isEmpty {
-                                SeriesSetsSection(name: era.name, sets: sets, progress: progress)
-                            }
-                        }
-                    }
-                    .padding()
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: Constants.sectionSpacing) {
+                if !featuredCardIDs.isEmpty {
+                    FeaturedCardsSection(cardIDs: featuredCardIDs)
                 }
-                .keepsScrollPositionInBackground()
-                .background(.themeGroupedBackground)
-            } else {
-                SearchView(query: query, filter: searchFilter)
+                BindersSection(
+                    ownedCardCount: ownedCardCount,
+                    viewModel: BinderActionsViewModel(dependencies: dependencies)
+                )
+                ForEach(series) { era in
+                    if let sets = era.sets, !sets.isEmpty {
+                        SeriesSetsSection(name: era.name, sets: sets, progress: progress)
+                    }
+                }
             }
+            .padding()
         }
-        #if os(iOS)
-        .safeAreaInset(edge: .top, spacing: .zero) {
-            SearchScopePicker(filter: $searchFilter)
-        }
-        #endif
+        .keepsScrollPositionInBackground()
+        .background(.themeGroupedBackground)
         .navigationTitle(.collectionRootTitle)
         #if os(iOS)
         .toolbar {
@@ -62,16 +45,6 @@ struct CollectionView: View {
         }
         .fullScreenCover(isPresented: $isScanning) {
             ScannerView(viewModel: ScannerViewModel(dependencies: dependencies))
-        }
-        #endif
-        .searchable(text: $searchText, prompt: Text(.collectionSearchPrompt))
-        .searchFocused($isSearchFocused)
-        .onChange(of: navigation?.searchRequests) { isSearchFocused = true }
-        #if os(macOS)
-        .searchScopes($searchFilter, activation: .onSearchPresentation) {
-            ForEach(OwnershipFilter.allCases) { option in
-                Text(option.title).tag(option)
-            }
         }
         #endif
     }
