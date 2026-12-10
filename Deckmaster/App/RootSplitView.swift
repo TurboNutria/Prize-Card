@@ -5,7 +5,7 @@ struct RootSplitView: View {
     private enum Constants {
         /// Room for the sidebar and a two-column detail page.
         static let minWindowSize = CGSize(width: 900, height: 600)
-        /// How long a posture holds before Table mode follows it.
+        /// How long the hinge holds still before a posture counts.
         static let postureSettle = Duration.milliseconds(500)
     }
 
@@ -15,6 +15,7 @@ struct RootSplitView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.hingePosture) private var hingePosture
+    @Environment(\.hingeAngle) private var hingeAngle
 
     @Query(sort: \TrainerProfile.createdAt) private var profiles: [TrainerProfile]
     @Query(Self.anyIndexedSet) private var indexedSets: [CatalogSet]
@@ -89,10 +90,11 @@ struct RootSplitView: View {
         // Folding into laptop or tent opens Table mode from Play, a deck or an
         // event, and holding the phone as a book opens a binder's pages; a
         // posture that doesn't suit what's open closes it. Closed by hand, it
-        // waits for the next fold. A posture counts once it has held for a
-        // moment, as opening the phone from closed passes through tent on the
-        // way. Background snapshot layouts at other shapes don't count.
-        .task(id: hingePosture) {
+        // waits for the next fold. A posture counts once the hinge has held
+        // still for a moment, as opening the phone from closed passes through
+        // tent and book on the way. Background snapshot layouts at other
+        // shapes don't count.
+        .task(id: HingeState(posture: hingePosture, angle: hingeAngle)) {
             do {
                 try await Task.sleep(for: Constants.postureSettle)
             } catch {
@@ -156,3 +158,10 @@ struct RootSplitView: View {
         .environment(navigation)
 }
 #endif
+
+/// What restarts the wait before a posture counts: a new posture, or the
+/// hinge still moving within one.
+private struct HingeState: Equatable {
+    let posture: HingePosture
+    let angle: CGFloat
+}

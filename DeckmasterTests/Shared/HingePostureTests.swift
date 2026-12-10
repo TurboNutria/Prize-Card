@@ -20,4 +20,9 @@ struct HingePostureTests {
         }
     }
 
+    @Test func halfOpenOnTheOuterScreenIsStillClosed() {
+        let cover = CGSize(width: 678, height: 466)
+        #expect(HingePosture(fold: .halfOpen, windowSize: cover, coverSize: cover) == .closed)
+        #expect(HingePosture(fold: .halfOpen, windowSize: wide, coverSize: cover) == .book)
+    }
 }
