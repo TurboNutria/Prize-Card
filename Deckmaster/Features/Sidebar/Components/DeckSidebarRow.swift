@@ -29,7 +29,7 @@ struct DeckSidebarRow: View {
                 }
             }
         } icon: {
-            DeckAvatarView(cardID: deck.heroCardID)
+            DeckAvatarView(cardID: deck.heroCardID, fanCardIDs: deck.fanCardIDs)
                 .frame(width: avatarSide, height: avatarSide)
                 .accessibilityHidden(true)
         }
