@@ -69,7 +69,7 @@ struct DeckDetailContentView: View {
                     GlassEffectContainer {
                         VStack(spacing: Constants.sectionSpacing) {
                             header(hero: hero, data: data, theme: theme)
-                            summary(data: data, theme: theme)
+                            summaryPiece(data: data, theme: theme)
                         }
                     }
                 } cards: {
@@ -84,7 +84,7 @@ struct DeckDetailContentView: View {
                     GlassEffectContainer {
                         VStack(spacing: Constants.sectionSpacing) {
                             header(hero: hero, data: data, theme: theme)
-                            summary(data: data, theme: theme)
+                            summaryPiece(data: data, theme: theme)
                             if data.sections.isEmpty {
                                 emptyList
                             } else {
@@ -151,6 +151,7 @@ struct DeckDetailContentView: View {
 
     private func header(hero: CatalogCard?, data: DeckDetailViewData, theme: CardTheme) -> some View {
         DeckDetailHeaderView(deck: deck, hero: hero, cardCount: data.cardCount, theme: theme)
+            .movesBetweenWideLayouts(Piece.header, anchor: .top)
             .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
                 headerGeometry.bottom = $0
             }
@@ -166,6 +167,19 @@ struct DeckDetailContentView: View {
             }
             .buttonStyle(.plain)
         }
+    }
+
+    /// The summary as one block, so it moves to and from the rail together.
+    private func summaryPiece(data: DeckDetailViewData, theme: CardTheme) -> some View {
+        VStack(spacing: Constants.sectionSpacing) {
+            summary(data: data, theme: theme)
+        }
+        .movesBetweenWideLayouts(Piece.summary)
+    }
+
+    /// The sections that change place between the column and the rail.
+    private enum Piece {
+        case header, summary, cards
     }
 
     /// Record, rules, collection and suggestions: the wide layout's rail.
@@ -220,6 +234,7 @@ struct DeckDetailContentView: View {
                 }
             }
         }
+        .movesBetweenWideLayouts(Piece.cards)
     }
 
     private func moreMenu(exportText: String) -> some View {

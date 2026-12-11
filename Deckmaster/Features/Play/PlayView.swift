@@ -16,6 +16,7 @@ struct PlayView: View {
         static let listFraction: CGFloat = 0.55
         static let mapPadding: CGFloat = 16
         static let mapBottomPadding: CGFloat = 24
+        static let mapPieceID = "map"
     }
 
     @Query(sort: \Tournament.date, order: .reverse) private var tournaments: [Tournament]
@@ -29,17 +30,18 @@ struct PlayView: View {
     var body: some View {
         let data = PlayViewData(tournaments: tournaments, testingSessions: testingSessions, casualMatches: casualMatches, filter: filter)
         WideLayoutReader { isWide in
-            if isWide, !data.venues.isEmpty {
-                TwoColumnLayout(leadingFraction: Constants.listFraction, spacing: .zero) {
-                    GlassPage { list(data, showsMap: false) }
-                    PlayMapView(venues: data.venues, fillsHeight: true)
+            // One list either way: on a wide page it narrows to make room
+            // for the map's column, and the map moves over into it.
+            let showsMapColumn = isWide && !data.venues.isEmpty
+            TwoColumnLayout(leadingFraction: showsMapColumn ? Constants.listFraction : 1, spacing: .zero) {
+                GlassPage { list(data, showsMap: !showsMapColumn) }
+                if showsMapColumn {
+                    map(data, fillsHeight: true)
                         .padding([.top, .trailing], Constants.mapPadding)
                         .padding(.bottom, Constants.mapBottomPadding)
                 }
-                .background(.themeGroupedBackground)
-            } else {
-                GlassPage { list(data, showsMap: true) }
             }
+            .background(.themeGroupedBackground)
         }
         .scrollLocked(when: data.isEmpty || (data.months.isEmpty && data.inProgress.isEmpty && data.testingInProgress.isEmpty))
         .overlay {
@@ -93,7 +95,7 @@ struct PlayView: View {
         if !data.isEmpty {
             VStack(spacing: Constants.controlsSpacing) {
                 if showsMap, !data.venues.isEmpty {
-                    PlayMapView(venues: data.venues)
+                    map(data, fillsHeight: false)
                 }
                 Picker(.playFilterLabel, selection: $filter) {
                     ForEach(PlayFilter.allCases, id: \.self) { filter in
@@ -124,6 +126,11 @@ struct PlayView: View {
                 }
             }
         }
+    }
+
+    private func map(_ data: PlayViewData, fillsHeight: Bool) -> some View {
+        PlayMapView(venues: data.venues, fillsHeight: fillsHeight)
+            .movesBetweenWideLayouts(Constants.mapPieceID, resizes: true)
     }
 
     /// "November 2026", "Noviembre de 2026": Spanish writes months lowercase,
