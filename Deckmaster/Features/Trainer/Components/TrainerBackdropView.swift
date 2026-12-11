@@ -47,6 +47,7 @@ struct TrainerBackdropView: View {
                     colors: washed(palette ?? themeTints)
                 )
                 .frame(height: height)
+                .backdropGrain()
                 .mask { HeaderFadeMask(height: height) }
             }
         }

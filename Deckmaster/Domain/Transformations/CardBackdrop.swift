@@ -6,8 +6,12 @@ import CoreImage.CIFilterBuiltins
 /// stretch a bitmap instead of blurring a view on every frame.
 nonisolated enum CardBackdrop {
     nonisolated enum Constants {
-        /// In pixels of the low-quality image, about 245 wide.
-        static let blurRadius: Float = 10
+        /// In pixels of the low-quality image, about 245 wide. Strong enough
+        /// that only colour is left, no shapes from the art or seams between cover cards.
+        static let blurRadius: Float = 22
+        /// Pushes the colours up so they survive the scrim laid over them.
+        static let saturation: Float = 1.35
+        static let brightness: Float = 0.03
         static let bitsPerComponent = 8
     }
 
@@ -23,7 +27,12 @@ nonisolated enum CardBackdrop {
         // Clamping first keeps the edges from fading to transparent.
         blur.inputImage = input.clampedToExtent()
         blur.radius = Constants.blurRadius
-        guard let output = blur.outputImage?.cropped(to: input.extent) else { return nil }
+        let colors = CIFilter.colorControls()
+        colors.inputImage = blur.outputImage
+        colors.saturation = Constants.saturation
+        colors.brightness = Constants.brightness
+        colors.contrast = 1
+        guard let output = colors.outputImage?.cropped(to: input.extent) else { return nil }
         return CIContext().createCGImage(output, from: input.extent)
     }
 
