@@ -21,6 +21,7 @@ struct TrainerView: View {
     @Query private var binders: [Binder]
     @Query private var sets: [CatalogSet]
     @State private var isShowingPassport = false
+    @State private var isRecordScrolledPast = false
     @State private var headerGeometry = HeaderGeometry()
     @Environment(\.dependencies) private var dependencies
     #if os(iOS)
@@ -43,7 +44,7 @@ struct TrainerView: View {
                 GlassPage(maxContentWidth: Constants.wideMaxContentWidth) {
                     header(profile, axis: .horizontal)
                     HStack(alignment: .top, spacing: Constants.columnSpacing) {
-                        TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck)
+                        TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck, isRecordScrolledPast: $isRecordScrolledPast)
                             .frame(maxWidth: .infinity)
                         VStack(spacing: Constants.sectionSpacing) {
                             tournamentsSection(data)
@@ -57,13 +58,16 @@ struct TrainerView: View {
             } else {
                 GlassPage {
                     header(profile, axis: .vertical)
-                    TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck)
+                    TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck, isRecordScrolledPast: $isRecordScrolledPast)
                     tournamentsSection(data)
                     TrainerCollectionSection(collection: data.stats.collection, decks: data.stats.decks)
                 } backdrop: {
                     backdrop(profile)
                 }
             }
+        }
+        .recordCapsule(isShown: isRecordScrolledPast && data.stats.record.total > .zero) {
+            RecordCapsuleView(recordText: data.stats.record.recordText, recentResults: data.stats.recentResults)
         }
         .navigationTitle(.trainerRootTitle)
         .inlineNavigationTitle()

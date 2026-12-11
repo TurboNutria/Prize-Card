@@ -38,6 +38,7 @@ struct DeckDetailContentView: View {
     /// The archetype's community lists in the deck's format, for staples.
     @Query private var communityLists: [CachedDeckList]
     @State private var headerGeometry = HeaderGeometry()
+    @State private var isRecordScrolledPast = false
     @State private var sheet: DeckDetailSheet?
     @State private var isConfirmingDelete = false
     @AppStorage(Constants.sortStorageKey) private var sort = CardSortOrder.custom
@@ -105,6 +106,9 @@ struct DeckDetailContentView: View {
         .background {
             CardArtBackdropView(imageBaseURL: card(deck.backdropCardID)?.imageBaseURL, theme: theme, headerGeometry: headerGeometry)
         }
+        .recordCapsule(isShown: isRecordScrolledPast) {
+            recordCapsule
+        }
         .navigationTitle(deck.name)
         .inlineNavigationTitle()
         .toolbar {
@@ -152,6 +156,18 @@ struct DeckDetailContentView: View {
             }
     }
 
+    /// The record floating at the top once its section scrolls away; it opens the stats.
+    @ViewBuilder
+    private var recordCapsule: some View {
+        let stats = DeckStatsCalculator.stats(for: deck.matches.map(\.summary))
+        if stats.record.total > .zero {
+            NavigationLink(value: Route.deckStats(deckID: deck.uuid)) {
+                RecordCapsuleView(recordText: stats.record.recordText, recentResults: stats.recentResults, isInteractive: true)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
     /// Record, rules, collection and suggestions: the wide layout's rail.
     @ViewBuilder
     private func summary(data: DeckDetailViewData, theme: CardTheme) -> some View {
@@ -159,6 +175,7 @@ struct DeckDetailContentView: View {
             Text(actionError).foregroundStyle(.red)
         }
         DeckRecordSection(deck: deck, titleStyle: theme.secondaryText) { sheet = .logMatch }
+            .reportsScrolledPast($isRecordScrolledPast)
         if !data.sections.isEmpty {
             GlassSection(title: Text(.deckDetailRulesHeader), titleStyle: theme.secondaryText) {
                 DeckValidationRows(validation: data.validation)

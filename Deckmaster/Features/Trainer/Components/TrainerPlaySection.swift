@@ -6,6 +6,8 @@ import SwiftUI
 struct TrainerPlaySection: View {
     let stats: TrainerStats
     let signatureDeck: Deck?
+    /// Set while the record row is scrolled away, for the page to float it.
+    @Binding var isRecordScrolledPast: Bool
 
     var body: some View {
         GlassSection(title: Text(.trainerPlayHeader), titleStyle: .secondary) {
@@ -14,6 +16,7 @@ struct TrainerPlaySection: View {
                     .foregroundStyle(.secondary)
             } else {
                 TrainerRecordRow(stats: stats)
+                    .reportsScrolledPast($isRecordScrolledPast)
             }
             if let signatureDeck {
                 GlassNavigationRow(value: .deck(id: signatureDeck.uuid)) {
