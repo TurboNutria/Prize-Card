@@ -21,6 +21,7 @@ struct TrainerView: View {
     @Query private var binders: [Binder]
     @Query private var sets: [CatalogSet]
     @State private var isShowingPassport = false
+    @State private var headerGeometry = HeaderGeometry()
     @Environment(\.dependencies) private var dependencies
     #if os(iOS)
     @State private var isShowingSettings = false
@@ -40,7 +41,7 @@ struct TrainerView: View {
         WideLayoutReader { isWide in
             if isWide {
                 GlassPage(maxContentWidth: Constants.wideMaxContentWidth) {
-                    TrainerHeaderView(profile: profile, axis: .horizontal)
+                    header(profile, axis: .horizontal)
                     HStack(alignment: .top, spacing: Constants.columnSpacing) {
                         TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck)
                             .frame(maxWidth: .infinity)
@@ -50,13 +51,17 @@ struct TrainerView: View {
                         }
                         .frame(maxWidth: .infinity)
                     }
+                } backdrop: {
+                    backdrop(profile)
                 }
             } else {
                 GlassPage {
-                    TrainerHeaderView(profile: profile)
+                    header(profile, axis: .vertical)
                     TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck)
                     tournamentsSection(data)
                     TrainerCollectionSection(collection: data.stats.collection, decks: data.stats.decks)
+                } backdrop: {
+                    backdrop(profile)
                 }
             }
         }
@@ -84,6 +89,17 @@ struct TrainerView: View {
         .sheet(isPresented: $isShowingPassport) {
             PassportView(profile: profile, stats: data.stats, signatureDeck: data.signatureDeck)
         }
+    }
+
+    private func header(_ profile: TrainerProfile?, axis: Axis) -> some View {
+        TrainerHeaderView(profile: profile, axis: axis)
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
+                headerGeometry.bottom = $0
+            }
+    }
+
+    private func backdrop(_ profile: TrainerProfile?) -> some View {
+        TrainerBackdropView(avatar: profile?.avatar ?? .none, headerGeometry: headerGeometry)
     }
 
     @ViewBuilder
