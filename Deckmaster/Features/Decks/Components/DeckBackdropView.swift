@@ -21,6 +21,7 @@ struct DeckBackdropView: View {
                     .resizable()
                     .scaledToFill()
                     .overlay(ThemeColor.themeSurface.opacity(Constants.scrimOpacity))
+                    .backdropGrain()
                     .transition(.opacity)
             }
         }

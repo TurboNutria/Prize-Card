@@ -29,6 +29,7 @@ struct HeaderBackdropView: View {
                             .scaledToFill()
                     }
                     .overlay(theme.background.opacity(Constants.scrimOpacity))
+                    .backdropGrain()
                     .clipped()
                     .mask { HeaderFadeMask(height: height) }
                     .transition(.opacity)
