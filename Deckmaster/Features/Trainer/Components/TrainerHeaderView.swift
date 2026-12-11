@@ -22,31 +22,13 @@ struct TrainerHeaderView: View {
     #endif
 
     var body: some View {
-        Group {
-            switch axis {
-            case .vertical:
-                VStack(spacing: Constants.spacing) {
-                    avatar
-                    nameText
-                        .multilineTextAlignment(.center)
-                    detailsText
-                        .multilineTextAlignment(.center)
-                    editButton
-                        .padding(.top, Constants.buttonTopPadding)
-                }
-                .frame(maxWidth: .infinity)
-            case .horizontal:
-                HStack(spacing: Constants.rowSpacing) {
-                    avatar
-                    VStack(alignment: .leading, spacing: Constants.spacing) {
-                        nameText
-                        detailsText
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    editButton
-                }
-            }
+        TrainerHeaderLayout(axis: axis, spacing: Constants.spacing, rowSpacing: Constants.rowSpacing, buttonTopPadding: Constants.buttonTopPadding) {
+            avatar
+            nameText
+            detailsText
+            editButton
         }
+        .multilineTextAlignment(axis == .vertical ? .center : .leading)
         #if os(iOS)
         .sheet(isPresented: $isEditing) {
             NavigationStack {

@@ -71,7 +71,7 @@ struct DeckDetailContentView: View {
                     GlassEffectContainer {
                         VStack(spacing: Constants.sectionSpacing) {
                             header(hero: hero, data: data, theme: theme)
-                            summary(data: data, theme: theme)
+                            summaryPiece(data: data, theme: theme)
                         }
                     }
                 } cards: {
@@ -156,6 +156,7 @@ struct DeckDetailContentView: View {
 
     private func header(hero: CatalogCard?, data: DeckDetailViewData, theme: CardTheme, isCompact: Bool = false) -> some View {
         DeckDetailHeaderView(deck: deck, hero: hero, cardCount: data.cardCount, theme: theme, isCompact: isCompact)
+            .movesBetweenWideLayouts(Piece.header, anchor: .top)
             .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
                 headerGeometry.bottom = $0
             }
@@ -171,6 +172,19 @@ struct DeckDetailContentView: View {
             }
             .buttonStyle(.plain)
         }
+    }
+
+    /// The summary as one block, so it moves to and from the rail together.
+    private func summaryPiece(data: DeckDetailViewData, theme: CardTheme) -> some View {
+        VStack(spacing: Constants.sectionSpacing) {
+            summary(data: data, theme: theme)
+        }
+        .movesBetweenWideLayouts(Piece.summary)
+    }
+
+    /// The sections that change place between the column and the rail.
+    private enum Piece {
+        case header, summary, cards
     }
 
     @ViewBuilder
@@ -219,6 +233,8 @@ struct DeckDetailContentView: View {
                 DeckCollectionRow(cardCount: data.cardCount, missingCount: data.missingCount)
             }
         }
+        // The rail's full summary in short: the same place on the page.
+        .movesBetweenWideLayouts(Piece.summary)
     }
 
     /// The wide layout keeps its full summary in the rail beside the cards.
@@ -277,6 +293,7 @@ struct DeckDetailContentView: View {
                 }
             }
         }
+        .movesBetweenWideLayouts(Piece.cards)
     }
 
     private func moreMenu(exportText: String) -> some View {

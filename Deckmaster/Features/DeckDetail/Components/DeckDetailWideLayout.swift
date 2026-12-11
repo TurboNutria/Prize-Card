@@ -4,6 +4,10 @@ import SwiftUI
 private enum DeckDetailWideLayoutConstants {
     static let railWidth: CGFloat = 340
     static let maxRailFraction: CGFloat = 0.45
+    /// About the rail's share at the narrowest wide page. Showing the
+    /// sidebar narrows the page past that while this layout fades out, and
+    /// a thinner rail would rewrap its text on the way.
+    static let minRailWidth: CGFloat = 320
     static let columnSpacing: CGFloat = 8
     static let horizontalPadding: CGFloat = 16
     static let topPadding: CGFloat = 16
@@ -21,7 +25,12 @@ struct DeckDetailWideLayout<Rail: View, Cards: View>: View {
     @ScaledMetric(relativeTo: .body) private var railWidth = Constants.railWidth
 
     var body: some View {
-        TwoColumnLayout(leadingFraction: Constants.maxRailFraction, maxLeadingWidth: railWidth, spacing: Constants.columnSpacing) {
+        TwoColumnLayout(
+            leadingFraction: Constants.maxRailFraction,
+            maxLeadingWidth: railWidth,
+            minLeadingWidth: min(Constants.minRailWidth, railWidth),
+            spacing: Constants.columnSpacing
+        ) {
             column { rail }
             column { cards }
         }

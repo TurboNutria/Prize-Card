@@ -8,6 +8,7 @@ struct TrainerView: View {
     private enum Constants {
         static let columnSpacing: CGFloat = 16
         static let sectionSpacing: CGFloat = 32
+        static let maxContentWidth: CGFloat = 900
         static let wideMaxContentWidth: CGFloat = 1200
         static let passportSymbol = "person.text.rectangle"
         static let settingsSymbol = "gearshape"
@@ -40,30 +41,19 @@ struct TrainerView: View {
             sets: sets
         )
         WideLayoutReader { isWide in
-            if isWide {
-                GlassPage(maxContentWidth: Constants.wideMaxContentWidth) {
-                    header(profile, axis: .horizontal)
-                    HStack(alignment: .top, spacing: Constants.columnSpacing) {
-                        TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck, isRecordScrolledPast: $isRecordScrolledPast)
-                            .frame(maxWidth: .infinity)
-                        VStack(spacing: Constants.sectionSpacing) {
-                            tournamentsSection(data)
-                            TrainerCollectionSection(collection: data.stats.collection, decks: data.stats.decks)
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
-                } backdrop: {
-                    backdrop(profile)
-                }
-            } else {
-                GlassPage {
-                    header(profile, axis: .vertical)
+            // The same page and sections either way: they move between one
+            // column and two, and the scroll position and backdrop stay put.
+            GlassPage(maxContentWidth: isWide ? Constants.wideMaxContentWidth : Constants.maxContentWidth) {
+                header(profile, axis: isWide ? .horizontal : .vertical)
+                SectionColumnsLayout(isSplit: isWide, spacing: Constants.sectionSpacing, columnSpacing: Constants.columnSpacing) {
                     TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck, isRecordScrolledPast: $isRecordScrolledPast)
                     tournamentsSection(data)
+                        .sectionColumn(.trailing)
                     TrainerCollectionSection(collection: data.stats.collection, decks: data.stats.decks)
-                } backdrop: {
-                    backdrop(profile)
+                        .sectionColumn(.trailing)
                 }
+            } backdrop: {
+                backdrop(profile)
             }
         }
         .recordCapsule(isShown: isRecordScrolledPast && data.stats.record.total > .zero) {
