@@ -1,9 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// The binders shelf, between the featured cards and the sets. It starts on
-/// the tile that opens every card you own and ends on a tile that creates a
-/// binder, so the shelf is there before the first one.
+/// A scrollable shelf with a creation action in its header.
 struct BindersSection: View {
     private enum Constants {
         static let tileWidth: CGFloat = 110
@@ -11,10 +9,12 @@ struct BindersSection: View {
         static let tileSpacing: CGFloat = 12
     }
 
+    let ownedCardCount: Int
+
     @Query(sort: [SortDescriptor(\Binder.sortOrder), SortDescriptor(\Binder.createdAt)]) private var binders: [Binder]
     @State private var isCreating = false
     @State private var viewModel: BinderActionsViewModel
-    private let ownedCardCount: Int
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
     @ScaledMetric(relativeTo: .body) private var tileWidth = Constants.tileWidth
 
@@ -25,9 +25,7 @@ struct BindersSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
-            Text(.collectionBindersHeader)
-                .font(.display(.title3, weight: .semibold))
-                .accessibilityAddTraits(.isHeader)
+            header
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: Constants.tileSpacing) {
                     NavigationLink(value: Route.allCards) {
@@ -40,18 +38,33 @@ struct BindersSection: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    Button { isCreating = true } label: {
-                        NewBinderTileView(width: tileWidth)
-                    }
-                    .buttonStyle(.plain)
                 }
             }
             .scrollIndicators(.hidden)
+            if binders.isEmpty {
+                Text(.collectionBindersEmptyLabel)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
         .binderNameAlert(.bindersNewTitle, confirmLabel: .bindersCreateButton, isPresented: $isCreating) { name in
             guard let binderID = viewModel.create(named: name) else { return }
             navigation?.path.append(.binder(id: binderID))
         }
         .binderActionErrorAlert($viewModel.actionError)
+    }
+
+    private var header: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Constants.spacing))
+            : AnyLayout(HStackLayout(spacing: Constants.spacing))
+        return layout {
+            Text(.collectionBindersHeader)
+                .font(.display(.title3, weight: .semibold))
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button(.sidebarNewBinderButton) { isCreating = true }
+                .buttonStyle(.glass)
+        }
     }
 }

@@ -3,7 +3,7 @@ import SwiftUI
 /// One game: its result, and who went first.
 struct LogMatchGameRow: View {
     let number: Int
-    @Binding var game: GameRecord
+    @Binding var game: LogMatchViewModel.GameInput
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -20,7 +20,7 @@ struct LogMatchGameRow: View {
             }
             Picker(.logMatchGameLabel(number), selection: $game.result) {
                 ForEach(MatchResult.allCases, id: \.self) { result in
-                    Text(result.title).tag(result)
+                    Text(result.title).tag(Optional(result))
                 }
             }
             .pickerStyle(.segmented)

@@ -45,10 +45,11 @@ struct OnboardingViewModelTests {
         #expect(viewModel.downloadState == .idle)
     }
 
-    @Test func startNeedsTheIndexAndAName() async {
+    @Test func startNeedsOnlyAName() async {
         let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)))
         viewModel.name = "Aura"
-        #expect(!viewModel.canStart)
+        #expect(viewModel.canStart)
+        #expect(!viewModel.canChooseCard)
 
         await viewModel.download()
         #expect(viewModel.canStart)
@@ -86,12 +87,14 @@ struct OnboardingViewModelTests {
         #expect(saved.avatar == .card(id: "sv02-185"))
     }
 
-    @Test func finishingBeforeTheIndexIsReadySavesNothing() throws {
-        let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)))
+    @Test func finishingAfterACatalogFailureStillSavesTheProfile() async throws {
+        let viewModel = makeViewModel(FakeCatalogIndexer(.fail(CatalogIndexError.incomplete(setIDs: ["sv02"]))))
         viewModel.name = "Aura"
+        await viewModel.download()
 
-        #expect(!viewModel.finish())
-        #expect(try context.fetchCount(FetchDescriptor<TrainerProfile>()) == 0)
+        #expect(viewModel.downloadState == .failed(.errorCatalogIncompleteMessage))
+        #expect(viewModel.finish())
+        #expect(try context.fetchCount(FetchDescriptor<TrainerProfile>()) == 1)
     }
 
     @Test func aSavedProfileFillsTheFormAndStartSavesEditsIntoIt() async throws {

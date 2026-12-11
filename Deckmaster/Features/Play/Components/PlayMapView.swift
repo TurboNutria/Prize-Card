@@ -1,8 +1,8 @@
 import MapKit
 import SwiftUI
 
-/// The venues of tournaments played, each opening its tournament. A strip
-/// over the list, or the full height beside it on a wide page.
+/// Tournament venues, each opening its event. Shown on demand or beside
+/// the Play list on a wide page.
 struct PlayMapView: View {
     private enum Constants {
         static let height: CGFloat = 180

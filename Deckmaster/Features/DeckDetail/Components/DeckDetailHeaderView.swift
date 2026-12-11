@@ -3,6 +3,7 @@ import SwiftUI
 struct DeckDetailHeaderView: View {
     private enum Constants {
         static let imageWidth: CGFloat = 180
+        static let thumbnailWidth: CGFloat = 48
         static let spacing: CGFloat = 8
         static let shadowOpacity = 0.25
         static let shadowRadius: CGFloat = 16
@@ -13,27 +14,34 @@ struct DeckDetailHeaderView: View {
     let hero: CatalogCard?
     let cardCount: Int
     let theme: CardTheme
+    let isCompact: Bool
 
+    @ScaledMetric(relativeTo: .body) private var thumbnailWidth = Constants.thumbnailWidth
     @ScaledMetric(relativeTo: .body) private var imageWidth = Constants.imageWidth
 
     var body: some View {
-        VStack(spacing: Constants.spacing) {
+        let layout = isCompact
+            ? AnyLayout(HStackLayout(spacing: Constants.spacing * 2))
+            : AnyLayout(VStackLayout(spacing: Constants.spacing))
+        layout {
             if let hero {
-                CardImageView(imageBaseURL: hero.imageBaseURL, quality: .high, cardName: hero.name)
-                    .frame(maxWidth: imageWidth)
+                CardImageView(imageBaseURL: hero.imageBaseURL, quality: isCompact ? .low : .high, cardName: hero.name)
+                    .frame(maxWidth: isCompact ? thumbnailWidth : imageWidth)
                     .shadow(color: .black.opacity(Constants.shadowOpacity), radius: Constants.shadowRadius, y: Constants.shadowOffset)
                     .accessibilityHidden(true)
             }
-            Text(deck.name)
-                .font(.display(.title2))
-                .multilineTextAlignment(.center)
-            Text(subtitle)
-                .font(.subheadline)
-                .monospacedDigit()
-                .foregroundStyle(theme.secondaryText)
-                .multilineTextAlignment(.center)
+            VStack(alignment: isCompact ? .leading : .center, spacing: Constants.spacing) {
+                Text(deck.name)
+                    .font(.display(.title2))
+                    .accessibilityAddTraits(.isHeader)
+                Text(subtitle)
+                    .font(.subheadline)
+                    .monospacedDigit()
+                    .foregroundStyle(theme.secondaryText)
+            }
+            .multilineTextAlignment(isCompact ? .leading : .center)
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: isCompact ? .leading : .center)
     }
 
     /// "Standard · 60 cards · v3 · Archived".

@@ -18,7 +18,7 @@ struct RootView: View {
     @Environment(\.hingeAngle) private var hingeAngle
 
     @Query(sort: \TrainerProfile.createdAt) private var profiles: [TrainerProfile]
-    @Query(Self.anyIndexedSet) private var indexedSets: [CatalogSet]
+    @Query(CatalogAvailabilityView.anyIndexedSet) private var indexedSets: [CatalogSet]
     @Query private var decks: [Deck]
     @State private var viewModel: RootViewModel
     @State private var isShowingOnboarding = false
@@ -82,13 +82,11 @@ struct RootView: View {
         }
         #endif
         .onChange(of: needsOnboarding, initial: true) { _, needed in
-            // Only opens it: the sheet closes itself when the trainer taps Start,
-            // not when the first set lands mid-download.
             if needed { isShowingOnboarding = true }
         }
-        .task {
+        .task(id: needsOnboarding) {
             guard !needsOnboarding else { return }
-            await viewModel.refreshIfStale()
+            await viewModel.refreshIfStale(catalogIsMissing: indexedSets.isEmpty)
         }
         .task { await viewModel.watchSyncedChanges() }
         .task { await viewModel.keepImages() }
@@ -101,23 +99,12 @@ struct RootView: View {
         }
     }
 
-    /// First launch, or the catalog store was lost: the app needs both a
-    /// profile and an index to be usable.
-    private var needsOnboarding: Bool {
-        profiles.isEmpty || indexedSets.isEmpty
-    }
+    private var needsOnboarding: Bool { profiles.isEmpty }
 
     /// What Spotlight and Siri show of the decks: a rename, an archive, a new
     /// match or a new deck changes it.
     private var deckIndexKey: [String] {
         decks.map { "\($0.uuid) \($0.name) \($0.isArchived) \($0.lastPlayedAt?.timeIntervalSince1970 ?? 0)" }
-    }
-
-    /// One indexed set is enough to know the index exists.
-    private static var anyIndexedSet: FetchDescriptor<CatalogSet> {
-        var descriptor = FetchDescriptor<CatalogSet>(predicate: #Predicate { $0.isIndexed })
-        descriptor.fetchLimit = 1
-        return descriptor
     }
 }
 
