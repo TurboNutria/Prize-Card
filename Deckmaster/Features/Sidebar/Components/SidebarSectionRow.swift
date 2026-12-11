@@ -4,7 +4,7 @@ import SwiftUI
 /// trainer's avatar.
 struct SidebarSectionRow: View {
     private enum Constants {
-        static let avatarSide: CGFloat = 24
+        static let avatarSide: CGFloat = 28
     }
 
     let section: AppSection
