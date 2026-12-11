@@ -58,6 +58,8 @@ struct EditDeckListView: View {
                 .themedRowBackground()
             }
             .themedGroupedList()
+            .animation(.default, value: viewModel.validation.isValid)
+            .sensoryFeedback(.success, trigger: viewModel.validation.isValid) { wasValid, isValid in !wasValid && isValid }
             .navigationTitle(.editDeckListTitle)
             .inlineNavigationTitle()
             .toolbar {

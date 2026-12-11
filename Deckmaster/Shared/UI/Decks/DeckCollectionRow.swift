@@ -16,7 +16,7 @@ struct DeckCollectionRow: View {
                 Text(.deckDetailOwnsEveryCardLabel)
                     .foregroundStyle(.green)
             } icon: {
-                Image(systemName: Constants.completeSymbol).symbolTone(.success)
+                Image(systemName: Constants.completeSymbol).symbolTone(.success).drawsOnAppear()
             }
         } else {
             let owned = cardCount - missingCount

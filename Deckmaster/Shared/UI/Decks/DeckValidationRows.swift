@@ -16,7 +16,7 @@ struct DeckValidationRows: View {
                 Text(.deckRulesMetLabel)
                     .foregroundStyle(.green)
             } icon: {
-                Image(systemName: Constants.validSymbol).symbolTone(.success)
+                Image(systemName: Constants.validSymbol).symbolTone(.success).drawsOnAppear()
             }
         }
         ForEach(validation.issues, id: \.self) { issue in

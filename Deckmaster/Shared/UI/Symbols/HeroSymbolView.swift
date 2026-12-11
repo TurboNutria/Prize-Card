@@ -42,6 +42,7 @@ struct HeroSymbolView: View {
                         .blendMode(.plusLighter)
                 }
                 .shadow(color: color.opacity(Constants.shadowOpacity), radius: Constants.shadowRadius, y: Constants.shadowY)
+                .drawsOnAppear()
         }
         .frame(width: side, height: side)
         .accessibilityHidden(true)

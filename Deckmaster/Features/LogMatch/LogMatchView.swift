@@ -12,6 +12,7 @@ struct LogMatchView: View {
     @Query private var decks: [Deck]
     @Environment(\.dependencies) private var dependencies
     @Environment(\.dismiss) private var dismiss
+    @State private var savedCount = 0
 
     init(viewModel: LogMatchViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -65,11 +66,15 @@ struct LogMatchView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(.commonSaveButton) {
-                        if viewModel.save() { dismiss() }
+                        if viewModel.save() {
+                            savedCount += 1
+                            dismiss()
+                        }
                     }
                 }
             }
         }
+        .sensoryFeedback(.success, trigger: savedCount)
         .sheetFrame()
     }
 
