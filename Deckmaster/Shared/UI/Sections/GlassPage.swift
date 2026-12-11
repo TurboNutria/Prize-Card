@@ -10,11 +10,23 @@ private enum GlassPageConstants {
 }
 
 /// A scrolling page of `GlassSection`s sharing one `GlassEffectContainer`,
-/// for screens without card art behind them.
-struct GlassPage<Content: View>: View {
+/// for screens without card art behind them. A backdrop can sit on the
+/// themed background, behind the sections.
+struct GlassPage<Content: View, Backdrop: View>: View {
     /// Wider for pages that lay sections side by side.
     var maxContentWidth: CGFloat = GlassPageConstants.defaultMaxContentWidth
     @ViewBuilder let content: Content
+    @ViewBuilder let backdrop: Backdrop
+
+    init(
+        maxContentWidth: CGFloat = GlassPageConstants.defaultMaxContentWidth,
+        @ViewBuilder content: () -> Content,
+        @ViewBuilder backdrop: () -> Backdrop
+    ) {
+        self.maxContentWidth = maxContentWidth
+        self.content = content()
+        self.backdrop = backdrop()
+    }
 
     var body: some View {
         ScrollView {
@@ -30,6 +42,13 @@ struct GlassPage<Content: View>: View {
             }
         }
         .keepsScrollPositionInBackground()
+        .background { backdrop }
         .background(.themeGroupedBackground)
+    }
+}
+
+extension GlassPage where Backdrop == EmptyView {
+    init(maxContentWidth: CGFloat = GlassPageConstants.defaultMaxContentWidth, @ViewBuilder content: () -> Content) {
+        self.init(maxContentWidth: maxContentWidth, content: content) { EmptyView() }
     }
 }
