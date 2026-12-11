@@ -9,3 +9,11 @@ extension Deck {
         backgroundCardID ?? heroCardID
     }
 }
+
+extension Deck {
+    /// The cards fanned behind the hero in the deck's avatar.
+    var fanCardIDs: [String] {
+        let entries = (currentVersion?.cards ?? []).sorted { $0.position < $1.position }.map(\.listEntry)
+        return DeckFanCards.pick(heroCardID: heroCardID, from: entries)
+    }
+}

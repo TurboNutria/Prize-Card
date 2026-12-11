@@ -31,7 +31,7 @@ struct TournamentSidebarRow: View {
                 }
             }
         } icon: {
-            DeckAvatarView(cardID: tournament.version?.deck?.heroCardID)
+            DeckAvatarView(cardID: tournament.version?.deck?.heroCardID, fanCardIDs: tournament.version?.deck?.fanCardIDs ?? [])
                 .frame(width: avatarSide, height: avatarSide)
                 .accessibilityHidden(true)
         }

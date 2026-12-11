@@ -13,7 +13,7 @@ struct TrainerSignatureDeckRow: View {
 
     var body: some View {
         HStack {
-            DeckAvatarView(cardID: deck.heroCardID)
+            DeckAvatarView(cardID: deck.heroCardID, fanCardIDs: deck.fanCardIDs)
                 .frame(width: avatarSide, height: avatarSide)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
