@@ -12,7 +12,10 @@ struct MacGeneralSettingsTab: View {
         Form {
             Group {
                 ProfileSections(viewModel: ProfileViewModel(dependencies: dependencies, profile: profile))
-                ThemeSettingsSection(header: .settingsAppearanceHeader)
+                Section(.settingsAppearanceHeader) {
+                    AppearanceSettingsPicker()
+                }
+                ThemeSettingsSection(header: .settingsThemeLabel)
             }
             .themedRowBackground()
         }
