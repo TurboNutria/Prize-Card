@@ -23,6 +23,7 @@ struct AllCardsTileView: View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             DimensionalSurface(color: tone, shape: shape, prominence: .tinted)
                 .aspectRatio(CardImageView.Constants.aspectRatio, contentMode: .fit)
+                .routeZoomAnchor(in: shape)
                 .overlay {
                     Image(systemName: Constants.symbol)
                         .font(.largeTitle)
@@ -35,6 +36,7 @@ struct AllCardsTileView: View {
                 Text(.collectionAllCardsTitle)
                     .font(.footnote.weight(.semibold))
                 Text(.collectionAllCardsCountLabel(cardCount))
+                    .rollingNumber(cardCount)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

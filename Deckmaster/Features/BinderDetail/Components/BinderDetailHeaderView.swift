@@ -31,6 +31,7 @@ struct BinderDetailHeaderView: View {
                 Text(name)
                     .font(.title.bold())
                 Text(.bindersCardCountLabel(cardCount))
+                    .rollingNumber(cardCount)
                     .foregroundStyle(secondaryStyle)
             }
             Spacer(minLength: .zero)

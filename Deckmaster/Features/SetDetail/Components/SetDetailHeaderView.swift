@@ -19,6 +19,7 @@ struct SetDetailHeaderView: View {
                 Text(.setDetailProgressLabel(owned, set.officialCardCount))
                     .font(.title3.bold())
                     .monospacedDigit()
+                    .rollingNumber(owned)
                 if isComplete, !dynamicTypeSize.isAccessibilitySize {
                     ribbon
                 }

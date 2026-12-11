@@ -89,6 +89,7 @@ struct BinderBookContentView: View {
                         }
                     }
             }
+            .routeZoomNamespace()
         }
     }
 

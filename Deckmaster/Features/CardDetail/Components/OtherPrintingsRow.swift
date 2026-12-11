@@ -60,6 +60,7 @@ struct OtherPrintingsRow: View {
                 .frame(width: wraps ? nil : width)
             }
             .buttonStyle(.plain)
+            .routeZoomTarget(.card(id: card.cardID))
         }
     }
 

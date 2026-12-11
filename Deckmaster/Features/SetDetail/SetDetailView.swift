@@ -41,6 +41,7 @@ struct SetDetailView: View {
                                 SetCardCell(item: item)
                             }
                             .buttonStyle(.plain)
+                            .routeZoomTarget(.card(id: item.id))
                         }
                     }
                 }

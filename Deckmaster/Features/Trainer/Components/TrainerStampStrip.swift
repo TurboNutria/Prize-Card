@@ -21,6 +21,7 @@ struct TrainerStampStrip: View {
                         TournamentStampView(stamp: stamp, side: side)
                     }
                     .buttonStyle(.plain)
+                    .routeZoomTarget(.tournament(id: stamp.id))
                 }
             }
             .padding(Constants.tiltMargin)

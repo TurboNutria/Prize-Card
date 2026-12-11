@@ -22,6 +22,7 @@ struct DeckCollectionRow: View {
             let owned = cardCount - missingCount
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 Text(.deckDetailOwnedCardsLabel(owned, cardCount))
+                    .rollingNumber(owned)
                 ProgressBarView(fraction: cardCount > .zero ? Double(owned) / Double(cardCount) : .zero)
             }
             .accessibilityElement(children: .combine)

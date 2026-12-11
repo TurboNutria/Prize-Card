@@ -14,6 +14,7 @@ struct EditDeckListRow: View {
                 Text(entry.count, format: .number)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
+                    .rollingNumber(entry.count)
             }
         }
     }

@@ -40,6 +40,7 @@ struct DeckHeroCell: View {
                     Text(record.recordText)
                         .font(.subheadline)
                         .monospacedDigit()
+                        .rollingNumbers(record.recordText)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -57,6 +58,7 @@ struct DeckHeroCell: View {
         }
         .clipShape(.containerRect)
         .contentShape(.containerRect)
+        .routeZoomAnchor(in: .containerRect)
         #if os(iOS)
         .contentShape(.contextMenuPreview, .containerRect)
         #endif

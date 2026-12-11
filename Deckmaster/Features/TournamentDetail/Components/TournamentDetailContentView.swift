@@ -84,7 +84,9 @@ struct TournamentDetailContentView: View {
     private var summary: some View {
         GlassSection {
             LabeledContent {
-                Text(tournament.record.recordText).monospaced()
+                Text(tournament.record.recordText)
+                    .monospaced()
+                    .rollingNumbers(tournament.record.recordText)
             } label: {
                 Text(.tournamentRecordLabel)
             }

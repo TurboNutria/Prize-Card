@@ -26,6 +26,7 @@ struct AllCardsSectionView: View {
                         AllCardsCardCell(item: item)
                     }
                     .buttonStyle(.plain)
+                    .routeZoomTarget(.card(id: item.id))
                 }
             }
         }

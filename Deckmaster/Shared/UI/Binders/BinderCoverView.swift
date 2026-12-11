@@ -34,6 +34,7 @@ struct BinderCoverView: View {
                 DimensionalSurface(color: tone, shape: shape, prominence: .tinted)
             }
             .dimensionalFinish(in: shape)
+            .routeZoomAnchor(in: shape)
     }
 
     private var shape: RoundedRectangle {

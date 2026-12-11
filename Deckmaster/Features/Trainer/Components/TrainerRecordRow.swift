@@ -17,6 +17,7 @@ struct TrainerRecordRow: View {
             Text(stats.record.recordText)
                 .font(.display(.title, weight: .heavy))
                 .monospacedDigit()
+                .rollingNumbers(stats.record.recordText)
             ViewThatFits(in: .horizontal) {
                 HStack {
                     detail
