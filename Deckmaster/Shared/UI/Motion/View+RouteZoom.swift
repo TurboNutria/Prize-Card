@@ -26,8 +26,9 @@ extension View {
         modifier(RouteZoomAnchorModifier(shape: shape))
     }
 
-    /// The page's side: it grows out of the link that opened it when that link
-    /// has an anchor. Opened from a row, a sidebar or a deep link, it slides in.
+    /// The page's side: a card grows out of the art that opened it. Opened from
+    /// a row, a sidebar or a deep link, it slides in, and so does every other
+    /// page: zooming into binders, sets and decks too was too much movement.
     func routeZoomDestination(_ route: Route) -> some View {
         modifier(RouteZoomDestinationModifier(route: route))
     }
@@ -94,7 +95,7 @@ private struct RouteZoomDestinationModifier: ViewModifier {
     @State private var grows: Bool?
 
     func body(content: Content) -> some View {
-        let grows = grows ?? (zoom?.origin.route == route)
+        let grows = grows ?? (route.growsFromLink && zoom?.origin.route == route)
         Group {
             if let zoom, grows {
                 content.zoomTransition(sourceID: route, in: zoom.namespace)
@@ -106,5 +107,11 @@ private struct RouteZoomDestinationModifier: ViewModifier {
             self.grows = grows
             if grows { zoom?.origin.route = nil }
         }
+    }
+}
+
+private extension Route {
+    var growsFromLink: Bool {
+        if case .card = self { true } else { false }
     }
 }

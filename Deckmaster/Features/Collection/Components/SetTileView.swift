@@ -46,7 +46,6 @@ struct SetTileView: View {
         .glassEffect(.regular.interactive(), in: .tileRect)
         .tintedBorder(.tileRect)
         .contentShape(.tileRect)
-        .routeZoomAnchor(in: .tileRect)
         .accessibilityElement(children: .combine)
     }
 }

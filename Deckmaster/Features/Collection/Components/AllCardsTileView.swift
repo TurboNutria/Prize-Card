@@ -23,7 +23,6 @@ struct AllCardsTileView: View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             DimensionalSurface(color: tone, shape: shape, prominence: .tinted)
                 .aspectRatio(CardImageView.Constants.aspectRatio, contentMode: .fit)
-                .routeZoomAnchor(in: shape)
                 .overlay {
                     Image(systemName: Constants.symbol)
                         .font(.largeTitle)

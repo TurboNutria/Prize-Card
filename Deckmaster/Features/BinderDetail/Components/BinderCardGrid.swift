@@ -40,6 +40,7 @@ struct BinderCardGrid: View {
 
     private func grid(@ViewBuilder content: () -> some View) -> some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: zoom.minimumWidth(scaledBy: textScale)), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing, content: content)
+            .animation(Motion.layout, value: items.map(\.id))
     }
 
     private var cells: ForEach<[BinderDetailViewData.Item], BinderDetailViewData.Item.ID, some View> {

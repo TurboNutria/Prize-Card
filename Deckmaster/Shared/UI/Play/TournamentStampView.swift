@@ -62,7 +62,6 @@ struct TournamentStampView: View {
         .foregroundStyle(color)
         .opacity(Constants.inkOpacity)
         .frame(width: side, height: side)
-        .routeZoomAnchor(in: outline)
         .rotationEffect(.degrees(tilt))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(accessibilityText))

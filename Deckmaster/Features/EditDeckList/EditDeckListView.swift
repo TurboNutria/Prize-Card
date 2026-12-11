@@ -60,6 +60,7 @@ struct EditDeckListView: View {
             }
             .themedGroupedList()
             .animation(.default, value: viewModel.validation.isValid)
+            .animation(Motion.layout, value: viewModel.sections.flatMap { $0.entries.map(\.cardID) })
             .sensoryFeedback(.success, trigger: viewModel.validation.isValid) { wasValid, isValid in !wasValid && isValid }
             .navigationTitle(.editDeckListTitle)
             .inlineNavigationTitle()
