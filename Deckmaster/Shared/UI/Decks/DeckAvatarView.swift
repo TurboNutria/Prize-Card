@@ -9,18 +9,21 @@ struct DeckAvatarView: View {
 
     let cardID: String?
 
+    @Environment(\.self) private var environment
+
     var body: some View {
         if let cardID {
             CardAvatarView(cardID: cardID)
         } else {
-            Circle()
-                .fill(.fill.tertiary)
+            let color = SymbolTone.decks.color(in: environment)
+            DimensionalSurface(color: color, shape: Circle(), prominence: .tinted)
                 .overlay {
                     GeometryReader { proxy in
                         Image(systemName: Constants.symbol)
                             .resizable()
                             .scaledToFit()
-                            .foregroundStyle(.secondary)
+                            .symbolRenderingMode(.hierarchical)
+                            .foregroundStyle(color.litGradient)
                             .frame(width: proxy.size.width * Constants.symbolScale)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }

@@ -29,7 +29,7 @@ struct PrintingPickerView: View {
                         dismiss()
                     }
                 } else {
-                    ContentUnavailableView(.cardDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
+                    ContentUnavailableView { EmptyStateLabel(.cardDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
                 }
             }
             .background(.themeGroupedBackground)

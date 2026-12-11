@@ -68,12 +68,12 @@ struct DeckStatsView: View {
         .overlay {
             if summaries.isEmpty && testingSessions.isEmpty {
                 ContentUnavailableView {
-                    Label(.deckStatsEmptyLabel, systemImage: Constants.emptySymbol)
+                    EmptyStateLabel(.deckStatsEmptyLabel, symbol: Constants.emptySymbol, tone: .play)
                 } description: {
                     Text(.deckStatsEmptyDescription)
                 }
             } else if !summaries.isEmpty && stats.record.total == .zero && testingSessions.isEmpty {
-                ContentUnavailableView(.deckStatsFilterEmptyLabel, systemImage: Constants.emptySymbol)
+                ContentUnavailableView { EmptyStateLabel(.deckStatsFilterEmptyLabel, symbol: Constants.emptySymbol, tone: .play) }
             }
         }
         .navigationTitle(.deckStatsTitle)

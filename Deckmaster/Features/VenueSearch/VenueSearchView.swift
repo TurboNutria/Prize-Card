@@ -40,7 +40,7 @@ struct VenueSearchView: View {
         .overlay {
             if query.isEmpty {
                 ContentUnavailableView {
-                    Label(.venueSearchPromptLabel, systemImage: Constants.promptSymbol)
+                    EmptyStateLabel(.venueSearchPromptLabel, symbol: Constants.promptSymbol, tone: .play)
                 } description: {
                     Text(.venueSearchPromptDescription)
                 }

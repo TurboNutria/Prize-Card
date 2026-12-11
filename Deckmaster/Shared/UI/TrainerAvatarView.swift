@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The trainer's photo or card in a circle, or a generic symbol.
+/// The trainer's photo or card in a circle, or a generic symbol. Photos and
+/// cards get the same glaze as the placeholder, so all three match.
 struct TrainerAvatarView: View {
     let avatar: TrainerAvatar
 
@@ -11,7 +12,7 @@ struct TrainerAvatarView: View {
                 Image(platformImage: image)
                     .resizable()
                     .scaledToFill()
-                    .clipShape(.circle)
+                    .dimensionalFinish(in: Circle())
             } else {
                 TrainerAvatarSymbolView()
             }

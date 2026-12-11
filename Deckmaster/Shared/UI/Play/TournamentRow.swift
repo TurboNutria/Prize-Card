@@ -10,18 +10,9 @@ struct TournamentRow: View {
 
     let tournament: Tournament
 
-    @ScaledMetric(relativeTo: .body) private var iconSide = Constants.iconSide
-
     var body: some View {
         HStack {
-            RoundedRectangle.insetRect
-                .fill(.fill.tertiary)
-                .frame(width: iconSide, height: iconSide)
-                .overlay {
-                    Image(systemName: Constants.symbol)
-                        .foregroundStyle(.secondary)
-                }
-                .accessibilityHidden(true)
+            SymbolTileView(symbol: Constants.symbol, tone: .play, side: Constants.iconSide)
             VStack(alignment: .leading) {
                 Text(tournament.name)
                 Text(tournament.dateAndDeckText)

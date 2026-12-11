@@ -4,10 +4,11 @@ import SwiftUI
 struct ComingSoonView: View {
     let title: LocalizedStringResource
     let systemImage: String
+    var tone: SymbolTone = .neutral
 
     var body: some View {
         ContentUnavailableView {
-            Label { Text(title) } icon: { Image(systemName: systemImage) }
+            EmptyStateLabel(title, symbol: systemImage, tone: tone)
         } description: {
             Text(.commonComingSoonLabel)
         }

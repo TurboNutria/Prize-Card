@@ -22,7 +22,7 @@ struct SidebarSectionRow: View {
                     .accessibilityHidden(true)
             }
         } else {
-            Label(section.title, systemImage: section.symbol)
+            TileLabel(section.title, symbol: section.symbol, tone: section.tone)
         }
     }
 }

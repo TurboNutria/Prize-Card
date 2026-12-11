@@ -22,14 +22,18 @@ struct CatalogDownloadStatusView: View {
                     .monospacedDigit()
             }
         case .ready:
-            Label(.onboardingReadyLabel, systemImage: Constants.readySymbol)
+            Label {
+                Text(.onboardingReadyLabel)
+            } icon: {
+                Image(systemName: Constants.readySymbol).symbolTone(.success)
+            }
         case .failed(let message):
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 Label {
                     Text(message)
                 } icon: {
                     Image(systemName: Constants.failedSymbol)
-                        .foregroundStyle(.orange)
+                        .symbolTone(.warning)
                 }
                 Button(.commonTryAgainButton, action: onRetry)
                     .buttonStyle(.borderless)

@@ -188,7 +188,7 @@ struct DeckDetailContentView: View {
 
     private var emptyList: some View {
         ContentUnavailableView {
-            Label(.deckDetailEmptyLabel, systemImage: Constants.emptySymbol)
+            EmptyStateLabel(.deckDetailEmptyLabel, symbol: Constants.emptySymbol, tone: .decks)
         } actions: {
             Button(.editDeckListAddButton) { sheet = .editList }
                 .themedProminentButtonStyle()

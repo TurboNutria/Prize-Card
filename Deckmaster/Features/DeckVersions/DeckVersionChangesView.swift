@@ -36,13 +36,13 @@ struct DeckVersionChangesView: View {
             .themedGroupedList()
             .overlay {
                 if changes.isEmpty {
-                    ContentUnavailableView(.deckVersionsNoChangesLabel, systemImage: Constants.noChangesSymbol)
+                    ContentUnavailableView { EmptyStateLabel(.deckVersionsNoChangesLabel, symbol: Constants.noChangesSymbol, tone: .decks) }
                 }
             }
             .navigationTitle(title(hasPrevious: previous != nil))
             .inlineNavigationTitle()
         } else {
-            ContentUnavailableView(.deckDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
+            ContentUnavailableView { EmptyStateLabel(.deckDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
         }
     }
 

@@ -21,7 +21,7 @@ struct BinderDetailView: View {
         if let binder = binders.first, binder.isAlive {
             BinderDetailContentView(binder: binder, viewModel: viewModel)
         } else {
-            ContentUnavailableView(.binderDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
+            ContentUnavailableView { EmptyStateLabel(.binderDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
         }
     }
 }

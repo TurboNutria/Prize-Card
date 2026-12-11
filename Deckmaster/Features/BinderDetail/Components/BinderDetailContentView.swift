@@ -71,7 +71,7 @@ struct BinderDetailContentView: View {
                 }
                 if data.items.isEmpty {
                     ContentUnavailableView {
-                        Label(.binderDetailEmptyLabel, systemImage: Constants.emptySymbol)
+                        EmptyStateLabel(.binderDetailEmptyLabel, symbol: Constants.emptySymbol, tone: .collection)
                     } description: {
                         Text(.binderDetailEmptyDescription)
                     } actions: {

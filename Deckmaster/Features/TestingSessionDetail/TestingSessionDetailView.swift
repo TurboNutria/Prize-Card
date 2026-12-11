@@ -21,7 +21,7 @@ struct TestingSessionDetailView: View {
         if let session = sessions.first {
             TestingSessionDetailContentView(session: session, viewModel: viewModel)
         } else {
-            ContentUnavailableView(.testingSessionNotFoundLabel, systemImage: Constants.notFoundSymbol)
+            ContentUnavailableView { EmptyStateLabel(.testingSessionNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
         }
     }
 }

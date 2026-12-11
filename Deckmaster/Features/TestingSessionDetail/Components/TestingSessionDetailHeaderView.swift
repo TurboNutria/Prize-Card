@@ -27,8 +27,12 @@ struct TestingSessionDetailHeaderView: View {
     @ViewBuilder
     private var status: some View {
         if session.isFinished {
-            Label(.testingSessionFinishedLabel, systemImage: Constants.finishedSymbol)
-                .foregroundStyle(.secondary)
+            Label {
+                Text(.testingSessionFinishedLabel)
+                    .foregroundStyle(.secondary)
+            } icon: {
+                Image(systemName: Constants.finishedSymbol).symbolTone(.success)
+            }
         } else {
             Label(.testingSessionInProgressLabel, systemImage: Constants.inProgressSymbol)
                 .foregroundStyle(.tint)

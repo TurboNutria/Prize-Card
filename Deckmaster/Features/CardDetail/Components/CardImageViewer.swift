@@ -35,7 +35,7 @@ struct CardImageViewer: View {
                         .accessibilityLabel(Text(cardName))
                         .accessibilityAddTraits(.isImage)
                 } else if failed || imageBaseURL == nil {
-                    ContentUnavailableView(.cardImageViewerUnavailableLabel, systemImage: Constants.unavailableSymbol)
+                    ContentUnavailableView { EmptyStateLabel(.cardImageViewerUnavailableLabel, symbol: Constants.unavailableSymbol, tone: .neutral) }
                 } else {
                     ProgressView()
                 }

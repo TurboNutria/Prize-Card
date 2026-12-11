@@ -14,6 +14,7 @@ struct CardAvatarView: View {
     var body: some View {
         if let card = cards.first {
             CardArtworkCircleView(imageBaseURL: card.imageBaseURL)
+                .dimensionalFinish(in: Circle())
         } else {
             // The catalog store was lost, or the card is not indexed yet.
             TrainerAvatarSymbolView()

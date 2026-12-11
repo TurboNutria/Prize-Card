@@ -55,7 +55,7 @@ struct SetDetailView: View {
                 }
             }
         } else {
-            ContentUnavailableView(.setDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
+            ContentUnavailableView { EmptyStateLabel(.setDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
         }
     }
 

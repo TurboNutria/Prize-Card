@@ -53,7 +53,7 @@ struct DecksView: View {
         .overlay {
             if decks.isEmpty {
                 ContentUnavailableView {
-                    Label(.decksEmptyLabel, systemImage: Constants.emptySymbol)
+                    EmptyStateLabel(.decksEmptyLabel, symbol: Constants.emptySymbol, tone: .decks)
                 } description: {
                     Text(.decksEmptyDescription)
                 } actions: {
@@ -61,7 +61,7 @@ struct DecksView: View {
                         .themedProminentButtonStyle()
                 }
             } else if shown.isEmpty {
-                ContentUnavailableView(.decksFilterEmptyLabel, systemImage: Constants.emptySymbol)
+                ContentUnavailableView { EmptyStateLabel(.decksFilterEmptyLabel, symbol: Constants.emptySymbol, tone: .decks) }
             }
         }
         .navigationTitle(.decksRootTitle)

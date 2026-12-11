@@ -38,7 +38,7 @@ struct DeckVersionsView: View {
             .themedGroupedList()
             .navigationTitle(.deckVersionsTitle)
         } else {
-            ContentUnavailableView(.deckDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
+            ContentUnavailableView { EmptyStateLabel(.deckDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
         }
     }
 

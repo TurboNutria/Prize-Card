@@ -50,7 +50,7 @@ struct DeckImageView: View {
             .overlay {
                 if rendered == nil {
                     if viewModel.state == .loaded {
-                        ContentUnavailableView(.deckImageFailedLabel, systemImage: Constants.failedSymbol)
+                        ContentUnavailableView { EmptyStateLabel(.deckImageFailedLabel, symbol: Constants.failedSymbol, tone: .danger) }
                     } else {
                         ProgressView(.deckImageLoadingLabel)
                     }

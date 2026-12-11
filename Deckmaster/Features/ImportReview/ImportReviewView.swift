@@ -102,7 +102,7 @@ struct ImportReviewView: View {
             ProgressView(.importReviewLoadingLabel)
         case .failed(let message):
             ContentUnavailableView {
-                Label(.importReviewFailedLabel, systemImage: Constants.failedSymbol)
+                EmptyStateLabel(.importReviewFailedLabel, symbol: Constants.failedSymbol, tone: .danger)
             } description: {
                 Text(message)
             } actions: {

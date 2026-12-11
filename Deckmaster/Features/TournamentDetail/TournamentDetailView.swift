@@ -21,7 +21,7 @@ struct TournamentDetailView: View {
         if let tournament = tournaments.first {
             TournamentDetailContentView(tournament: tournament, viewModel: viewModel)
         } else {
-            ContentUnavailableView(.tournamentDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
+            ContentUnavailableView { EmptyStateLabel(.tournamentDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
         }
     }
 }

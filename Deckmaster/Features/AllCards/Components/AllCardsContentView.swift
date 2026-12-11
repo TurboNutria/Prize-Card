@@ -30,7 +30,7 @@ struct AllCardsContentView: View {
         Group {
             if data.sections.isEmpty {
                 ContentUnavailableView {
-                    Label(.allCardsEmptyLabel, systemImage: Constants.emptySymbol)
+                    EmptyStateLabel(.allCardsEmptyLabel, symbol: Constants.emptySymbol, tone: .collection)
                 } description: {
                     Text(.allCardsEmptyDescription)
                 }

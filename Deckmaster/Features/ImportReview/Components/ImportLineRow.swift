@@ -38,13 +38,13 @@ struct ImportLineRow: View {
                 .foregroundStyle(.secondary)
         case .byName:
             HStack(spacing: Constants.iconSpacing) {
-                Image(systemName: Constants.byNameSymbol)
+                Image(systemName: Constants.byNameSymbol).symbolTone(.warning)
                 Text(.importReviewMatchedByNameLabel(resolved.printing?.displayText ?? ""))
             }
             .foregroundStyle(.orange)
         case .notFound:
             HStack(spacing: Constants.iconSpacing) {
-                Image(systemName: Constants.notFoundSymbol)
+                Image(systemName: Constants.notFoundSymbol).symbolTone(.danger)
                 Text(.importReviewNotFoundLabel)
             }
             .foregroundStyle(.red)

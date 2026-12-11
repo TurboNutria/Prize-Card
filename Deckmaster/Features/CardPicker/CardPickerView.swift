@@ -26,7 +26,7 @@ struct CardPickerView: View {
             Group {
                 if query.isEmpty {
                     ContentUnavailableView {
-                        Label(.cardPickerPromptLabel, systemImage: Constants.promptSymbol)
+                        EmptyStateLabel(.cardPickerPromptLabel, symbol: Constants.promptSymbol, tone: .search)
                     } description: {
                         Text(.cardPickerPromptDescription)
                     }

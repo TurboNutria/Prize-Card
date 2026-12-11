@@ -20,11 +20,11 @@ struct AvatarCardPickerView: View {
             if !query.isEmpty {
                 AvatarCatalogSearchContent(query: query, selectedCardID: selectedCardID, onChoose: onChoose)
             } else if collectionCardIDs.isEmpty {
-                ContentUnavailableView(
-                    .profileSearchCardTitle,
-                    systemImage: Constants.searchSymbol,
-                    description: Text(.profileSearchCardDescription)
-                )
+                ContentUnavailableView {
+                    EmptyStateLabel(.profileSearchCardTitle, symbol: Constants.searchSymbol, tone: .search)
+                } description: {
+                    Text(.profileSearchCardDescription)
+                }
             } else {
                 AvatarCollectionContent(cardIDs: collectionCardIDs, selectedCardID: selectedCardID, onChoose: onChoose)
             }

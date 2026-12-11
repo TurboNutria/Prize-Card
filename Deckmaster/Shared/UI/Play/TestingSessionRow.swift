@@ -11,18 +11,9 @@ struct TestingSessionRow: View {
     /// Play shows the date and deck; the deck's stats, the record by version.
     var detail: String?
 
-    @ScaledMetric(relativeTo: .body) private var iconSide = Constants.iconSide
-
     var body: some View {
         HStack {
-            RoundedRectangle.insetRect
-                .fill(.fill.tertiary)
-                .frame(width: iconSide, height: iconSide)
-                .overlay {
-                    Image(systemName: Constants.symbol)
-                        .foregroundStyle(.secondary)
-                }
-                .accessibilityHidden(true)
+            SymbolTileView(symbol: Constants.symbol, tone: .testing, side: Constants.iconSide)
             VStack(alignment: .leading) {
                 Text(session.name)
                 Text(detail ?? session.dateAndDeckText)
