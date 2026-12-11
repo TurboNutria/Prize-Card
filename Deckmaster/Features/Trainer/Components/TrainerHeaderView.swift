@@ -64,6 +64,7 @@ struct TrainerHeaderView: View {
     private var avatar: some View {
         TrainerAvatarView(avatar: profile?.avatar ?? .none)
             .frame(width: avatarSide, height: avatarSide)
+            .lightSweep()
             .accessibilityHidden(true)
     }
 
