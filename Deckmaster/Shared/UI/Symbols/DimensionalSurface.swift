@@ -4,7 +4,7 @@ import SwiftUI
 private enum DimensionalSurfaceConstants {
     static let glossOpacity = 0.25
     static let tintedFillOpacity = 0.2
-    static let tintedGlossOpacity = 0.35
+    static let tintedGlossOpacity = 0.18
     static let shadowOpacity = 0.4
     static let tintedShadowOpacity = 0.15
     static let shadowRadius: CGFloat = 1.5

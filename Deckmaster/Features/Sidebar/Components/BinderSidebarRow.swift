@@ -2,7 +2,7 @@ import SwiftUI
 
 struct BinderSidebarRow: View {
     private enum Constants {
-        static let coverWidth: CGFloat = 24
+        static let coverWidth: CGFloat = 32
         static let textSpacing: CGFloat = 2
     }
 
