@@ -1,18 +1,16 @@
 import SwiftData
 import SwiftUI
 
-/// "All matches": the map of venues, tournaments and testing sessions in
-/// progress, then everything played by month. + logs a match, or starts a
-/// tournament or a testing session. On a wide page the map gets the full
-/// height beside the list.
+/// Active events and match history, with venues on demand in a single column
+/// or beside the list when there is room.
 struct PlayView: View {
     private enum Constants {
         static let addSymbol = "plus"
-        static let logMatchSymbol = "plus.circle"
+        static let venueSymbol = "map"
         static let tournamentSymbol = "trophy"
         static let testingSymbol = "testtube.2"
         static let emptySymbol = "trophy"
-        static let controlsSpacing: CGFloat = 12
+        static let mapDisclosureSpacing: CGFloat = 12
         static let listFraction: CGFloat = 0.55
         static let mapPadding: CGFloat = 16
         static let mapBottomPadding: CGFloat = 24
@@ -24,6 +22,7 @@ struct PlayView: View {
     @Query(filter: #Predicate<Match> { $0.tournament == nil && $0.testingSession == nil }, sort: \Match.date, order: .reverse)
     private var casualMatches: [Match]
     @State private var filter = PlayFilter.all
+    @State private var showsVenues = false
     @State private var sheet: PlaySheet?
     @Environment(\.dependencies) private var dependencies
 
@@ -34,7 +33,7 @@ struct PlayView: View {
             // for the map's column, and the map moves over into it.
             let showsMapColumn = isWide && !data.venues.isEmpty
             TwoColumnLayout(leadingFraction: showsMapColumn ? Constants.listFraction : 1, spacing: .zero) {
-                GlassPage { list(data, showsMap: !showsMapColumn) }
+                GlassPage { list(data, offersVenueMap: !showsMapColumn) }
                 if showsMapColumn {
                     map(data, fillsHeight: true)
                         .padding([.top, .trailing], Constants.mapPadding)
@@ -66,9 +65,13 @@ struct PlayView: View {
         }
         .navigationTitle(.playRootTitle)
         .toolbar {
+            if !data.isEmpty {
+                ToolbarItem(placement: .primaryAction) {
+                    Button(.logMatchTitle) { sheet = .logMatch(tournamentID: nil) }
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
                 Menu(.playAddButton, systemImage: Constants.addSymbol) {
-                    Button(.logMatchTitle, systemImage: Constants.logMatchSymbol) { sheet = .logMatch(tournamentID: nil) }
                     Button(.tournamentEditorNewTitle, systemImage: Constants.tournamentSymbol) { sheet = .newTournament }
                     Button(.playStartTestingButton, systemImage: Constants.testingSymbol) { sheet = .newTestingSession }
                 }
@@ -88,22 +91,15 @@ struct PlayView: View {
         }
     }
 
-    /// The filter, what's in progress and every month; the map above them
-    /// unless it has its own column.
     @ViewBuilder
-    private func list(_ data: PlayViewData, showsMap: Bool) -> some View {
+    private func list(_ data: PlayViewData, offersVenueMap: Bool) -> some View {
         if !data.isEmpty {
-            VStack(spacing: Constants.controlsSpacing) {
-                if showsMap, !data.venues.isEmpty {
-                    map(data, fillsHeight: false)
+            Picker(.playFilterLabel, selection: $filter) {
+                ForEach(PlayFilter.allCases, id: \.self) { filter in
+                    Text(filter.title).tag(filter)
                 }
-                Picker(.playFilterLabel, selection: $filter) {
-                    ForEach(PlayFilter.allCases, id: \.self) { filter in
-                        Text(filter.title).tag(filter)
-                    }
-                }
-                .pickerStyle(.segmented)
             }
+            .pickerStyle(.segmented)
             if !data.inProgress.isEmpty || !data.testingInProgress.isEmpty {
                 GlassSection(title: Text(.playInProgressHeader), titleStyle: .secondary) {
                     ForEach(data.inProgress) { tournament in
@@ -115,6 +111,18 @@ struct PlayView: View {
                         InProgressTestingRows(session: session) {
                             sheet = .logTestingMatch(sessionID: session.uuid)
                         }
+                    }
+                }
+            }
+            if offersVenueMap, !data.venues.isEmpty {
+                GlassSection {
+                    DisclosureGroup(isExpanded: $showsVenues) {
+                        if showsVenues {
+                            map(data, fillsHeight: false)
+                                .padding(.top, Constants.mapDisclosureSpacing)
+                        }
+                    } label: {
+                        Label(.playVenueMapLabel, systemImage: Constants.venueSymbol)
                     }
                 }
             }

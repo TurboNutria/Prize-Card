@@ -4,7 +4,6 @@ import SwiftUI
 /// in through the card picker; swiping or stepping to zero takes them out.
 struct EditDeckListView: View {
     private enum Constants {
-        static let addSymbol = "plus"
         static let playedSymbol = "clock.arrow.circlepath"
         static let removeSymbol = "trash"
     }
@@ -52,9 +51,6 @@ struct EditDeckListView: View {
                             }
                         }
                     }
-                    Section {
-                        Button(.editDeckListAddButton, systemImage: Constants.addSymbol) { isPickingCard = true }
-                    }
                 }
                 .themedRowBackground()
             }
@@ -65,6 +61,11 @@ struct EditDeckListView: View {
             .navigationTitle(.editDeckListTitle)
             .inlineNavigationTitle()
             .toolbar {
+                #if os(iOS)
+                ToolbarItem(placement: .bottomBar) { addCardsButton }
+                #else
+                ToolbarItem(placement: .primaryAction) { addCardsButton }
+                #endif
                 ToolbarItem(placement: .cancellationAction) {
                     Button(.commonCancelButton) {
                         if viewModel.hasChanges { isConfirmingDiscard = true } else { dismiss() }
@@ -87,6 +88,10 @@ struct EditDeckListView: View {
             }
         }
         .sheetFrame()
+    }
+
+    private var addCardsButton: some View {
+        Button(.editDeckListAddButton) { isPickingCard = true }
     }
 
     private func header(for category: CardCategory?, count: Int) -> LocalizedStringResource {

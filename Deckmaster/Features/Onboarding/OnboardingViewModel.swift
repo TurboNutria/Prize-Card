@@ -81,7 +81,7 @@ final class OnboardingViewModel {
     }
 
     var canStart: Bool {
-        downloadState == .ready && !trimmedName.isEmpty
+        !trimmedName.isEmpty
     }
 
     func startDownload() {

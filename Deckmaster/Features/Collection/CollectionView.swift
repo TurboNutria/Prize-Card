@@ -1,8 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// "All sets": featured cards, the binders shelf (which starts with the way
-/// into every card you own), then every era with its sets.
+/// Featured cards, the collection and binder shelf, and the set catalog by era.
 struct CollectionView: View {
     private enum Constants {
         static let sectionSpacing: CGFloat = 28
@@ -10,6 +9,7 @@ struct CollectionView: View {
     }
 
     @Query(sort: \CatalogSeries.releaseDate, order: .reverse) private var series: [CatalogSeries]
+    @Query(CatalogAvailabilityView.anyIndexedSet) private var indexedSets: [CatalogSet]
     @Query private var owned: [OwnedCard]
     @Environment(\.dependencies) private var dependencies
     @State private var isScanning = false
@@ -24,6 +24,9 @@ struct CollectionView: View {
                     ownedCardCount: ownedCardCount,
                     viewModel: BinderActionsViewModel(dependencies: dependencies)
                 )
+                if indexedSets.isEmpty || dependencies.catalogUpdater.state != .idle {
+                    CatalogAvailabilityView()
+                }
                 ForEach(series) { era in
                     if let sets = era.sets, !sets.isEmpty {
                         SeriesSetsSection(name: era.name, sets: sets, progress: progress)
@@ -40,6 +43,7 @@ struct CollectionView: View {
             if DataScannerView.isSupported {
                 ToolbarItem(placement: .primaryAction) {
                     Button(.collectionScanButton, systemImage: Constants.scanSymbol) { isScanning = true }
+                        .disabled(indexedSets.isEmpty)
                 }
             }
         }

@@ -10,7 +10,14 @@ final class LogMatchViewModel {
         static let maxGames = 3
     }
 
+    struct GameInput {
+        var result: MatchResult?
+        var wentFirst: Bool?
+    }
+
     var draft: MatchDraft
+    var games: [GameInput]
+    private var selectedResult: MatchResult?
     private(set) var saveError: LocalizedStringResource?
     /// Nil for a new match.
     let matchID: UUID?
@@ -19,6 +26,8 @@ final class LogMatchViewModel {
 
     init(draft: MatchDraft, matchID: UUID? = nil, logMatch: LogMatchUseCase) {
         self.draft = draft
+        self.games = draft.games.map { GameInput(result: $0.result, wentFirst: $0.wentFirst) }
+        self.selectedResult = matchID == nil ? nil : draft.result
         self.matchID = matchID
         self.logMatch = logMatch
     }
@@ -43,31 +52,38 @@ final class LogMatchViewModel {
 
     var isRound: Bool { draft.tournamentID != nil }
     var isTesting: Bool { draft.testingSessionID != nil }
-    var resultFromGames: MatchResult? { MatchResultRule.result(from: draft.games) }
-    var gamesScore: WinLossRecord { WinLossRecord(draft.games.map(\.result)) }
-    var canAddGame: Bool { draft.games.count < Constants.maxGames }
+    private var completedGames: [GameRecord] {
+        games.compactMap { game in
+            game.result.map { GameRecord($0, wentFirst: game.wentFirst) }
+        }
+    }
 
-    /// What the result control shows: the games' verdict when there are games.
-    var result: MatchResult {
-        get { resultFromGames ?? draft.result }
-        set { draft.result = newValue }
+    private var hasIncompleteGames: Bool { games.contains { $0.result == nil } }
+    var resultFromGames: MatchResult? { hasIncompleteGames ? nil : MatchResultRule.result(from: completedGames) }
+    var gamesScore: WinLossRecord { WinLossRecord(completedGames.map(\.result)) }
+    var canAddGame: Bool { games.count < Constants.maxGames }
+    var canSave: Bool { result != nil }
+
+    var result: MatchResult? {
+        get { games.isEmpty ? selectedResult : resultFromGames }
+        set { selectedResult = newValue }
     }
 
     /// The loser of a game usually chooses to go first in the next, so a new
     /// game guesses from the last result. The first game isn't guessed.
     func addGame() {
         guard canAddGame else { return }
-        let wentFirst: Bool? = switch draft.games.last?.result {
+        let wentFirst: Bool? = switch games.last?.result {
         case .loss?: true
         case .win?: false
         case .tie?, nil: nil
         }
-        draft.games.append(GameRecord(.win, wentFirst: wentFirst))
+        games.append(GameInput(wentFirst: wentFirst))
     }
 
     func removeGames(at offsets: IndexSet) {
-        for index in offsets.sorted(by: >) where draft.games.indices.contains(index) {
-            draft.games.remove(at: index)
+        for index in offsets.sorted(by: >) where games.indices.contains(index) {
+            games.remove(at: index)
         }
     }
 
@@ -82,8 +98,12 @@ final class LogMatchViewModel {
         draft.versionNumber = nil
     }
 
-    /// False when saving failed; the error shows and the sheet stays.
+    /// Keeps the sheet open until the result is complete and the match is saved.
     func save() -> Bool {
+        guard let result else { return false }
+        var draft = draft
+        draft.result = result
+        draft.games = completedGames
         do {
             try logMatch.execute(draft, matchID: matchID)
             saveError = nil

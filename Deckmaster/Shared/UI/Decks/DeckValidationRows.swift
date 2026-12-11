@@ -9,9 +9,10 @@ struct DeckValidationRows: View {
     }
 
     let validation: DeckValidation
+    var showsSuccess = true
 
     var body: some View {
-        if validation.isValid {
+        if showsSuccess && validation.isValid {
             Label {
                 Text(.deckRulesMetLabel)
                     .foregroundStyle(.green)

@@ -5,7 +5,7 @@ import Observation
 /// the launch check and Settings never index at the same time.
 ///
 /// It remembers when the index was last complete, in user defaults: if the
-/// catalog store is lost, onboarding downloads it again and resets the date.
+/// catalog store is lost, the launch check downloads it again and resets the date.
 @Observable
 final class CatalogUpdater {
     nonisolated enum Constants {

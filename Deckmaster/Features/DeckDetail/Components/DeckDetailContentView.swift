@@ -8,9 +8,11 @@ struct DeckDetailContentView: View {
     private enum Constants {
         static let sectionSpacing: CGFloat = 32
         static let horizontalPadding: CGFloat = 16
-        static let topPadding: CGFloat = 32
+        static let compactSpacing: CGFloat = 20
+        static let topPadding: CGFloat = 16
         static let bottomPadding: CGFloat = 24
         static let maxContentWidth: CGFloat = 900
+        static let missingSymbol = "rectangle.stack.badge.minus"
         static let emptySymbol = "rectangle.stack"
         static let editSymbol = "pencil"
         static let settingsSymbol = "gearshape"
@@ -82,14 +84,17 @@ struct DeckDetailContentView: View {
             } else {
                 ScrollView {
                     GlassEffectContainer {
-                        VStack(spacing: Constants.sectionSpacing) {
-                            header(hero: hero, data: data, theme: theme)
-                            summaryPiece(data: data, theme: theme)
+                        VStack(spacing: Constants.compactSpacing) {
+                            header(hero: hero, data: data, theme: theme, isCompact: true)
+                            actionError
                             if data.sections.isEmpty {
                                 emptyList
                             } else {
+                                compactSummary(data: data)
                                 cardSections(data: data, theme: theme)
+                                suggestions(data: data, theme: theme, showsEmptyState: false)
                             }
+                            recordSection(theme: theme)
                         }
                         .padding(.horizontal, Constants.horizontalPadding)
                         .padding(.top, Constants.topPadding)
@@ -149,8 +154,8 @@ struct DeckDetailContentView: View {
         }
     }
 
-    private func header(hero: CatalogCard?, data: DeckDetailViewData, theme: CardTheme) -> some View {
-        DeckDetailHeaderView(deck: deck, hero: hero, cardCount: data.cardCount, theme: theme)
+    private func header(hero: CatalogCard?, data: DeckDetailViewData, theme: CardTheme, isCompact: Bool = false) -> some View {
+        DeckDetailHeaderView(deck: deck, hero: hero, cardCount: data.cardCount, theme: theme, isCompact: isCompact)
             .movesBetweenWideLayouts(Piece.header, anchor: .top)
             .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
                 headerGeometry.bottom = $0
@@ -182,14 +187,61 @@ struct DeckDetailContentView: View {
         case header, summary, cards
     }
 
-    /// Record, rules, collection and suggestions: the wide layout's rail.
     @ViewBuilder
-    private func summary(data: DeckDetailViewData, theme: CardTheme) -> some View {
+    private var actionError: some View {
         if let actionError = viewModel.actionError {
             Text(actionError).foregroundStyle(.red)
         }
+    }
+
+    private func recordSection(theme: CardTheme) -> some View {
         DeckRecordSection(deck: deck, titleStyle: theme.secondaryText) { sheet = .logMatch }
             .reportsScrolledPast($isRecordScrolledPast)
+    }
+
+    private func compactSummary(data: DeckDetailViewData) -> some View {
+        GlassSection {
+            if data.validation.issues.isEmpty && !data.validation.hasCardsWithoutDetails {
+                DeckValidationRows(validation: data.validation)
+            } else {
+                DisclosureGroup {
+                    VStack(alignment: .leading, spacing: 8) {
+                        DeckValidationRows(validation: data.validation, showsSuccess: false)
+                    }
+                    .padding(.top, 8)
+                } label: {
+                    if data.validation.issues.isEmpty {
+                        Label(.deckDetailRulesPendingLabel, systemImage: "icloud.and.arrow.down")
+                    } else {
+                        Label {
+                            Text(.deckDetailReviewRulesLabel)
+                        } icon: {
+                            Image(systemName: "exclamationmark.triangle.fill").symbolTone(.warning)
+                        }
+                    }
+                }
+            }
+            if data.missingCount > .zero {
+                LabeledContent {
+                    Text(data.missingCount, format: .number)
+                        .monospacedDigit()
+                } label: {
+                    Label(.deckDetailMissingCopiesLabel, systemImage: Constants.missingSymbol)
+                }
+                .accessibilityElement(children: .combine)
+            } else {
+                DeckCollectionRow(cardCount: data.cardCount, missingCount: data.missingCount)
+            }
+        }
+        // The rail's full summary in short: the same place on the page.
+        .movesBetweenWideLayouts(Piece.summary)
+    }
+
+    /// The wide layout keeps its full summary in the rail beside the cards.
+    @ViewBuilder
+    private func summary(data: DeckDetailViewData, theme: CardTheme) -> some View {
+        actionError
+        recordSection(theme: theme)
         if !data.sections.isEmpty {
             GlassSection(title: Text(.deckDetailRulesHeader), titleStyle: theme.secondaryText) {
                 DeckValidationRows(validation: data.validation)
@@ -197,12 +249,19 @@ struct DeckDetailContentView: View {
             GlassSection(title: Text(.deckDetailCollectionHeader), titleStyle: theme.secondaryText) {
                 DeckCollectionRow(cardCount: data.cardCount, missingCount: data.missingCount)
             }
-            let suggestions = DeckSuggestionsViewData(
-                entries: data.entries,
-                catalog: catalog,
-                communityLists: communityLists,
-                hasLimitlessArchetype: deck.archetypeID.map { !$0.hasPrefix(CustomArchetype.idPrefix) } ?? false
-            )
+            suggestions(data: data, theme: theme, showsEmptyState: true)
+        }
+    }
+
+    @ViewBuilder
+    private func suggestions(data: DeckDetailViewData, theme: CardTheme, showsEmptyState: Bool) -> some View {
+        let suggestions = DeckSuggestionsViewData(
+            entries: data.entries,
+            catalog: catalog,
+            communityLists: communityLists,
+            hasLimitlessArchetype: deck.archetypeID.map { !$0.hasPrefix(CustomArchetype.idPrefix) } ?? false
+        )
+        if showsEmptyState || !suggestions.suggestions.isEmpty {
             DeckSuggestionsSection(
                 data: suggestions,
                 explanations: viewModel.explanations,
