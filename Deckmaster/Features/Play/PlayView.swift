@@ -45,7 +45,7 @@ struct PlayView: View {
         .overlay {
             if data.isEmpty {
                 ContentUnavailableView {
-                    Label(.playEmptyLabel, systemImage: Constants.emptySymbol)
+                    EmptyStateLabel(.playEmptyLabel, symbol: Constants.emptySymbol, tone: .play)
                 } description: {
                     Text(.playEmptyDescription)
                 } actions: {
@@ -59,7 +59,7 @@ struct PlayView: View {
                     }
                 }
             } else if data.months.isEmpty && data.inProgress.isEmpty && data.testingInProgress.isEmpty {
-                ContentUnavailableView(.playFilterEmptyLabel, systemImage: Constants.emptySymbol)
+                ContentUnavailableView { EmptyStateLabel(.playFilterEmptyLabel, symbol: Constants.emptySymbol, tone: .play) }
             }
         }
         .navigationTitle(.playRootTitle)

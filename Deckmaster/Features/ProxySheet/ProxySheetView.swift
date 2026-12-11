@@ -80,7 +80,7 @@ struct ProxySheetView: View {
             PDFPreview(data: pdf)
         } else if viewModel.state == .loaded {
             ContentUnavailableView {
-                Label(.proxiesCompleteLabel, systemImage: Constants.completeSymbol)
+                EmptyStateLabel(.proxiesCompleteLabel, symbol: Constants.completeSymbol, tone: .success)
             } description: {
                 Text(viewModel.source.completeDescription)
             }

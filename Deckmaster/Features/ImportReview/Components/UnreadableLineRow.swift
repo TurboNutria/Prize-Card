@@ -11,8 +11,12 @@ struct UnreadableLineRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.textSpacing) {
-            Label(.importReviewUnreadableLabel(line.lineNumber), systemImage: Constants.symbol)
-                .foregroundStyle(.red)
+            Label {
+                Text(.importReviewUnreadableLabel(line.lineNumber))
+                    .foregroundStyle(.red)
+            } icon: {
+                Image(systemName: Constants.symbol).symbolTone(.danger)
+            }
             Text(verbatim: line.text)
                 .font(.footnote.monospaced())
                 .foregroundStyle(.secondary)

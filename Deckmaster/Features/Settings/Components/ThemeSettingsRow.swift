@@ -14,7 +14,7 @@ struct ThemeSettingsRow: View {
             LabeledContent {
                 Text(theme.name)
             } label: {
-                Label(.settingsThemeLabel, systemImage: Constants.symbol)
+                TileLabel(.settingsThemeLabel, symbol: Constants.symbol, tone: .appearance)
             }
         }
     }

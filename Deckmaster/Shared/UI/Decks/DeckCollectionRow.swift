@@ -12,8 +12,12 @@ struct DeckCollectionRow: View {
 
     var body: some View {
         if missingCount == .zero {
-            Label(.deckDetailOwnsEveryCardLabel, systemImage: Constants.completeSymbol)
-                .foregroundStyle(.green)
+            Label {
+                Text(.deckDetailOwnsEveryCardLabel)
+                    .foregroundStyle(.green)
+            } icon: {
+                Image(systemName: Constants.completeSymbol).symbolTone(.success)
+            }
         } else {
             let owned = cardCount - missingCount
             VStack(alignment: .leading, spacing: Constants.spacing) {

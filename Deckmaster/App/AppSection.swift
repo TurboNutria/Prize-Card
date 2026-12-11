@@ -21,6 +21,16 @@ enum AppSection: String, Hashable, Codable, CaseIterable, Identifiable {
         }
     }
 
+    var tone: SymbolTone {
+        switch self {
+        case .collection: .collection
+        case .decks: .decks
+        case .play: .play
+        case .trainer: .neutral
+        case .search: .search
+        }
+    }
+
     var symbol: String {
         switch self {
         case .collection: "square.grid.2x2"

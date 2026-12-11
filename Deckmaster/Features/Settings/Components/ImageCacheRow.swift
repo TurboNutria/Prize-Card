@@ -38,7 +38,7 @@ struct ImageCacheRow: View {
                     }
                 }
             } icon: {
-                Image(systemName: Constants.symbol)
+                SymbolTileView(symbol: Constants.symbol, tone: .images)
             }
         }
         .confirmationDialog(.settingsClearImagesTitle, isPresented: $isConfirming, titleVisibility: .visible) {

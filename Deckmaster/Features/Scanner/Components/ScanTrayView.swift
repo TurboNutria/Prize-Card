@@ -56,7 +56,7 @@ struct ScanTrayView: View {
                 Label {
                     Text(error)
                 } icon: {
-                    Image(systemName: Constants.errorSymbol)
+                    Image(systemName: Constants.errorSymbol).symbolVariant(.fill).symbolTone(.danger)
                 }
                 .font(.footnote)
                 .foregroundStyle(.red)

@@ -27,7 +27,7 @@ struct BinderCollectionPickerContent: View {
         let data = BinderCardPickerViewData(owned: owned, catalog: catalog, sets: sets, chosen: selection)
         if data.sections.isEmpty {
             ContentUnavailableView {
-                Label(.binderPickerEmptyLabel, systemImage: Constants.emptySymbol)
+                EmptyStateLabel(.binderPickerEmptyLabel, symbol: Constants.emptySymbol, tone: .collection)
             } description: {
                 Text(.binderPickerEmptyDescription)
             }

@@ -44,7 +44,7 @@ struct QuickLogView: View {
                             .foregroundStyle(.red)
                     }
                 } else {
-                    ContentUnavailableView(.quickLogNoDecksLabel, systemImage: Constants.emptySymbol)
+                    ContentUnavailableView { EmptyStateLabel(.quickLogNoDecksLabel, symbol: Constants.emptySymbol, tone: .decks) }
                 }
                 Divider()
                 QuickLogFooter(deck: deck)

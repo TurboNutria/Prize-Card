@@ -21,7 +21,7 @@ struct DeckDetailView: View {
         if let deck = decks.first {
             DeckDetailContentView(deck: deck, cards: deck.currentVersion?.sortedCards ?? [], viewModel: viewModel)
         } else {
-            ContentUnavailableView(.deckDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
+            ContentUnavailableView { EmptyStateLabel(.deckDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
         }
     }
 }

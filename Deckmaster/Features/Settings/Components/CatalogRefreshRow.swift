@@ -19,7 +19,7 @@ struct CatalogRefreshRow: View {
                         .font(.footnote)
                 }
             } icon: {
-                Image(systemName: Constants.symbol)
+                SymbolTileView(symbol: Constants.symbol, tone: .catalog)
             }
         }
         .disabled(isUpdating)

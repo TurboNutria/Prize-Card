@@ -30,7 +30,7 @@ struct ScanSessionReviewView: View {
             .scrollLocked(when: viewModel.session.isEmpty)
             .overlay {
                 if viewModel.session.isEmpty {
-                    ContentUnavailableView(.scannerReviewEmptyLabel, systemImage: Constants.emptySymbol)
+                    ContentUnavailableView { EmptyStateLabel(.scannerReviewEmptyLabel, symbol: Constants.emptySymbol, tone: .collection) }
                 }
             }
             .navigationTitle(.scannerReviewTitle(viewModel.addedCount))

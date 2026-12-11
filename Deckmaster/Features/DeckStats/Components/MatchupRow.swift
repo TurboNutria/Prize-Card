@@ -21,7 +21,8 @@ struct MatchupRow: View {
                     Image(systemName: Constants.unknownSymbol)
                         .resizable()
                         .scaledToFit()
-                        .foregroundStyle(.secondary)
+                        .symbolVariant(.fill)
+                        .symbolTone(.neutral)
                 }
             }
             .frame(width: iconSide, height: iconSide)

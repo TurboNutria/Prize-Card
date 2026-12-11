@@ -17,7 +17,7 @@ struct CardSearchView: View {
         Group {
             if query.isEmpty {
                 ContentUnavailableView {
-                    Label(.searchPromptTitle, systemImage: Constants.promptSymbol)
+                    EmptyStateLabel(.searchPromptTitle, symbol: Constants.promptSymbol, tone: .search)
                 } description: {
                     Text(.searchPromptDescription)
                 }

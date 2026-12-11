@@ -40,7 +40,7 @@ struct SettingsView: View {
                         NavigationLink {
                             ArchetypesSettingsView(viewModel: ArchetypesSettingsViewModel(dependencies: dependencies))
                         } label: {
-                            Label(.settingsArchetypesLabel, systemImage: Constants.archetypesSymbol)
+                            TileLabel(.settingsArchetypesLabel, symbol: Constants.archetypesSymbol, tone: .archetypes)
                         }
                     }
                     Section {
@@ -59,7 +59,7 @@ struct SettingsView: View {
                         NavigationLink {
                             BackupSettingsView(viewModel: BackupSettingsViewModel(dependencies: dependencies))
                         } label: {
-                            Label(.backupTitle, systemImage: Constants.backupSymbol)
+                            TileLabel(.backupTitle, symbol: Constants.backupSymbol, tone: .data)
                         }
                     }
                     SettingsAboutSection()

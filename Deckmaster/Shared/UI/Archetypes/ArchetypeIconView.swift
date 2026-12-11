@@ -11,17 +11,19 @@ struct ArchetypeIconView: View {
     let name: String
     var iconCardID: String?
 
+    @Environment(\.self) private var environment
+
     var body: some View {
         if let iconCardID {
             CardAvatarView(cardID: iconCardID)
         } else {
-            Circle()
-                .fill(.fill.secondary)
+            let color = SymbolTone.archetypes.color(in: environment)
+            DimensionalSurface(color: color, shape: Circle(), prominence: .tinted)
                 .overlay {
                     GeometryReader { proxy in
                         Text(initials)
                             .font(.system(size: proxy.size.width * Constants.fontScale, weight: .semibold, design: .rounded))
-                            .foregroundStyle(Color.secondary)
+                            .foregroundStyle(color.litGradient)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
                 }

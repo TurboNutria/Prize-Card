@@ -16,7 +16,7 @@ struct QuickLogConfirmationBanner: View {
             Label {
                 Text(message)
             } icon: {
-                Image(systemName: Constants.symbol).foregroundStyle(.green)
+                Image(systemName: Constants.symbol).symbolTone(.success)
             }
             .font(.callout)
             Spacer()

@@ -46,7 +46,7 @@ struct DeckHeroCell: View {
             Spacer(minLength: .zero)
             if deck.isFavorite {
                 Image(systemName: Constants.favoriteSymbol)
-                    .foregroundStyle(.yellow)
+                    .symbolTone(.favorite)
                     .accessibilityLabel(Text(.decksFavoriteLabel))
             }
         }

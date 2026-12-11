@@ -22,7 +22,7 @@ struct CardDetailView: View {
                 CardDetailContentView(card: card, viewModel: viewModel)
                     .appTheme(.classic)
             } else {
-                ContentUnavailableView(.cardDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
+                ContentUnavailableView { EmptyStateLabel(.cardDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
             }
         }
         .task { await viewModel.loadDetails() }

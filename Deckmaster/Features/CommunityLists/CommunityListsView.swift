@@ -66,7 +66,7 @@ struct CommunityListsView: View {
             ProgressView(.communityListsLoadingLabel)
         case .failed(let message):
             ContentUnavailableView {
-                Label(.communityListsFailedLabel, systemImage: Constants.failedSymbol)
+                EmptyStateLabel(.communityListsFailedLabel, symbol: Constants.failedSymbol, tone: .danger)
             } description: {
                 Text(message)
             } actions: {
@@ -76,7 +76,7 @@ struct CommunityListsView: View {
             }
         case .idle:
             ContentUnavailableView {
-                Label(.communityListsEmptyLabel, systemImage: Constants.emptySymbol)
+                EmptyStateLabel(.communityListsEmptyLabel, symbol: Constants.emptySymbol, tone: .decks)
             } description: {
                 Text(.communityListsEmptyDescription(String(localized: viewModel.format.title)))
             } actions: {

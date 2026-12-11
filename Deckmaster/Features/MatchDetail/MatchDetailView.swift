@@ -21,7 +21,7 @@ struct MatchDetailView: View {
         if let match = matches.first {
             MatchDetailContentView(match: match, viewModel: viewModel)
         } else {
-            ContentUnavailableView(.matchDetailNotFoundLabel, systemImage: Constants.notFoundSymbol)
+            ContentUnavailableView { EmptyStateLabel(.matchDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
         }
     }
 }

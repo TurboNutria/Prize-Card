@@ -12,14 +12,18 @@ struct DeckValidationRows: View {
 
     var body: some View {
         if validation.isValid {
-            Label(.deckRulesMetLabel, systemImage: Constants.validSymbol)
-                .foregroundStyle(.green)
+            Label {
+                Text(.deckRulesMetLabel)
+                    .foregroundStyle(.green)
+            } icon: {
+                Image(systemName: Constants.validSymbol).symbolTone(.success)
+            }
         }
         ForEach(validation.issues, id: \.self) { issue in
             Label {
                 Text(issue.message)
             } icon: {
-                Image(systemName: Constants.issueSymbol).foregroundStyle(.orange)
+                Image(systemName: Constants.issueSymbol).symbolTone(.warning)
             }
         }
         if validation.hasCardsWithoutDetails {

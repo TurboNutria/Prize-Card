@@ -21,7 +21,7 @@ struct StoreRecoveryView: View {
         Form {
             Section {
                 ContentUnavailableView {
-                    Label(.storeRecoveryTitle, systemImage: Constants.symbol)
+                    EmptyStateLabel(.storeRecoveryTitle, symbol: Constants.symbol, tone: .warning)
                 } description: {
                     Text(.storeRecoveryMessage)
                 } actions: {

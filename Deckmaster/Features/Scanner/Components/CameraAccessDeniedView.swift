@@ -12,7 +12,7 @@ struct CameraAccessDeniedView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label(.scannerCameraDeniedTitle, systemImage: Constants.symbol)
+            EmptyStateLabel(.scannerCameraDeniedTitle, symbol: Constants.symbol, tone: .warning)
         } description: {
             Text(.scannerCameraDeniedDescription)
         } actions: {

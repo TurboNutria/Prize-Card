@@ -50,7 +50,7 @@ struct TableModeView: View {
                     opponentPicker(format: deck.format)
                 }
             } else {
-                ContentUnavailableView(.tableModeNoDeckLabel, systemImage: Constants.emptySymbol)
+                ContentUnavailableView { EmptyStateLabel(.tableModeNoDeckLabel, symbol: Constants.emptySymbol, tone: .decks) }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
