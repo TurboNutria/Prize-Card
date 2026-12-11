@@ -29,6 +29,7 @@ struct SettingsView: View {
                         }
                     }
                     Section(.settingsAppearanceHeader) {
+                        AppearanceSettingsPicker()
                         ThemeSettingsRow()
                     }
                     if viewModel.canChangeAppIcon {

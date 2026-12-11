@@ -23,6 +23,7 @@ struct DeckmasterApp: App {
     @State private var stores: AppStores
     @State private var navigation: NavigationModel
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .classic
+    @AppStorage(AppAppearance.storageKey) private var appearance: AppAppearance = .system
     #if os(macOS)
     @AppStorage(QuickLogPreferences.isShownKey) private var showsQuickLog = true
     #endif
@@ -91,6 +92,7 @@ struct DeckmasterApp: App {
                 }
             }
             .appTheme(theme)
+            .preferredColorScheme(appearance.colorScheme)
         }
         #if os(macOS)
         .defaultSize(Constants.defaultWindowSize)
@@ -110,6 +112,7 @@ struct DeckmasterApp: App {
                 }
             }
             .appTheme(theme)
+            .preferredColorScheme(appearance.colorScheme)
         }
 
         // Read-only: the status item reports its visibility back on every
@@ -122,6 +125,7 @@ struct DeckmasterApp: App {
                     .dependencies(dependencies)
                     .modelContainer(dependencies.modelContainer)
                     .appTheme(theme)
+                    .preferredColorScheme(appearance.colorScheme)
             }
         } label: {
             Label(.quickLogTitle, systemImage: Constants.menuBarSymbol)
