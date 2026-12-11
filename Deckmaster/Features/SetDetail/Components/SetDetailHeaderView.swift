@@ -31,7 +31,7 @@ struct SetDetailHeaderView: View {
             if isComplete, dynamicTypeSize.isAccessibilitySize {
                 ribbon
             }
-            ProgressBarView(fraction: fraction)
+            ProgressBarView(fraction: fraction, fillsOnAppear: true)
             if secretRareCount > 0 {
                 Text(.setDetailSecretRaresLabel(secretRareCount))
                     .font(.footnote)

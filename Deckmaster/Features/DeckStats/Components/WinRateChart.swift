@@ -17,6 +17,10 @@ struct WinRateChart: View {
     let trend: [DeckStats.TrendPoint]
 
     @ScaledMetric(relativeTo: .body) private var height = Constants.height
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// False until the chart is first on screen: the line starts flat on the
+    /// 50% guide and rises to the real win rates.
+    @State private var isRevealed = false
 
     var body: some View {
         Chart {
@@ -30,14 +34,14 @@ struct WinRateChart: View {
             ForEach(Array(trend.enumerated()), id: \.offset) { index, point in
                 LineMark(
                     x: .value(Text(.deckStatsMatchAxisLabel), index + 1),
-                    y: .value(Text(.deckStatsWinRateLabel), point.winRate)
+                    y: .value(Text(.deckStatsWinRateLabel), shownRate(point.winRate))
                 )
                 .interpolationMethod(.monotone)
             }
             if let last = trend.last {
                 PointMark(
                     x: .value(Text(.deckStatsMatchAxisLabel), trend.count),
-                    y: .value(Text(.deckStatsWinRateLabel), last.winRate)
+                    y: .value(Text(.deckStatsWinRateLabel), shownRate(last.winRate))
                 )
                 .symbolSize(Constants.pointSize)
             }
@@ -76,7 +80,16 @@ struct WinRateChart: View {
             .accessibilityHidden(true)
         }
         .frame(height: height)
+        .animation(reduceMotion ? nil : Motion.reveal, value: trend)
         .accessibilityLabel(Text(.deckStatsTrendLabel))
+        .onAppear {
+            guard !isRevealed else { return }
+            withAnimation(reduceMotion ? nil : Motion.reveal) { isRevealed = true }
+        }
+    }
+
+    private func shownRate(_ winRate: Double) -> Double {
+        isRevealed ? winRate : Constants.half
     }
 
     /// Where the version changes from the match before, as 1-based match numbers.

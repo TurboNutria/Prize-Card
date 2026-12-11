@@ -40,6 +40,7 @@ struct DeckCardGridSection: View {
                     }
                 }
             }
+            .animation(Motion.layout, value: section.cells.map(\.id))
         }
     }
 

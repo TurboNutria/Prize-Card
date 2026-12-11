@@ -23,7 +23,7 @@ struct DeckCollectionRow: View {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 Text(.deckDetailOwnedCardsLabel(owned, cardCount))
                     .rollingNumber(owned)
-                ProgressBarView(fraction: cardCount > .zero ? Double(owned) / Double(cardCount) : .zero)
+                ProgressBarView(fraction: cardCount > .zero ? Double(owned) / Double(cardCount) : .zero, fillsOnAppear: true)
             }
             .accessibilityElement(children: .combine)
         }

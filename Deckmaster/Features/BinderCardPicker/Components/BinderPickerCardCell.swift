@@ -8,6 +8,8 @@ struct BinderPickerCardCell: View {
         static let checkPadding: CGFloat = 4
         static let alreadyInOpacity = 0.4
         static let checkSymbol = "checkmark.circle.fill"
+        /// A chosen card sits a little deeper, as if pressed into the page.
+        static let selectedScale: CGFloat = 0.94
     }
 
     let item: BinderCardPickerViewData.Item
@@ -33,8 +35,12 @@ struct BinderPickerCardCell: View {
                         .symbolRenderingMode(.palette)
                         .foregroundStyle(.white, isInBinder ? AnyShapeStyle(Color.secondary) : AnyShapeStyle(.themeHighlight))
                         .padding(Constants.checkPadding)
+                        .transition(.scale.combined(with: .opacity))
                 }
             }
+            .scaleEffect(isSelected ? Constants.selectedScale : 1)
+            .animation(Motion.pop, value: isSelected)
+            .sensoryFeedback(.selection, trigger: isSelected)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(item.name))
             .accessibilityValue(accessibilityValue)
