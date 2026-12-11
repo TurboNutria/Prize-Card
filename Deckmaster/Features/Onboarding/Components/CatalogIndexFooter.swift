@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// Under the card index: until it's downloaded, why Start and the card
-/// avatar wait, then what the catalog covers.
+/// Explains when the card avatar becomes available and what the catalog covers.
 struct CatalogIndexFooter: View {
     private enum Constants {
         static let spacing: CGFloat = 4

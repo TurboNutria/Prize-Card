@@ -15,7 +15,7 @@ struct LogMatchViewModelTests {
         context = container.mainContext
     }
 
-    @Test func aNewMatchStartsAsAWinNowOnTheLastDeckPlayed() throws {
+    @Test func aNewMatchStartsWithoutAResultOnTheLastDeckPlayed() throws {
         let zekrom = try dependencies.decks.createDeck(name: "Zekrom", format: .standard, cards: list)
         try dependencies.decks.createDeck(name: "Lucario", format: .standard, cards: list)
         try dependencies.play.logMatch(MatchDraft(date: now.addingTimeInterval(-60), result: .loss, deckID: zekrom))
@@ -24,7 +24,10 @@ struct LogMatchViewModelTests {
 
         #expect(viewModel.draft.deckID == zekrom)
         #expect(viewModel.draft.date == now)
-        #expect(viewModel.result == .win)
+        #expect(viewModel.result == nil)
+        #expect(!viewModel.canSave)
+        #expect(!viewModel.save())
+        #expect(try context.fetchCount(FetchDescriptor<Match>()) == 1)
         #expect(viewModel.matchID == nil)
     }
 
@@ -47,11 +50,15 @@ struct LogMatchViewModelTests {
         let viewModel = LogMatchViewModel.new(dependencies: dependencies, now: now)
         viewModel.result = .win
         viewModel.addGame()
-        viewModel.draft.games[0].result = .loss
+        #expect(viewModel.games[0].result == nil)
+        #expect(!viewModel.canSave)
+        #expect(!viewModel.save())
+        viewModel.games[0].result = .loss
         viewModel.addGame()
-        viewModel.draft.games[1].result = .loss
+        viewModel.games[1].result = .loss
 
         #expect(viewModel.result == .loss)
+        #expect(viewModel.canSave)
         #expect(viewModel.gamesScore.scoreText == "0–2")
 
         viewModel.removeGames(at: [0, 1])
@@ -61,21 +68,21 @@ struct LogMatchViewModelTests {
     @Test func aNewGameGuessesWhoGoesFirstFromTheLastResult() {
         let viewModel = LogMatchViewModel.new(dependencies: dependencies, now: now)
         viewModel.addGame()
-        #expect(viewModel.draft.games[0].wentFirst == nil)
+        #expect(viewModel.games[0].wentFirst == nil)
 
-        viewModel.draft.games[0].result = .loss
+        viewModel.games[0].result = .loss
         viewModel.addGame()
-        #expect(viewModel.draft.games[1].wentFirst == true, "The loser chooses to go first")
+        #expect(viewModel.games[1].wentFirst == true, "The loser chooses to go first")
 
-        viewModel.draft.games[1].result = .win
+        viewModel.games[1].result = .win
         viewModel.addGame()
-        #expect(viewModel.draft.games[2].wentFirst == false)
+        #expect(viewModel.games[2].wentFirst == false)
     }
 
     @Test func atMostThreeGames() {
         let viewModel = LogMatchViewModel.new(dependencies: dependencies, now: now)
         for _ in 0..<5 { viewModel.addGame() }
-        #expect(viewModel.draft.games.count == 3)
+        #expect(viewModel.games.count == 3)
         #expect(!viewModel.canAddGame)
     }
 
@@ -88,11 +95,13 @@ struct LogMatchViewModelTests {
 
     @Test func savingANewMatchWithItsOpponent() throws {
         let viewModel = LogMatchViewModel.new(dependencies: dependencies, now: now)
+        viewModel.result = .tie
         viewModel.chooseOpponent(ArchetypeChoice(id: "dragapult-ex", name: "Dragapult"))
 
         #expect(viewModel.save())
 
         let match = try #require(try context.fetch(FetchDescriptor<Match>()).first)
+        #expect(match.result == .tie)
         #expect(match.opponentArchetypeID == "dragapult-ex")
         #expect(match.opponentArchetypeName == "Dragapult")
     }

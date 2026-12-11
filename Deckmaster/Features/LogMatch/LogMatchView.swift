@@ -65,12 +65,13 @@ struct LogMatchView: View {
                     Button(.commonCancelButton) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(.commonSaveButton) {
+                    Button(.logMatchSaveButton) {
                         if viewModel.save() {
                             savedCount += 1
                             dismiss()
                         }
                     }
+                    .disabled(!viewModel.canSave)
                 }
             }
         }
@@ -82,23 +83,25 @@ struct LogMatchView: View {
         Section {
             Picker(.logMatchResultHeader, selection: $viewModel.result) {
                 ForEach(MatchResult.allCases, id: \.self) { result in
-                    Text(result.title).tag(result)
+                    Text(result.title).tag(Optional(result))
                 }
             }
             .pickerStyle(.segmented)
-            .disabled(viewModel.resultFromGames != nil)
+            .disabled(!viewModel.games.isEmpty)
         } header: {
             Text(.logMatchResultHeader)
         } footer: {
             if viewModel.resultFromGames != nil {
                 Text(.logMatchResultFromGamesFooter(viewModel.gamesScore.scoreText))
+            } else if !viewModel.games.isEmpty {
+                Text(.logMatchCompleteGamesFooter)
             }
         }
     }
 
     private var gamesSection: some View {
         Section {
-            ForEach(viewModel.draft.games.indices, id: \.self) { index in
+            ForEach(viewModel.games.indices, id: \.self) { index in
                 LogMatchGameRow(number: index + 1, game: game(at: index))
             }
             .onDelete(perform: viewModel.removeGames)
@@ -137,11 +140,11 @@ struct LogMatchView: View {
     }
 
     /// Checked, since a deleted row may still be drawn once with its old index.
-    private func game(at index: Int) -> Binding<GameRecord> {
+    private func game(at index: Int) -> Binding<LogMatchViewModel.GameInput> {
         Binding {
-            viewModel.draft.games.indices.contains(index) ? viewModel.draft.games[index] : GameRecord(.win)
+            viewModel.games.indices.contains(index) ? viewModel.games[index] : LogMatchViewModel.GameInput()
         } set: { game in
-            if viewModel.draft.games.indices.contains(index) { viewModel.draft.games[index] = game }
+            if viewModel.games.indices.contains(index) { viewModel.games[index] = game }
         }
     }
 

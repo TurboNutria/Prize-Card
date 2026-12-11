@@ -5,21 +5,43 @@ import SwiftUI
 /// "code number" as printed on the card ("DLR 11"). A list, or the cards
 /// as art on a wide page.
 struct SearchView: View {
+    let query: CatalogSearchQuery
+    @Binding var filter: OwnershipFilter
+    @Query private var sets: [CatalogSet]
+
+    var body: some View {
+        let exactSets = sets.filter { set in
+            query.setCode.map { set.ptcglCode == $0 } ?? false
+        }
+        SearchResultsView(query: query, filter: $filter, sets: sets, exactSets: exactSets)
+    }
+}
+
+private struct SearchResultsView: View {
     private enum Constants {
         static let resultLimit = 150
         static let gridSpacing: CGFloat = 24
     }
 
     let query: CatalogSearchQuery
-    let filter: OwnershipFilter
+    @Binding var filter: OwnershipFilter
+    let sets: [CatalogSet]
+    let exactSets: [CatalogSet]
 
     @Query private var nameMatches: [CatalogCard]
-    @Query private var sets: [CatalogSet]
+    @Query private var exactMatches: [CatalogCard]
     @Query private var owned: [OwnedCard]
 
-    init(query: CatalogSearchQuery, filter: OwnershipFilter) {
+    init(query: CatalogSearchQuery, filter: Binding<OwnershipFilter>, sets: [CatalogSet], exactSets: [CatalogSet]) {
         self.query = query
-        self.filter = filter
+        self._filter = filter
+        self.sets = sets
+        self.exactSets = exactSets
+        let exactSetIDs = exactSets.map(\.setID)
+        let numberKey = query.number?.key ?? ""
+        _exactMatches = Query(filter: #Predicate<CatalogCard> {
+            exactSetIDs.contains($0.setID) && $0.numberKey == numberKey
+        })
         let term = query.normalizedText
         var descriptor = FetchDescriptor<CatalogCard>(
             predicate: #Predicate { $0.normalizedName.contains(term) },
@@ -31,6 +53,7 @@ struct SearchView: View {
 
     var body: some View {
         let quantities = owned.reduce(into: [String: Int]()) { $0[$1.cardID, default: 0] += $1.quantity }
+        let setsByID = self.setsByID
         let cards = nameMatches
             .filter { filter.includes(quantity: quantities[$0.cardID, default: 0]) }
             .sorted { lhs, rhs in
@@ -38,19 +61,21 @@ struct SearchView: View {
                 if lhs.normalizedName != rhs.normalizedName { return lhs.normalizedName < rhs.normalizedName }
                 return (setsByID[lhs.setID]?.releaseDate ?? .distantPast) > (setsByID[rhs.setID]?.releaseDate ?? .distantPast)
             }
-        let exactSetIDs = setsMatchingCode.map(\.setID)
+        let exactCards = exactMatches.filter { filter.includes(quantity: quantities[$0.cardID, default: 0]) }
+        let matchingSets = setsMatchingName
+        let visibleSets = filter == .all ? matchingSets : []
         WideLayoutReader { isWide in
             if isWide {
                 ScrollView {
                     VStack(alignment: .leading, spacing: Constants.gridSpacing) {
-                        if let number = query.number, !exactSetIDs.isEmpty {
-                            ExactNumberMatchesSection(setIDs: exactSetIDs, numberKey: number.key, setsByID: setsByID, filter: filter, isGrid: true)
+                        if !exactCards.isEmpty {
+                            ExactNumberMatchesSection(cards: exactCards, setsByID: setsByID, quantities: quantities, isGrid: true)
                         }
                         if !cards.isEmpty {
                             SearchCardGridSection(title: .searchCardsHeader, cards: cards, setsByID: setsByID, quantities: quantities)
                         }
-                        if filter == .all, !setsMatchingName.isEmpty {
-                            SearchSetTilesSection(sets: setsMatchingName)
+                        if !visibleSets.isEmpty {
+                            SearchSetTilesSection(sets: visibleSets)
                         }
                     }
                     .padding()
@@ -61,8 +86,8 @@ struct SearchView: View {
             } else {
                 List {
                     Group {
-                        if let number = query.number, !exactSetIDs.isEmpty {
-                            ExactNumberMatchesSection(setIDs: exactSetIDs, numberKey: number.key, setsByID: setsByID, filter: filter)
+                        if !exactCards.isEmpty {
+                            ExactNumberMatchesSection(cards: exactCards, setsByID: setsByID, quantities: quantities, isGrid: false)
                         }
                         if !cards.isEmpty {
                             Section(.searchCardsHeader) {
@@ -74,9 +99,9 @@ struct SearchView: View {
                                 }
                             }
                         }
-                        if filter == .all, !setsMatchingName.isEmpty {
+                        if !visibleSets.isEmpty {
                             Section(.searchSetsHeader) {
-                                ForEach(setsMatchingName) { set in
+                                ForEach(visibleSets) { set in
                                     NavigationLink(value: Route.set(id: set.setID)) {
                                         SearchSetRow(set: set)
                                     }
@@ -90,19 +115,25 @@ struct SearchView: View {
             }
         }
         .overlay {
-            if cards.isEmpty, setsMatchingName.isEmpty || filter != .all, exactSetIDs.isEmpty {
-                ContentUnavailableView.search(text: query.text)
+            if cards.isEmpty, visibleSets.isEmpty, exactCards.isEmpty {
+                if filter != .all, !exactMatches.isEmpty || !nameMatches.isEmpty || !matchingSets.isEmpty {
+                    ContentUnavailableView {
+                        Label(.searchFilteredEmptyTitle, systemImage: "line.3.horizontal.decrease")
+                    } actions: {
+                        Button(.searchShowAllButton) { filter = .all }
+                    }
+                } else if let number = query.number, !exactSets.isEmpty {
+                    let setName = exactSets.count == 1 ? exactSets[0].name : query.setCode ?? ""
+                    ContentUnavailableView(.searchNumberNotFoundTitle(number.key, setName), systemImage: "magnifyingglass")
+                } else {
+                    ContentUnavailableView.search(text: query.text)
+                }
             }
         }
     }
 
     private var setsByID: [String: CatalogSet] {
         Dictionary(sets.map { ($0.setID, $0) }, uniquingKeysWith: { first, _ in first })
-    }
-
-    private var setsMatchingCode: [CatalogSet] {
-        guard let code = query.setCode else { return [] }
-        return sets.filter { $0.ptcglCode == code }
     }
 
     private var setsMatchingName: [CatalogSet] {

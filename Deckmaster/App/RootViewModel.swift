@@ -50,8 +50,8 @@ final class RootViewModel {
     }
 
     /// Both run together: neither needs the other.
-    func refreshIfStale() async {
-        async let catalog: Void = refreshCatalog.execute(onlyIfStale: true)
+    func refreshIfStale(catalogIsMissing: Bool = false) async {
+        async let catalog: Void = refreshCatalog.execute(onlyIfStale: !catalogIsMissing)
         async let archetypes: Void = refreshArchetypes.execute(onlyIfStale: true)
         _ = await (catalog, archetypes)
     }

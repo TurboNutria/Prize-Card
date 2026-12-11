@@ -3520,6 +3520,29 @@
         }
       }
     },
+    "catalog.download.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descarrega el catàleg"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download catalog"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar catálogo"
+          }
+        }
+      }
+    },
     "clipboard.noList.message" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3667,6 +3690,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Binders"
+          }
+        }
+      }
+    },
+    "collection.bindersEmpty.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea un binder per agrupar cartes de la teva col·lecció."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a binder to group cards from your collection."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea un binder para agrupar cartas de tu colección."
           }
         }
       }
@@ -5265,6 +5311,29 @@
         }
       }
     },
+    "deckDetail.missingCopies.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còpies que falten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing copies"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias que faltan"
+          }
+        }
+      }
+    },
     "deckDetail.more.button" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5518,6 +5587,29 @@
         }
       }
     },
+    "deckDetail.reviewRules.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa les regles del deck"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review deck rules"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa las reglas del deck"
+          }
+        }
+      }
+    },
     "deckDetail.rules.header" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5537,6 +5629,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reglas del deck"
+          }
+        }
+      }
+    },
+    "deckDetail.rulesPending.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprovació de regles pendent"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules check pending"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobación de reglas pendiente"
           }
         }
       }
@@ -8614,6 +8729,29 @@
         }
       }
     },
+    "logMatch.completeGames.footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tria el resultat de cada joc per calcular el resultat de la partida."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a result for each game to calculate the match result."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige el resultado de cada juego para calcular el resultado de la partida."
+          }
+        }
+      }
+    },
     "logMatch.currentVersion.option" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8955,6 +9093,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ronda %lld"
+          }
+        }
+      }
+    },
+    "logMatch.save.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desa la partida"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save match"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar partida"
           }
         }
       }
@@ -9880,19 +10041,19 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podràs començar i triar una carta quan acabi la baixada."
+            "value" : "Pots començar ara. Podràs triar una carta quan acabi la baixada."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starting and choosing a card become available when the download finishes."
+            "value" : "You can start now. You can choose a card when the download finishes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podrás empezar y elegir una carta cuando termine la descarga."
+            "value" : "Puedes empezar ahora. Podrás elegir una carta cuando termine la descarga."
           }
         }
       }
@@ -11017,6 +11178,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Empezar testing"
+          }
+        }
+      }
+    },
+    "play.venueMap.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa de seus"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venue map"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa de sedes"
           }
         }
       }
@@ -12951,6 +13135,52 @@
         }
       }
     },
+    "search.filteredEmpty.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cap resultat amb aquest filtre"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No results with this filter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay resultados con este filtro"
+          }
+        }
+      }
+    },
+    "search.numberNotFound.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hi ha cap carta %1$@ a %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No card %1$@ in %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay ninguna carta %1$@ en %2$@"
+          }
+        }
+      }
+    },
     "search.ownedCount.accessibilityLabel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12993,6 +13223,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expansiones"
+          }
+        }
+      }
+    },
+    "search.showAll.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra-ho tot"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar todo"
           }
         }
       }

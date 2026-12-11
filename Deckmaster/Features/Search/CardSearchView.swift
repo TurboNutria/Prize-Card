@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// The Search tab: every card in the catalog, by name, set, or code and
@@ -7,6 +8,7 @@ struct CardSearchView: View {
         static let promptSymbol = "magnifyingglass"
     }
 
+    @Query(CatalogAvailabilityView.anyIndexedSet) private var indexedSets: [CatalogSet]
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
     @FocusState private var isSearchFocused: Bool
     @State private var searchText = ""
@@ -15,14 +17,17 @@ struct CardSearchView: View {
     var body: some View {
         let query = CatalogSearchQuery(searchText)
         Group {
-            if query.isEmpty {
+            if indexedSets.isEmpty {
+                CatalogAvailabilityView()
+                    .padding()
+            } else if query.isEmpty {
                 ContentUnavailableView {
                     EmptyStateLabel(.searchPromptTitle, symbol: Constants.promptSymbol, tone: .search)
                 } description: {
                     Text(.searchPromptDescription)
                 }
             } else {
-                SearchView(query: query, filter: searchFilter)
+                SearchView(query: query, filter: $searchFilter)
             }
         }
         #if os(iOS)
