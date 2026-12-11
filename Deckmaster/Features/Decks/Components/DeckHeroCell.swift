@@ -58,7 +58,6 @@ struct DeckHeroCell: View {
         }
         .clipShape(.containerRect)
         .contentShape(.containerRect)
-        .routeZoomAnchor(in: .containerRect)
         #if os(iOS)
         .contentShape(.contextMenuPreview, .containerRect)
         #endif

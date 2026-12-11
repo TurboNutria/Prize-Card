@@ -36,7 +36,6 @@ struct DecksView: View {
                             DeckHeroCell(deck: deck)
                         }
                         .buttonStyle(.plain)
-                        .routeZoomTarget(.deck(id: deck.uuid))
                         .contextMenu {
                             DeckContextMenuView(
                                 deck: deck,

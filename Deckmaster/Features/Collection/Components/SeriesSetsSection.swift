@@ -26,7 +26,6 @@ struct SeriesSetsSection: View {
                             SetTileView(set: set, progress: progress[set.setID])
                         }
                         .buttonStyle(.plain)
-                        .routeZoomTarget(.set(id: set.setID))
                     }
                 }
             }

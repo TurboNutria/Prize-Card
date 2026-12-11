@@ -28,10 +28,8 @@ struct SearchSetTilesSection: View {
                             .frame(maxWidth: .infinity, minHeight: Constants.tileMinHeight, alignment: .leading)
                             .background(.themeSurface, in: .tileRect)
                             .contentShape(.tileRect)
-                            .routeZoomAnchor(in: .tileRect)
                     }
                     .buttonStyle(.plain)
-                    .routeZoomTarget(.set(id: set.setID))
                 }
             }
         }
