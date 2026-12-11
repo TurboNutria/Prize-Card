@@ -4,7 +4,7 @@ import SwiftUI
 /// and deck, and the placing or "In progress".
 struct TournamentSidebarRow: View {
     private enum Constants {
-        static let avatarSide: CGFloat = 24
+        static let avatarSide: CGFloat = 32
         static let textSpacing: CGFloat = 2
     }
 

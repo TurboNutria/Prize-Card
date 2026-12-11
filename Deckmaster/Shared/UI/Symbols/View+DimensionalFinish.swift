@@ -11,10 +11,10 @@ extension View {
 
 /// Generic types cannot hold static stored properties.
 private enum DimensionalFinishConstants {
-    static let sheenOpacity = 0.28
+    static let sheenOpacity = 0.16
     static let sheenEnd = 0.45
     static let shadeStart = 0.6
-    static let shadeOpacity = 0.22
+    static let shadeOpacity = 0.12
     static let shadowOpacity = 0.25
     static let shadowRadius: CGFloat = 2
     static let shadowY: CGFloat = 1.5

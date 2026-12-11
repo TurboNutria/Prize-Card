@@ -7,21 +7,28 @@ struct AllCardsTileView: View {
         static let spacing: CGFloat = 8
         static let textSpacing: CGFloat = 2
         static let symbol = "rectangle.stack.fill"
-        static let coverOpacity = 0.15
+        static let glyphShadowOpacity = 0.35
+        static let glyphShadowRadius: CGFloat = 6
+        static let glyphShadowY: CGFloat = 3
     }
 
     let cardCount: Int
     let width: CGFloat
 
+    @Environment(\.self) private var environment
+
     var body: some View {
+        let tone = SymbolTone.collection.color(in: environment)
+        let shape = RoundedRectangle(cornerRadius: CardImageView.Constants.smallCornerRadius, style: .continuous)
         VStack(alignment: .leading, spacing: Constants.spacing) {
-            RoundedRectangle(cornerRadius: CardImageView.Constants.smallCornerRadius)
-                .fill(.tint.opacity(Constants.coverOpacity))
+            DimensionalSurface(color: tone, shape: shape, prominence: .tinted)
                 .aspectRatio(CardImageView.Constants.aspectRatio, contentMode: .fit)
                 .overlay {
                     Image(systemName: Constants.symbol)
-                        .font(.title)
-                        .foregroundStyle(.tint)
+                        .font(.largeTitle)
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(tone.litGradient)
+                        .shadow(color: tone.opacity(Constants.glyphShadowOpacity), radius: Constants.glyphShadowRadius, y: Constants.glyphShadowY)
                         .accessibilityHidden(true)
                 }
             VStack(alignment: .leading, spacing: Constants.textSpacing) {

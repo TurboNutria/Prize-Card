@@ -14,6 +14,7 @@ struct BinderCoverView: View {
     let cardIDs: [String]
 
     @Query private var cards: [CatalogCard]
+    @Environment(\.self) private var environment
 
     init(cardIDs: [String]) {
         self.cardIDs = cardIDs
@@ -29,8 +30,18 @@ struct BinderCoverView: View {
                         .frame(width: proxy.size.width, height: proxy.size.height)
                 }
             }
-            .background(.fill.tertiary, in: .rect(cornerRadius: cornerRadius))
-            .clipShape(.rect(cornerRadius: cornerRadius))
+            .background {
+                DimensionalSurface(color: tone, shape: shape, prominence: .tinted)
+            }
+            .dimensionalFinish(in: shape)
+    }
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+    }
+
+    private var tone: Color {
+        SymbolTone.collection.color(in: environment)
     }
 
     @ViewBuilder
@@ -42,7 +53,8 @@ struct BinderCoverView: View {
             Image(systemName: Constants.emptySymbol)
                 .resizable()
                 .scaledToFit()
-                .foregroundStyle(.secondary)
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(tone.litGradient)
                 .frame(width: size.width * Constants.symbolScale)
         case 1:
             CardImageView(imageBaseURL: urls[0])
