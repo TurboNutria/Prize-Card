@@ -26,6 +26,7 @@ struct EditDeckListView: View {
                         Text(.editDeckListCountLabel(viewModel.draft.cardCount))
                             .font(.headline)
                             .monospacedDigit()
+                            .rollingNumber(viewModel.draft.cardCount)
                         DeckValidationRows(validation: viewModel.validation)
                         if viewModel.hasMatches {
                             Label(.editDeckListPlayedLabel, systemImage: Constants.playedSymbol)

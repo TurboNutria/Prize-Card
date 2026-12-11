@@ -28,6 +28,7 @@ struct SearchCardGridSection: View {
                         SearchCardCell(card: card, set: setsByID[card.setID], quantity: quantities[card.cardID, default: 0])
                     }
                     .buttonStyle(.plain)
+                    .routeZoomTarget(.card(id: card.cardID))
                 }
             }
         }

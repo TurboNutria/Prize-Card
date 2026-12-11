@@ -44,6 +44,7 @@ struct DeckRecordSection: View {
                 Text(stats.record.recordText)
                     .font(.display(.title, weight: .heavy))
                     .monospacedDigit()
+                    .rollingNumbers(stats.record.recordText)
                 if !stacked { Spacer() }
                 HStack {
                     Text(.deckDetailStatsButton)

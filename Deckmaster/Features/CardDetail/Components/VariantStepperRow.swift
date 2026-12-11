@@ -15,11 +15,13 @@ struct VariantStepperRow: View {
             HStack(spacing: Constants.spacing) {
                 Text(quantity, format: .number)
                     .monospacedDigit()
+                    .rollingNumber(quantity)
                 Stepper(value: Binding(get: { quantity }, set: { onChange($0) }), in: Constants.quantityRange) {
                     Text(variant.displayName)
                 }
                 .labelsHidden()
             }
+            .sensoryFeedback(trigger: quantity) { old, new in new > old ? .increase : .decrease }
         } label: {
             Text(variant.displayName)
         }

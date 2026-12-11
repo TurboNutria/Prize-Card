@@ -30,6 +30,7 @@ struct ExactNumberMatchesSection: View {
                     NavigationLink(value: Route.card(id: card.cardID)) {
                         SearchCardRow(card: card, set: setsByID[card.setID], quantity: quantities[card.cardID, default: 0])
                     }
+                    .routeZoomTarget(.card(id: card.cardID))
                 }
             }
         }

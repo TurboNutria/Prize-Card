@@ -51,6 +51,7 @@ struct CardImageView: View {
             }
         }
         .aspectRatio(Constants.aspectRatio, contentMode: .fit)
+        .routeZoomAnchor(in: .rect(cornerRadius: cornerRadius))
         .task(id: imageBaseURL) {
             guard let imageBaseURL, shownImage == nil else { return }
             failedURL = nil

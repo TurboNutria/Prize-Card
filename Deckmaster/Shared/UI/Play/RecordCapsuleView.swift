@@ -22,6 +22,7 @@ struct RecordCapsuleView: View {
             Text(recordText)
                 .font(.display(.headline, weight: .heavy))
                 .monospacedDigit()
+                .rollingNumbers(recordText)
             if !recentResults.isEmpty {
                 HStack(spacing: Constants.badgeSpacing) {
                     ForEach(Array(recentResults.enumerated()), id: \.offset) { _, result in

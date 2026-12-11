@@ -25,6 +25,7 @@ struct FeaturedCardsSection: View {
                             FeaturedCardCell(card: card)
                         }
                         .buttonStyle(.plain)
+                        .routeZoomTarget(.card(id: card.cardID))
                     }
                 }
             }

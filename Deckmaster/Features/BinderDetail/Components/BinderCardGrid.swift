@@ -48,6 +48,7 @@ struct BinderCardGrid: View {
                 BinderCardCell(item: item)
             }
             .buttonStyle(.plain)
+            .routeZoomTarget(.card(id: item.id))
             .contextMenu {
                 if item.isOnCover {
                     Button(.binderDetailRemoveFromCoverButton, systemImage: Constants.removeFromCoverSymbol) { onToggleCover(item.id) }

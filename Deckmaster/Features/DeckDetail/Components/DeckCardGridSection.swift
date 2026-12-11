@@ -32,6 +32,7 @@ struct DeckCardGridSection: View {
                         DeckCardCell(cell: cell)
                     }
                     .buttonStyle(.plain)
+                    .routeZoomTarget(.card(id: cell.id))
                     .contextMenu {
                         Button(.deckDetailChangePrintingButton, systemImage: Constants.printingSymbol) { onAction(.changePrinting, cell) }
                         Button(.deckDetailReplaceButton, systemImage: Constants.replaceSymbol) { onAction(.replace, cell) }

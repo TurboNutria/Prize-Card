@@ -26,6 +26,7 @@ struct SetTileView: View {
                 }
                 Spacer(minLength: Constants.spacing)
                 Text(.collectionSetProgressNumber(owned, set.officialCardCount))
+                    .rollingNumber(owned)
                     .accessibilityLabel(Text(.collectionSetProgressLabel(owned, set.officialCardCount)))
             }
             .font(.caption.monospaced())
@@ -45,6 +46,7 @@ struct SetTileView: View {
         .glassEffect(.regular.interactive(), in: .tileRect)
         .tintedBorder(.tileRect)
         .contentShape(.tileRect)
+        .routeZoomAnchor(in: .tileRect)
         .accessibilityElement(children: .combine)
     }
 }

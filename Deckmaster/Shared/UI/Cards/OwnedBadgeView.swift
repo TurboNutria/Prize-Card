@@ -12,6 +12,7 @@ struct OwnedBadgeView: View {
         Text(.commonCopiesBadge(quantity))
             .font(.caption2.bold())
             .monospacedDigit()
+            .rollingNumber(quantity)
             .padding(.horizontal, Constants.horizontalPadding)
             .padding(.vertical, Constants.verticalPadding)
             .background(.thinMaterial, in: .capsule)

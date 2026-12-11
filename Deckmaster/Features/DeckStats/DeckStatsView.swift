@@ -117,10 +117,12 @@ struct DeckStatsView: View {
                     Text(winRate, format: .wholePercent)
                         .font(.largeTitle.weight(.semibold))
                         .monospacedDigit()
+                        .rollingNumbers(winRate)
                 }
                 Text([stats.record.recordText, String(localized: .commonMatchCountLabel(stats.record.total))].joined(separator: TextSeparator.middleDot))
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
+                    .rollingNumbers(stats.record.recordText)
             }
             .accessibilityElement(children: .combine)
             if stats.trend.count >= Constants.minimumTrendPoints {

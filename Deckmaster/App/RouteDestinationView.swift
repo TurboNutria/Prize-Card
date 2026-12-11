@@ -35,5 +35,6 @@ struct RouteDestinationView: View {
             }
         }
         .navigationBackground(.themeBackground)
+        .routeZoomDestination(route)
     }
 }

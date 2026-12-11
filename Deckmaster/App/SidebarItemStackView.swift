@@ -12,6 +12,7 @@ struct SidebarItemStackView: View {
                     RouteDestinationView(route: route)
                 }
         }
+        .routeZoomNamespace()
         // Another item's pages are another stack.
         .id(item)
     }

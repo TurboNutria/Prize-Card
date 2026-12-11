@@ -34,11 +34,13 @@ struct BindersSection: View {
                         AllCardsTileView(cardCount: ownedCardCount, width: tileWidth)
                     }
                     .buttonStyle(.plain)
+                    .routeZoomTarget(.allCards)
                     ForEach(binders) { binder in
                         NavigationLink(value: Route.binder(id: binder.uuid)) {
                             BinderTileView(binder: binder, width: tileWidth)
                         }
                         .buttonStyle(.plain)
+                        .routeZoomTarget(.binder(id: binder.uuid))
                     }
                     Button { isCreating = true } label: {
                         NewBinderTileView(width: tileWidth)
