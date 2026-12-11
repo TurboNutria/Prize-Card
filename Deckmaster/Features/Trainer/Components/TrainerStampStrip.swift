@@ -1,17 +1,22 @@
 import SwiftUI
 
 /// The stamps in a row that scrolls sideways, each opening its tournament.
+/// The newest finished tournament's stamp lands the first time it's shown.
 struct TrainerStampStrip: View {
     private enum Constants {
         static let side: CGFloat = 76
         static let spacing: CGFloat = 10
         /// Room for a tilted stamp's corners, which the scroll view would clip.
         static let tiltMargin: CGFloat = 8
+        /// How much of the strip must show before a new stamp lands.
+        static let visibleFraction = 0.8
     }
 
     let stamps: [TournamentStamp]
 
     @ScaledMetric(relativeTo: .body) private var side = Constants.side
+    @AppStorage(StampLanding.storageKey) private var lastLandedID = ""
+    @State private var landingID: UUID?
 
     var body: some View {
         ScrollView(.horizontal) {
@@ -19,6 +24,7 @@ struct TrainerStampStrip: View {
                 ForEach(stamps) { stamp in
                     NavigationLink(value: Route.tournament(id: stamp.id)) {
                         TournamentStampView(stamp: stamp, side: side)
+                            .landsLikeAStamp(stamp.id == landingID)
                     }
                     .buttonStyle(.plain)
                 }
@@ -27,5 +33,26 @@ struct TrainerStampStrip: View {
         }
         .scrollIndicators(.hidden)
         .scrollClipDisabled()
+        // Once the strip is really on screen: the Trainer page builds it while
+        // it's still below the fold, and a tab kept alive in the background
+        // would land the stamp where no one sees it. Measured from behind the
+        // strip, so it's the page's scroll view that counts, not the strip's.
+        .background {
+            Color.clear.onScrollVisibilityChange(threshold: Constants.visibleFraction) { isVisible in
+                if isVisible { landNewestStamp() }
+            }
+        }
+    }
+
+    private func landNewestStamp() {
+        guard let newest = newestFinishedID, newest.uuidString != lastLandedID else { return }
+        // The first time the strip is seen, every stamp is already there:
+        // only stamps earned after that land.
+        if !lastLandedID.isEmpty { landingID = newest }
+        lastLandedID = newest.uuidString
+    }
+
+    private var newestFinishedID: UUID? {
+        stamps.first(where: \.isFinished)?.id
     }
 }
