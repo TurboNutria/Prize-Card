@@ -25,7 +25,7 @@ struct CatalogDownloadStatusView: View {
             Label {
                 Text(.onboardingReadyLabel)
             } icon: {
-                Image(systemName: Constants.readySymbol).symbolTone(.success)
+                Image(systemName: Constants.readySymbol).symbolTone(.success).drawsOnAppear()
             }
         case .failed(let message):
             VStack(alignment: .leading, spacing: Constants.spacing) {
