@@ -18,6 +18,7 @@ struct PassportPreview: View {
                 .scaleEffect(scale, anchor: .topLeading)
                 .frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
         }
+        .lightSweep()
         .aspectRatio(imageSize.width / imageSize.height, contentMode: .fit)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(.passportTitle))
