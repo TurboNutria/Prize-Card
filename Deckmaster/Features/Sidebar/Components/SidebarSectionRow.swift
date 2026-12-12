@@ -4,13 +4,15 @@ import SwiftUI
 /// trainer's avatar.
 struct SidebarSectionRow: View {
     private enum Constants {
-        static let avatarSide: CGFloat = 28
+        static let iconSide: CGFloat = 28
     }
 
     let section: AppSection
     let avatar: TrainerAvatar
 
-    @ScaledMetric(relativeTo: .body) private var avatarSide = Constants.avatarSide
+    @Environment(\.sidebarSelection) private var selection
+    @Environment(\.self) private var environment
+    @ScaledMetric(relativeTo: .body) private var iconSide = Constants.iconSide
 
     var body: some View {
         Label {
@@ -18,10 +20,15 @@ struct SidebarSectionRow: View {
         } icon: {
             if section == .trainer {
                 TrainerAvatarView(avatar: avatar)
-                    .frame(width: avatarSide, height: avatarSide)
+                    .frame(width: iconSide, height: iconSide)
                     .accessibilityHidden(true)
             } else {
-                SymbolTileView(symbol: section.symbol, tone: section.tone, appearance: .navigation)
+                section.navigationImage(selected: selection == .section(section))
+                    .symbolRenderingMode(.monochrome)
+                    .font(.system(size: iconSide * 0.72, weight: .medium))
+                    .foregroundStyle(section.tone.color(in: environment))
+                    .frame(width: iconSide, height: iconSide)
+                    .accessibilityHidden(true)
             }
         }
     }
