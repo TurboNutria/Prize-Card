@@ -13,7 +13,7 @@ struct TrainerAvatarSymbolView: View {
     var body: some View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
-            DimensionalSurface(color: SymbolTone.theme.color(in: environment), shape: Circle())
+            DimensionalSurface(color: SymbolTone.theme.fillColor(in: environment), shape: Circle())
                 .overlay {
                     Image(systemName: Constants.symbol)
                         .resizable()

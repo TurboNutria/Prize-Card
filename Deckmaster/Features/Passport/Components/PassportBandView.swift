@@ -38,6 +38,6 @@ struct PassportBandView: View {
         .foregroundStyle(.themeOnAccent)
         .padding(.horizontal, Constants.horizontalPadding)
         .padding(.vertical, Constants.verticalPadding)
-        .background(.themeAccent)
+        .background(.themeFill)
     }
 }

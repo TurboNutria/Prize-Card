@@ -16,7 +16,7 @@ struct VenuePinButton: View {
                 .font(.caption)
                 .foregroundStyle(.themeOnAccent)
                 .padding(Constants.padding)
-                .background(.tint, in: .circle)
+                .background(.themeFill, in: .circle)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(name))

@@ -12,7 +12,13 @@ nonisolated struct SymbolTone {
         fixed ?? ThemeColor(role: .accent).resolve(in: environment)
     }
 
-    /// What a glyph on a fill of this tone is painted in.
+    /// The tone as a fill under `glyphColor`: deeper than the theme's main
+    /// colour where that's too light to carry a white glyph.
+    func fillColor(in environment: EnvironmentValues) -> Color {
+        fixed ?? ThemeColor(role: .fill).resolve(in: environment)
+    }
+
+    /// What a glyph on `fillColor` is painted in.
     func glyphColor(in environment: EnvironmentValues) -> Color {
         fixed == nil ? ThemeColor(role: .onAccent).resolve(in: environment) : .white
     }

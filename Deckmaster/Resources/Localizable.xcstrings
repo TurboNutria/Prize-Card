@@ -15675,29 +15675,6 @@
         }
       }
     },
-    "theme.blue.label" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blau"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blue"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Azul"
-          }
-        }
-      }
-    },
     "theme.classic.label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15809,29 +15786,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pokédex"
-          }
-        }
-      }
-    },
-    "theme.red.label" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vermell"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Red"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rojo"
           }
         }
       }

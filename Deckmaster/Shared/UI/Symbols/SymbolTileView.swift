@@ -31,7 +31,7 @@ struct SymbolTileView: View {
 
     private var tile: some View {
         DimensionalSurface(
-            color: tone.color(in: environment),
+            color: tone.fillColor(in: environment),
             shape: RoundedRectangle(cornerRadius: side * Constants.cornerRatio, style: .continuous)
         )
         .overlay {

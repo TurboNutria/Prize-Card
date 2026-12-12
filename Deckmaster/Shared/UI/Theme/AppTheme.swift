@@ -7,13 +7,24 @@ nonisolated enum AppTheme: String, CaseIterable, Identifiable {
     case pastelPink
     case pastelBlue
     case pokedex
-    case red
     case green
-    case blue
 
     static let storageKey = "appTheme"
 
     var id: Self { self }
+
+    /// Also reads the themes folded into others, so a saved choice of one
+    /// lands on the closest theme left.
+    init?(rawValue: String) {
+        switch rawValue {
+        case "classic", "blue": self = .classic
+        case "pastelPink": self = .pastelPink
+        case "pastelBlue": self = .pastelBlue
+        case "pokedex", "red": self = .pokedex
+        case "green": self = .green
+        default: return nil
+        }
+    }
 }
 
 nonisolated extension EnvironmentValues {
