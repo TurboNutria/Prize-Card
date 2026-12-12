@@ -24,6 +24,7 @@ struct PlayView: View {
     @State private var filter = PlayFilter.all
     @State private var showsVenues = false
     @State private var sheet: PlaySheet?
+    @State private var washScrollTop = ScrollTop()
     @Environment(\.dependencies) private var dependencies
 
     var body: some View {
@@ -33,7 +34,12 @@ struct PlayView: View {
             // for the map's column, and the map moves over into it.
             let showsMapColumn = isWide && !data.venues.isEmpty
             TwoColumnLayout(leadingFraction: showsMapColumn ? Constants.listFraction : 1, spacing: .zero) {
-                GlassPage { list(data, offersVenueMap: !showsMapColumn) }
+                GlassPage {
+                    list(data, offersVenueMap: !showsMapColumn)
+                } backdrop: {
+                    ThemeWashView(scrollTop: washScrollTop)
+                }
+                .tracksScrollTop(washScrollTop)
                 if showsMapColumn {
                     map(data, fillsHeight: true)
                         .padding([.top, .trailing], Constants.mapPadding)
@@ -129,6 +135,7 @@ struct PlayView: View {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     Text(monthTitle(month.id))
                         .font(.sectionTitle)
+                        .foregroundStyle(.themeInk)
                         .accessibilityAddTraits(.isHeader)
                         .padding(.bottom, 4)
                     ForEach(month.items) { item in

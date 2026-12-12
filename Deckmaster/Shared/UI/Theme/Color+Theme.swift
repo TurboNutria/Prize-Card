@@ -5,16 +5,27 @@ import SwiftUI
 /// every screen in place.
 nonisolated struct ThemeColor: ShapeStyle {
     nonisolated enum Role {
-        case sidebar, background, groupedBackground, surface, accent, fill, onAccent, highlight, onHighlight, text
+        case sidebar, background, groupedBackground, surface, accent, fill, onAccent, highlight, onHighlight, text, ink
+    }
+
+    private enum Constants {
+        /// How much of the text colour darkens (or, in dark mode, lightens) the ink.
+        static let inkTextMix = 0.38
     }
 
     let role: Role
 
     func resolve(in environment: EnvironmentValues) -> Color {
-        Color(platformColor: pair(in: environment.appTheme.palette).color(for: environment.colorScheme))
+        let palette = environment.appTheme.palette
+        let scheme = environment.colorScheme
+        guard role != .ink else {
+            let accent = Color(platformColor: palette.accent.color(for: scheme))
+            return accent.mix(with: Color(platformColor: palette.text.color(for: scheme)), by: Constants.inkTextMix)
+        }
+        return Color(platformColor: pair(for: role, in: palette).color(for: scheme))
     }
 
-    private func pair(in palette: ThemePalette) -> ThemePalette.Pair {
+    private func pair(for role: Role, in palette: ThemePalette) -> ThemePalette.Pair {
         switch role {
         case .sidebar: palette.sidebar
         case .background: palette.background
@@ -25,7 +36,7 @@ nonisolated struct ThemeColor: ShapeStyle {
         case .onAccent: palette.onAccent
         case .highlight: palette.highlight
         case .onHighlight: palette.onHighlight
-        case .text: palette.text
+        case .text, .ink: palette.text
         }
     }
 }
@@ -49,6 +60,9 @@ extension ShapeStyle where Self == ThemeColor {
     static var themeHighlight: ThemeColor { ThemeColor(role: .highlight) }
     /// Text and symbols on a fill of the highlight, such as a selection badge.
     static var themeOnHighlight: ThemeColor { ThemeColor(role: .onHighlight) }
+    /// Section titles: the main colour deepened towards the text, so each
+    /// page carries the theme without colouring its content.
+    static var themeInk: ThemeColor { ThemeColor(role: .ink) }
     /// Text. Already the foreground everywhere: use it where a view resets it, such as inside a button.
     static var themeText: ThemeColor { ThemeColor(role: .text) }
 }

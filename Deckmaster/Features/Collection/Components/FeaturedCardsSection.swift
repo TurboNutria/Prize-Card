@@ -17,6 +17,7 @@ struct FeaturedCardsSection: View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             Text(.collectionFeaturedHeader)
                 .font(.sectionTitle)
+                .foregroundStyle(.themeInk)
                 .accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: Constants.cardSpacing) {
