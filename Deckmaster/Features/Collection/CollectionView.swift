@@ -36,6 +36,7 @@ struct CollectionView: View {
             .padding()
         }
         .keepsScrollPositionInBackground()
+        .themeWash()
         .background(.themeGroupedBackground)
         .navigationTitle(.collectionRootTitle)
         #if os(iOS)

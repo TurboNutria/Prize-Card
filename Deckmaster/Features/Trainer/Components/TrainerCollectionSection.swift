@@ -6,7 +6,7 @@ struct TrainerCollectionSection: View {
     let decks: TrainerStats.Decks
 
     var body: some View {
-        GlassSection(title: Text(.trainerCollectionHeader).font(.sectionTitle), titleStyle: .primary) {
+        GlassSection(title: Text(.trainerCollectionHeader).font(.sectionTitle).foregroundStyle(.themeInk), titleStyle: .primary) {
             row(.trainerUniqueCardsLabel, collection.uniqueCards)
             row(.trainerCopiesLabel, collection.copies)
             row(.trainerCompleteSetsLabel, collection.completeSets)

@@ -3,11 +3,11 @@ import SwiftUI
 
 /// A soft mesh gradient behind the trainer's header in the colours of their
 /// avatar, washed towards the page so the text stays readable, and fading
-/// into it below the header. Theme tints while there's no picture.
+/// into it below the header. The theme's wash, pattern included, while
+/// there's no picture.
 struct TrainerBackdropView: View {
     private enum Constants {
         static let pageMix = 0.55
-        static let themeMixes: [Double] = [0.7, 0.85, 0.75, 0.9, 0.8, 0.9, 0.85, 0.95, 0.9]
         static let appearDuration = 0.4
         static let meshSide = 3
         /// The middle point sits a little off centre so the blend feels drawn, not gridded.
@@ -44,10 +44,11 @@ struct TrainerBackdropView: View {
                     width: Constants.meshSide,
                     height: Constants.meshSide,
                     points: Constants.points,
-                    colors: washed(palette ?? themeTints)
+                    colors: washed(palette ?? ThemeWashTints.colors(in: environment))
                 )
                 .frame(height: height)
                 .backdropGrain()
+                .themePattern(height: height, isEnabled: palette == nil)
                 .mask { HeaderFadeMask(height: height) }
             }
         }
@@ -82,13 +83,6 @@ struct TrainerBackdropView: View {
         case .none:
             return nil
         }
-    }
-
-    /// The theme's main colour in nine strengths, for a trainer with no picture.
-    private var themeTints: [Color] {
-        let accent = ThemeColor.themeAccent.resolve(in: environment)
-        let page = ThemeColor.themeGroupedBackground.resolve(in: environment)
-        return Constants.themeMixes.map { accent.mix(with: page, by: $0) }
     }
 
     /// Moved towards the page so the header's text keeps its contrast.

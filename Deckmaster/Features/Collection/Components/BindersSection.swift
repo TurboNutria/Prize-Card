@@ -61,6 +61,7 @@ struct BindersSection: View {
         return layout {
             Text(.collectionBindersHeader)
                 .font(.sectionTitle)
+                .foregroundStyle(.themeInk)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button(.sidebarNewBinderButton) { isCreating = true }

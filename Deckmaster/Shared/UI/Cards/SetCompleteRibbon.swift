@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Marks a set whose official cards are all owned: a seal and "Complete" in
-/// the theme's tint, on a faint capsule of the same colour. The caller sets
+/// the theme's highlight, its colour for what's done, on a faint capsule of it. The caller sets
 /// the font, so it fits a tile or a header.
 struct SetCompleteRibbon: View {
     private enum Constants {
@@ -20,10 +20,10 @@ struct SetCompleteRibbon: View {
         }
         .bold()
         .lineLimit(1)
-        .foregroundStyle(.tint)
+        .foregroundStyle(.themeHighlight)
         .padding(.horizontal, Constants.horizontalPadding)
         .padding(.vertical, Constants.verticalPadding)
-        .background(.tint.opacity(Constants.backgroundOpacity), in: .capsule)
+        .background(.themeHighlight.opacity(Constants.backgroundOpacity), in: .capsule)
     }
 }
 
