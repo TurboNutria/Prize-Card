@@ -4,7 +4,7 @@ import SwiftUI
 /// The newest finished tournament's stamp lands the first time it's shown.
 struct TrainerStampStrip: View {
     private enum Constants {
-        static let side: CGFloat = 76
+        static let side: CGFloat = 82
         static let spacing: CGFloat = 10
         /// Room for a tilted stamp's corners, which the scroll view would clip.
         static let tiltMargin: CGFloat = 8
@@ -19,20 +19,37 @@ struct TrainerStampStrip: View {
     @State private var landingID: UUID?
 
     var body: some View {
-        ScrollView(.horizontal) {
-            LazyHStack(spacing: Constants.spacing) {
-                ForEach(stamps) { stamp in
-                    NavigationLink(value: Route.tournament(id: stamp.id)) {
-                        TournamentStampView(stamp: stamp, side: side)
-                            .landsLikeAStamp(stamp.id == landingID)
+        Group {
+            if stamps.count == 1, let stamp = stamps.first {
+                GlassNavigationRow(value: .tournament(id: stamp.id)) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: Constants.spacing) {
+                            artwork(stamp)
+                            details(stamp)
+                        }
+                        VStack(alignment: .leading, spacing: Constants.spacing) {
+                            artwork(stamp)
+                            details(stamp)
+                        }
                     }
-                    .buttonStyle(.plain)
+                    .accessibilityElement(children: .combine)
                 }
+            } else {
+                ScrollView(.horizontal) {
+                    LazyHStack(spacing: Constants.spacing) {
+                        ForEach(stamps) { stamp in
+                            NavigationLink(value: Route.tournament(id: stamp.id)) {
+                                artwork(stamp)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(Constants.tiltMargin)
+                }
+                .scrollIndicators(.hidden)
+                .scrollClipDisabled()
             }
-            .padding(Constants.tiltMargin)
         }
-        .scrollIndicators(.hidden)
-        .scrollClipDisabled()
         // Once the strip is really on screen: the Trainer page builds it while
         // it's still below the fold, and a tab kept alive in the background
         // would land the stamp where no one sees it. Measured from behind the
@@ -40,6 +57,25 @@ struct TrainerStampStrip: View {
         .background {
             Color.clear.onScrollVisibilityChange(threshold: Constants.visibleFraction) { isVisible in
                 if isVisible { landNewestStamp() }
+            }
+        }
+    }
+
+    private func artwork(_ stamp: TournamentStamp) -> some View {
+        TournamentStampView(stamp: stamp, side: side)
+            .landsLikeAStamp(stamp.id == landingID)
+    }
+
+    private func details(_ stamp: TournamentStamp) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(stamp.name).font(.headline)
+            if let placing = stamp.placingText {
+                Text(placing)
+                    .monospacedDigit()
+                    .accessibilityHidden(true)
+            } else {
+                Text(stamp.record.recordText)
+                    .monospaced()
             }
         }
     }

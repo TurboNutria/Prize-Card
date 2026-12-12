@@ -4,10 +4,6 @@ import SwiftUI
 /// The Search tab: every card in the catalog, by name, set, or code and
 /// number, filtered to the ones owned or missing.
 struct CardSearchView: View {
-    private enum Constants {
-        static let promptSymbol = "magnifyingglass"
-    }
-
     @Query(CatalogAvailabilityView.anyIndexedSet) private var indexedSets: [CatalogSet]
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
     @FocusState private var isSearchFocused: Bool
@@ -22,7 +18,7 @@ struct CardSearchView: View {
                     .padding()
             } else if query.isEmpty {
                 ContentUnavailableView {
-                    EmptyStateLabel(.searchPromptTitle, symbol: Constants.promptSymbol, tone: .search)
+                    EmptyStateLabel(.searchPromptTitle) { FirstUseIllustration(.loupe) }
                 } description: {
                     Text(.searchPromptDescription)
                 }

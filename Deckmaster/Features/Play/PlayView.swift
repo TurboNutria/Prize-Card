@@ -46,7 +46,7 @@ struct PlayView: View {
         .overlay {
             if data.isEmpty {
                 ContentUnavailableView {
-                    EmptyStateLabel(.playEmptyLabel, symbol: Constants.emptySymbol, tone: .play)
+                    EmptyStateLabel(.playEmptyLabel) { FirstUseIllustration(.playmat) }
                 } description: {
                     Text(.playEmptyDescription)
                 } actions: {

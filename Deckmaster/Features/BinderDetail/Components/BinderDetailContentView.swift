@@ -15,7 +15,6 @@ struct BinderDetailContentView: View {
         static let proxiesSymbol = "printer"
         static let sortStorageKey = "binderDetail.sortOrder"
         static let deleteSymbol = "trash"
-        static let emptySymbol = "rectangle.stack.badge.plus"
     }
 
     let binder: Binder
@@ -71,7 +70,7 @@ struct BinderDetailContentView: View {
                 }
                 if data.items.isEmpty {
                     ContentUnavailableView {
-                        EmptyStateLabel(.binderDetailEmptyLabel, symbol: Constants.emptySymbol, tone: .collection)
+                        EmptyStateLabel(.binderDetailEmptyLabel) { FirstUseIllustration(.binder) }
                     } description: {
                         Text(.binderDetailEmptyDescription)
                     } actions: {

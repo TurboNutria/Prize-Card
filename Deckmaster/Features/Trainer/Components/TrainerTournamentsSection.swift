@@ -7,24 +7,26 @@ struct TrainerTournamentsSection: View {
     let hasVenues: Bool
 
     var body: some View {
-        GlassSection(title: Text(.trainerTournamentsHeader(stats.stamps.count)), titleStyle: .secondary) {
+        GlassSection(title: Text(.trainerTournamentsHeader(stats.stamps.count)).font(.sectionTitle), titleStyle: .primary) {
             TrainerStampStrip(stamps: stats.stamps)
-            if let best = stats.bestFinish, let placing = best.placingText {
-                GlassNavigationRow(value: .tournament(id: best.id)) {
-                    LabeledContent {
-                        Text(verbatim: [placing, best.name].joined(separator: TextSeparator.middleDot))
-                            .lineLimit(1)
-                    } label: {
-                        Text(.trainerBestFinishLabel)
+            if stats.stamps.count > 1 {
+                if let best = stats.bestFinish, let placing = best.placingText {
+                    GlassNavigationRow(value: .tournament(id: best.id)) {
+                        LabeledContent {
+                            Text(verbatim: [placing, best.name].joined(separator: TextSeparator.middleDot))
+                                .multilineTextAlignment(.trailing)
+                        } label: {
+                            Text(.trainerBestFinishLabel)
+                        }
                     }
                 }
-            }
-            ForEach(stats.byCategory, id: \.category) { entry in
-                LabeledContent {
-                    Text(entry.count, format: .number)
-                        .monospacedDigit()
-                } label: {
-                    Text(entry.category.title)
+                ForEach(stats.byCategory, id: \.category) { entry in
+                    LabeledContent {
+                        Text(entry.count, format: .number)
+                            .monospacedDigit()
+                    } label: {
+                        Text(entry.category.title)
+                    }
                 }
             }
             if stats.cityCount > .zero {
@@ -35,7 +37,7 @@ struct TrainerTournamentsSection: View {
                 }
             }
         }
-        .labeledContentStyle(RowLabeledContentStyle())
+        .labeledContentStyle(RowLabeledContentStyle(valueStyle: .primary.opacity(0.78)))
     }
 
     private var cities: some View {

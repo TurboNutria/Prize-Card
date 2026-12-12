@@ -54,9 +54,7 @@ struct DecksView: View {
             if decks.isEmpty {
                 ContentUnavailableView {
                     EmptyStateLabel(.decksEmptyLabel) {
-                        OpenDeckBox()
-                            .stroke(.themeHighlight, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
-                            .frame(width: 108, height: 100)
+                        FirstUseIllustration(.deckBox)
                     }
                 } description: {
                     Text(.decksEmptyDescription)
@@ -109,29 +107,6 @@ struct DecksView: View {
             options.append(FilterBar<DecksFilter>.Option(filter: .archived, title: String(localized: .decksFilterArchivedOption)))
         }
         return options
-    }
-}
-
-/// A folded box with two sleeves, drawn on a 108 × 100 grid.
-nonisolated private struct OpenDeckBox: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        func line(_ points: (CGFloat, CGFloat)...) {
-            path.addLines(points.map { x, y in
-                CGPoint(x: x * rect.width / 108, y: y * rect.height / 100)
-            })
-        }
-        line((17, 44), (68, 52), (92, 40), (92, 81), (68, 94), (17, 86), (17, 44))
-        line((17, 44), (5, 28), (56, 36), (68, 52), (68, 94))
-        line((68, 52), (79, 34), (103, 22), (92, 40))
-        line((25, 31), (25, 6), (76, 14), (76, 38))
-        line((31, 32), (31, 13), (70, 19), (70, 46))
-        line((34, 62), (51, 65), (51, 74), (34, 71), (34, 62))
-        for x in stride(from: 76, through: 84, by: 4) {
-            let start = CGFloat(x)
-            line((start, 93 - start / 2), (start, 120 - start / 2))
-        }
-        return path
     }
 }
 
