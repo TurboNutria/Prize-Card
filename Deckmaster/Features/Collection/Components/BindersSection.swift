@@ -47,7 +47,7 @@ struct BindersSection: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .binderNameAlert(.bindersNewTitle, confirmLabel: .bindersCreateButton, isPresented: $isCreating) { name in
+        .newBinderSheet(isPresented: $isCreating) { name in
             guard let binderID = viewModel.create(named: name) else { return }
             navigation?.path.append(.binder(id: binderID))
         }

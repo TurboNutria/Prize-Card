@@ -26,7 +26,7 @@ struct BinderSidebarRow: View {
                     .foregroundStyle(.secondary)
             }
         } icon: {
-            BinderCoverView(cardIDs: binder.displayedCoverCardIDs)
+            BinderCoverView(cardIDs: binder.displayedCoverCardIDs, name: binder.name)
                 .frame(width: coverWidth)
                 .accessibilityHidden(true)
         }

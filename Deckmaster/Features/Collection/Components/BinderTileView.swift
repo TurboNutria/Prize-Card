@@ -19,7 +19,7 @@ struct BinderTileView: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
-            BinderCoverView(cardIDs: binder.displayedCoverCardIDs)
+            BinderCoverView(cardIDs: binder.displayedCoverCardIDs, name: binder.name)
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 Text(binder.name)
                     .font(.footnote.weight(.semibold))

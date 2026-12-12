@@ -53,7 +53,7 @@ struct CardBindersSection: View {
                 Label(.cardDetailAddToBinderButton, systemImage: Constants.addSymbol)
             }
         }
-        .binderNameAlert(.bindersNewTitle, confirmLabel: .bindersCreateButton, isPresented: $isCreating) { name in
+        .newBinderSheet(isPresented: $isCreating, cardID: card.cardID) { name in
             viewModel.addToNewBinder(named: name, card: card.collectible)
         }
     }
