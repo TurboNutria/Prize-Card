@@ -71,7 +71,7 @@ struct DeckDetailContentView: View {
                     GlassEffectContainer {
                         VStack(spacing: Constants.sectionSpacing) {
                             header(hero: hero, data: data, theme: theme)
-                            summaryPiece(data: data, theme: theme)
+                            summary(data: data, theme: theme)
                         }
                     }
                 } cards: {
@@ -81,12 +81,14 @@ struct DeckDetailContentView: View {
                         cardSections(data: data, theme: theme)
                     }
                 }
+                .transition(.opacity)
             } else {
                 ScrollView {
                     GlassEffectContainer {
                         VStack(spacing: Constants.compactSpacing) {
                             header(hero: hero, data: data, theme: theme, isCompact: true)
                             actionError
+                            recordSection(theme: theme)
                             if data.sections.isEmpty {
                                 emptyList
                             } else {
@@ -94,7 +96,6 @@ struct DeckDetailContentView: View {
                                 cardSections(data: data, theme: theme)
                                 suggestions(data: data, theme: theme, showsEmptyState: false)
                             }
-                            recordSection(theme: theme)
                         }
                         .padding(.horizontal, Constants.horizontalPadding)
                         .padding(.top, Constants.topPadding)
@@ -104,6 +105,7 @@ struct DeckDetailContentView: View {
                     }
                 }
                 .keepsScrollPositionInBackground()
+                .transition(.opacity)
             }
         }
         .cardGridPinchToZoom()
@@ -174,17 +176,10 @@ struct DeckDetailContentView: View {
         }
     }
 
-    /// The summary as one block, so it moves to and from the rail together.
-    private func summaryPiece(data: DeckDetailViewData, theme: CardTheme) -> some View {
-        VStack(spacing: Constants.sectionSpacing) {
-            summary(data: data, theme: theme)
-        }
-        .movesBetweenWideLayouts(Piece.summary)
-    }
-
-    /// The sections that change place between the column and the rail.
+    // Only the header travels between columns. The summary and grid
+    // change shape and crossfade in place with their scroll views.
     private enum Piece {
-        case header, summary, cards
+        case header
     }
 
     @ViewBuilder
@@ -233,8 +228,6 @@ struct DeckDetailContentView: View {
                 DeckCollectionRow(cardCount: data.cardCount, missingCount: data.missingCount)
             }
         }
-        // The rail's full summary in short: the same place on the page.
-        .movesBetweenWideLayouts(Piece.summary)
     }
 
     /// The wide layout keeps its full summary in the rail beside the cards.
@@ -293,7 +286,6 @@ struct DeckDetailContentView: View {
                 }
             }
         }
-        .movesBetweenWideLayouts(Piece.cards)
     }
 
     private func moreMenu(exportText: String) -> some View {
