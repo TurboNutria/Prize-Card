@@ -31,7 +31,7 @@ struct BinderCoverPickerCell: View {
                 if let place {
                     Text(place, format: .number)
                         .font(.caption.bold())
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.themeOnHighlight)
                         .frame(width: badgeSide, height: badgeSide)
                         .background(.themeHighlight, in: .circle)
                         .padding(Constants.badgePadding)

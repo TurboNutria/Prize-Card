@@ -13,9 +13,11 @@ extension View {
     }
 
     /// A glass button filled with the main colour. The app's text colour
-    /// would otherwise replace the label's usual white.
+    /// would otherwise replace the label's usual white, and the accent can be
+    /// too light under it in dark mode, so it takes the theme's fill.
     func themedProminentButtonStyle() -> some View {
         buttonStyle(.glassProminent)
+            .tint(ThemeColor.themeFill)
             .foregroundStyle(.themeOnAccent)
     }
 

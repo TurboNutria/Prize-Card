@@ -56,7 +56,7 @@ struct TableTentRoundSaved: View {
                     .font(.headline)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                .buttonStyle(.glassProminent)
+                .themedProminentButtonStyle()
                 Button(action: onUndo) {
                     Image(systemName: Constants.undoSymbol)
                         .frame(width: Constants.undoWidth)

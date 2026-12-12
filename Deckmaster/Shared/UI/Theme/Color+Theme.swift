@@ -5,7 +5,7 @@ import SwiftUI
 /// every screen in place.
 nonisolated struct ThemeColor: ShapeStyle {
     nonisolated enum Role {
-        case sidebar, background, groupedBackground, surface, accent, onAccent, highlight, text
+        case sidebar, background, groupedBackground, surface, accent, fill, onAccent, highlight, onHighlight, text
     }
 
     let role: Role
@@ -21,8 +21,10 @@ nonisolated struct ThemeColor: ShapeStyle {
         case .groupedBackground: palette.groupedBackground
         case .surface: palette.surface
         case .accent: palette.accent
+        case .fill: palette.fill
         case .onAccent: palette.onAccent
         case .highlight: palette.highlight
+        case .onHighlight: palette.onHighlight
         case .text: palette.text
         }
     }
@@ -39,10 +41,14 @@ extension ShapeStyle where Self == ThemeColor {
     static var themeSurface: ThemeColor { ThemeColor(role: .surface) }
     /// The main colour. Already the tint everywhere: use `.tint` unless a view needs it by name.
     static var themeAccent: ThemeColor { ThemeColor(role: .accent) }
-    /// Text and symbols on a fill of the main colour.
+    /// The main colour as a fill under `themeOnAccent`: deeper than the accent where needed.
+    static var themeFill: ThemeColor { ThemeColor(role: .fill) }
+    /// Text and symbols on `themeFill`.
     static var themeOnAccent: ThemeColor { ThemeColor(role: .onAccent) }
     /// What's chosen or under way: checkmarks, selected chips, "In progress".
     static var themeHighlight: ThemeColor { ThemeColor(role: .highlight) }
+    /// Text and symbols on a fill of the highlight, such as a selection badge.
+    static var themeOnHighlight: ThemeColor { ThemeColor(role: .onHighlight) }
     /// Text. Already the foreground everywhere: use it where a view resets it, such as inside a button.
     static var themeText: ThemeColor { ThemeColor(role: .text) }
 }

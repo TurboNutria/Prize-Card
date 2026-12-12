@@ -29,8 +29,15 @@ struct PersistedRawValuesTests {
     /// Saved in user defaults rather than the database, with the same risk.
     @Test func appTheme() {
         #expect(AppTheme.allCases.map(\.rawValue) == [
-            "classic", "pastelPink", "pastelBlue", "pokedex", "red", "green", "blue",
+            "classic", "pastelPink", "pastelBlue", "pokedex", "green",
         ])
+    }
+
+    /// Choices saved before Red and Blue were folded into Pokédex and Classic.
+    @Test func foldedAppThemes() {
+        #expect(AppTheme(rawValue: "red") == .pokedex)
+        #expect(AppTheme(rawValue: "blue") == .classic)
+        #expect(AppTheme(rawValue: "unknown") == nil)
     }
 
     @Test func gameRecordCoding() throws {
