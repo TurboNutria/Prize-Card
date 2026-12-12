@@ -58,7 +58,7 @@ struct TrainerHeaderView: View {
     private var detailsText: some View {
         Text(details)
             .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.primary.opacity(0.78))
             .monospacedDigit()
     }
 

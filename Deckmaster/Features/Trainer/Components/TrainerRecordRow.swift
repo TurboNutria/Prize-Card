@@ -14,30 +14,34 @@ struct TrainerRecordRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
-            Text(stats.record.recordText)
-                .font(.record)
-                .monospacedDigit()
-                .rollingNumbers(stats.record.recordText)
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    detail
-                    Spacer()
+                    record
+                    Spacer(minLength: Constants.spacing)
                     badges
                 }
                 VStack(alignment: .leading, spacing: Constants.spacing) {
-                    detail
+                    record
                     badges
                 }
             }
+            detail
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var record: some View {
+        Text(stats.record.recordText)
+            .font(.record)
+            .monospacedDigit()
+            .rollingNumbers(stats.record.recordText)
     }
 
     private var detail: some View {
         Text(detailText)
             .font(.subheadline)
             .monospacedDigit()
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.primary.opacity(0.78))
     }
 
     private var badges: some View {

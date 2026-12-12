@@ -13,7 +13,7 @@ struct TrainerMatchupRow: View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             Text(title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary.opacity(0.78))
             MatchupRow(matchup: matchup)
         }
         .accessibilityElement(children: .combine)

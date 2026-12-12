@@ -6,7 +6,7 @@ struct TrainerCollectionSection: View {
     let decks: TrainerStats.Decks
 
     var body: some View {
-        GlassSection(title: Text(.trainerCollectionHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.trainerCollectionHeader).font(.sectionTitle), titleStyle: .primary) {
             row(.trainerUniqueCardsLabel, collection.uniqueCards)
             row(.trainerCopiesLabel, collection.copies)
             row(.trainerCompleteSetsLabel, collection.completeSets)
@@ -22,7 +22,7 @@ struct TrainerCollectionSection: View {
                 row(.trainerArchivedDecksLabel, decks.archived)
             }
         }
-        .labeledContentStyle(RowLabeledContentStyle())
+        .labeledContentStyle(RowLabeledContentStyle(valueStyle: .primary.opacity(0.78)))
     }
 
     private func row(_ title: LocalizedStringResource, _ value: Int) -> some View {

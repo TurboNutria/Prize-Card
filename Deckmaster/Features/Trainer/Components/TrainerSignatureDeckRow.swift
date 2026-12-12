@@ -19,7 +19,7 @@ struct TrainerSignatureDeckRow: View {
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 Text(.profileSignatureDeckLabel)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.primary.opacity(0.78))
                 Text(deck.name)
             }
             Spacer()
@@ -27,7 +27,7 @@ struct TrainerSignatureDeckRow: View {
             if record.total > .zero {
                 Text(record.recordText)
                     .monospaced()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.primary.opacity(0.78))
             }
         }
         .accessibilityElement(children: .combine)

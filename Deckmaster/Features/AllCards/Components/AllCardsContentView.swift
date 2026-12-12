@@ -5,7 +5,6 @@ struct AllCardsContentView: View {
     private enum Constants {
         static let sectionSpacing: CGFloat = 24
         static let sortStorageKey = "allCards.sortOrder"
-        static let emptySymbol = "rectangle.stack.badge.plus"
         static let sortOptions: [CardSortOrder] = [.set, .name]
     }
 
@@ -30,7 +29,7 @@ struct AllCardsContentView: View {
         Group {
             if data.sections.isEmpty {
                 ContentUnavailableView {
-                    EmptyStateLabel(.allCardsEmptyLabel, symbol: Constants.emptySymbol, tone: .collection)
+                    EmptyStateLabel(.allCardsEmptyLabel) { FirstUseIllustration(.binder) }
                 } description: {
                     Text(.allCardsEmptyDescription)
                 }
