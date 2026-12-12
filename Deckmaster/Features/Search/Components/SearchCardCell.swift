@@ -15,11 +15,11 @@ struct SearchCardCell: View {
 
     var body: some View {
         VStack(spacing: Constants.spacing) {
-            CardThumbnailView(imageBaseURL: card.imageBaseURL, quantity: quantity, cardName: card.name)
+            CardThumbnailView(imageBaseURL: card.imageBaseURL, quantity: quantity, cardName: card.name, presentation: .search)
+                .accessibilityHidden(true)
             VStack(spacing: Constants.textSpacing) {
                 Text(card.name)
                     .font(.caption)
-                    .foregroundStyle(quantity > 0 ? .primary : .secondary)
                 Text(verbatim: "\(set?.ptcglCode ?? set?.name ?? card.setID) \(card.localID)")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
@@ -28,6 +28,6 @@ struct SearchCardCell: View {
             .lineLimit(Constants.lineLimit)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityValue(quantity > 0 ? Text(.searchOwnedCountAccessibilityLabel(quantity)) : Text(verbatim: ""))
+        .accessibilityValue(Text(.searchOwnedCountAccessibilityLabel(quantity)))
     }
 }

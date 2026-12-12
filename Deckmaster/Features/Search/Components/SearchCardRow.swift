@@ -17,9 +17,7 @@ struct SearchCardRow: View {
     var body: some View {
         HStack(spacing: Constants.spacing) {
             // The ×n badge sits at the end of the row, so the bare image is used here.
-            CardImageView(imageBaseURL: card.imageBaseURL, cardName: card.name, showsPaperGrain: quantity <= 0)
-                .saturation(quantity > 0 ? CardThumbnailView.Constants.ownedSaturation : CardThumbnailView.Constants.missingSaturation)
-                .opacity(quantity > 0 ? CardThumbnailView.Constants.ownedOpacity : CardThumbnailView.Constants.missingOpacity)
+            CardImageView(imageBaseURL: card.imageBaseURL, cardName: card.name)
                 .frame(width: thumbnailWidth)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Constants.titleSpacing) {
@@ -33,8 +31,10 @@ struct SearchCardRow: View {
                 Text(.commonCopiesBadge(quantity))
                     .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
-                    .accessibilityLabel(.searchOwnedCountAccessibilityLabel(quantity))
+                    .accessibilityHidden(true)
             }
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(Text(.searchOwnedCountAccessibilityLabel(quantity)))
     }
 }

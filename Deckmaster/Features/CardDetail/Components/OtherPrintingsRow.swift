@@ -51,7 +51,7 @@ struct OtherPrintingsRow: View {
         ForEach(cards) { card in
             NavigationLink(value: Route.card(id: card.cardID)) {
                 VStack(spacing: Constants.labelSpacing) {
-                    CardThumbnailView(imageBaseURL: card.imageBaseURL, quantity: quantities[card.cardID, default: 0], cardName: card.name)
+                    CardThumbnailView(imageBaseURL: card.imageBaseURL, quantity: quantities[card.cardID, default: 0], cardName: card.name, presentation: .binder)
                     Text(label(for: card))
                         .font(.caption2)
                         .foregroundStyle(labelStyle)

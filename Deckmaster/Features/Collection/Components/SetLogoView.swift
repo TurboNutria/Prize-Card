@@ -7,13 +7,13 @@ import SwiftUI
 struct SetLogoView: View {
     private enum Constants {
         static let height: CGFloat = 64
-        static let nameLineLimit = 2
         static let appearDuration = 0.2
     }
 
     let setID: String
     let name: String
     let logoURL: URL?
+    let isComplete: Bool
 
     @Environment(\.artwork) private var artwork
     @ScaledMetric(relativeTo: .headline) private var height = Constants.height
@@ -21,13 +21,11 @@ struct SetLogoView: View {
     @State private var isLoading = false
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack {
             if logoURL == nil {
                 SetEnergyArtView(setID: setID, name: name)
             } else {
-                Text(name)
-                    .font(.headline)
-                    .lineLimit(Constants.nameLineLimit)
+                SetNameFallback(name: name)
                     .opacity(logo == nil ? 1 : .zero)
             }
             if let logo {
@@ -39,7 +37,8 @@ struct SetLogoView: View {
                     .accessibilityHidden(true)
             }
         }
-        .frame(maxWidth: .infinity, minHeight: height, maxHeight: height, alignment: .topLeading)
+        .padding(.bottom, isComplete ? height * 0.3 : 0)
+        .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
         .overlay(alignment: .bottomTrailing) {
             if isLoading {
                 DelayedProgressView()
@@ -66,5 +65,18 @@ struct SetLogoView: View {
                 logo = loaded
             }
         }
+    }
+}
+
+/// Keep the same lettering while a logo loads and when none is available.
+struct SetNameFallback: View {
+    let name: String
+
+    var body: some View {
+        Text(name)
+            .font(.objectTitle)
+            .multilineTextAlignment(.center)
+            .lineLimit(3)
+            .minimumScaleFactor(0.75)
     }
 }

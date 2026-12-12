@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A card in the deck: in colour with "×4" when the collection covers every
-/// copy, faded grey with "2/4" when it doesn't.
+/// copy, partly desaturated with "2/4" when it doesn't.
 struct DeckCardCell: View {
     private enum Constants {
         static let badgePadding: CGFloat = 4
@@ -14,7 +14,8 @@ struct DeckCardCell: View {
     let cell: DeckDetailViewData.Cell
 
     var body: some View {
-        CardImageView(imageBaseURL: cell.imageBaseURL, cardName: cell.name, showsPaperGrain: !cell.isComplete)
+        let art = CardPresentation.deck.artwork(complete: cell.isComplete)
+        CardImageView(imageBaseURL: cell.imageBaseURL, cardName: cell.name)
             .overlay(alignment: .bottom) {
                 // TCGdex has no art for some cards, such as recent basic Energy.
                 if cell.imageBaseURL == nil {
@@ -26,8 +27,8 @@ struct DeckCardCell: View {
             }
             // Faded as one picture, so the placeholder doesn't show through a token.
             .compositingGroup()
-            .saturation(cell.isComplete ? CardThumbnailView.Constants.ownedSaturation : CardThumbnailView.Constants.missingSaturation)
-            .opacity(cell.isComplete ? CardThumbnailView.Constants.ownedOpacity : CardThumbnailView.Constants.missingOpacity)
+            .saturation(art.saturation)
+            .opacity(art.opacity)
             .overlay(alignment: .topTrailing) {
                 Text(badge)
                     .font(.caption2.bold())
@@ -38,7 +39,7 @@ struct DeckCardCell: View {
                     .padding(Constants.badgePadding)
             }
             .overlay(alignment: .bottomLeading) {
-                // Outside the grey, so it stays visible on missing cards.
+                // Outside the fade, so it stays visible on missing cards.
                 if cell.isNotLegal {
                     Label(.deckDetailNotLegalBadge, systemImage: Constants.notLegalSymbol)
                         .labelStyle(.iconOnly)

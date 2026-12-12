@@ -6,10 +6,8 @@ struct AllCardsTileView: View {
     private enum Constants {
         static let spacing: CGFloat = 8
         static let textSpacing: CGFloat = 2
-        static let symbol = "rectangle.stack.fill"
-        static let glyphShadowOpacity = 0.35
-        static let glyphShadowRadius: CGFloat = 6
-        static let glyphShadowY: CGFloat = 3
+        static let symbol = "rectangle.portrait.on.rectangle.portrait"
+        static let spineWidth: CGFloat = 9
     }
 
     let cardCount: Int
@@ -21,16 +19,27 @@ struct AllCardsTileView: View {
         let tone = SymbolTone.collection.color(in: environment)
         let shape = RoundedRectangle(cornerRadius: CardImageView.Constants.smallCornerRadius, style: .continuous)
         VStack(alignment: .leading, spacing: Constants.spacing) {
-            DimensionalSurface(color: tone, shape: shape, prominence: .tinted)
+            shape
+                .fill(.themeSurface)
                 .aspectRatio(CardImageView.Constants.aspectRatio, contentMode: .fit)
                 .overlay {
+                    tone.opacity(0.18)
+                    SecurityPrintView()
                     Image(systemName: Constants.symbol)
-                        .font(.largeTitle)
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(tone.litGradient)
-                        .shadow(color: tone.opacity(Constants.glyphShadowOpacity), radius: Constants.glyphShadowRadius, y: Constants.glyphShadowY)
-                        .accessibilityHidden(true)
+                        .font(.largeTitle.weight(.medium))
+                        .foregroundStyle(tone)
+                        .shadow(color: .white.opacity(0.25), radius: 0, y: 1)
+                        .padding(.leading, Constants.spineWidth)
                 }
+                .overlay(alignment: .leading) {
+                    Rectangle()
+                        .fill(tone.opacity(0.22))
+                        .frame(width: Constants.spineWidth)
+                        .overlay(alignment: .trailing) { Divider() }
+                }
+                .clipShape(shape)
+                .overlay(shape.strokeBorder(tone.opacity(0.3)))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 Text(.collectionAllCardsTitle)
                     .font(.footnote.weight(.semibold))
