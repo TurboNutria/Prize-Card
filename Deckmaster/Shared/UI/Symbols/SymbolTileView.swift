@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// Settings uses a dimensional tile. Navigation uses the same symbol
-/// without a background, preserving the label alignment.
+/// A dimensional symbol tile for settings and other grouped rows.
 struct SymbolTileView: View {
     enum Constants {
         static let side: CGFloat = 28
@@ -12,39 +11,22 @@ struct SymbolTileView: View {
         static let glyphShadowY: CGFloat = 0.5
     }
 
-    enum Appearance {
-        case tile
-        case navigation
-    }
-
-    let appearance: Appearance
     let symbol: String
     let tone: SymbolTone
 
     @ScaledMetric private var side: CGFloat
     @Environment(\.self) private var environment
 
-    init(symbol: String, tone: SymbolTone, side: CGFloat = Constants.side, appearance: Appearance = .tile) {
-        self.appearance = appearance
+    init(symbol: String, tone: SymbolTone, side: CGFloat = Constants.side) {
         self.symbol = symbol
         self.tone = tone
         _side = ScaledMetric(wrappedValue: side, relativeTo: .body)
     }
 
     var body: some View {
-        Group {
-            switch appearance {
-            case .navigation:
-                Image(systemName: symbol)
-                    .symbolRenderingMode(.monochrome)
-                    .font(.system(size: side * 0.72, weight: .medium))
-                    .foregroundStyle(tone.color(in: environment))
-            case .tile:
-                tile
-            }
-        }
-        .frame(width: side, height: side)
-        .accessibilityHidden(true)
+        tile
+            .frame(width: side, height: side)
+            .accessibilityHidden(true)
     }
 
     private var tile: some View {

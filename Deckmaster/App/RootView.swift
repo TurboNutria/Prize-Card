@@ -33,7 +33,7 @@ struct RootView: View {
         @Bindable var navigation = navigation
         Group {
             if horizontalSizeClass == .compact {
-                CompactRootView(navigation: navigation)
+                CompactRootView(navigation: navigation, avatar: profiles.first?.avatar ?? .none)
             } else {
                 RegularRootView(navigation: navigation)
             }
