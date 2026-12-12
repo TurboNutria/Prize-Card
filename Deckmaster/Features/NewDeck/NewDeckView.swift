@@ -2,12 +2,6 @@ import SwiftUI
 
 /// The three ways to start a deck.
 struct NewDeckView: View {
-    private enum Constants {
-        static let emptySymbol = "plus.rectangle.on.rectangle"
-        static let pasteSymbol = "doc.on.clipboard"
-        static let communitySymbol = "person.2"
-    }
-
     @State private var viewModel: NewDeckViewModel
     private let onCreated: (UUID) -> Void
 
@@ -40,18 +34,20 @@ struct NewDeckView: View {
                         DeckArchetypeLink(format: viewModel.format, archetypeID: $viewModel.archetypeID)
                     }
                     Section {
-                        Button(.newDeckEmptyButton, systemImage: Constants.emptySymbol) {
+                        Button {
                             if let id = viewModel.createEmptyDeck() { onCreated(id) }
+                        } label: {
+                            DeckSourceLabel(source: .empty)
                         }
                         NavigationLink {
                             PasteDeckListView(viewModel: viewModel, onCreated: onCreated)
                         } label: {
-                            Label(.newDeckPasteLink, systemImage: Constants.pasteSymbol)
+                            DeckSourceLabel(source: .paste)
                         }
                         NavigationLink {
                             CommunityListsView(viewModel: viewModel.makeCommunityLists(), onCreated: onCreated)
                         } label: {
-                            Label(.newDeckCommunityLink, systemImage: Constants.communitySymbol)
+                            DeckSourceLabel(source: .community)
                         }
                     } header: {
                         Text(.newDeckStartFromHeader)

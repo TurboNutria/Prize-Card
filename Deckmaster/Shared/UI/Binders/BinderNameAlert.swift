@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// An alert with a name field, for creating or renaming a binder.
+/// An alert with a name field, for renaming a binder.
 /// The confirm button stays off while the name is blank.
 struct BinderNameAlert: ViewModifier {
     let title: LocalizedStringResource
@@ -31,7 +31,7 @@ extension View {
         _ title: LocalizedStringResource,
         confirmLabel: LocalizedStringResource,
         isPresented: Binding<Bool>,
-        initialName: String = "",
+        initialName: String,
         onConfirm: @escaping (String) -> Void
     ) -> some View {
         modifier(BinderNameAlert(

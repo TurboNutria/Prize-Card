@@ -49,9 +49,18 @@ struct SignatureDeckLink: View {
         #endif
     }
 
+    @ViewBuilder
     private var label: some View {
+        if let deck = selected.first {
+            TrainerSignatureDeckRow(deck: deck)
+        } else {
+            emptyLabel
+        }
+    }
+
+    private var emptyLabel: some View {
         LabeledContent {
-            Text(selected.first?.name ?? String(localized: .profileSignatureDeckNoneLabel))
+            Text(.profileSignatureDeckNoneLabel)
         } label: {
             Label(.profileSignatureDeckLabel, systemImage: Constants.symbol)
         }

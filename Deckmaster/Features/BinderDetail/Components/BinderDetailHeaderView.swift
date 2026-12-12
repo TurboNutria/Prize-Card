@@ -23,7 +23,7 @@ struct BinderDetailHeaderView: View {
 
     var body: some View {
         HStack(alignment: .bottom, spacing: Constants.spacing) {
-            BinderCoverView(cardIDs: coverCardIDs)
+            BinderCoverView(cardIDs: coverCardIDs, name: name)
                 .frame(width: coverWidth)
                 .shadow(color: .black.opacity(Constants.shadowOpacity), radius: Constants.shadowRadius, y: Constants.shadowOffset)
                 .accessibilityHidden(true)

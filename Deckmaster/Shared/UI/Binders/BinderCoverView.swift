@@ -2,21 +2,23 @@ import SwiftData
 import SwiftUI
 
 /// A binder's cover at card proportions: one card fills it, two sit side by
-/// side, three or four make a 2 × 2 grid. An empty binder shows a symbol.
+/// side, three or four make a 2 × 2 grid. Empty covers use the binder’s initials.
 struct BinderCoverView: View {
     private enum Constants {
         static let emptySymbol = "book.closed"
-        static let symbolScale: CGFloat = 0.4
+        static let spineRatio: CGFloat = 0.09
         static let spacingRatio: CGFloat = 0.03
         static let columns = 2
     }
 
     let cardIDs: [String]
+    let name: String
 
     @Query private var cards: [CatalogCard]
     @Environment(\.self) private var environment
 
-    init(cardIDs: [String]) {
+    init(cardIDs: [String], name: String = "") {
+        self.name = name
         self.cardIDs = cardIDs
         _cards = Query(filter: #Predicate<CatalogCard> { cardIDs.contains($0.cardID) })
     }
@@ -50,12 +52,7 @@ struct BinderCoverView: View {
         let spacing = size.width * Constants.spacingRatio
         switch urls.count {
         case 0:
-            Image(systemName: Constants.emptySymbol)
-                .resizable()
-                .scaledToFit()
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(tone.litGradient)
-                .frame(width: size.width * Constants.symbolScale)
+            emptyCover(width: size.width)
         case 1:
             CardImageView(imageBaseURL: urls[0])
         case 2:
@@ -75,6 +72,33 @@ struct BinderCoverView: View {
             }
             .padding(spacing)
         }
+    }
+
+    private func emptyCover(width: CGFloat) -> some View {
+        let initials = name.split(whereSeparator: \.isWhitespace).prefix(2)
+            .compactMap(\.first).map { String($0).uppercased() }.joined()
+        let spine = width * Constants.spineRatio
+        return HStack(spacing: 0) {
+            Rectangle()
+                .fill(tone.opacity(0.18))
+                .frame(width: spine)
+                .overlay(alignment: .trailing) { Divider() }
+            ZStack {
+                SecurityPrintView()
+                if initials.isEmpty {
+                    Image(systemName: Constants.emptySymbol)
+                        .font(.system(size: width * 0.34))
+                } else {
+                    Text(verbatim: initials)
+                        .font(.system(size: width * 0.36, weight: .bold, design: .rounded))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.45)
+                        .padding(.horizontal, spine)
+                }
+            }
+            .foregroundStyle(tone.mix(with: .primary, by: 0.35))
+        }
+        .clipShape(shape)
     }
 
     /// In cover order. A card not downloaded yet still takes its place.

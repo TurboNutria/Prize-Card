@@ -52,7 +52,7 @@ struct BindersSidebarSection: View {
             .onMove(perform: move)
             Button(.sidebarNewBinderButton, systemImage: Constants.newBinderSymbol) { isCreating = true }
         }
-        .binderNameAlert(.bindersNewTitle, confirmLabel: .bindersCreateButton, isPresented: $isCreating) { name in
+        .newBinderSheet(isPresented: $isCreating) { name in
             guard let binderID = viewModel.create(named: name) else { return }
             navigation?.show(.binder(id: binderID))
         }
