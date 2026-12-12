@@ -83,3 +83,42 @@ struct PlayViewData {
         venues = shownTournaments.compactMap(Venue.init(tournament:))
     }
 }
+
+extension PlayViewData.Item {
+    var logTitle: String {
+        switch self {
+        case .tournament(let tournament): tournament.name
+        case .testingSession(let session): session.name
+        case .match(let match):
+            if let opponent = match.opponentArchetypeName, !opponent.isEmpty {
+                match.opponentTitle
+            } else {
+                match.deckName.isEmpty ? String(localized: match.result.title) : match.deckName
+            }
+        }
+    }
+
+    var logDetail: String {
+        switch self {
+        case .tournament(let tournament): tournament.dateAndDeckText
+        case .testingSession(let session): session.dateAndDeckText
+        case .match(let match):
+            if let opponent = match.opponentArchetypeName, !opponent.isEmpty {
+                match.dateAndDeckText
+            } else {
+                date.formatted(.dateTime.month(.abbreviated).day()) + TextSeparator.middleDot + String(localized: .playFilterCasualOption)
+            }
+        }
+    }
+
+    var logScore: String? {
+        switch self {
+        case .match(let match):
+            match.games.isEmpty ? nil : WinLossRecord(match.games.map(\.result)).scoreText
+        case .testingSession(let session):
+            session.record.recordText
+        case .tournament(let tournament):
+            tournament.isFinished ? tournament.placingText ?? tournament.record.recordText : tournament.record.recordText
+        }
+    }
+}

@@ -11,7 +11,7 @@ struct InProgressTestingRows: View {
 
     var body: some View {
         GlassNavigationRow(value: .testingSession(id: session.uuid)) {
-            TestingSessionRow(session: session)
+            PlayLogRow(item: .testingSession(session))
         }
         Button(.logMatchTitle, systemImage: Constants.addSymbol, action: onLogMatch)
     }

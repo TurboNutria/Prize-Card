@@ -28,7 +28,7 @@ struct DecksView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 if filterOptions.count > 1 {
-                    DeckFilterChips(options: filterOptions, selection: $filter)
+                    FilterBar<DecksFilter>(options: filterOptions, selection: $filter)
                 }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: Constants.cellMinWidth), spacing: Constants.spacing)], spacing: Constants.spacing) {
                     ForEach(shown) { deck in
@@ -96,17 +96,17 @@ struct DecksView: View {
         }
     }
 
-    private var filterOptions: [DeckFilterChips.Option] {
+    private var filterOptions: [FilterBar<DecksFilter>.Option] {
         let inUse = Set(decks.filter { !$0.isArchived }.compactMap(\.archetypeID))
-        var options = [DeckFilterChips.Option(filter: .all, title: String(localized: .decksFilterAllOption))]
+        var options = [FilterBar<DecksFilter>.Option(filter: .all, title: String(localized: .decksFilterAllOption))]
         // Custom and Limitless archetypes alike, by name.
         let named = archetypes.map { ($0.archetypeID, $0.name) } + cachedArchetypes.map { ($0.archetypeID, $0.name) }
         options += named
             .filter { inUse.contains($0.0) }
             .sorted { $0.1.localizedStandardCompare($1.1) == .orderedAscending }
-            .map { DeckFilterChips.Option(filter: .archetype(id: $0.0), title: $0.1) }
+            .map { FilterBar<DecksFilter>.Option(filter: .archetype(id: $0.0), title: $0.1) }
         if decks.contains(where: \.isArchived) {
-            options.append(DeckFilterChips.Option(filter: .archived, title: String(localized: .decksFilterArchivedOption)))
+            options.append(FilterBar<DecksFilter>.Option(filter: .archived, title: String(localized: .decksFilterArchivedOption)))
         }
         return options
     }
