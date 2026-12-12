@@ -32,7 +32,7 @@ struct SetTileView: View {
             .font(.collectorMetadata)
             .foregroundStyle(.secondary)
             ProgressBarView(fraction: fraction)
-            SetLogoView(setID: set.setID, name: set.name, logoURL: set.logoURL)
+            SetLogoView(setID: set.setID, name: set.name, logoURL: set.logoURL, isComplete: progress?.isComplete == true)
                 .overlay(alignment: .bottomTrailing) {
                     if progress?.isComplete == true {
                         SetCompleteRibbon()

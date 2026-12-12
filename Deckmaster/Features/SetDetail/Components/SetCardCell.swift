@@ -9,7 +9,7 @@ struct SetCardCell: View {
 
     var body: some View {
         VStack(spacing: Constants.spacing) {
-            CardThumbnailView(imageBaseURL: item.imageBaseURL, quantity: item.quantity, cardName: item.name)
+            CardThumbnailView(imageBaseURL: item.imageBaseURL, quantity: item.quantity, cardName: item.name, presentation: .set)
             Text(item.printedNumber)
                 .font(.caption2)
                 .foregroundStyle(item.quantity > 0 ? .primary : .secondary)

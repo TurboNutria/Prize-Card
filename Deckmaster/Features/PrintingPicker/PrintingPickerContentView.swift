@@ -43,7 +43,7 @@ struct PrintingPickerContentView: View {
                         onPick(printing.picked(set: setsByID[printing.setID], reprints: LegalReprints(catalog: sameName, sets: sets)))
                     } label: {
                         VStack(spacing: Constants.labelSpacing) {
-                            CardThumbnailView(imageBaseURL: printing.imageBaseURL, quantity: quantities[printing.cardID, default: 0], cardName: printing.name)
+                            CardThumbnailView(imageBaseURL: printing.imageBaseURL, quantity: quantities[printing.cardID, default: 0], cardName: printing.name, presentation: .search)
                                 .overlay(alignment: .topLeading) {
                                     if isCurrent {
                                         Image(systemName: Constants.currentSymbol)

@@ -9,7 +9,7 @@ struct AllCardsCardCell: View {
     let item: AllCardsViewData.Item
 
     var body: some View {
-        CardThumbnailView(imageBaseURL: item.imageBaseURL, quantity: item.quantity, cardName: item.name)
+        CardThumbnailView(imageBaseURL: item.imageBaseURL, quantity: item.quantity, cardName: item.name, presentation: .collection)
             .overlay(alignment: .bottom) {
                 // TCGdex has no art for some cards, such as recent basic Energy.
                 if item.imageBaseURL == nil {

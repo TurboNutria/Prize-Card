@@ -7,7 +7,6 @@ struct SetEnergyArtView: View {
     private enum Constants {
         static let tokenSize: CGFloat = 32
         static let overlap: CGFloat = 6
-        static let nameLineLimit = 2
     }
 
     let name: String
@@ -30,9 +29,7 @@ struct SetEnergyArtView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            Text(name)
-                .font(.headline)
-                .lineLimit(Constants.nameLineLimit)
+            SetNameFallback(name: name)
         }
     }
 }

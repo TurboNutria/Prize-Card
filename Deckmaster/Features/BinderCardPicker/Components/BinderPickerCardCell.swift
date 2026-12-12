@@ -17,6 +17,7 @@ struct BinderPickerCardCell: View {
     let isInBinder: Bool
 
     var body: some View {
+        let art = CardPresentation.binder.artwork(complete: item.isOwned)
         CardImageView(imageBaseURL: item.imageBaseURL, cardName: item.name, showsPaperGrain: !item.isOwned)
             .overlay(alignment: .bottom) {
                 if item.imageBaseURL == nil {
@@ -26,8 +27,8 @@ struct BinderPickerCardCell: View {
                         .padding(Constants.namePadding)
                 }
             }
-            .saturation(item.isOwned ? CardThumbnailView.Constants.ownedSaturation : CardThumbnailView.Constants.missingSaturation)
-            .opacity(opacity)
+            .saturation(art.saturation)
+            .opacity(isInBinder ? min(art.opacity, Constants.alreadyInOpacity) : art.opacity)
             .overlay(alignment: .topTrailing) {
                 if isSelected || isInBinder {
                     Image(systemName: Constants.checkSymbol)
@@ -45,14 +46,6 @@ struct BinderPickerCardCell: View {
             .accessibilityLabel(Text(item.name))
             .accessibilityValue(accessibilityValue)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    /// Missing or already in: whichever fades it more, so both don't compound.
-    private var opacity: Double {
-        min(
-            item.isOwned ? CardThumbnailView.Constants.ownedOpacity : CardThumbnailView.Constants.missingOpacity,
-            isInBinder ? Constants.alreadyInOpacity : 1
-        )
     }
 
     private var accessibilityValue: Text {
