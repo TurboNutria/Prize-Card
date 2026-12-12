@@ -45,7 +45,7 @@ struct PassportCanvas: View {
         .background {
             ZStack {
                 Rectangle().fill(.themeBackground)
-                PassportPatternView()
+                SecurityPrintView()
             }
         }
     }

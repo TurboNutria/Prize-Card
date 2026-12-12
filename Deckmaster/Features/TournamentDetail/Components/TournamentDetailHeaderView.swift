@@ -19,7 +19,7 @@ struct TournamentDetailHeaderView: View {
                     .font(.display(.largeTitle, weight: .black))
                     .monospacedDigit()
                 Text(tournament.name)
-                    .font(.display(.title3, weight: .semibold))
+                    .font(.sectionTitle)
             } else {
                 if !tournament.isFinished {
                     Label(.tournamentInProgressLabel, systemImage: Constants.inProgressSymbol)

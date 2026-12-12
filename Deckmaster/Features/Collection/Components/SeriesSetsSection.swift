@@ -17,7 +17,7 @@ struct SeriesSetsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             Text(name)
-                .font(.display(.title3, weight: .semibold))
+                .font(.sectionTitle)
                 .accessibilityAddTraits(.isHeader)
             GlassEffectContainer {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: tileWidth), spacing: Constants.gridSpacing)], spacing: Constants.gridSpacing) {

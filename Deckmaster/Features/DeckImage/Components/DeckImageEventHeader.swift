@@ -34,7 +34,7 @@ struct DeckImageEventHeader: View {
                     .font(event.placing == nil ? .display(.largeTitle, weight: .black) : .display(.title2))
                     .monospacedDigit()
                 Text(event.name)
-                    .font(.display(.title3, weight: .semibold))
+                    .font(.sectionTitle)
                 VStack(alignment: .leading, spacing: Constants.groupSpacing) {
                     Text(event.date.formatted(.playDay))
                     if let venue = event.venue {

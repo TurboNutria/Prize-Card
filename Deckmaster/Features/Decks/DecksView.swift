@@ -53,13 +53,10 @@ struct DecksView: View {
         .overlay {
             if decks.isEmpty {
                 ContentUnavailableView {
-                    VStack(spacing: 16) {
+                    EmptyStateLabel(.decksEmptyLabel) {
                         OpenDeckBox()
                             .stroke(.themeHighlight, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
                             .frame(width: 108, height: 100)
-                            .accessibilityHidden(true)
-                        Text(.decksEmptyLabel)
-                            .font(.display(.headline, weight: .semibold))
                     }
                 } description: {
                     Text(.decksEmptyDescription)

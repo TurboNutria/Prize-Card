@@ -15,7 +15,7 @@ struct PassportRecordView: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 Text(record.recordText)
-                    .font(.display(.title, weight: .heavy))
+                    .font(.record)
                     .monospacedDigit()
                 Text(detailText)
                     .font(.caption)

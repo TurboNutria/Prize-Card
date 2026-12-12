@@ -12,16 +12,13 @@ struct MatchResultBadge: View {
     var body: some View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
-            DimensionalSurface(
-                color: result.tint,
-                shape: RoundedRectangle(cornerRadius: side * Constants.cornerFraction, style: .continuous),
-                prominence: .tinted
-            )
-            .overlay {
-                Text(result.letter)
-                    .font(.system(size: side * Constants.fontFraction, weight: .bold, design: .rounded))
-                    .foregroundStyle(result.tint.litGradient)
-            }
+            RoundedRectangle(cornerRadius: side * Constants.cornerFraction)
+                .fill(result.tint.opacity(0.16))
+                .overlay {
+                    Text(result.letter)
+                        .font(.system(size: side * Constants.fontFraction, weight: .bold, design: .monospaced))
+                        .foregroundStyle(result.tint.mix(with: .primary, by: 0.45))
+                }
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement()

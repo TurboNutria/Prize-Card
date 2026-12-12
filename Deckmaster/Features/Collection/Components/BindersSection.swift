@@ -60,7 +60,7 @@ struct BindersSection: View {
             : AnyLayout(HStackLayout(spacing: Constants.spacing))
         return layout {
             Text(.collectionBindersHeader)
-                .font(.display(.title3, weight: .semibold))
+                .font(.sectionTitle)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button(.sidebarNewBinderButton) { isCreating = true }
