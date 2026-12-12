@@ -1,15 +1,15 @@
 import SwiftUI
 
-struct DeckFilterChips: View {
+struct FilterBar<Selection: Hashable>: View {
     struct Option: Identifiable {
-        let filter: DecksFilter
+        let filter: Selection
         let title: String
 
-        var id: DecksFilter { filter }
+        var id: Selection { filter }
     }
 
     let options: [Option]
-    @Binding var selection: DecksFilter
+    @Binding var selection: Selection
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var underline

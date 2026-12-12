@@ -11,7 +11,7 @@ struct InProgressTournamentRows: View {
 
     var body: some View {
         GlassNavigationRow(value: .tournament(id: tournament.uuid)) {
-            TournamentRow(tournament: tournament)
+            PlayLogRow(item: .tournament(tournament))
         }
         Button(.tournamentAddRoundButton(nextRound), systemImage: Constants.addSymbol, action: onAddRound)
     }

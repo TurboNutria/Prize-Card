@@ -37,6 +37,42 @@ struct PlayViewDataTests {
         return match
     }
 
+    @Test func logLeadsWithOpponentAndKeepsDeckInDetail() {
+        let casual = match(date(11, 24))
+        casual.deckName = "Zekrom"
+        casual.opponentArchetypeName = "Gardevoir"
+        casual.games = [GameRecord(.win, wentFirst: true), GameRecord(.win, wentFirst: false)]
+        let item = PlayViewData.Item.match(casual)
+        #expect(item.logTitle == casual.opponentTitle)
+        #expect(item.logDetail == casual.dateAndDeckText)
+        #expect(item.logScore == "2–0")
+    }
+
+    @Test func logPromotesDeckOnceThenFallsBackToResultWithoutGames() {
+        let casual = match(date(11, 24))
+        casual.deckName = "Zekrom"
+        let item = PlayViewData.Item.match(casual)
+        #expect(item.logTitle == "Zekrom")
+        #expect(!item.logDetail.contains("Zekrom"))
+        #expect(item.logDetail.contains(String(localized: .playFilterCasualOption)))
+        #expect(item.logScore == nil)
+        casual.deckName = ""
+        casual.opponentArchetypeName = ""
+        #expect(item.logTitle == String(localized: casual.result.title))
+    }
+
+    @Test func logShowsPlacingOnlyOnceTournamentFinishes() {
+        let cup = tournament("League Cup", date(10, 19), finished: false)
+        cup.placing = 4
+        cup.playerCount = 10
+        let item = PlayViewData.Item.tournament(cup)
+        #expect(item.logScore == cup.record.recordText)
+        cup.isFinished = true
+        #expect(item.logScore == cup.placingText)
+        cup.placing = nil
+        #expect(item.logScore == cup.record.recordText)
+    }
+
     @Test func monthsAreNewestFirstAndRoundsStayInsideTheirTournament() {
         let cup = tournament("League Cup", date(10, 19))
         let rounds = [match(date(10, 19), in: cup)]

@@ -94,12 +94,12 @@ struct PlayView: View {
     @ViewBuilder
     private func list(_ data: PlayViewData, offersVenueMap: Bool) -> some View {
         if !data.isEmpty {
-            Picker(.playFilterLabel, selection: $filter) {
-                ForEach(PlayFilter.allCases, id: \.self) { filter in
-                    Text(filter.title).tag(filter)
-                }
-            }
-            .pickerStyle(.segmented)
+            FilterBar<PlayFilter>(
+                options: PlayFilter.allCases.map { .init(filter: $0, title: String(localized: $0.title)) },
+                selection: $filter
+            )
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(Text(.playFilterLabel))
             if !data.inProgress.isEmpty || !data.testingInProgress.isEmpty {
                 GlassSection(title: Text(.playInProgressHeader), titleStyle: .secondary) {
                     ForEach(data.inProgress) { tournament in
@@ -115,21 +115,30 @@ struct PlayView: View {
                 }
             }
             if offersVenueMap, !data.venues.isEmpty {
-                GlassSection {
-                    DisclosureGroup(isExpanded: $showsVenues) {
-                        if showsVenues {
-                            map(data, fillsHeight: false)
-                                .padding(.top, Constants.mapDisclosureSpacing)
-                        }
-                    } label: {
-                        Label(.playVenueMapLabel, systemImage: Constants.venueSymbol)
+                DisclosureGroup(isExpanded: $showsVenues) {
+                    if showsVenues {
+                        map(data, fillsHeight: false)
+                            .padding(.top, Constants.mapDisclosureSpacing)
                     }
+                } label: {
+                    Label(.playVenueMapLabel, systemImage: Constants.venueSymbol)
+                        .frame(minHeight: 44)
                 }
             }
             ForEach(data.months) { month in
-                GlassSection(title: Text(monthTitle(month.id)), titleStyle: .secondary) {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    Text(monthTitle(month.id))
+                        .font(.sectionTitle)
+                        .accessibilityAddTraits(.isHeader)
+                        .padding(.bottom, 4)
                     ForEach(month.items) { item in
-                        row(item)
+                        if item.id != month.items.first?.id { Divider() }
+                        NavigationLink(value: item.route) {
+                            PlayLogRow(item: item)
+                                .padding(.vertical, 12)
+                                .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
             }
@@ -146,23 +155,5 @@ struct PlayView: View {
     private func monthTitle(_ month: Date) -> String {
         let title = month.formatted(.dateTime.month(.wide).year())
         return title.prefix(1).localizedUppercase + title.dropFirst()
-    }
-
-    @ViewBuilder
-    private func row(_ item: PlayViewData.Item) -> some View {
-        switch item {
-        case .tournament(let tournament):
-            GlassNavigationRow(value: .tournament(id: tournament.uuid)) {
-                TournamentRow(tournament: tournament)
-            }
-        case .testingSession(let session):
-            GlassNavigationRow(value: .testingSession(id: session.uuid)) {
-                TestingSessionRow(session: session)
-            }
-        case .match(let match):
-            GlassNavigationRow(value: .match(id: match.uuid)) {
-                MatchRow(match: match, title: match.opponentTitle, detail: match.dateAndDeckText)
-            }
-        }
     }
 }
