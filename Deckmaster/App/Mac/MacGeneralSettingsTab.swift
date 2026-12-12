@@ -11,7 +11,7 @@ struct MacGeneralSettingsTab: View {
         let profile = profiles.first
         Form {
             Group {
-                ProfileSections(viewModel: ProfileViewModel(dependencies: dependencies, profile: profile))
+                ProfileView(viewModel: ProfileViewModel(dependencies: dependencies, profile: profile))
                 Section(.settingsAppearanceHeader) {
                     AppearanceSettingsPicker()
                 }
