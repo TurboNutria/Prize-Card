@@ -15,7 +15,7 @@ struct TrainerRecordRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             Text(stats.record.recordText)
-                .font(.display(.title, weight: .heavy))
+                .font(.record)
                 .monospacedDigit()
                 .rollingNumbers(stats.record.recordText)
             ViewThatFits(in: .horizontal) {

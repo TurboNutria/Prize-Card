@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// Interleaved security-print rosettes behind the passport fields.
-struct PassportPatternView: View {
+/// Interleaved security-print rosettes for collectible surfaces.
+struct SecurityPrintView: View {
     @Environment(\.self) private var environment
 
     var body: some View {
         Rectangle()
-            .fill(ShaderLibrary.passportGuilloche(.boundingRect, .color(ink)))
+            .fill(ShaderLibrary.securityGuilloche(.boundingRect, .color(ink)))
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }

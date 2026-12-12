@@ -13,16 +13,16 @@ struct SidebarSectionRow: View {
     @ScaledMetric(relativeTo: .body) private var avatarSide = Constants.avatarSide
 
     var body: some View {
-        if section == .trainer {
-            Label {
-                Text(section.title)
-            } icon: {
+        Label {
+            Text(section.title)
+        } icon: {
+            if section == .trainer {
                 TrainerAvatarView(avatar: avatar)
                     .frame(width: avatarSide, height: avatarSide)
                     .accessibilityHidden(true)
+            } else {
+                SymbolTileView(symbol: section.symbol, tone: section.tone, appearance: .navigation)
             }
-        } else {
-            TileLabel(section.title, symbol: section.symbol, tone: section.tone)
         }
     }
 }

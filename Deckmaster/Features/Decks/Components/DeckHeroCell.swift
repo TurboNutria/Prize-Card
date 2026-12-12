@@ -41,7 +41,7 @@ struct DeckHeroCell: View {
             VStack(alignment: .leading, spacing: Constants.textSpacing) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(deck.name)
-                        .font(.display(.headline, weight: .semibold))
+                        .font(.objectTitle)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
                     if deck.isFavorite {

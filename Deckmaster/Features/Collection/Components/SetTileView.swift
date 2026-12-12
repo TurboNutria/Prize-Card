@@ -29,7 +29,7 @@ struct SetTileView: View {
                     .rollingNumber(owned)
                     .accessibilityLabel(Text(.collectionSetProgressLabel(owned, set.officialCardCount)))
             }
-            .font(.caption.monospaced())
+            .font(.collectorMetadata)
             .foregroundStyle(.secondary)
             ProgressBarView(fraction: fraction)
             SetLogoView(setID: set.setID, name: set.name, logoURL: set.logoURL)

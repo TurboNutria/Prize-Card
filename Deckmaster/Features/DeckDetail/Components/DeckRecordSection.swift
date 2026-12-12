@@ -42,7 +42,7 @@ struct DeckRecordSection: View {
         return VStack(alignment: .leading, spacing: Constants.spacing) {
             layout {
                 Text(stats.record.recordText)
-                    .font(.display(.title, weight: .heavy))
+                    .font(.record)
                     .monospacedDigit()
                     .rollingNumbers(stats.record.recordText)
                 if !stacked { Spacer() }
