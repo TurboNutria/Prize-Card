@@ -81,13 +81,8 @@ struct LogMatchView: View {
 
     private var resultSection: some View {
         Section {
-            Picker(.logMatchResultHeader, selection: $viewModel.result) {
-                ForEach(MatchResult.allCases, id: \.self) { result in
-                    Text(result.title).tag(Optional(result))
-                }
-            }
-            .pickerStyle(.segmented)
-            .disabled(!viewModel.games.isEmpty)
+            MatchResultSelector(selection: $viewModel.result)
+                .disabled(!viewModel.games.isEmpty)
         } header: {
             Text(.logMatchResultHeader)
         } footer: {
