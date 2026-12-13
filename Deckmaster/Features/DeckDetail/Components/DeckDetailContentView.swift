@@ -318,6 +318,7 @@ struct DeckDetailContentView: View {
         case .editList: sheet = .editList
         case .settings: sheet = .settings
         case .copyList: Pasteboard.copy(exportText)
+        case .exportPDF: sheet = .share(.pdf)
         case .shareImage: sheet = .share(.image)
         case .printProxies: sheet = .share(.proxies)
         case .stats: navigation?.path.append(.deckStats(deckID: deck.uuid))

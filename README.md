@@ -41,6 +41,7 @@ Unfolded, the app shows the sidebar and the detail side by side. Folded, it swit
 - Standard and Expanded decks, checked against the deck rules (60 cards, 4 copies, ACE SPEC, Radiant).
 - Cards you're missing show greyed out, with an owned/needed count.
 - Import and export Pokémon TCG Live lists. Start from top community lists on Limitless.
+- Choose **Export decklist as PDF** in a deck’s menu to preview, save, print or share a text list with your full name, Play! Pokémon Player ID and birth year. The ID defaults to the one in your profile. Edits stay in the export.
 - Editing a deck that already has matches saves a new version, so stats can be compared between lists.
 - Suggestions from Apple Intelligence (Foundation Models), when the device supports it.
 - Share a deck as an image, or print proxies at real size.
