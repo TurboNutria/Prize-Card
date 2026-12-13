@@ -1,12 +1,13 @@
 import SwiftData
 import SwiftUI
 
-/// The deck as an image or as proxies to print. It reads the catalog and the
+/// The deck as a PDF, an image or proxies. It reads the catalog and the
 /// collection itself, so the deck page and the Decks grid can both open it.
 struct DeckShareView: View {
     let deck: Deck
     let kind: DeckShareKind
 
+    @Query(sort: \TrainerProfile.createdAt) private var profiles: [TrainerProfile]
     @Query private var catalog: [CatalogCard]
     /// Other printings of the deck's Trainers and Energy, for reprints that keep them legal.
     @Query private var sameName: [CatalogCard]
@@ -40,6 +41,12 @@ struct DeckShareView: View {
             now: .now
         )
         switch kind {
+        case .pdf:
+            DeckPDFView(viewModel: DeckPDFViewModel(
+                deckName: deck.name,
+                list: data.exportList,
+                playerID: profiles.first?.playerID
+            ))
         case .image:
             let hero = catalog.first { $0.cardID == deck.heroCardID }
             DeckImageView(viewModel: DeckImageViewModel(

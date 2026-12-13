@@ -4,6 +4,7 @@ enum DeckCommand {
     case editList
     case settings
     case copyList
+    case exportPDF
     case shareImage
     case printProxies
     case stats
