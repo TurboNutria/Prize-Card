@@ -30,7 +30,13 @@ struct CardDetailContentView: View {
     }
 
     var body: some View {
+        // Built once per update: hundreds of sets and, for basic Energy, dozens
+        // of printings make rebuilding these per lookup hang the page.
+        let setsByID = Dictionary(sets.map { ($0.setID, $0) }, uniquingKeysWith: { first, _ in first })
         let set = setsByID[card.setID]
+        let reprints = LegalReprints(catalog: sameName, sets: sets)
+        let printings = sortedPrintings(setsByID: setsByID)
+        let printingCandidateIDs = candidatesNeedingDetails(setReleaseDate: set?.releaseDate, reprints: reprints)
         let quantities = owned.reduce(into: [CardVariant: Int]()) { $0[$1.variant, default: 0] += $1.quantity }
         let total = quantities.values.reduce(0, +)
         let theme = CardTheme(hue: card.hue)
@@ -47,13 +53,13 @@ struct CardDetailContentView: View {
                         VStack(spacing: Constants.sectionSpacing) {
                             CardDetailTitleView(card: card, set: set, theme: theme, alignment: .leading, font: .largeTitle.bold())
                             ownedSection(quantities: quantities, total: total, theme: theme)
-                            playabilitySection(set: set, theme: theme)
+                            playabilitySection(set: set, reprints: reprints, theme: theme)
                             SideBySideSections {
                                 CardDecksSection(card: card, theme: theme)
                             } second: {
                                 CardBindersSection(card: card, theme: theme, viewModel: viewModel)
                             }
-                            printingsSection(theme: theme, wraps: true)
+                            printingsSection(printings, setsByID: setsByID, theme: theme, wraps: true)
                         }
                         .labeledContentStyle(RowLabeledContentStyle(valueStyle: theme.secondaryText))
                     }
@@ -67,10 +73,10 @@ struct CardDetailContentView: View {
                                     headerGeometry.bottom = $0
                                 }
                             ownedSection(quantities: quantities, total: total, theme: theme)
-                            playabilitySection(set: set, theme: theme)
+                            playabilitySection(set: set, reprints: reprints, theme: theme)
                             CardDecksSection(card: card, theme: theme)
                             CardBindersSection(card: card, theme: theme, viewModel: viewModel)
-                            printingsSection(theme: theme, wraps: false)
+                            printingsSection(printings, setsByID: setsByID, theme: theme, wraps: false)
                         }
                         .labeledContentStyle(RowLabeledContentStyle(valueStyle: theme.secondaryText))
                         .padding(.horizontal, Constants.horizontalPadding)
@@ -115,7 +121,7 @@ struct CardDetailContentView: View {
         }
     }
 
-    private func playabilitySection(set: CatalogSet?, theme: CardTheme) -> some View {
+    private func playabilitySection(set: CatalogSet?, reprints: LegalReprints, theme: CardTheme) -> some View {
         GlassSection(title: Text(.cardDetailPlayabilityHeader), titleStyle: theme.secondaryText) {
             CardPlayabilityRows(card: card, set: set, reprints: reprints, state: viewModel.detailsState, theme: theme) {
                 Task { await viewModel.loadDetails() }
@@ -124,7 +130,7 @@ struct CardDetailContentView: View {
     }
 
     @ViewBuilder
-    private func printingsSection(theme: CardTheme, wraps: Bool) -> some View {
+    private func printingsSection(_ printings: [CatalogCard], setsByID: [String: CatalogSet], theme: CardTheme, wraps: Bool) -> some View {
         if !printings.isEmpty {
             GlassSection(title: Text(.cardDetailOtherPrintingsHeader), titleStyle: theme.secondaryText) {
                 OtherPrintingsRow(cards: printings, setsByID: setsByID, labelStyle: theme.secondaryText, wraps: wraps)
@@ -132,31 +138,24 @@ struct CardDetailContentView: View {
         }
     }
 
-    private var setsByID: [String: CatalogSet] {
-        Dictionary(sets.map { ($0.setID, $0) }, uniquingKeysWith: { first, _ in first })
-    }
-
     /// Pokémon need the candidates' details to compare attacks. Trainers and
     /// Energy only need a legal reprint's, to compare its text when this
     /// printing rotated out.
-    private var printingCandidateIDs: [String] {
+    private func candidatesNeedingDetails(setReleaseDate: Date?, reprints: LegalReprints) -> [String] {
         guard card.category == .pokemon else {
-            let releaseDate = setsByID[card.setID]?.releaseDate
             let ids = GameFormat.allCases.flatMap {
-                card.reprintsNeedingDetails(in: $0, setReleaseDate: releaseDate, now: .now, reprints: reprints)
+                card.reprintsNeedingDetails(in: $0, setReleaseDate: setReleaseDate, now: .now, reprints: reprints)
             }
             return Array(Set(ids)).sorted()
         }
         return sameName.filter { $0.detailsFetchedAt == nil }.map(\.cardID).sorted()
     }
 
-    private var reprints: LegalReprints {
-        LegalReprints(catalog: sameName, sets: sets)
-    }
-
-    private var printings: [CatalogCard] {
-        sameName.filter(card.isPrinting(of:)).sorted {
-            (setsByID[$0.setID]?.releaseDate ?? .distantPast, $1.cardID) > (setsByID[$1.setID]?.releaseDate ?? .distantPast, $0.cardID)
-        }
+    /// Newest first, reading each printing's release date once rather than per comparison.
+    private func sortedPrintings(setsByID: [String: CatalogSet]) -> [CatalogCard] {
+        sameName.filter(card.isPrinting(of:))
+            .map { (card: $0, releaseDate: setsByID[$0.setID]?.releaseDate ?? .distantPast, cardID: $0.cardID) }
+            .sorted { ($0.releaseDate, $1.cardID) > ($1.releaseDate, $0.cardID) }
+            .map(\.card)
     }
 }

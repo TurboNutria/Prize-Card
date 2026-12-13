@@ -1,10 +1,4 @@
-import PDFKit
 import SwiftUI
-#if canImport(UIKit)
-import UIKit
-#else
-import AppKit
-#endif
 
 /// Real-size proxies to print: which cards, which paper, a preview, and
 /// Print or Share. It goes inside a navigation stack: its own in a sheet, or
@@ -38,7 +32,9 @@ struct ProxySheetView: View {
             }
             ToolbarItemGroup(placement: .confirmationAction) {
                 if let pdf = viewModel.pdf, !viewModel.isRendering {
-                    Button(.proxiesPrintButton, systemImage: Constants.printSymbol) { print(pdf) }
+                    Button(.proxiesPrintButton, systemImage: Constants.printSymbol) {
+                        PDFPrinter.present(pdf, jobName: viewModel.source.fileName, actualSize: true)
+                    }
                 }
                 if let fileURL = viewModel.fileURL, !viewModel.isRendering {
                     ShareLink(item: fileURL)
@@ -94,29 +90,6 @@ struct ProxySheetView: View {
     private var summary: String {
         [String(localized: .deckCardCountLabel(viewModel.copies.count)), String(localized: .proxiesPageCountLabel(viewModel.pageCount))]
             .joined(separator: TextSeparator.middleDot)
-    }
-
-    private func print(_ pdf: Data) {
-        let jobName = viewModel.source.fileName
-        #if canImport(UIKit)
-        let controller = UIPrintInteractionController.shared
-        let info = UIPrintInfo.printInfo()
-        // A document, not a photo: photo paper would scale the cards off their real size.
-        info.outputType = .general
-        info.jobName = jobName
-        controller.printInfo = info
-        controller.printingItem = pdf
-        controller.present(animated: true)
-        #else
-        // No scaling, so the cards print at their real size.
-        guard let operation = PDFDocument(data: pdf)?.printOperation(for: .shared, scalingMode: .pageScaleNone, autoRotate: false) else { return }
-        operation.jobTitle = jobName
-        if let window = NSApp.keyWindow {
-            operation.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
-        } else {
-            operation.run()
-        }
-        #endif
     }
 }
 

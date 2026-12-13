@@ -17,6 +17,7 @@ struct DeckMenuContent: View {
             Divider()
             Button(.commandsCopyListButton) { deck?.perform(.copyList) }
                 .keyboardShortcut(Constants.copyListShortcut, modifiers: [.command, .shift])
+            Button(.deckPdfTitle) { deck?.perform(.exportPDF) }
             Button(.commandsShareImageButton) { deck?.perform(.shareImage) }
             Button(.commandsPrintProxiesButton) { deck?.perform(.printProxies) }
             Divider()
