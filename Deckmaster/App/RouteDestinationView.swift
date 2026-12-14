@@ -26,6 +26,8 @@ struct RouteDestinationView: View {
                 DeckStatsView(deckID: deckID, viewModel: DeckStatsViewModel(dependencies: dependencies))
             case .match(let id):
                 MatchDetailView(viewModel: MatchDetailViewModel(matchID: id, dependencies: dependencies))
+            case .gameLog(let id):
+                GameLogView(viewModel: GameLogViewModel(logID: id, dependencies: dependencies))
             case .tournament(let id):
                 TournamentDetailView(viewModel: TournamentDetailViewModel(tournamentID: id, dependencies: dependencies))
             case .testingSession(let id):

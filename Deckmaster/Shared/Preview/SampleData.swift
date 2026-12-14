@@ -172,6 +172,18 @@ enum SampleData {
             for result in [MatchResult.win, .win, .loss] {
                 _ = try? play.logMatch(MatchDraft(date: .now, result: result, opponentArchetypeName: "Zekrom", deckID: deckID, testingSessionID: sessionID))
             }
+            // A game pasted from Live, for the game log page.
+            let logID = UUID()
+            var live = MatchDraft(
+                date: .now,
+                result: .win,
+                games: [GameRecord(.win, wentFirst: false, logID: logID)],
+                opponentArchetypeName: "Alakazam",
+                deckID: deckID,
+                testingSessionID: sessionID
+            )
+            live.newLogs = [logID: SampleLiveLog.text]
+            _ = try? play.logMatch(live)
         }
     }
 }

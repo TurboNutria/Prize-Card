@@ -31,6 +31,55 @@ struct LogMatchViewModelTests {
         #expect(viewModel.matchID == nil)
     }
 
+    @Test func aPastedLiveGameAddsAGameWithItsResultAndTurnOrder() throws {
+        let viewModel = LogMatchViewModel.new(dependencies: dependencies, now: now)
+
+        viewModel.pasteLiveGame(try Fixture.text("live-en-concede"))
+
+        #expect(viewModel.games.count == 1)
+        #expect(viewModel.games[0].result == .loss)
+        #expect(viewModel.games[0].wentFirst == false)
+        #expect(viewModel.result == .loss)
+        #expect(viewModel.opponentPokemonSeen == ["Mega Audino ex", "Latias ex", "Mega Rayquaza ex"])
+        #expect(viewModel.draft.opponentArchetypeID == nil, "The opponent is left for the trainer")
+        #expect(viewModel.save())
+
+        let match = try #require(try context.fetch(FetchDescriptor<Match>()).first)
+        let logID = try #require(match.games.first?.logID)
+        let log = try #require(try context.fetch(FetchDescriptor<GameLog>()).first)
+        #expect(log.uuid == logID)
+        #expect(!log.text.contains("PrizeTester_"))
+        #expect(!log.text.contains("RivalLake"))
+    }
+
+    @Test func aBestOfThreeFromLiveSetsTheMatch() throws {
+        let viewModel = LogMatchViewModel.new(dependencies: dependencies, now: now)
+
+        viewModel.pasteLiveGame(try Fixture.text("live-en-concede"))
+        viewModel.pasteLiveGame(try Fixture.text("live-es-win"))
+        viewModel.pasteLiveGame(try Fixture.text("live-en-prizes"))
+
+        #expect(viewModel.games.map(\.result) == [.loss, .win, .loss])
+        #expect(viewModel.result == .loss)
+        #expect(!viewModel.canAddGame)
+        #expect(viewModel.save())
+        #expect(try context.fetchCount(FetchDescriptor<GameLog>()) == 3)
+    }
+
+    @Test func pastingTheSameGameTwiceOrSomethingElseIsRefused() throws {
+        let viewModel = LogMatchViewModel.new(dependencies: dependencies, now: now)
+        let text = try Fixture.text("live-en-prizes")
+
+        viewModel.pasteLiveGame(text)
+        viewModel.pasteLiveGame(text)
+        #expect(viewModel.games.count == 1)
+        #expect(viewModel.liveGameError == .logMatchLiveDuplicateMessage)
+
+        viewModel.pasteLiveGame("4 Dreepy TWM 128")
+        #expect(viewModel.games.count == 1)
+        #expect(viewModel.liveGameError == .logMatchLiveUnreadableMessage)
+    }
+
     @Test func aGivenDeckWins() throws {
         let lucario = try dependencies.decks.createDeck(name: "Lucario", format: .standard, cards: list)
         #expect(LogMatchViewModel.new(dependencies: dependencies, deckID: lucario, now: now).draft.deckID == lucario)

@@ -1,0 +1,272 @@
+Setup
+Rivalworks chose heads for the opening coin flip.
+Rivalworks won the coin toss.
+Rivalworks decided to go first.
+Rivalworks drew 7 cards for the opening hand.
+- 7 drawn cards.
+PrizeTester_ drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Mega Kangaskhan ex, Basic Grass Energy, Lillie's Pearl, Teal Mask Ogerpon ex, Boss's Orders, Latias ex, Mega Kangaskhan ex
+Rivalworks played Dunsparce to the Active Spot.
+PrizeTester_ played Mega Kangaskhan ex to the Active Spot.
+PrizeTester_ played Latias ex to the Bench.
+PrizeTester_ played Teal Mask Ogerpon ex to the Bench.
+
+Rivalworks's Turn
+Rivalworks drew a card.
+Rivalworks played Battle Cage to the Stadium spot.
+Rivalworks attached Lucky Helmet to Dunsparce in the Active Spot.
+Rivalworks ended their turn.
+
+PrizeTester_'s Turn
+PrizeTester_ drew Prism Energy.
+PrizeTester_'s Mega Kangaskhan ex used Run Errand.
+- PrizeTester_ drew 2 cards.
+   • Night Stretcher, Energy Switch
+PrizeTester_'s Teal Mask Ogerpon ex used Teal Dance.
+- PrizeTester_ attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- PrizeTester_ drew Basic Water Energy.
+PrizeTester_ attached Prism Energy to Teal Mask Ogerpon ex on the Bench.
+PrizeTester_ ended their turn.
+
+Rivalworks's Turn
+Rivalworks drew a card.
+Rivalworks played Dawn.
+- Rivalworks drew 3 cards.
+   • Abra, Kadabra, Alakazam
+- Rivalworks shuffled their deck.
+Rivalworks played Abra to the Bench.
+Rivalworks attached Telepathic Psychic Energy to Abra on the Bench.
+Telepathic Psychic Energy was activated.
+- Rivalworks drew 2 cards and played them to the Bench.
+   • Abra, Abra
+- Rivalworks shuffled their deck.
+Rivalworks evolved Dunsparce to Dudunsparce in the Active Spot.
+Rivalworks played Dudunsparce.
+- Rivalworks drew 3 cards.
+- Rivalworks shuffled 3 cards into their deck.
+   • Dudunsparce, Dunsparce, Lucky Helmet
+Rivalworks's Abra is now in the Active Spot.
+Rivalworks's Abra used Teleportation Attack on PrizeTester_’s Mega Kangaskhan ex for 10 damage.
+- Rivalworks's Abra was switched with Rivalworks's Abra to become the Active Pokémon.
+Rivalworks's Abra is now in the Active Spot.
+
+PrizeTester_'s Turn
+PrizeTester_ drew Basic Grass Energy.
+PrizeTester_'s Teal Mask Ogerpon ex used Teal Dance.
+- PrizeTester_ attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- PrizeTester_ drew Boss's Orders.
+PrizeTester_'s Mega Kangaskhan ex used Run Errand.
+- PrizeTester_ drew 2 cards.
+   • Basic Grass Energy, Energy Switch
+PrizeTester_ retreated Mega Kangaskhan ex to the Bench.
+PrizeTester_'s Teal Mask Ogerpon ex is now in the Active Spot.
+PrizeTester_ attached Basic Water Energy to Mega Kangaskhan ex on the Bench.
+PrizeTester_'s Teal Mask Ogerpon ex used Myriad Leaf Shower on Rivalworks’s Abra for 120 damage.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • 3 attached Energy: 90 damage
+   • Total damage: 120 damage
+
+Rivalworks's Abra was Knocked Out!
+PrizeTester_ took a Prize card.
+Basic Psychic Energy was added to PrizeTester_'s hand.
+Rivalworks's Abra is now in the Active Spot.
+
+Rivalworks's Turn
+Rivalworks drew a card.
+Rivalworks played Dunsparce to the Bench.
+Rivalworks evolved Abra to Kadabra on the Bench.
+Rivalworks's Kadabra used Psychic Draw.
+- Rivalworks drew 2 cards.
+Rivalworks played Eri.
+- PrizeTester_ discarded 2 cards.
+   • Energy Switch, Energy Switch
+Rivalworks evolved Abra to Kadabra in the Active Spot.
+Rivalworks's Kadabra used Psychic Draw.
+- Rivalworks drew 2 cards.
+Rivalworks attached Basic Psychic Energy to Kadabra on the Bench.
+Rivalworks played Poké Pad.
+- Rivalworks drew Dudunsparce.
+- Rivalworks shuffled their deck.
+Rivalworks's Kadabra used Super Psy Bolt on PrizeTester_’s Teal Mask Ogerpon ex for 30 damage.
+
+PrizeTester_'s Turn
+PrizeTester_ drew Moltres.
+PrizeTester_'s Teal Mask Ogerpon ex used Teal Dance.
+- PrizeTester_ attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+- PrizeTester_ drew Switch.
+PrizeTester_ attached Basic Psychic Energy to Mega Kangaskhan ex on the Bench.
+PrizeTester_'s Teal Mask Ogerpon ex used Myriad Leaf Shower on Rivalworks’s Kadabra for 180 damage.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • 5 attached Energy: 150 damage
+   • Total damage: 180 damage
+
+Rivalworks's Kadabra was Knocked Out!
+- 2 cards were discarded from Rivalworks's Kadabra.
+   • Telepathic Psychic Energy, Abra
+PrizeTester_ took a Prize card.
+Meowth ex was added to PrizeTester_'s hand.
+Rivalworks's Kadabra is now in the Active Spot.
+
+Rivalworks's Turn
+Rivalworks drew a card.
+Rivalworks played Sacred Ash.
+- Rivalworks shuffled 3 cards into their deck.
+   • Kadabra, Abra, Abra
+Rivalworks evolved Dunsparce to Dudunsparce on the Bench.
+Rivalworks evolved Kadabra to Alakazam in the Active Spot.
+Rivalworks's Alakazam used Psychic Draw.
+- Rivalworks drew 3 cards.
+Rivalworks played Abra to the Bench.
+Rivalworks played Dudunsparce.
+- Rivalworks drew 3 cards.
+- Rivalworks shuffled 2 cards into their deck.
+   • Dudunsparce, Dunsparce
+Rivalworks attached Lucky Helmet to Alakazam in the Active Spot.
+Rivalworks played Fezandipiti ex to the Bench.
+Rivalworks's Fezandipiti ex used Flip the Script.
+- Rivalworks drew 3 cards.
+Rivalworks played Hilda.
+- Rivalworks drew 2 cards.
+   • Kadabra, Telepathic Psychic Energy
+- Rivalworks shuffled their deck.
+Rivalworks attached Telepathic Psychic Energy to Abra on the Bench.
+Telepathic Psychic Energy was activated.
+- Rivalworks drew 2 cards and played them to the Bench.
+   • Abra, Abra
+- Rivalworks shuffled their deck.
+Rivalworks's Alakazam used Powerful Hand.
+- Rivalworks put 24 damage counters on Rivalworks's Teal Mask Ogerpon ex.
+PrizeTester_'s Teal Mask Ogerpon ex was Knocked Out!
+- 4 cards were discarded from PrizeTester_'s Teal Mask Ogerpon ex.
+   • Basic Grass Energy, Prism Energy, Basic Grass Energy, Basic Grass Energy
+Rivalworks took 2 Prize cards.
+A card was added to Rivalworks's hand.
+A card was added to Rivalworks's hand.
+PrizeTester_'s Mega Kangaskhan ex is now in the Active Spot.
+
+PrizeTester_'s Turn
+PrizeTester_ drew Chien-Pao.
+PrizeTester_ played Meowth ex to the Bench.
+PrizeTester_'s Meowth ex used Last-Ditch Catch.
+- PrizeTester_ drew Cyrano.
+- PrizeTester_ shuffled their deck.
+PrizeTester_ played Cyrano.
+- PrizeTester_ drew 3 cards.
+   • Lillie's Clefairy ex, Talonflame ex, Teal Mask Ogerpon ex
+- PrizeTester_ shuffled their deck.
+PrizeTester_ played Night Stretcher.
+- PrizeTester_ moved PrizeTester_'s Basic Grass Energy to their hand.
+PrizeTester_ attached Basic Grass Energy to Mega Kangaskhan ex in the Active Spot.
+PrizeTester_ played Talonflame ex to the Bench.
+PrizeTester_ played Lillie's Clefairy ex to the Bench.
+PrizeTester_ attached Lillie's Pearl to Lillie's Clefairy ex on the Bench.
+PrizeTester_ played Teal Mask Ogerpon ex to the Bench.
+PrizeTester_'s Mega Kangaskhan ex used Run Errand.
+- PrizeTester_ drew 2 cards.
+   • Crispin, Area Zero Underdepths
+PrizeTester_ played Area Zero Underdepths to the Stadium spot.
+- Rivalworks discarded Battle Cage.
+PrizeTester_'s Mega Kangaskhan ex used Rapid-Fire Combo on Rivalworks’s Alakazam for 200 damage.
+- Damage breakdown:
+   • Base damage: 200 damage
+   • 0 heads: 0 damage
+   • Total damage: 200 damage
+
+- PrizeTester_ flipped a coin and it landed on tails.
+Rivalworks's Alakazam was Knocked Out!
+- 4 cards were discarded from Rivalworks's Alakazam.
+   • Basic Psychic Energy, Kadabra, Abra, Lucky Helmet
+Lucky Helmet was activated.
+- Rivalworks drew 2 cards.
+PrizeTester_ took a Prize card.
+Ultra Ball was added to PrizeTester_'s hand.
+Rivalworks's Abra is now in the Active Spot.
+
+Rivalworks's Turn
+Rivalworks drew a card.
+Rivalworks evolved Abra to Kadabra on the Bench.
+Rivalworks's Kadabra used Psychic Draw.
+- Rivalworks drew 2 cards.
+Rivalworks's Fezandipiti ex used Flip the Script.
+- Rivalworks drew 3 cards.
+Rivalworks played Battle Cage to the Stadium spot.
+- PrizeTester_ discarded Area Zero Underdepths.
+Rivalworks played Rare Candy.
+- Rivalworks evolved Abra to Alakazam in the Active Spot.
+Rivalworks's Alakazam used Psychic Draw.
+- Rivalworks drew 3 cards.
+Rivalworks evolved Abra to Kadabra on the Bench.
+Rivalworks's Kadabra used Psychic Draw.
+- Rivalworks drew 2 cards.
+Rivalworks played Dunsparce to the Bench.
+Rivalworks played Lana's Aid.
+- Rivalworks moved Rivalworks's 3 cards to their hand.
+   • Basic Psychic Energy, Alakazam, Kadabra
+Rivalworks attached Basic Psychic Energy to Kadabra on the Bench.
+Rivalworks played Genesect to the Bench.
+Rivalworks attached Air Balloon to Genesect on the Bench.
+Rivalworks's Alakazam used Powerful Hand.
+- Rivalworks put 40 damage counters on Rivalworks's Mega Kangaskhan ex.
+PrizeTester_'s Mega Kangaskhan ex was Knocked Out!
+- 3 cards were discarded from PrizeTester_'s Mega Kangaskhan ex.
+   • Basic Water Energy, Basic Psychic Energy, Basic Grass Energy
+Rivalworks took 3 Prize cards.
+A card was added to Rivalworks's hand.
+A card was added to Rivalworks's hand.
+A card was added to Rivalworks's hand.
+PrizeTester_'s Talonflame ex is now in the Active Spot.
+
+PrizeTester_'s Turn
+PrizeTester_ drew Mega Kangaskhan ex.
+PrizeTester_ played Mega Kangaskhan ex to the Bench.
+PrizeTester_ played Crispin.
+- PrizeTester_ drew Basic Grass Energy.
+- PrizeTester_ attached Basic Psychic Energy to Talonflame ex in the Active Spot.
+- PrizeTester_ shuffled their deck.
+PrizeTester_ attached Basic Grass Energy to Talonflame ex in the Active Spot.
+PrizeTester_'s Talonflame ex used Talon Hunt on Rivalworks’s Alakazam for 150 damage.
+- PrizeTester_ drew 2 cards.
+   • Unfair Stamp, Prism Energy
+- PrizeTester_ shuffled their deck.
+Rivalworks's Alakazam was Knocked Out!
+- 2 cards were discarded from Rivalworks's Alakazam.
+   • Telepathic Psychic Energy, Abra
+PrizeTester_ took a Prize card.
+Judge was added to PrizeTester_'s hand.
+Rivalworks's Kadabra is now in the Active Spot.
+
+Rivalworks's Turn
+Rivalworks drew a card.
+Rivalworks's Fezandipiti ex used Flip the Script.
+- Rivalworks drew 3 cards.
+Rivalworks attached Enriching Energy to Dunsparce on the Bench.
+Enriching Energy was activated.
+- Rivalworks drew 4 cards.
+Rivalworks played Special Red Card.
+- PrizeTester_ shuffled their hand.
+- PrizeTester_ put 10 cards on the bottom of their deck.
+   • Chien-Pao, Moltres, Unfair Stamp, Ultra Ball, Mega Kangaskhan ex, Switch, Judge, Prism Energy, Boss's Orders, Boss's Orders
+- PrizeTester_ drew 3 cards.
+   • Area Zero Underdepths, Energy Switch, Crispin
+Rivalworks evolved Dunsparce to Dudunsparce on the Bench.
+Rivalworks evolved Kadabra to Alakazam on the Bench.
+Rivalworks's Alakazam used Psychic Draw.
+- Rivalworks drew 3 cards.
+Rivalworks played Dudunsparce.
+- Rivalworks drew a card.
+- Rivalworks shuffled 3 cards into their deck.
+   • Dudunsparce, Enriching Energy, Dunsparce
+Rivalworks evolved Kadabra to Alakazam in the Active Spot.
+Rivalworks's Alakazam used Psychic Draw.
+- Rivalworks drew 3 cards.
+Rivalworks's Alakazam used Powerful Hand.
+- Rivalworks put 66 damage counters on Rivalworks's Talonflame ex.
+PrizeTester_'s Talonflame ex was Knocked Out!
+- 2 cards were discarded from PrizeTester_'s Talonflame ex.
+   • Basic Psychic Energy, Basic Grass Energy
+Rivalworks took a Prize card.
+A card was added to Rivalworks's hand.
+Opponent took all of their Prize cards. Rivalworks wins.

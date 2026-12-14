@@ -58,7 +58,14 @@ struct MatchDetailContentView: View {
             if !match.games.isEmpty {
                 GlassSection(title: Text(.logMatchGamesHeader), titleStyle: .secondary) {
                     ForEach(Array(match.games.enumerated()), id: \.offset) { index, game in
-                        MatchGameRow(number: index + 1, game: game)
+                        if let logID = game.logID {
+                            GlassNavigationRow(value: .gameLog(id: logID)) {
+                                MatchGameRow(number: index + 1, game: game)
+                            }
+                            .accessibilityHint(Text(.matchDetailGameLogHint))
+                        } else {
+                            MatchGameRow(number: index + 1, game: game)
+                        }
                     }
                 }
             }

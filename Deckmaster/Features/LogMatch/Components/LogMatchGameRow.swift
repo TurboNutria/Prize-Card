@@ -2,6 +2,10 @@ import SwiftUI
 
 /// One game: its result, and who went first.
 struct LogMatchGameRow: View {
+    private enum Constants {
+        static let liveSymbol = "list.bullet.rectangle"
+    }
+
     let number: Int
     @Binding var game: LogMatchViewModel.GameInput
 
@@ -9,6 +13,11 @@ struct LogMatchGameRow: View {
         VStack(alignment: .leading) {
             HStack {
                 Text(.logMatchGameLabel(number))
+                if game.logID != nil {
+                    Label(.logMatchLiveGameBadge, systemImage: Constants.liveSymbol)
+                        .labelStyle(.iconOnly)
+                        .foregroundStyle(.secondary)
+                }
                 Spacer()
                 Picker(.logMatchTurnLabel, selection: $game.wentFirst) {
                     Text(.logMatchWentFirstOption).tag(Bool?.some(true))

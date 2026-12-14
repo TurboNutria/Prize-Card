@@ -17,6 +17,7 @@ final class AppDependencies {
     let cardDetails: any CardDetailsLoading
     let matcher: any CardMatching
     let resolver: any CardResolving
+    let liveLogCards: any LiveLogCardReading
     let images: any ImageCaching
     let camera: any CameraAccessing
     let location: any LocationProviding
@@ -39,6 +40,7 @@ final class AppDependencies {
         modelContainer: ModelContainer,
         client: any TCGdexFetching = TCGdexClient(),
         limitless: any LimitlessFetching = LimitlessClient(),
+        localizedNames: any LocalizedCardNamesFetching = TCGdexLocalizedClient(),
         images: any ImageCaching = ImageCache(),
         camera: any CameraAccessing = CameraAccess(),
         location: any LocationProviding = DeviceLocation(),
@@ -65,6 +67,7 @@ final class AppDependencies {
         self.cardDetails = CardDetailsLoader(modelContainer: modelContainer, client: client)
         self.matcher = CardMatcher(modelContainer: modelContainer)
         self.resolver = CardResolver(modelContainer: modelContainer)
+        self.liveLogCards = LiveLogCardReader(modelContainer: modelContainer, client: localizedNames)
         self.images = images
         self.camera = camera
         self.location = location

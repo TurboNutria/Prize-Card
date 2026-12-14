@@ -1,0 +1,106 @@
+Setup
+PrizeTester_ chose tails for the opening coin flip.
+RivalLake won the coin toss.
+RivalLake decided to go first.
+PrizeTester_ drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Mega Kangaskhan ex, Boss's Orders, Teal Mask Ogerpon ex, Passimian, Basic Grass Energy, Prism Energy, Lillie's Pearl
+RivalLake drew 7 cards for the opening hand.
+- 7 drawn cards.
+PrizeTester_ played Mega Kangaskhan ex to the Active Spot.
+PrizeTester_ played Teal Mask Ogerpon ex to the Bench.
+PrizeTester_ played Passimian to the Bench.
+RivalLake played Mega Audino ex to the Active Spot.
+RivalLake played Latias ex to the Bench.
+
+RivalLake's Turn
+RivalLake drew a card.
+RivalLake played Mega Rayquaza ex to the Bench.
+RivalLake's Mega Rayquaza ex used Ruler's Roar.
+- PrizeTester_ shuffled their cards.
+RivalLake attached Basic Psychic Energy to Mega Audino ex in the Active Spot.
+RivalLake ended their turn.
+
+PrizeTester_'s Turn
+PrizeTester_ drew Mega Kangaskhan ex.
+PrizeTester_'s Teal Mask Ogerpon ex used Teal Dance.
+- PrizeTester_ attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- PrizeTester_ drew Meowth ex.
+PrizeTester_'s Mega Kangaskhan ex used Run Errand.
+- PrizeTester_ drew 2 cards.
+   • Crispin, Iron Leaves ex
+PrizeTester_ played Meowth ex to the Bench.
+PrizeTester_'s Meowth ex used Last-Ditch Catch.
+- PrizeTester_ drew Cyrano.
+- PrizeTester_ shuffled their deck.
+PrizeTester_ played Cyrano.
+- PrizeTester_ drew 3 cards.
+   • Latias ex, Lillie's Clefairy ex, Talonflame ex
+- PrizeTester_ shuffled their deck.
+PrizeTester_ played Latias ex to the Bench.
+PrizeTester_ played Lillie's Clefairy ex to the Bench.
+PrizeTester_ ended their turn.
+
+RivalLake's Turn
+RivalLake drew a card.
+RivalLake played Crispin.
+- RivalLake drew Basic Lightning Energy.
+- RivalLake attached Basic Fire Energy to Mega Rayquaza ex on the Bench.
+- RivalLake shuffled their deck.
+RivalLake attached Basic Lightning Energy to Mega Rayquaza ex on the Bench.
+RivalLake's Mega Audino ex used Kaleidowaltz.
+- RivalLake flipped 3 coins, and 1 landed on heads.
+- RivalLake attached Basic Fire Energy to Mega Rayquaza ex on the Bench.
+- RivalLake attached Basic Lightning Energy to Mega Audino ex in the Active Spot.
+- RivalLake shuffled their deck.
+
+PrizeTester_'s Turn
+PrizeTester_ drew Ultra Ball.
+PrizeTester_'s Mega Kangaskhan ex used Run Errand.
+- PrizeTester_ drew 2 cards.
+   • Unfair Stamp, Basic Fighting Energy
+PrizeTester_ played Crispin.
+- PrizeTester_ drew Basic Grass Energy.
+- PrizeTester_ attached Basic Psychic Energy to Passimian on the Bench.
+- PrizeTester_ shuffled their deck.
+PrizeTester_'s Teal Mask Ogerpon ex used Teal Dance.
+- PrizeTester_ attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- PrizeTester_ drew Energy Switch.
+PrizeTester_ attached Basic Fighting Energy to Passimian on the Bench.
+PrizeTester_ retreated Mega Kangaskhan ex to the Bench.
+PrizeTester_'s Passimian is now in the Active Spot.
+PrizeTester_'s Passimian used Coordinated Throwing on RivalLake’s Mega Audino ex for 240 damage. RivalLake's Mega Audino ex took 120 more damage because of Fighting Weakness.
+- Damage breakdown:
+   • 6 Pokémon: 120 damage
+   • Weakness to Fighting: 120 damage
+
+
+RivalLake's Turn
+RivalLake drew a card.
+RivalLake retreated Mega Audino ex to the Bench.
+RivalLake's Mega Rayquaza ex is now in the Active Spot.
+RivalLake attached Basic Fire Energy to Latias ex on the Bench.
+RivalLake attached Maximum Belt to Mega Rayquaza ex in the Active Spot.
+RivalLake played Energy Switch.
+- RivalLake attached Basic Lightning Energy to Latias ex on the Bench.
+RivalLake's Mega Rayquaza ex used Storm Emerald on PrizeTester_’s Passimian for 250 damage.
+- Damage breakdown:
+   • 5 attached Energy: 250 damage
+
+PrizeTester_'s Passimian was Knocked Out!
+- 2 cards were discarded from PrizeTester_'s Passimian.
+   • Basic Psychic Energy, Basic Fighting Energy
+RivalLake took a Prize card.
+A card was added to RivalLake's hand.
+PrizeTester_'s Mega Kangaskhan ex is now in the Active Spot.
+
+PrizeTester_'s Turn
+PrizeTester_ drew Switch.
+PrizeTester_'s Mega Kangaskhan ex used Run Errand.
+- PrizeTester_ drew 2 cards.
+   • Energy Switch, Boss's Orders
+PrizeTester_ played Talonflame ex to the Bench.
+PrizeTester_ attached Prism Energy to Talonflame ex on the Bench.
+PrizeTester_ retreated Mega Kangaskhan ex to the Bench.
+PrizeTester_'s Teal Mask Ogerpon ex is now in the Active Spot.
+You conceded. RivalLake wins.

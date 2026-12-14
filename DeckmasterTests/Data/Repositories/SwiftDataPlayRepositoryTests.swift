@@ -35,6 +35,60 @@ struct SwiftDataPlayRepositoryTests {
         #expect(try fetchDeck(deckID).lastPlayedAt == day)
     }
 
+    // MARK: Live logs
+
+    @Test func aPastedLogIsStoredWithItsGame() throws {
+        let logID = UUID()
+        var draft = MatchDraft(date: day, result: .loss, games: [GameRecord(.loss, wentFirst: false, logID: logID)])
+        draft.newLogs = [logID: "Setup", UUID(): "A game removed before saving"]
+
+        let matchID = try repository.logMatch(draft)
+
+        let logs = try context.fetch(FetchDescriptor<GameLog>())
+        #expect(logs.map(\.uuid) == [logID])
+        #expect(logs.first?.matchID == matchID)
+        #expect(logs.first?.text == "Setup")
+    }
+
+    @Test func removingAGameDropsItsLog() throws {
+        let (first, second) = (UUID(), UUID())
+        var draft = MatchDraft(date: day, result: .win, games: [GameRecord(.win, logID: first), GameRecord(.win, logID: second)])
+        draft.newLogs = [first: "Setup", second: "Setup"]
+        let matchID = try repository.logMatch(draft)
+
+        var edited = try fetchMatch(matchID).draft
+        edited.games.removeFirst()
+        try repository.updateMatch(edited, matchID: matchID)
+
+        #expect(try context.fetch(FetchDescriptor<GameLog>()).map(\.uuid) == [second])
+    }
+
+    @Test(arguments: [LogOwner.match, .tournament, .session])
+    func deletingDeletesTheLogs(owner: LogOwner) throws {
+        let logID = UUID()
+        let tournamentID = owner == .tournament ? try repository.createTournament(TournamentDraft(name: "Cup", date: day, category: .online)) : nil
+        let sessionID = owner == .session
+            ? try repository.createTestingSession(TestingSessionDraft(name: "Live", date: day, deckID: try decks.createDeck(name: "Zekrom", format: .standard, cards: list)))
+            : nil
+        var draft = MatchDraft(date: day, result: .win, games: [GameRecord(.win, logID: logID)], tournamentID: tournamentID, testingSessionID: sessionID)
+        draft.newLogs = [logID: "Setup"]
+        let matchID = try repository.logMatch(draft)
+        context.insert(GameLog(uuid: UUID(), matchID: UUID(), text: "Another match's log"))
+        try context.save()
+
+        switch owner {
+        case .match: try repository.deleteMatch(matchID: matchID)
+        case .tournament: try repository.deleteTournament(tournamentID: try #require(tournamentID))
+        case .session: try repository.deleteTestingSession(sessionID: try #require(sessionID))
+        }
+
+        #expect(try context.fetch(FetchDescriptor<GameLog>()).map(\.text) == ["Another match's log"])
+    }
+
+    enum LogOwner: CaseIterable, Sendable {
+        case match, tournament, session
+    }
+
     @Test func aMatchCanPlayAnOlderVersion() throws {
         let deckID = try playedDeckOnVersionTwo()
         let id = try repository.logMatch(MatchDraft(date: day, result: .loss, deckID: deckID, versionNumber: 1))

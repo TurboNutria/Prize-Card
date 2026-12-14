@@ -18,6 +18,7 @@ final class SwiftDataPlayRepository: PlayRepository {
         match.createdAt = now()
         context.insert(match)
         try fill(match, with: draft)
+        try keepLogs(of: match, adding: draft.newLogs)
         try saveAndRefreshLastPlayed(of: [match.deckID])
         return match.uuid
     }
@@ -26,12 +27,14 @@ final class SwiftDataPlayRepository: PlayRepository {
         let match = try match(matchID)
         let previousDeckID = match.deckID
         try fill(match, with: draft)
+        try keepLogs(of: match, adding: draft.newLogs)
         try saveAndRefreshLastPlayed(of: [previousDeckID, match.deckID])
     }
 
     func deleteMatch(matchID: UUID) throws {
         let match = try match(matchID)
         let deckID = match.deckID
+        try deleteLogs(of: [match.uuid])
         context.delete(match)
         try saveAndRefreshLastPlayed(of: [deckID])
     }
@@ -70,6 +73,7 @@ final class SwiftDataPlayRepository: PlayRepository {
     func deleteTournament(tournamentID: UUID) throws {
         let tournament = try tournament(tournamentID)
         let deckIDs = [tournament.deckID] + (tournament.matches ?? []).map(\.deckID)
+        try deleteLogs(of: (tournament.matches ?? []).map(\.uuid))
         context.delete(tournament)
         try saveAndRefreshLastPlayed(of: deckIDs)
     }
@@ -98,6 +102,7 @@ final class SwiftDataPlayRepository: PlayRepository {
     func deleteTestingSession(sessionID: UUID) throws {
         let session = try testingSession(sessionID)
         let deckIDs = (session.matches ?? []).map(\.deckID)
+        try deleteLogs(of: (session.matches ?? []).map(\.uuid))
         context.delete(session)
         try saveAndRefreshLastPlayed(of: deckIDs)
     }
@@ -146,6 +151,26 @@ final class SwiftDataPlayRepository: PlayRepository {
     }
 
     // MARK: Helpers
+
+    /// Stores the pasted logs whose games are still there, and drops the
+    /// stored ones whose game was removed.
+    private func keepLogs(of match: Match, adding newLogs: [UUID: String]) throws {
+        let matchID = match.uuid
+        let kept = Set(match.games.compactMap(\.logID))
+        let stored = try context.fetch(FetchDescriptor<GameLog>(predicate: #Predicate { $0.matchID == matchID }))
+        for log in stored where !kept.contains(log.uuid) {
+            context.delete(log)
+        }
+        let storedIDs = Set(stored.map(\.uuid))
+        for (id, text) in newLogs where kept.contains(id) && !storedIDs.contains(id) {
+            context.insert(GameLog(uuid: id, matchID: matchID, text: text))
+        }
+    }
+
+    private func deleteLogs(of matchIDs: [UUID]) throws {
+        guard !matchIDs.isEmpty else { return }
+        try context.delete(model: GameLog.self, where: #Predicate { matchIDs.contains($0.matchID) })
+    }
 
     private func fill(_ match: Match, with draft: MatchDraft) throws {
         match.date = draft.date

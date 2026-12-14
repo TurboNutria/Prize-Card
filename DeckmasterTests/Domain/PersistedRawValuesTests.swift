@@ -41,12 +41,20 @@ struct PersistedRawValuesTests {
     }
 
     @Test func gameRecordCoding() throws {
-        let games = [GameRecord(.win, wentFirst: true), GameRecord(.tie)]
+        let logID = UUID()
+        let games = [GameRecord(.win, wentFirst: true, logID: logID), GameRecord(.tie)]
         let json = try JSONEncoder().encode(games)
         let object = try #require(try JSONSerialization.jsonObject(with: json) as? [[String: Any]])
         #expect(object[0]["result"] as? String == "win")
         #expect(object[0]["wentFirst"] as? Bool == true)
+        #expect(object[0]["logID"] as? String == logID.uuidString)
         #expect(object[1]["wentFirst"] == nil)
         #expect(try JSONDecoder().decode([GameRecord].self, from: json) == games)
+    }
+
+    /// Games saved before Live logs, and sent by an older watch, have no `logID`.
+    @Test func gameRecordWithoutALog() throws {
+        let json = Data(#"[{"result":"loss","wentFirst":false}]"#.utf8)
+        #expect(try JSONDecoder().decode([GameRecord].self, from: json) == [GameRecord(.loss, wentFirst: false)])
     }
 }

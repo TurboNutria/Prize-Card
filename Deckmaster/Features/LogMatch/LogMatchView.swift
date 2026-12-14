@@ -44,6 +44,10 @@ struct LogMatchView: View {
                                 }
                             }
                         }
+                    } footer: {
+                        if !viewModel.opponentPokemonSeen.isEmpty {
+                            Text(.logMatchLiveOpponentSeenFooter(viewModel.opponentPokemonSeen.formatted(.list(type: .and))))
+                        }
                     }
                     deckSection
                     Section {
@@ -102,11 +106,16 @@ struct LogMatchView: View {
             .onDelete(perform: viewModel.removeGames)
             if viewModel.canAddGame {
                 Button(.logMatchAddGameButton, systemImage: Constants.addGameSymbol, action: viewModel.addGame)
+                LiveGamePasteRow(onPaste: viewModel.pasteLiveGame)
             }
         } header: {
             Text(.logMatchGamesHeader)
         } footer: {
-            Text(.logMatchGamesFooter)
+            if let liveGameError = viewModel.liveGameError {
+                Text(liveGameError).foregroundStyle(.red)
+            } else {
+                Text(.logMatchGamesFooter)
+            }
         }
     }
 
