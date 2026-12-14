@@ -66,6 +66,9 @@ final class SwiftDataBackupRepository: BackupRepository {
                         BackupBinderCard(cardID: $0.cardID, name: $0.name, setID: $0.setID, position: $0.position, addedAt: $0.addedAt)
                     }
                 )
+            },
+            gameLogs: try context.fetch(FetchDescriptor<GameLog>(sortBy: [SortDescriptor(\.createdAt)])).map {
+                BackupGameLog(uuid: $0.uuid, matchID: $0.matchID, text: $0.text, createdAt: $0.createdAt)
             }
         )
     }
@@ -216,6 +219,17 @@ final class SwiftDataBackupRepository: BackupRepository {
                 new.version = match.version.flatMap { versions[$0] }
                 new.tournament = match.tournamentID.flatMap { tournaments[$0] }
                 new.testingSession = match.testingSessionID.flatMap { sessions[$0] }
+            }
+        }
+
+        // Part of their match, so they aren't counted apart.
+        if applying {
+            let logIDs = Set(try context.fetch(FetchDescriptor<GameLog>()).map(\.uuid))
+            let knownMatches = matchIDs.union(file.matches.map(\.uuid))
+            for log in file.gameLogs ?? [] where !logIDs.contains(log.uuid) && knownMatches.contains(log.matchID) {
+                let new = GameLog(uuid: log.uuid, matchID: log.matchID, text: log.text)
+                new.createdAt = log.createdAt
+                context.insert(new)
             }
         }
         return summary

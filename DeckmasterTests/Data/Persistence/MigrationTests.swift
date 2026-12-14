@@ -135,6 +135,23 @@ struct MigrationTests {
         #expect(try context.fetch(FetchDescriptor<TrainerProfile>()).first?.signatureDeckID == deckID)
     }
 
+    @Test func aVersionEightStoreKeepsItsMatchesAndGainsGameLogs() throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let matchID = try writeVersionEightStores()
+
+        let context = ModelContext(try StoreFactory.makeContainer(at: .directory(folder)))
+        let match = try #require(try context.fetch(FetchDescriptor<Match>()).first)
+        #expect(match.uuid == matchID)
+        #expect(match.games == [GameRecord(.win, wentFirst: true)])
+        #expect(try context.fetch(FetchDescriptor<GameLog>()).isEmpty)
+
+        context.insert(GameLog(uuid: UUID(), matchID: matchID, text: "Setup"))
+        try context.save()
+        #expect(try context.fetchCount(FetchDescriptor<GameLog>()) == 1)
+    }
+
     /// The container M1 shipped with, closed before returning.
     private func writeVersionOneStores() throws {
         let context = ModelContext(try container(for: SchemaV1.self, catalog: SchemaV1.catalogModels, userData: SchemaV1.userDataModels))
@@ -241,6 +258,16 @@ struct MigrationTests {
         context.insert(deck)
         try context.save()
         return deck.uuid
+    }
+
+    /// The container the passport shipped with: a match whose games were typed in.
+    private func writeVersionEightStores() throws -> UUID {
+        let context = ModelContext(try container(for: SchemaV8.self, catalog: SchemaV8.catalogModels, userData: SchemaV8.userDataModels))
+        let match = SchemaV7.Match(date: .now, result: .win)
+        match.games = [GameRecord(.win, wentFirst: true)]
+        context.insert(match)
+        try context.save()
+        return match.uuid
     }
 
     private func container(

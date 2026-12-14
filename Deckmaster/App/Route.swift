@@ -11,6 +11,8 @@ enum Route: Hashable, Codable {
     case deckVersionChanges(deckID: UUID, number: Int)
     case deckStats(deckID: UUID)
     case match(id: UUID)
+    /// A game imported from Pokémon TCG Live, by its `GameLog.uuid`.
+    case gameLog(id: UUID)
     case tournament(id: UUID)
     case testingSession(id: UUID)
     /// Where the trainer has played tournaments.

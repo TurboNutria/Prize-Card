@@ -19,6 +19,15 @@ nonisolated struct BackupFile: Codable, Sendable, Equatable {
     var matches: [BackupMatch]
     /// Added after format 1 shipped: nil in older files.
     var binders: [BackupBinder]?
+    /// Added after format 1 shipped: nil in older files.
+    var gameLogs: [BackupGameLog]?
+}
+
+nonisolated struct BackupGameLog: Codable, Sendable, Equatable {
+    var uuid: UUID
+    var matchID: UUID
+    var text: String
+    var createdAt: Date
 }
 
 nonisolated struct BackupProfile: Codable, Sendable, Equatable {

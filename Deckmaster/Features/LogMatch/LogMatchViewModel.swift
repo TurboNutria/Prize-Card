@@ -13,23 +13,31 @@ final class LogMatchViewModel {
     struct GameInput {
         var result: MatchResult?
         var wentFirst: Bool?
+        /// Set when the game was pasted from Live; its log is shown on the match.
+        var logID: UUID?
     }
 
     var draft: MatchDraft
     var games: [GameInput]
     private var selectedResult: MatchResult?
     private(set) var saveError: LocalizedStringResource?
+    private(set) var liveGameError: LocalizedStringResource?
+    /// The opponent's Pokémon in the games pasted from Live, to help pick
+    /// the archetype. Only what was pasted in this sheet.
+    private(set) var opponentPokemonSeen: [String] = []
     /// Nil for a new match.
     let matchID: UUID?
 
     private let logMatch: LogMatchUseCase
+    private let readLiveGame: ReadLiveGameUseCase
 
-    init(draft: MatchDraft, matchID: UUID? = nil, logMatch: LogMatchUseCase) {
+    init(draft: MatchDraft, matchID: UUID? = nil, logMatch: LogMatchUseCase, readLiveGame: ReadLiveGameUseCase = ReadLiveGameUseCase()) {
         self.draft = draft
-        self.games = draft.games.map { GameInput(result: $0.result, wentFirst: $0.wentFirst) }
+        self.games = draft.games.map { GameInput(result: $0.result, wentFirst: $0.wentFirst, logID: $0.logID) }
         self.selectedResult = matchID == nil ? nil : draft.result
         self.matchID = matchID
         self.logMatch = logMatch
+        self.readLiveGame = readLiveGame
     }
 
     /// A new match. When the defaults can't be read, it starts plain rather than failing.
@@ -54,7 +62,7 @@ final class LogMatchViewModel {
     var isTesting: Bool { draft.testingSessionID != nil }
     private var completedGames: [GameRecord] {
         games.compactMap { game in
-            game.result.map { GameRecord($0, wentFirst: game.wentFirst) }
+            game.result.map { GameRecord($0, wentFirst: game.wentFirst, logID: game.logID) }
         }
     }
 
@@ -79,6 +87,28 @@ final class LogMatchViewModel {
         case .tie?, nil: nil
         }
         games.append(GameInput(wentFirst: wentFirst))
+    }
+
+    /// Adds a game from a log copied in Live, with its result and who went
+    /// first. The opponent stays for the trainer to pick.
+    func pasteLiveGame(_ text: String) {
+        guard canAddGame else { return }
+        do {
+            let game = try readLiveGame.execute(text)
+            guard !draft.newLogs.values.contains(game.storedText) else {
+                liveGameError = .logMatchLiveDuplicateMessage
+                return
+            }
+            let logID = UUID()
+            draft.newLogs[logID] = game.storedText
+            games.append(GameInput(result: game.log.result, wentFirst: game.log.wentFirst, logID: logID))
+            for name in game.log.pokemonSeen(of: .opponent) where !opponentPokemonSeen.contains(name) {
+                opponentPokemonSeen.append(name)
+            }
+            liveGameError = nil
+        } catch {
+            liveGameError = .logMatchLiveUnreadableMessage
+        }
     }
 
     func removeGames(at offsets: IndexSet) {

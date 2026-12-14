@@ -1,0 +1,287 @@
+Preparación
+PrizeTester_ ha elegido cruz para el lanzamiento de moneda inicial.
+RivalMyo ha ganado el lanzamiento de moneda.
+RivalMyo ha decidido empezar en primer lugar.
+PrizeTester_ ha robado 7 cartas de la mano inicial.
+- 7 cartas robadas.
+   • Beldum, Fezandipiti ex, Exploración de Brock, Exploración de Brock, Energía Metálica Básica, Energía Metálica Básica, Pokégear 3.0
+RivalMyo ha robado 7 cartas de la mano inicial.
+- 7 cartas robadas.
+RivalMyo ha declarado un mulligan.
+- Cartas mostradas por el mulligan número 1
+   • Piroducto Legendario, Gong de Lucha, Mega-Lucario ex, Determinación de Lylia, Ciberentusiasta Descifracódigos, Mega-Lucario ex, Determinación de Lylia
+RivalMyo ha declarado 3 mulligans.
+- Cartas mostradas por el mulligan número 2
+   • Potencia Prémium Plus, Piroducto Legendario, Cinturón Colosal, Camilla Nocturna, Energía Lucha Básica, Determinación de Lylia, Energía Lucha Básica
+- Cartas mostradas por el mulligan número 3
+   • Mega-Lucario ex, Mega-Lucario ex, Juez, Ultra Ball, Globo Helio, Petrel del Team Rocket, Energía Lucha Básica
+PrizeTester_ ha robado 3 cartas más porque RivalMyo ha declarado al menos un mulligan.
+- PrizeTester_ ha robado 3 cartas.
+   • Petrel del Team Rocket, Juez, Genesect ex
+PrizeTester_ ha puesto en juego a Beldum en el Puesto Activo.
+PrizeTester_ ha puesto en juego a Genesect ex en la Banca.
+RivalMyo ha puesto en juego a Solrock en el Puesto Activo.
+
+Turno de RivalMyo
+RivalMyo ha robado una carta.
+RivalMyo ha puesto en juego a Groudon en la Banca.
+RivalMyo ha unido Energía Lucha Básica al Solrock en el Puesto Activo.
+RivalMyo ha terminado su turno.
+
+Turno de PrizeTester_
+PrizeTester_ ha robado Energía Metálica Básica.
+El Genesect ex de PrizeTester_ ha usado Señal Metálica.
+- PrizeTester_ ha robado 2 cartas.
+   • Metang, Mega-Excadrill ex
+- PrizeTester_ ha barajado su baraja.
+PrizeTester_ ha jugado Petrel del Team Rocket.
+- PrizeTester_ ha robado Pokochos Gemelos.
+- PrizeTester_ ha barajado su baraja.
+PrizeTester_ ha jugado Pokochos Gemelos.
+- PrizeTester_ ha robado 2 cartas y las ha puesto en juego en la Banca.
+   • Drilbur, Beldum
+- PrizeTester_ ha barajado su baraja.
+PrizeTester_ ha unido Energía Metálica Básica al Drilbur en la Banca.
+PrizeTester_ ha jugado Pokégear 3.0.
+- PrizeTester_ ha barajado su baraja.
+PrizeTester_ ha terminado su turno.
+
+Turno de RivalMyo
+RivalMyo ha robado una carta.
+RivalMyo ha jugado Pokétableta.
+- RivalMyo ha robado Lunatone.
+- RivalMyo ha barajado su baraja.
+RivalMyo ha puesto en juego a Lunatone en la Banca.
+RivalMyo ha jugado Determinación de Lylia.
+- RivalMyo ha puesto 4 cartas en su baraja y ha barajado todas las cartas.
+- RivalMyo ha robado 8 cartas.
+RivalMyo ha puesto en juego a Riolu en la Banca.
+RivalMyo ha jugado Pokétableta.
+- RivalMyo ha robado Groudon.
+- RivalMyo ha barajado su baraja.
+RivalMyo ha puesto en juego a Groudon en la Banca.
+El Solrock de RivalMyo ha infligido 70 puntos de daño usando Rayo Cósmico contra el Beldum de PrizeTester_.
+¡El Beldum de PrizeTester_ ha quedado Fuera de Combate!
+RivalMyo ha cogido una carta de Premio.
+Se ha añadido Una carta a la mano de RivalMyo.
+El Drilbur de PrizeTester_ pasa a estar en el Puesto Activo.
+
+Turno de PrizeTester_
+PrizeTester_ ha robado Beldum.
+PrizeTester_ ha puesto en juego a Beldum en la Banca.
+PrizeTester_ ha jugado Exploración de Brock.
+- PrizeTester_ ha robado 2 cartas.
+   • Beldum, Drilbur
+- PrizeTester_ ha barajado su baraja.
+PrizeTester_ ha puesto en juego a Beldum en la Banca.
+PrizeTester_ ha puesto en juego a Drilbur en la Banca.
+El Genesect ex de PrizeTester_ ha usado Señal Metálica.
+- PrizeTester_ ha robado 2 cartas.
+   • Metang, Metang
+- PrizeTester_ ha barajado su baraja.
+PrizeTester_ ha hecho que el Drilbur del Puesto Activo evolucione a Mega-Excadrill ex.
+PrizeTester_ ha hecho que el Beldum en Banca evolucione a Metang.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha unido Energía Metálica Básica al Mega-Excadrill ex en el Puesto Activo.
+- PrizeTester_ ha barajado sus cartas.
+PrizeTester_ ha unido Energía Metálica Básica al Mega-Excadrill ex en el Puesto Activo.
+El Mega-Excadrill ex de PrizeTester_ ha infligido 200 puntos de daño usando Perforación Total contra el Solrock de RivalMyo.
+¡El Solrock de RivalMyo ha quedado Fuera de Combate!
+Se ha descartado Energía Lucha Básica del Solrock de RivalMyo.
+PrizeTester_ ha cogido una carta de Premio.
+Se ha añadido Metang a la mano de PrizeTester_.
+El Lunatone de RivalMyo pasa a estar en el Puesto Activo.
+
+Turno de RivalMyo
+RivalMyo ha robado una carta.
+RivalMyo ha unido Globo Helio al Lunatone en el Puesto Activo.
+RivalMyo ha hecho que el Riolu en Banca evolucione a Mega-Lucario ex.
+RivalMyo ha unido Cinturón Colosal al Mega-Lucario ex en la Banca.
+RivalMyo ha puesto en juego a Solrock en la Banca.
+RivalMyo ha puesto en juego a Meowth ex en la Banca.
+El Meowth ex de RivalMyo ha usado Captura a la Desesperada.
+- RivalMyo ha robado Determinación de Lylia.
+- RivalMyo ha barajado su baraja.
+RivalMyo ha jugado Determinación de Lylia.
+- RivalMyo ha puesto 3 cartas en su baraja y ha barajado todas las cartas.
+- RivalMyo ha robado 6 cartas.
+RivalMyo ha jugado Gong de Lucha.
+- RivalMyo ha robado Energía Lucha Básica.
+- RivalMyo ha barajado su baraja.
+El Lunatone de RivalMyo ha usado Ciclo Lunar.
+- RivalMyo ha descartado Energía Lucha Básica.
+- RivalMyo ha robado 3 cartas.
+RivalMyo ha unido Energía Lucha Básica al Mega-Lucario ex en la Banca.
+RivalMyo ha retirado a Lunatone a la Banca.
+El Mega-Lucario ex de RivalMyo pasa a estar en el Puesto Activo.
+El Mega-Lucario ex de RivalMyo ha infligido 180 puntos de daño usando Puya Aural contra el Mega-Excadrill ex de PrizeTester_.
+- Resumen del daño:
+   • Daño base: 130 puntos de daño
+   • Cinturón Colosal (Herramienta Pokémon): 50 puntos de daño
+   • Daño total: 180 puntos de daño
+
+- RivalMyo ha unido Energía Lucha Básica al Groudon en la Banca.
+- RivalMyo ha unido Energía Lucha Básica al Groudon en la Banca.
+
+Turno de PrizeTester_
+PrizeTester_ ha robado Genesect ex.
+PrizeTester_ ha hecho que el Beldum en Banca evolucione a Metang.
+PrizeTester_ ha hecho que el Beldum en Banca evolucione a Metang.
+PrizeTester_ ha unido Energía Metálica Básica al Drilbur en la Banca.
+El Genesect ex de PrizeTester_ ha usado Señal Metálica.
+- PrizeTester_ ha robado Mega-Excadrill ex.
+- PrizeTester_ ha barajado su baraja.
+PrizeTester_ ha hecho que el Drilbur en Banca evolucione a Mega-Excadrill ex.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha unido Energía Metálica Básica al Mega-Excadrill ex en la Banca.
+- PrizeTester_ ha barajado sus cartas.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha unido Energía Metálica Básica al Mega-Excadrill ex en la Banca.
+- PrizeTester_ ha unido Energía Metálica Básica al Mega-Excadrill ex en la Banca.
+- PrizeTester_ ha barajado sus cartas.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha unido Energía Metálica Básica al Mega-Excadrill ex en la Banca.
+- PrizeTester_ ha unido Energía Metálica Básica al Mega-Excadrill ex en el Puesto Activo.
+- PrizeTester_ ha barajado sus cartas.
+PrizeTester_ ha jugado Juez.
+- PrizeTester_ ha puesto 4 cartas en su baraja y ha barajado todas las cartas.
+   • Fezandipiti ex, Exploración de Brock, Metang, Genesect ex
+- RivalMyo ha puesto 7 cartas en su baraja y ha barajado todas las cartas.
+- PrizeTester_ ha robado 4 cartas.
+   • Energía Metálica Básica, Petrel del Team Rocket, Juez, Genesect ex
+- RivalMyo ha robado 4 cartas.
+PrizeTester_ ha retirado a Mega-Excadrill ex a la Banca.
+- Se han descartado 4 cartas del Mega-Excadrill ex de PrizeTester_.
+   • Energía Metálica Básica, Energía Metálica Básica, Energía Metálica Básica, Energía Metálica Básica
+El Mega-Excadrill ex de PrizeTester_ pasa a estar en el Puesto Activo.
+El Mega-Excadrill ex de PrizeTester_ ha infligido 330 puntos de daño usando Perforación Total contra el Mega-Lucario ex de RivalMyo.
+- Resumen del daño:
+   • Daño base: 200 puntos de daño
+   • Daño: 130 puntos de daño
+   • Daño total: 330 puntos de daño
+
+
+Turno de RivalMyo
+RivalMyo ha robado una carta.
+RivalMyo ha jugado Gong de Lucha.
+- RivalMyo ha robado Energía Lucha Básica.
+- RivalMyo ha barajado su baraja.
+El Lunatone de RivalMyo ha usado Ciclo Lunar.
+- RivalMyo ha descartado Energía Lucha Básica.
+- RivalMyo ha robado 3 cartas.
+RivalMyo ha unido Energía Lucha Básica al Groudon en la Banca.
+RivalMyo ha jugado Órdenes de Jefes.
+- El Mega-Excadrill ex de PrizeTester_ se ha intercambiado con el Mega-Excadrill ex de PrizeTester_ y pasa a ser el Pokémon Activo.
+El Mega-Excadrill ex de PrizeTester_ pasa a estar en el Puesto Activo.
+El Mega-Lucario ex de RivalMyo ha infligido 180 puntos de daño usando Puya Aural contra el Mega-Excadrill ex de PrizeTester_.
+- Resumen del daño:
+   • Daño base: 130 puntos de daño
+   • Cinturón Colosal (Herramienta Pokémon): 50 puntos de daño
+   • Daño total: 180 puntos de daño
+
+- RivalMyo ha unido Energía Lucha Básica al Groudon en la Banca.
+¡El Mega-Excadrill ex de PrizeTester_ ha quedado Fuera de Combate!
+Se ha descartado Drilbur del Mega-Excadrill ex de PrizeTester_.
+RivalMyo ha cogido 3 cartas de Premio.
+Se ha añadido Una carta a la mano de RivalMyo.
+Se ha añadido Una carta a la mano de RivalMyo.
+Se ha añadido Una carta a la mano de RivalMyo.
+El Mega-Excadrill ex de PrizeTester_ pasa a estar en el Puesto Activo.
+
+Turno de PrizeTester_
+PrizeTester_ ha robado Torre de Defensa del Team Rocket.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha unido Energía Metálica Básica al Genesect ex en la Banca.
+- PrizeTester_ ha barajado sus cartas.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha unido Energía Metálica Básica al Metang en la Banca.
+- PrizeTester_ ha barajado sus cartas.
+PrizeTester_ ha unido Energía Metálica Básica al Metang en la Banca.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha barajado sus cartas.
+PrizeTester_ ha jugado Juez.
+- PrizeTester_ ha puesto 3 cartas en su baraja y ha barajado todas las cartas.
+   • Petrel del Team Rocket, Genesect ex, Torre de Defensa del Team Rocket
+- RivalMyo ha puesto 8 cartas en su baraja y ha barajado todas las cartas.
+- PrizeTester_ ha robado 4 cartas.
+   • Metang, Petrel del Team Rocket, Cass, Energía Metálica Básica
+- RivalMyo ha robado 4 cartas.
+El Mega-Excadrill ex de PrizeTester_ ha infligido 90 puntos de daño usando Horadar contra el Mega-Lucario ex de RivalMyo.
+- RivalMyo ha descartado 2 cartas.
+   • Energía Lucha Básica, Piroducto Legendario
+¡El Mega-Lucario ex de RivalMyo ha quedado Fuera de Combate!
+- Se han descartado 3 cartas del Mega-Lucario ex de RivalMyo.
+   • Energía Lucha Básica, Riolu, Cinturón Colosal
+PrizeTester_ ha cogido 3 cartas de Premio.
+Se ha añadido Energía Metálica Básica a la mano de PrizeTester_.
+Se ha añadido Metagross a la mano de PrizeTester_.
+Se ha añadido Energía Metálica Básica a la mano de PrizeTester_.
+El Groudon de RivalMyo pasa a estar en el Puesto Activo.
+
+Turno de RivalMyo
+RivalMyo ha robado una carta.
+RivalMyo ha jugado Determinación de Lylia.
+- RivalMyo ha puesto 4 cartas en su baraja y ha barajado todas las cartas.
+- RivalMyo ha robado 6 cartas.
+El Lunatone de RivalMyo ha usado Ciclo Lunar.
+- RivalMyo ha descartado Energía Lucha Básica.
+- RivalMyo ha robado 3 cartas.
+RivalMyo ha jugado Gong de Lucha.
+- RivalMyo ha robado Energía Lucha Básica.
+- RivalMyo ha barajado su baraja.
+RivalMyo ha unido Energía Lucha Básica al Groudon en la Banca.
+RivalMyo ha jugado Gong de Lucha.
+- RivalMyo ha robado Energía Lucha Básica.
+- RivalMyo ha barajado su baraja.
+RivalMyo ha jugado Pokétableta.
+- RivalMyo ha robado Riolu.
+- RivalMyo ha barajado su baraja.
+RivalMyo ha puesto en juego a Riolu en la Banca.
+RivalMyo ha jugado Ultra Ball.
+- RivalMyo ha descartado 2 cartas.
+   • Ultra Ball, Compasión de Blasco
+- RivalMyo ha robado Mega-Lucario ex.
+- RivalMyo ha barajado su baraja.
+El Groudon de RivalMyo ha infligido 100 puntos de daño usando Tierras Brutales contra el Mega-Excadrill ex de PrizeTester_.
+
+Turno de PrizeTester_
+PrizeTester_ ha robado Pokégear 3.0.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha barajado sus cartas.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha barajado sus cartas.
+El Metang de PrizeTester_ ha usado Creametal.
+- PrizeTester_ ha barajado sus cartas.
+El Genesect ex de PrizeTester_ ha usado Señal Metálica.
+- PrizeTester_ ha barajado su baraja.
+PrizeTester_ ha unido Energía Metálica Básica al Metang en la Banca.
+PrizeTester_ ha hecho que el Metang en Banca evolucione a Metagross.
+PrizeTester_ ha jugado Cass.
+- PrizeTester_ ha elegido Cambia tu Pokémon Activo por uno de tus Pokémon en Banca.
+- El Metagross de PrizeTester_ se ha intercambiado con el Mega-Excadrill ex de PrizeTester_ y pasa a ser el Pokémon Activo.
+El Metagross de PrizeTester_ pasa a estar en el Puesto Activo.
+PrizeTester_ ha jugado Pokégear 3.0.
+- PrizeTester_ ha robado Juez.
+- PrizeTester_ ha barajado su baraja.
+El Metagross de PrizeTester_ ha infligido 60 puntos de daño usando Recuperarse contra el Groudon de RivalMyo.
+- El Groudon de RivalMyo se ha intercambiado con el Groudon de RivalMyo y pasa a ser el Pokémon Activo.
+El Groudon de RivalMyo pasa a estar en el Puesto Activo.
+
+Turno de RivalMyo
+RivalMyo ha robado una carta.
+RivalMyo ha jugado Ciberentusiasta Descifracódigos.
+- RivalMyo ha barajado su baraja.
+El Lunatone de RivalMyo ha usado Ciclo Lunar.
+- RivalMyo ha descartado Energía Lucha Básica.
+- RivalMyo ha robado 3 cartas.
+RivalMyo ha unido Piroducto Legendario a Piroducto Legendario.
+RivalMyo ha puesto en juego la carta de Estadio Piroducto Legendario.
+El Groudon de RivalMyo ha infligido 40 puntos de daño usando Fuerza contra el Metagross de PrizeTester_.
+
+Turno de PrizeTester_
+PrizeTester_ ha robado Torre de Defensa del Team Rocket.
+PrizeTester_ ha puesto en juego la carta de Estadio Torre de Defensa del Team Rocket.
+- RivalMyo ha descartado Piroducto Legendario.
+- Se ha descartado Piroducto Legendario del Piroducto Legendario de RivalMyo.
+PrizeTester_ ha unido Energía Metálica Básica al Metagross en el Puesto Activo.
+El rival se ha rendido. PrizeTester_ ha ganado.

@@ -23,6 +23,9 @@ nonisolated struct MatchDraft: Hashable, Sendable {
     /// For a casual match on a deck that no longer exists: kept as the
     /// match's copies of the deck, as a deleted deck's matches keep theirs.
     var deckNameCopy: String?
+    /// Live logs pasted while editing, by the `logID` their game points at.
+    /// Saved with the match; a log whose game was removed is dropped.
+    var newLogs: [UUID: String] = [:]
 
     init(
         date: Date,
