@@ -166,5 +166,127 @@
     "sub": "Every tournament, finish and matchup on your trainer page."
    }
   ]
+ },
+ "duo-front": {
+  "layout": "portrait",
+  "w": 1398,
+  "h": 2034,
+  "scale": 0.7,
+  "slides": [
+   {
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Collection",
+    "title": "Every card<br>you own",
+    "sub": "Every English set, with completion per printing and variant.",
+    "id": "01-collection",
+    "shot": "duo-front-1-collection_framed.png"
+   },
+   {
+    "theme": "blue",
+    "dot": 3,
+    "eyebrow": "Decks",
+    "title": "Build from<br>your binder",
+    "sub": "Cards you’re missing show greyed out. Deck rules are checked as you build.",
+    "id": "02-deck",
+    "shot": "duo-front-2-deck_framed.png"
+   },
+   {
+    "theme": "green",
+    "dot": 3,
+    "eyebrow": "Stats",
+    "title": "Know every<br>matchup",
+    "sub": "Win rate over time, going first or second, per deck and version.",
+    "id": "03-stats",
+    "shot": "duo-front-3-stats_framed.png"
+   },
+   {
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Trainer",
+    "title": "Your season,<br>stamped",
+    "sub": "A trainer passport with a stamp for every tournament.",
+    "id": "04-passport",
+    "shot": "duo-front-6-passport_framed.png"
+   },
+   {
+    "theme": "ink",
+    "dot": 3,
+    "eyebrow": "Cards",
+    "title": "Every variant,<br>tracked",
+    "sub": "Normal, holo and reverse copies, with Standard and Expanded legality.",
+    "id": "05-card",
+    "shot": "duo-front-8-card_framed.png"
+   },
+   {
+    "theme": "red",
+    "dot": 1,
+    "eyebrow": "Binders",
+    "title": "Your chase<br>cards, sorted",
+    "sub": "Group cards in binders however you like.",
+    "id": "06-binder",
+    "shot": "duo-front-7-binder_framed.png"
+   },
+   {
+    "theme": "blue",
+    "dot": 0,
+    "eyebrow": "Play",
+    "title": "Every match,<br>every cup",
+    "sub": "Log best-of-three matches and tournaments, round by round.",
+    "id": "07-play",
+    "shot": "duo-front-5-play_framed.png"
+   },
+   {
+    "id": "08-tent",
+    "layout": "duo",
+    "theme": "green",
+    "dot": 0,
+    "eyebrow": "Tent",
+    "title": "Stand it up,<br>log the game",
+    "sub": "Fold it into a tent and log each game on the cover screen.",
+    "devices": [
+     {
+      "shot": "duo-tent_framed.png",
+      "width": 0.9,
+      "top": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ "duo-open": {
+  "layout": "landscape",
+  "w": 2853,
+  "h": 2007,
+  "scale": 0.56,
+  "slides": [
+   {
+    "id": "01-binder",
+    "shot": "duo-book-binder_framed.png",
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Binders",
+    "title": "Open it like<br>a binder",
+    "sub": "Hold it like a book for a two-page spread of nine-pocket pages."
+   },
+   {
+    "id": "02-table",
+    "shot": "duo-laptop-table_framed.png",
+    "theme": "green",
+    "dot": 0,
+    "eyebrow": "Table mode",
+    "title": "Fold it into<br>a scoreboard",
+    "sub": "Half open on the table: the score on top, one tap per game below."
+   },
+   {
+    "id": "03-collection",
+    "shot": "duo-open-collection_framed.png",
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Collection",
+    "title": "Every card<br>you own",
+    "sub": "Every English set, with completion per printing and variant."
+   }
+  ]
  }
 }
