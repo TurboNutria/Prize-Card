@@ -12,6 +12,15 @@ nonisolated struct MatchupAdviceFacts: Hashable, Sendable {
         let name: String
         let listsPlaying: Int
         let listCount: Int
+        /// The most common printing. Popularity is counted by name across printings.
+        var reference: PrintingReference?
+        /// Only populated on request, from the exact printing's catalog entry.
+        var evidence: Evidence?
+
+        nonisolated struct Evidence: Hashable, Sendable {
+            let cardID: String
+            let text: String
+        }
 
         var id: String {
             NameNormalizer.normalize(name)
@@ -30,7 +39,9 @@ nonisolated struct MatchupAdviceFacts: Hashable, Sendable {
     let goingSecond: WinLossRecord
     /// The last few matches, to set against the whole record.
     let recent: WinLossRecord
-    let techCandidates: [TechCandidate]
+    var techCandidates: [TechCandidate]
+    var format: GameFormat = .standard
+    var filter = DeckStatsFilter()
 
     /// Advice needs at least one matchup with enough matches to mean something.
     var isEnough: Bool {

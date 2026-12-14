@@ -7,7 +7,7 @@ struct DeckSuggestionsSection: View {
     /// The model's order and sentences, once it has answered.
     let explanations: SuggestionExplanations?
     let titleStyle: Color
-    let applyingIDs: Set<String>
+    let isApplying: Bool
     let onApply: (DeckSuggestion) -> Void
 
     var body: some View {
@@ -20,7 +20,7 @@ struct DeckSuggestionsSection: View {
                 DeckSuggestionRow(
                     suggestion: suggestion,
                     explanation: explanations?.sentence(for: suggestion),
-                    isApplying: applyingIDs.contains(suggestion.id)
+                    isApplying: isApplying
                 ) {
                     onApply(suggestion)
                 }

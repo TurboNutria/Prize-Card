@@ -17,7 +17,9 @@ nonisolated enum MatchupAdviceFactsBuilder {
         archetypeName: String?,
         stats: DeckStats,
         deckCardNames: [String],
-        communityLists: [DeckList]
+        communityLists: [DeckList],
+        format: GameFormat = .standard,
+        filter: DeckStatsFilter = DeckStatsFilter()
     ) -> MatchupAdviceFacts {
         let rated = stats.matchups.compactMap { matchup -> (matchup: MatchupAdviceFacts.Matchup, winRate: Double)? in
             guard matchup.showsWinRate, let name = matchup.name, let winRate = matchup.record.winRate else { return nil }
@@ -37,7 +39,9 @@ nonisolated enum MatchupAdviceFactsBuilder {
             goingFirst: stats.goingFirst,
             goingSecond: stats.goingSecond,
             recent: WinLossRecord(stats.recentResults),
-            techCandidates: techCandidates(deckCardNames: deckCardNames, lists: communityLists)
+            techCandidates: techCandidates(deckCardNames: deckCardNames, lists: communityLists),
+            format: format,
+            filter: filter
         )
     }
 
@@ -45,24 +49,16 @@ nonisolated enum MatchupAdviceFactsBuilder {
     static func techCandidates(deckCardNames: [String], lists: [DeckList]) -> [MatchupAdviceFacts.TechCandidate] {
         guard lists.count >= DeckSuggestionEngine.Constants.minimumLists else { return [] }
         let played = Set(deckCardNames.map(NameNormalizer.normalize))
-        var listsPlaying: [String: Int] = [:]
-        var names: [String: String] = [:]
-        for list in lists {
-            for key in Set(list.entries.map { NameNormalizer.normalize($0.name) }) {
-                listsPlaying[key, default: .zero] += 1
-            }
-            for entry in list.entries {
-                let key = NameNormalizer.normalize(entry.name)
-                names[key] = names[key] ?? entry.name
-            }
-        }
-        return listsPlaying
-            .compactMap { key, count -> MatchupAdviceFacts.TechCandidate? in
+        return DeckSuggestionEngine.usage(in: lists)
+            .compactMap { key, usage -> MatchupAdviceFacts.TechCandidate? in
+                let count = usage.counts.count
                 let share = Double(count) / Double(lists.count)
                 guard !played.contains(key), share >= Constants.minimumTechShare, share < DeckSuggestionEngine.Constants.stapleShare else {
                     return nil
                 }
-                return MatchupAdviceFacts.TechCandidate(name: names[key] ?? key, listsPlaying: count, listCount: lists.count)
+                return MatchupAdviceFacts.TechCandidate(
+                    name: usage.name, listsPlaying: count, listCount: lists.count, reference: usage.reference
+                )
             }
             .sorted { lhs, rhs in
                 lhs.listsPlaying != rhs.listsPlaying ? lhs.listsPlaying > rhs.listsPlaying : lhs.id < rhs.id

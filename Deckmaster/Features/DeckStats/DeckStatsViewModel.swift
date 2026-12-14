@@ -22,6 +22,7 @@ final class DeckStatsViewModel {
     }
 
     private var adviceState = AdviceState.idle
+    private var requestID: UUID?
     private var adviceFacts: MatchupAdviceFacts?
     private let adviseMatchups: AdviseMatchupsUseCase
 
@@ -30,7 +31,10 @@ final class DeckStatsViewModel {
     }
 
     convenience init(dependencies: AppDependencies) {
-        self.init(adviseMatchups: AdviseMatchupsUseCase(advisor: dependencies.advisor))
+        let reader = TechCardReader(
+            modelContainer: dependencies.modelContainer, resolver: dependencies.resolver, cardDetails: dependencies.cardDetails
+        )
+        self.init(adviseMatchups: AdviseMatchupsUseCase(advisor: dependencies.advisor, techCards: reader))
     }
 
     var availability: AdvisorAvailability {
@@ -43,15 +47,17 @@ final class DeckStatsViewModel {
 
     func advise(_ facts: MatchupAdviceFacts) async {
         guard facts.isEnough, availability.isAvailable, adviceState(for: facts) != .loading else { return }
+        let id = UUID()
+        requestID = id
         adviceFacts = facts
         adviceState = .loading
         do {
             let advice = try await adviseMatchups.execute(facts)
-            guard facts == adviceFacts else { return }
-            adviceState = .loaded(advice)
+            guard id == requestID else { return }
+            adviceState = Task.isCancelled ? .idle : .loaded(advice)
         } catch {
-            guard facts == adviceFacts else { return }
-            adviceState = .failed
+            guard id == requestID else { return }
+            adviceState = error is CancellationError || Task.isCancelled ? .idle : .failed
         }
     }
 }

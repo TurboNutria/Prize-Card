@@ -31,6 +31,7 @@ struct DeckCardGridSection: View {
                     NavigationLink(value: Route.card(id: cell.id)) {
                         DeckCardCell(cell: cell)
                     }
+                    .id(cell.id)
                     .buttonStyle(.plain)
                     .routeZoomTarget(.card(id: cell.id))
                     .contextMenu {

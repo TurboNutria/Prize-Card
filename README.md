@@ -42,7 +42,7 @@ Unfolded, the app shows the sidebar and the detail side by side. Folded, it swit
 - Cards you're missing show greyed out, with an owned/needed count.
 - Import and export Pokémon TCG Live lists. Start from top community lists on Limitless.
 - Choose **Export decklist as PDF** in a deck’s menu to preview, save, print or share a text list with your full name, Play! Pokémon Player ID and birth year. The ID defaults to the one in your profile. Edits stay in the export.
-- Editing a deck that already has matches saves a new version, so stats can be compared between lists.
+- Accepting a suggestion saves a new deck version, even before the first match. Manual edits to a played list also save a new version.
 - Suggestions from Apple Intelligence (Foundation Models), when the device supports it.
 - Share a deck as an image, or print proxies at real size.
 

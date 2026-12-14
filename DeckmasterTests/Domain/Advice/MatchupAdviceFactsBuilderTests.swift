@@ -49,6 +49,15 @@ struct MatchupAdviceFactsBuilderTests {
         #expect(techs.first?.listCount == 10)
     }
 
+    @Test func techsUseTheMostCommonPrintingButCountEachListOnce() {
+        let lists = ["1 Iono PAL 185\n1 Iono PAL 269", "2 Iono PAL 185", "1 Other", "1 Other"]
+            .map { PTCGLCodec.decode($0).list }
+        let techs = MatchupAdviceFactsBuilder.techCandidates(deckCardNames: [], lists: lists)
+        let iono = techs.first { $0.name == "Iono" }
+        #expect(iono?.listsPlaying == 2)
+        #expect(iono?.reference == PrintingReference(setCode: "PAL", number: "185"))
+    }
+
     @Test func tooFewListsGiveNoTechs() {
         let lists = (1...2).map { _ in DeckList(entries: [entry("Tech A")]) }
         #expect(MatchupAdviceFactsBuilder.techCandidates(deckCardNames: [], lists: lists).isEmpty)

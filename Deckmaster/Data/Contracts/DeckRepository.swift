@@ -7,10 +7,14 @@ protocol DeckRepository {
     @discardableResult
     func createDeck(name: String, format: GameFormat, heroCardID: String?, archetypeID: String?, cards: [DeckEntry]) throws -> UUID
     /// Saves an edited list into the current version or a new one, as `VersioningPolicy` decides.
+    /// Passing the original list as `suggestionBase` commits a suggestion
+    /// as a new version only if that list is still current.
     /// A hero or background card in `replacements` follows its replacement;
     /// one that left the list otherwise falls back to a suggestion or none.
     @discardableResult
-    func saveList(_ cards: [DeckEntry], deckID: UUID, replacements: [String: String]) throws -> VersionSaveAction
+    func saveList(
+        _ cards: [DeckEntry], deckID: UUID, replacements: [String: String], suggestionBase: [DeckEntry]?
+    ) throws -> VersionSaveAction
     func updateSettings(_ settings: DeckSettings, deckID: UUID) throws
     func setArchived(_ isArchived: Bool, deckID: UUID) throws
     func setFavorite(_ isFavorite: Bool, deckID: UUID) throws
@@ -34,8 +38,8 @@ protocol DeckRepository {
 
 extension DeckRepository {
     @discardableResult
-    func saveList(_ cards: [DeckEntry], deckID: UUID) throws -> VersionSaveAction {
-        try saveList(cards, deckID: deckID, replacements: [:])
+    func saveList(_ cards: [DeckEntry], deckID: UUID, replacements: [String: String] = [:]) throws -> VersionSaveAction {
+        try saveList(cards, deckID: deckID, replacements: replacements, suggestionBase: nil)
     }
 
     @discardableResult

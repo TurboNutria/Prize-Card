@@ -14,6 +14,25 @@ nonisolated struct SuggestionExplanations: Hashable, Sendable {
         self.sentences = sentences
     }
 
+    /// The model sometimes copies the prompt label along with the id.
+    init(items: [(id: String, sentence: String)], facts: [SuggestionFact]) {
+        let known = Set(facts.map(\.id))
+        var order: [String] = []
+        var sentences: [String: String] = [:]
+        for (rawID, sentence) in items {
+            var id = rawID.trimmingCharacters(in: .whitespacesAndNewlines)
+            if id.hasPrefix("id:") { id = id.dropFirst(3).trimmingCharacters(in: .whitespacesAndNewlines) }
+            guard known.contains(id) else { continue }
+            if !order.contains(id) { order.append(id) }
+            let text = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
+            // The row already shows exact counts. A generated sentence can
+            // mix up how many lists include a card and how many copies they play.
+            guard !text.isEmpty, !text.contains(where: \.isNumber), sentences[id] == nil else { continue }
+            sentences[id] = text
+        }
+        self.init(order: order, sentences: sentences)
+    }
+
     /// The suggestions in the model's order. Any it left out follow in
     /// their own order, so nothing our code found is ever lost.
     func ordering(_ suggestions: [DeckSuggestion]) -> [DeckSuggestion] {

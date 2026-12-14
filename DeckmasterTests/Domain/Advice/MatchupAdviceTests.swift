@@ -3,7 +3,10 @@ import Testing
 
 struct MatchupAdviceTests {
     private let candidates = [
-        MatchupAdviceFacts.TechCandidate(name: "Iron Hands ex", listsPlaying: 4, listCount: 10),
+        MatchupAdviceFacts.TechCandidate(
+            name: "Iron Hands ex", listsPlaying: 4, listCount: 10,
+            reference: PrintingReference(setCode: "PAR", number: "070"), evidence: .init(cardID: "sv04-070", text: "Attack: Test effect.")
+        ),
         MatchupAdviceFacts.TechCandidate(name: "Spikemuth Gym", listsPlaying: 3, listCount: 10),
     ]
 
@@ -14,7 +17,8 @@ struct MatchupAdviceTests {
                 ("IRON HANDS ex", "Takes extra prizes against Gardevoir."),
                 ("Made Up Card", "Sounds great."),
                 ("Iron Hands ex", "Again."),
-                ("Spikemuth Gym", "   "),
+                ("Spikemuth Gym", "Unsupported without card text."),
+                ("Iron Hands ex", "   "),
             ],
             candidates: candidates
         )

@@ -14,6 +14,12 @@ nonisolated struct ResolvedDeckLine: Hashable, Sendable {
     let match: Match
     /// Nil when not found. The name is the catalog's, the count the line's.
     let entry: DeckEntry?
+    /// Keep the suggested or imported section until the catalog has details.
+    /// The validator still reads the actual category from the catalog.
+    var entryForStorage: DeckEntry? {
+        entry.map { $0.with(count: $0.count, fallbackCategory: line.section) }
+    }
+
     /// The chosen printing's code and number, to show what was picked.
     var printing: PrintingReference?
     var imageBaseURL: URL?

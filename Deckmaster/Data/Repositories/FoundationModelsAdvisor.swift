@@ -36,20 +36,16 @@ nonisolated struct FoundationModelsAdvisor: DeckAdvising {
 
     func explain(_ facts: [SuggestionFact], deckName: String) async throws -> SuggestionExplanations {
         let response = try await session().respond(
-            to: AdvisorPrompts.explain(facts, deckName: deckName),
+            to: AdvisorPrompts.explain(facts, deckName: deckName, language: languageName),
             generating: SuggestionExplanationsOutput.self,
             options: GenerationOptions(temperature: Constants.temperature)
         )
-        let items = response.content.items
-        return SuggestionExplanations(
-            order: items.map(\.id),
-            sentences: Dictionary(items.map { ($0.id, $0.sentence) }, uniquingKeysWith: { first, _ in first })
-        )
+        return SuggestionExplanations(items: response.content.items.map { ($0.id, $0.sentence) }, facts: facts)
     }
 
     func advise(_ facts: MatchupAdviceFacts) async throws -> MatchupAdvice {
         let response = try await session().respond(
-            to: AdvisorPrompts.advise(facts),
+            to: AdvisorPrompts.advise(facts, language: languageName),
             generating: MatchupAdviceOutput.self,
             options: GenerationOptions(temperature: Constants.temperature)
         )

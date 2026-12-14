@@ -14,6 +14,14 @@ struct VersioningPolicyTests {
         #expect(VersioningPolicy.action(saving: edited, over: current, currentNumber: 1, currentMatchCount: 0) == .updateCurrentVersion)
     }
 
+    @Test func aSuggestionStartsANewVersionOnlyWhenItChangesTheList() {
+        let edited = current + [.trainer("Arven", 1)]
+        for matches in [0, 3] {
+            #expect(VersioningPolicy.action(saving: edited, over: current, currentNumber: 1, currentMatchCount: matches, isSuggestion: true) == .createVersion(number: 2))
+            #expect(VersioningPolicy.action(saving: current, over: current, currentNumber: 1, currentMatchCount: matches, isSuggestion: true) == .nothingChanged)
+        }
+    }
+
     @Test func aPlayedVersionKeepsItsListAndANewOneStarts() {
         let edited = current + [.trainer("Arven", 1)]
         #expect(VersioningPolicy.action(saving: edited, over: current, currentNumber: 2, currentMatchCount: 5) == .createVersion(number: 3))

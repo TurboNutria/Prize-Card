@@ -47,7 +47,7 @@ struct DeckStatsView: View {
                     Text(.deckStatsMatchupsFooter)
                 }
                 if let deck {
-                    MatchupAdviceSections(deck: deck, stats: stats, viewModel: viewModel)
+                    MatchupAdviceSections(deck: deck, stats: stats, filter: filter, viewModel: viewModel)
                 }
             }
             if !tournaments.isEmpty {
