@@ -1,0 +1,289 @@
+#if DEBUG
+import SwiftData
+import SwiftUI
+
+/// A full, realistic trainer for App Store screenshots, launched with
+/// `-DeckmasterMarketingData YES`. Lives in its own folder and defaults suite,
+/// so the real stores are never touched. The catalog downloads as on a first launch.
+enum MarketingData {
+    static let key = "DeckmasterMarketingData"
+    static let cleanupKey = "DeckmasterMarketingCleanup"
+    private static let suiteName = "dev.aurasilos.Deckmaster.marketing"
+
+    /// Removes every marketing store, so nothing is left behind in the container.
+    static func cleanUp() {
+        for name in ["Marketing", "Marketing-v2"] {
+            try? FileManager.default.removeItem(at: URL.applicationSupportDirectory.appending(path: name))
+        }
+        UserDefaults.standard.removePersistentDomain(forName: suiteName)
+    }
+
+    static func makeDependencies() throws -> AppDependencies {
+        let folder = URL.applicationSupportDirectory.appending(path: "Marketing-v2")
+        let defaults = UserDefaults(suiteName: suiteName)!
+        let dependencies = AppDependencies(
+            modelContainer: try StoreFactory.makeContainer(at: .directory(folder)),
+            defaults: defaults
+        )
+        let context = dependencies.modelContainer.mainContext
+        if (try? context.fetchCount(FetchDescriptor<TrainerProfile>())) == 0 {
+            seed(context)
+        }
+        return dependencies
+    }
+
+    private static let day: TimeInterval = 86_400
+
+    private struct Random {
+        var state: UInt64
+        mutating func next() -> Double {
+            state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+            return Double(state >> 33) / Double(1 << 31)
+        }
+    }
+
+    static func seed(_ context: ModelContext) {
+        let profile = TrainerProfile(name: "Alex")
+        profile.playerID = "4182096"
+        profile.avatarCardID = "sv06-130"
+        profile.createdAt = .now.addingTimeInterval(-420 * day)
+        context.insert(profile)
+        seedCollection(context)
+        try? context.save()
+
+        let decks = SwiftDataDeckRepository(context: context)
+        let play = SwiftDataPlayRepository(context: context)
+        guard let dragapult = seedDragapult(decks, play) else { return }
+        seedOtherDecks(decks, play)
+        seedEvents(play, deckID: dragapult)
+        try? SwiftDataProfileRepository(context: context).saveSignatureDeck(id: dragapult)
+        seedBinders(context)
+    }
+
+    // MARK: Collection
+
+    private static func seedCollection(_ context: ModelContext) {
+        let sets: [(id: String, official: Int, share: Double)] = [
+            ("me01", 132, 0.86), ("me02", 94, 0.64), ("me02.5", 217, 0.2),
+            ("me03", 88, 1.0), ("me04", 86, 0.48), ("me05", 84, 0.37), ("me06", 103, 0.62),
+            ("30th", 128, 0.34), ("30th-c", 30, 0.8),
+            ("sv10", 182, 0.6), ("sv08.5", 131, 0.93), ("sv06", 167, 0.45), ("sv06.5", 99, 0.77),
+        ]
+        var random = Random(state: 42)
+        var owned = Set<String>()
+        for (index, sample) in sets.enumerated() {
+            for number in 1...sample.official where sample.share == 1 || random.next() < sample.share {
+                let cardID = "\(sample.id)-\(String(format: "%03d", number))"
+                insertOwned(cardID, setID: sample.id, quantity: random.next() < 0.3 ? 2 : 1, daysAgo: Double(index * 9) + random.next() * 8, context)
+                owned.insert(cardID)
+            }
+        }
+        let chase = ["sv08.5-165", "me01-179", "me01-184", "sv06.5-092", "me02-129", "sv08.5-171", "me02.5-247", "sv06.5-070", "me02.5-221", "me01-177", "sv10-231", "me02-125"]
+        for (index, cardID) in chase.enumerated() where !owned.contains(cardID) {
+            insertOwned(cardID, setID: String(cardID.split(separator: "-")[0]), quantity: 1, daysAgo: Double(index), context)
+            owned.insert(cardID)
+        }
+        // Every deck card is owned at its count, except a few, which show greyed out.
+        let missing: Set<String> = ["sv06-165", "me02-087"]
+        for entry in dragapultV2 + lucario + ragingBolt where !missing.contains(entry.cardID) {
+            insertOwned(entry.cardID, setID: String(entry.cardID.split(separator: "-")[0]), quantity: entry.count, daysAgo: 30, context, replacing: owned.contains(entry.cardID))
+        }
+    }
+
+    private static func insertOwned(_ cardID: String, setID: String, quantity: Int, daysAgo: Double, _ context: ModelContext, replacing: Bool = false) {
+        if replacing {
+            let existing = try? context.fetch(FetchDescriptor<OwnedCard>(predicate: #Predicate { $0.cardID == cardID }))
+            if let card = existing?.first {
+                card.quantity = max(card.quantity, quantity)
+                return
+            }
+        }
+        let card = OwnedCard(cardID: cardID, variant: setID.hasSuffix("e") ? .normal : (quantity > 1 ? .normal : .holo), quantity: quantity)
+        card.setID = setID
+        card.addedAt = .now.addingTimeInterval(-daysAgo * day)
+        context.insert(card)
+    }
+
+    // MARK: Decks
+
+    private static func entry(_ id: String, _ name: String, _ count: Int, _ category: CardCategory) -> DeckEntry {
+        DeckEntry(cardID: id, name: name, count: count, category: category)
+    }
+
+    private static var dragapultV1: [DeckEntry] {
+        [
+            entry("sv06-128", "Dreepy", 4, .pokemon), entry("sv06-129", "Drakloak", 4, .pokemon),
+            entry("sv06-130", "Dragapult ex", 3, .pokemon), entry("sv06.5-018", "Duskull", 2, .pokemon),
+            entry("sv06.5-019", "Dusclops", 1, .pokemon), entry("sv06.5-020", "Dusknoir", 1, .pokemon),
+            entry("sv06.5-038", "Fezandipiti ex", 1, .pokemon), entry("sv08.5-004", "Budew", 2, .pokemon),
+            entry("me01-119", "Lillie's Determination", 4, .trainer), entry("me02-087", "Dawn", 3, .trainer),
+            entry("me01-114", "Boss's Orders", 3, .trainer), entry("sv10-176", "Team Rocket's Petrel", 1, .trainer),
+            entry("sv07-133", "Crispin", 1, .trainer), entry("sv05-144", "Buddy-Buddy Poffin", 4, .trainer),
+            entry("me01-131", "Ultra Ball", 4, .trainer), entry("me01-125", "Rare Candy", 4, .trainer),
+            entry("sv06.5-061", "Night Stretcher", 4, .trainer), entry("me03-081", "Poké Pad", 3, .trainer),
+            entry("sv06-165", "Unfair Stamp", 1, .trainer), entry("sv10.5w-084", "Hilda", 2, .trainer),
+            entry("sve-002", "Basic Fire Energy", 4, .energy), entry("sve-005", "Basic Psychic Energy", 4, .energy),
+        ]
+    }
+
+    /// The second version swaps a Dawn for a third Hilda.
+    private static var dragapultV2: [DeckEntry] {
+        let counts = ["me02-087": 2, "sv10.5w-084": 3]
+        return dragapultV1.map { old in
+            entry(old.cardID, old.name, counts[old.cardID] ?? old.count, old.category ?? .trainer)
+        }
+    }
+
+    private static var lucario: [DeckEntry] {
+        [
+            entry("sv07-081", "Riolu", 4, .pokemon), entry("me01-077", "Mega Lucario ex", 3, .pokemon),
+            entry("me01-072", "Makuhita", 3, .pokemon), entry("me01-073", "Hariyama", 3, .pokemon),
+            entry("me01-075", "Solrock", 2, .pokemon), entry("me01-074", "Lunatone", 2, .pokemon),
+            entry("me01-119", "Lillie's Determination", 4, .trainer), entry("me01-114", "Boss's Orders", 3, .trainer),
+            entry("me02-087", "Dawn", 2, .trainer), entry("me01-116", "Fighting Gong", 4, .trainer),
+            entry("me01-124", "Premium Power Pro", 4, .trainer), entry("me01-131", "Ultra Ball", 3, .trainer),
+            entry("me01-130", "Switch", 2, .trainer), entry("me01-115", "Energy Switch", 2, .trainer),
+            entry("sv06.5-061", "Night Stretcher", 2, .trainer), entry("sv05-157", "Prime Catcher", 1, .trainer),
+            entry("sv05-144", "Buddy-Buddy Poffin", 2, .trainer), entry("me03-081", "Poké Pad", 2, .trainer),
+            entry("sve-006", "Basic Fighting Energy", 12, .energy),
+        ]
+    }
+
+    private static var ragingBolt: [DeckEntry] {
+        [
+            entry("sv05-123", "Raging Bolt ex", 4, .pokemon), entry("sv06-190", "Teal Mask Ogerpon ex", 4, .pokemon),
+            entry("sv06.5-038", "Fezandipiti ex", 1, .pokemon),
+            entry("me01-119", "Lillie's Determination", 4, .trainer), entry("me01-114", "Boss's Orders", 3, .trainer),
+            entry("me02-087", "Dawn", 4, .trainer), entry("me01-131", "Ultra Ball", 4, .trainer),
+            entry("sv05-144", "Buddy-Buddy Poffin", 2, .trainer), entry("me01-115", "Energy Switch", 3, .trainer),
+            entry("me01-130", "Switch", 2, .trainer), entry("sv06.5-061", "Night Stretcher", 3, .trainer),
+            entry("sv05-157", "Prime Catcher", 1, .trainer), entry("me03-081", "Poké Pad", 4, .trainer),
+            entry("sve-001", "Basic Grass Energy", 7, .energy), entry("sve-004", "Basic Lightning Energy", 7, .energy),
+            entry("sve-006", "Basic Fighting Energy", 7, .energy),
+        ]
+    }
+
+    private static let opponents: [(id: String, name: String, winRate: Double)] = [
+        ("mega-excadrill-ex", "Mega Excadrill", 0.62), ("mega-rayquaza-ex", "Mega Rayquaza", 0.55),
+        ("lucario-hariyama", "Lucario Hariyama", 0.48), ("n-zoroark", "N's Zoroark", 0.38),
+        ("alakazam-dudunsparce", "Alakazam Dudunsparce", 0.66), ("mega-venusaur-ex", "Mega Venusaur", 0.72),
+    ]
+
+    private static func seedDragapult(_ decks: SwiftDataDeckRepository, _ play: SwiftDataPlayRepository) -> UUID? {
+        guard let deckID = try? decks.createDeck(name: "Dragapult Dusknoir", format: .standard, heroCardID: "sv06-130", archetypeID: "dragapult-dusknoir", cards: dragapultV1) else { return nil }
+        var random = Random(state: 7)
+        logCasualMatches(play, deckID: deckID, count: 22, fromDaysAgo: 100, toDaysAgo: 60, edge: -0.06, random: &random)
+        _ = try? decks.saveList(dragapultV2, deckID: deckID)
+        logCasualMatches(play, deckID: deckID, count: 26, fromDaysAgo: 57, toDaysAgo: 1, edge: 0.08, random: &random)
+        try? decks.setFavorite(true, deckID: deckID)
+        return deckID
+    }
+
+    private static func seedOtherDecks(_ decks: SwiftDataDeckRepository, _ play: SwiftDataPlayRepository) {
+        var random = Random(state: 11)
+        if let id = try? decks.createDeck(name: "Lucario Hariyama", format: .standard, heroCardID: "me01-077", archetypeID: "lucario-hariyama", cards: lucario) {
+            logCasualMatches(play, deckID: id, count: 12, fromDaysAgo: 40, toDaysAgo: 5, edge: 0, random: &random)
+        }
+        if let id = try? decks.createDeck(name: "Raging Bolt Ogerpon", format: .standard, heroCardID: "sv05-123", archetypeID: "raging-bolt-ex", cards: ragingBolt) {
+            logCasualMatches(play, deckID: id, count: 8, fromDaysAgo: 120, toDaysAgo: 95, edge: -0.05, random: &random)
+        }
+    }
+
+    private static func logCasualMatches(_ play: SwiftDataPlayRepository, deckID: UUID, count: Int, fromDaysAgo: Double, toDaysAgo: Double, edge: Double, random: inout Random) {
+        for index in 0..<count {
+            let opponent = opponents[Int(random.next() * Double(opponents.count)) % opponents.count]
+            let wentFirst = random.next() < 0.5
+            let chance = opponent.winRate + edge + (wentFirst ? 0.05 : -0.05)
+            let games = (0..<3).map { _ in random.next() < chance ? MatchResult.win : .loss }
+            let wins = games.prefix(2).filter { $0 == .win }.count
+            let played = wins == 1 ? games : Array(games.prefix(2))
+            let result: MatchResult = played.filter { $0 == .win }.count >= 2 ? .win : .loss
+            let daysAgo = fromDaysAgo - (fromDaysAgo - toDaysAgo) * Double(index) / Double(max(count - 1, 1))
+            _ = try? play.logMatch(MatchDraft(
+                date: .now.addingTimeInterval(-daysAgo * day),
+                result: result,
+                games: played.enumerated().map { GameRecord($1, wentFirst: $0.isMultiple(of: 2) == wentFirst) },
+                opponentArchetypeID: opponent.id,
+                opponentArchetypeName: opponent.name,
+                deckID: deckID
+            ))
+        }
+    }
+
+    // MARK: Events
+
+    private static func seedEvents(_ play: SwiftDataPlayRepository, deckID: UUID) {
+        let finished: [(String, TournamentCategory, TournamentVenue?, Double, [(MatchResult, String)], Int, Int)] = [
+            ("Lisbon Regional Championship", .regional, TournamentVenue(name: "FIL", city: "Lisbon", latitude: 38.7680, longitude: -9.0940), 52,
+             [(.win, "Mega Excadrill"), (.win, "Mega Venusaur"), (.loss, "N's Zoroark"), (.win, "Alakazam Dudunsparce"), (.tie, "Mega Rayquaza"), (.win, "Lucario Hariyama"), (.win, "Mega Excadrill"), (.loss, "N's Zoroark"), (.win, "Alakazam Dudunsparce")], 21, 1_104),
+            ("League Cup", .leagueCup, TournamentVenue(name: "Card Hub", city: "Madrid", latitude: 40.4168, longitude: -3.7038), 18,
+             [(.win, "N's Zoroark"), (.win, "Mega Rayquaza"), (.win, "Alakazam Dudunsparce"), (.loss, "Mega Excadrill"), (.win, "Lucario Hariyama")], 2, 46),
+            ("League Cup", .leagueCup, TournamentVenue(name: "Dados & Dragones", city: "Valencia", latitude: 39.4699, longitude: -0.3763), 31,
+             [(.win, "Mega Venusaur"), (.loss, "N's Zoroark"), (.win, "Mega Excadrill"), (.win, "Alakazam Dudunsparce")], 6, 38),
+            ("Online Challenge", .online, nil, 9, [(.win, "Mega Rayquaza"), (.win, "Mega Excadrill"), (.loss, "Lucario Hariyama"), (.win, "Alakazam Dudunsparce")], 3, 64),
+        ]
+        for (name, category, venue, daysAgo, rounds, placing, players) in finished {
+            let date = Date.now.addingTimeInterval(-daysAgo * day)
+            guard let id = try? play.createTournament(TournamentDraft(name: name, date: date, category: category, venue: venue, deckID: deckID)) else { continue }
+            logRounds(play, rounds: rounds, date: date, deckID: deckID, tournamentID: id)
+            try? play.finishTournament(tournamentID: id, placing: placing, playerCount: players)
+        }
+        if let id = try? play.createTournament(TournamentDraft(
+            name: "League Challenge", date: .now, category: .leagueChallenge,
+            venue: TournamentVenue(name: "Card Hub", city: "Madrid", latitude: 40.4168, longitude: -3.7038), deckID: deckID
+        )) {
+            logRounds(play, rounds: [(.win, "Mega Excadrill"), (.win, "Alakazam Dudunsparce")], date: .now.addingTimeInterval(-7_200), deckID: deckID, tournamentID: id)
+        }
+        if let id = try? play.createTestingSession(TestingSessionDraft(name: "Zoroark practice", date: .now.addingTimeInterval(-2 * day), deckID: deckID)) {
+            for result in [MatchResult.loss, .win, .win, .loss, .win] {
+                _ = try? play.logMatch(MatchDraft(date: .now.addingTimeInterval(-2 * day), result: result, opponentArchetypeID: "gardevoir-ex", opponentArchetypeName: "N's Zoroark", deckID: deckID, testingSessionID: id))
+            }
+        }
+    }
+
+    private static func logRounds(_ play: SwiftDataPlayRepository, rounds: [(MatchResult, String)], date: Date, deckID: UUID, tournamentID: UUID) {
+        for (index, round) in rounds.enumerated() {
+            let games: [MatchResult] = switch round.0 {
+            case .win: index.isMultiple(of: 3) ? [.win, .loss, .win] : [.win, .win]
+            case .loss: [.loss, .win, .loss]
+            default: [.win, .loss]
+            }
+            let archetype = opponents.first { $0.name == round.1 }
+            _ = try? play.logMatch(MatchDraft(
+                date: date.addingTimeInterval(Double(index) * 3_600),
+                result: round.0,
+                games: games.enumerated().map { GameRecord($1, wentFirst: ($0 + index).isMultiple(of: 2)) },
+                opponentArchetypeID: archetype?.id,
+                opponentArchetypeName: round.1,
+                deckID: deckID,
+                tournamentID: tournamentID,
+                round: index + 1
+            ))
+        }
+    }
+
+    // MARK: Binders
+
+    private static func seedBinders(_ context: ModelContext) {
+        let binders = SwiftDataBinderRepository(context: context)
+        let card = { (id: String, name: String) in
+            CollectibleCard(cardID: id, setID: String(id.split(separator: "-")[0]), name: name, functionalKey: nil)
+        }
+        if let chase = try? binders.createBinder(name: "Chase cards") {
+            try? binders.add([
+                card("sv08.5-165", "Dragapult ex"), card("me01-179", "Mega Lucario ex"), card("me01-184", "Lillie's Determination"),
+                card("sv06.5-092", "Fezandipiti ex"), card("me02-129", "Dawn"), card("sv08.5-171", "Crispin"),
+                card("me01-177", "Mega Venusaur ex"), card("sv10-231", "Team Rocket's Mewtwo ex"), card("me02-125", "Mega Charizard X ex"),
+            ], toBinder: chase)
+        }
+        if let art = try? binders.createBinder(name: "Illustration rares") {
+            try? binders.add([
+                card("me02.5-247", "Dreepy"), card("sv06.5-070", "Dusknoir"), card("me02.5-221", "Budew"), card("sv06.5-068", "Duskull"),
+            ], toBinder: art)
+        }
+        if let ghosts = try? binders.createBinder(name: "Ghost types") {
+            try? binders.add([card("sv06-128", "Dreepy"), card("sv06-129", "Drakloak"), card("sv06-130", "Dragapult ex")], toBinder: ghosts)
+        }
+    }
+}
+#endif
