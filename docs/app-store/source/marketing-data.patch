@@ -1,0 +1,18 @@
+diff --git a/Deckmaster/App/DeckmasterApp.swift b/Deckmaster/App/DeckmasterApp.swift
+index 79cd826..0187bd1 100644
+--- a/Deckmaster/App/DeckmasterApp.swift
++++ b/Deckmaster/App/DeckmasterApp.swift
+@@ -65,6 +65,13 @@ struct DeckmasterApp: App {
+         if UserDefaults.standard.bool(forKey: Constants.sampleDataKey) {
+             return SampleData.makeDependencies()
+         }
++        if UserDefaults.standard.bool(forKey: MarketingData.cleanupKey) {
++            MarketingData.cleanUp()
++            exit(0)
++        }
++        if UserDefaults.standard.bool(forKey: MarketingData.key) {
++            return try MarketingData.makeDependencies()
++        }
+         // Before the real container opens, so the two never mirror at once.
+         if UserDefaults.standard.bool(forKey: Constants.initializeCloudKitSchemaKey) {
+             do {
