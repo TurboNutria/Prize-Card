@@ -148,6 +148,34 @@ def mac(name, s, w, h, framed_w, framed_h, scale):
     render(name, w, h, body, vars_)
 
 
+def duo(name, s, w, h, framed_w, framed_h, scale):
+    """iPhone Duo slide: caption on the colour band, one or more folded devices below.
+
+    Each entry in s["devices"] places a framed shot: width as a share of the
+    canvas, centre x as a share, top as a share of the height, and a tilt."""
+    t = THEMES[s["theme"]]
+    u = w / 1320
+    band = int(h * 0.47)
+    stripe = int(70 * u)
+    vars_ = dict(w=w, h=h, band=band, stripe=stripe, paperTop=band + stripe, top=t["top"], bottom=t["bottom"], text=t["text"], sub=t["sub"], chip=t["chip"],
+                 eyebrow=int(34 * u), chipGap=int(18 * u), chipPadY=int(16 * u), chipPadX=int(30 * u), dot=int(26 * u), dotH=int(36 * u), dotR=int(5 * u), dotB=int(3 * u),
+                 h1=int(112 * u), sub_size=int(46 * u))
+    cw = int(250 * u)
+    y = h - int(760 * u)
+    cards = (card(int(-70 * u), y, cw, -16, CARD_COLOURS[0]) + card(int(110 * u), y + int(250 * u), cw, -6, CARD_COLOURS[1]) +
+             card(w - cw - int(110 * u), y + int(230 * u), cw, 8, CARD_COLOURS[2]) + card(w - cw + int(70 * u), y - int(10 * u), cw, 17, CARD_COLOURS[3]))
+    devices = ""
+    for z, d in enumerate(s["devices"]):
+        dw = int(w * d["width"])
+        left = int(w * d.get("x", 0.5) - dw / 2)
+        devices += (f'<img class="device" src="{FRAMED / d["shot"]}" style="left:{left}px;top:{int(h * d["top"])}px;width:{dw}px;'
+                    f'transform:rotate({d.get("rot", 0)}deg);z-index:{3 + z}">')
+    body = (f'<div class="band"></div><div class="stripe"></div><div class="paper"></div>{cards}{devices}'
+            + text_block(s, int(96 * u), int(150 * u), w - int(192 * u)))
+    body = body.replace("var(--gap1)", f"{int(34*u)}px").replace("var(--gap2)", f"{int(30*u)}px")
+    render(name, w, h, body, vars_)
+
+
 def size_of(path):
     out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(path)], capture_output=True, text=True).stdout.split()
     return int(out[out.index("pixelWidth:") + 1]), int(out[out.index("pixelHeight:") + 1])
@@ -160,6 +188,6 @@ if __name__ == "__main__":
     for s in spec["slides"]:
         if only and s["id"] not in only:
             continue
-        fw, fh = size_of(FRAMED / s["shot"])
-        fn = {"portrait": portrait, "landscape": landscape, "mac": mac}[spec["layout"]]
+        fw, fh = size_of(FRAMED / s["shot"]) if "shot" in s else (0, 0)
+        fn = {"portrait": portrait, "landscape": landscape, "mac": mac, "duo": duo}[s.get("layout", spec["layout"])]
         fn(f'{which}-{s["id"]}', s, spec["w"], spec["h"], fw, fh, s.get("scale", spec["scale"]))
