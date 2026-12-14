@@ -7,6 +7,7 @@ nonisolated final class FakeDeckAdvisor: DeckAdvising {
     let explanations = LockedBox(SuggestionExplanations(order: [], sentences: [:]))
     let advice = LockedBox<(summary: String, techs: [(name: String, reason: String)])>(("", []))
     let error = LockedBox<(any Error)?>(nil)
+    let onExplain = LockedBox<(@Sendable (String) async -> SuggestionExplanations)?>(nil)
     let explainRequests = LockedBox<[[SuggestionFact]]>([])
     let adviseRequests = LockedBox<[MatchupAdviceFacts]>([])
 
@@ -17,6 +18,7 @@ nonisolated final class FakeDeckAdvisor: DeckAdvising {
     func explain(_ facts: [SuggestionFact], deckName: String) async throws -> SuggestionExplanations {
         explainRequests.update { $0.append(facts) }
         if let error = error.value { throw error }
+        if let onExplain = onExplain.value { return await onExplain(deckName) }
         return explanations.value
     }
 

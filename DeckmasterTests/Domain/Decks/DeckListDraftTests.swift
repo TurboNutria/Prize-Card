@@ -16,6 +16,13 @@ struct DeckListDraftTests {
         #expect(draft.cardCount == 17)
     }
 
+    @Test func addingCopiesCanSupplyAMissingSectionForAnExistingPrinting() {
+        var draft = DeckListDraft([DeckEntry(cardID: "sv06-129", name: "Drakloak", count: 1)])
+        draft.add(.pokemon("Drakloak", 1, id: "sv06-129", basic: false), copies: 3)
+        #expect(draft.entries.map(\.count) == [4])
+        #expect(draft.entries.first?.category == .pokemon)
+    }
+
     @Test func aNewCardGoesAtTheEndOfItsSection() {
         var draft = DeckListDraft(list)
         draft.add(.pokemon("Drakloak", 1, id: "sv06-129", basic: false))

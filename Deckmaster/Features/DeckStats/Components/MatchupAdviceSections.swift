@@ -11,14 +11,16 @@ struct MatchupAdviceSections: View {
 
     let deck: Deck
     let stats: DeckStats
+    let filter: DeckStatsFilter
     let viewModel: DeckStatsViewModel
 
     @Query private var communityLists: [CachedDeckList]
     @Query private var archetypes: [CachedArchetype]
 
-    init(deck: Deck, stats: DeckStats, viewModel: DeckStatsViewModel) {
+    init(deck: Deck, stats: DeckStats, filter: DeckStatsFilter, viewModel: DeckStatsViewModel) {
         self.deck = deck
         self.stats = stats
+        self.filter = filter
         self.viewModel = viewModel
         let archetypeID = deck.archetypeID ?? ""
         let formatRaw = deck.formatRaw
@@ -26,13 +28,32 @@ struct MatchupAdviceSections: View {
         _archetypes = Query(filter: #Predicate<CachedArchetype> { $0.archetypeID == archetypeID })
     }
 
-    var body: some View {
-        let facts = MatchupAdviceFactsBuilder.facts(
+    /// All-versions stats compare today's list. A missing historical list
+    /// must never make every community card appear to be missing.
+    static func facts(deck: Deck, archetypeName: String?, stats: DeckStats, filter: DeckStatsFilter, lists: [DeckList]) -> MatchupAdviceFacts {
+        let version = if let number = filter.versionNumber {
+            deck.versions?.first { $0.number == number }
+        } else {
+            deck.currentVersion
+        }
+        return MatchupAdviceFactsBuilder.facts(
             deckName: deck.name,
+            archetypeName: archetypeName,
+            stats: stats,
+            deckCardNames: version?.sortedCards.map(\.name) ?? [],
+            communityLists: version == nil ? [] : lists,
+            format: deck.format,
+            filter: filter
+        )
+    }
+
+    var body: some View {
+        let facts = Self.facts(
+            deck: deck,
             archetypeName: archetypes.first?.name,
             stats: stats,
-            deckCardNames: deck.currentVersion?.sortedCards.map(\.name) ?? [],
-            communityLists: communityLists.map { PTCGLCodec.decode($0.listText).list }
+            filter: filter,
+            lists: communityLists.map { PTCGLCodec.decode($0.listText).list }
         )
         let state = viewModel.adviceState(for: facts)
         let advice: MatchupAdvice? = if case .loaded(let advice) = state { advice } else { nil }
@@ -57,7 +78,14 @@ struct MatchupAdviceSections: View {
         if !facts.techCandidates.isEmpty {
             GlassSection(title: Text(.deckStatsTechsHeader), titleStyle: .secondary) {
                 ForEach(facts.techCandidates) { candidate in
-                    MatchupTechRow(candidate: candidate, reason: advice?.techs.first { $0.id == candidate.id }?.reason)
+                    if let tech = advice?.techs.first(where: { $0.id == candidate.id }),
+                       let evidence = tech.candidate.evidence {
+                        GlassNavigationRow(value: .card(id: evidence.cardID)) {
+                            MatchupTechRow(candidate: tech.candidate, reason: tech.reason)
+                        }
+                    } else {
+                        MatchupTechRow(candidate: candidate, reason: nil)
+                    }
                 }
             } footer: {
                 Text(.deckStatsTechsFooter)

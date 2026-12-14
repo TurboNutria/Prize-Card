@@ -27,7 +27,7 @@ nonisolated struct DeckListDraft: Hashable, Sendable {
     /// One more copy, or the card at the end of its section when it's new.
     mutating func add(_ entry: DeckEntry, copies: Int = 1) {
         if let index = entries.firstIndex(where: { $0.cardID == entry.cardID }) {
-            entries[index] = entries[index].with(count: entries[index].count + copies)
+            entries[index] = entries[index].with(count: entries[index].count + copies, fallbackCategory: entry.category)
             return
         }
         let new = entry.with(count: copies)
@@ -77,9 +77,9 @@ nonisolated struct DeckListDraft: Hashable, Sendable {
 }
 
 nonisolated extension DeckEntry {
-    func with(count: Int) -> DeckEntry {
+    func with(count: Int, fallbackCategory: CardCategory? = nil) -> DeckEntry {
         DeckEntry(
-            cardID: cardID, name: name, count: count, category: category, functionalKey: functionalKey,
+            cardID: cardID, name: name, count: count, category: category ?? fallbackCategory, functionalKey: functionalKey,
             traits: traits, standardLegality: standardLegality, expandedLegality: expandedLegality
         )
     }

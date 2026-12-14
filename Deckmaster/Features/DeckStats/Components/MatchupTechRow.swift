@@ -7,7 +7,11 @@ struct MatchupTechRow: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            Text(candidate.name)
+            if reason != nil, let reference = candidate.reference {
+                Text(verbatim: "\(candidate.name) · \(reference.setCode) \(reference.number)")
+            } else {
+                Text(candidate.name)
+            }
             if let reason {
                 Text(reason)
                     .font(.subheadline)

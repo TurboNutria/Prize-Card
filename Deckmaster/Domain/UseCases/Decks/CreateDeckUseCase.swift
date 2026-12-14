@@ -22,20 +22,7 @@ struct CreateDeckUseCase {
         archetypeID: String? = nil,
         lines: [ResolvedDeckLine]
     ) throws -> UUID {
-        let cards = lines.compactMap { line in
-            line.entry.map { entry in
-                DeckEntry(
-                    cardID: entry.cardID,
-                    name: entry.name,
-                    count: entry.count,
-                    category: entry.category ?? line.line.section,
-                    functionalKey: entry.functionalKey,
-                    traits: entry.traits,
-                    standardLegality: entry.standardLegality,
-                    expandedLegality: entry.expandedLegality
-                )
-            }
-        }
+        let cards = lines.compactMap(\.entryForStorage)
         let heroCardID = HeroCardSuggestion.pick(from: cards)
         let heroName = cards.first { $0.cardID == heroCardID }?.name
         return try decks.createDeck(

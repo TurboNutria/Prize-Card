@@ -10,7 +10,7 @@ extension DeckSuggestion {
         }
     }
 
-    /// The facts in a sentence. Phase (c) may swap it for the model's explanation.
+    /// These facts stay visible alongside any generated explanation.
     var detail: String {
         switch self {
         case .missingPreEvolution(_, let evolvesFrom, _):

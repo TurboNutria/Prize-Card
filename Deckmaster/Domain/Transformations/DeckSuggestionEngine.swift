@@ -87,7 +87,7 @@ nonisolated enum DeckSuggestionEngine {
     // MARK: Staples
 
     /// What the community lists play of one card.
-    private struct Usage {
+    struct Usage {
         var name: String
         /// One count per list that plays it.
         var counts: [Int] = []
@@ -168,7 +168,7 @@ nonisolated enum DeckSuggestionEngine {
         }
     }
 
-    private static func usage(in lists: [DeckList]) -> [String: Usage] {
+    static func usage(in lists: [DeckList]) -> [String: Usage] {
         var usage: [String: Usage] = [:]
         for list in lists {
             var countsInList: [String: Int] = [:]

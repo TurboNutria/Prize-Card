@@ -1,17 +1,25 @@
-/// Asks the model to read the deck's matchups. Only once the facts are
-/// enough to say something, and only with the model available.
+/// The statistical summary can stand alone when card text isn't available.
 struct AdviseMatchupsUseCase {
-    private let advisor: any DeckAdvising
-
-    init(advisor: any DeckAdvising) {
-        self.advisor = advisor
-    }
+    let advisor: any DeckAdvising
+    let techCards: any TechCardReading
 
     var availability: AdvisorAvailability {
         advisor.availability
     }
 
     func execute(_ facts: MatchupAdviceFacts) async throws -> MatchupAdvice {
-        try await advisor.advise(facts)
+        var input = facts
+        input.techCandidates = []
+        if !facts.hardest.isEmpty, !facts.techCandidates.isEmpty {
+            do {
+                input.techCandidates = try await techCards.withCardText(facts.techCandidates, format: facts.format)
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                // A catalog failure should not hide matchup stats.
+            }
+        }
+        try Task.checkCancellation()
+        return try await advisor.advise(input)
     }
 }

@@ -5,9 +5,9 @@ import FoundationModels
 nonisolated struct SuggestionExplanationsOutput {
     @Generable
     nonisolated struct Item {
-        @Guide(description: "The suggestion's id, exactly as given")
+        @Guide(description: "Copy the exact suggestion id without the label or quotes")
         var id: String
-        @Guide(description: "One short sentence on why it matters for this deck")
+        @Guide(description: "One short sentence on why it matters for this deck, without numbers or percentages")
         var sentence: String
     }
 
@@ -22,11 +22,11 @@ nonisolated struct MatchupAdviceOutput {
     nonisolated struct Tech {
         @Guide(description: "A card name copied exactly from the tech candidates")
         var name: String
-        @Guide(description: "One sentence on which matchup it helps and how")
+        @Guide(description: "One short practice question about when to try the printed effect")
         var reason: String
     }
 
-    @Guide(description: "Two or three sentences on how the deck is doing and what to work on")
+    @Guide(description: "Two short sentences naming the recorded matchups and a practice goal")
     var summary: String
     @Guide(description: "Up to three tech candidates worth trying", .maximumCount(3))
     var techs: [Tech]

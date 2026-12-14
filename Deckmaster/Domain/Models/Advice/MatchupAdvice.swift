@@ -23,7 +23,9 @@ nonisolated struct MatchupAdvice: Hashable, Sendable {
         var seen: Set<String> = []
         self.techs = techs.compactMap { name, reason in
             let reason = reason.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard let candidate = byID[NameNormalizer.normalize(name)], !reason.isEmpty, seen.insert(candidate.id).inserted else {
+            guard let candidate = byID[NameNormalizer.normalize(name)], candidate.reference != nil,
+                  candidate.evidence?.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false,
+                  !reason.isEmpty, seen.insert(candidate.id).inserted else {
                 return nil
             }
             return Tech(candidate: candidate, reason: reason)

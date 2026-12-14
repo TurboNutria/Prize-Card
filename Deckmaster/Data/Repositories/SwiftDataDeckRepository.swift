@@ -26,9 +26,18 @@ final class SwiftDataDeckRepository: DeckRepository {
         return deck.uuid
     }
 
-    func saveList(_ cards: [DeckEntry], deckID: UUID, replacements: [String: String]) throws -> VersionSaveAction {
+    func saveList(
+        _ cards: [DeckEntry], deckID: UUID, replacements: [String: String], suggestionBase: [DeckEntry]?
+    ) throws -> VersionSaveAction {
         let deck = try deck(deckID)
-        guard let current = deck.currentVersion else {
+        let current = deck.currentVersion
+        let previous = current?.sortedCards.map(\.listEntry) ?? []
+        // Resolution can suspend while the catalog downloads. Never overwrite
+        // a newer edit with the list the suggestion was originally shown for.
+        if let suggestionBase, VersioningPolicy.printings(suggestionBase) != VersioningPolicy.printings(previous) {
+            throw DeckFixError.listChanged
+        }
+        guard let current else {
             addVersion(Constants.firstVersionNumber, with: cards, to: deck)
             deck.updatedAt = now()
             try context.save()
@@ -37,9 +46,10 @@ final class SwiftDataDeckRepository: DeckRepository {
 
         let action = VersioningPolicy.action(
             saving: cards,
-            over: current.sortedCards.map(\.listEntry),
+            over: previous,
             currentNumber: current.number,
-            currentMatchCount: current.matchCount
+            currentMatchCount: current.matchCount,
+            isSuggestion: suggestionBase != nil
         )
         switch action {
         case .nothingChanged:

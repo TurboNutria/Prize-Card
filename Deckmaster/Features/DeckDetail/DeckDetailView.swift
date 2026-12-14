@@ -6,6 +6,7 @@ struct DeckDetailView: View {
         static let notFoundSymbol = "rectangle.stack.badge.minus"
     }
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var viewModel: DeckDetailViewModel
     @Query private var decks: [Deck]
 
@@ -19,7 +20,17 @@ struct DeckDetailView: View {
 
     var body: some View {
         if let deck = decks.first {
-            DeckDetailContentView(deck: deck, cards: deck.currentVersion?.sortedCards ?? [], viewModel: viewModel)
+            let version = deck.currentVersion
+            let applied = viewModel.appliedSuggestion
+            ScrollViewReader { proxy in
+                DeckDetailContentView(deck: deck, cards: version?.sortedCards ?? [], viewModel: viewModel)
+                    .onChange(of: applied?.version == version?.number ? applied : nil) { _, change in
+                        guard let change else { return }
+                        withAnimation(reduceMotion ? nil : Motion.layout) {
+                            proxy.scrollTo(change.cardID, anchor: .center)
+                        }
+                    }
+            }
         } else {
             ContentUnavailableView { EmptyStateLabel(.deckDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
         }

@@ -24,6 +24,9 @@ func userMessage(for error: any Error) -> LocalizedStringResource {
         case .newerFormat: return .errorBackupNewerMessage
         }
     }
+    if error as? DeckFixError == .listChanged {
+        return .errorDeckChangedMessage
+    }
     if error as? DeckFixError == .cardNotFound {
         return .errorCardNotFoundMessage
     }

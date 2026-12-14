@@ -25,6 +25,7 @@ final class AppDependencies {
     let syncedChanges: any SyncedChangesObserving
     let cloudImport: any CloudImportMonitoring
     let advisor: any DeckAdvising
+    let explainSuggestions: ExplainSuggestionsUseCase
     let shortcuts: any ShortcutsReading
     let deckIndexer: any DeckIndexing
     let backups: any BackupRepository
@@ -72,6 +73,7 @@ final class AppDependencies {
         self.syncedChanges = syncedChanges
         self.cloudImport = cloudImport
         self.advisor = advisor
+        self.explainSuggestions = ExplainSuggestionsUseCase(advisor: advisor)
         self.shortcuts = SwiftDataShortcutsReader(context: modelContainer.mainContext)
         self.deckIndexer = deckIndexer
         self.backups = SwiftDataBackupRepository(context: modelContainer.mainContext)

@@ -255,16 +255,17 @@ struct DeckDetailContentView: View {
             hasLimitlessArchetype: deck.archetypeID.map { !$0.hasPrefix(CustomArchetype.idPrefix) } ?? false
         )
         if showsEmptyState || !suggestions.suggestions.isEmpty {
+            let request = ExplainSuggestionsUseCase.Request(suggestions.suggestions, deckName: deck.name)
             DeckSuggestionsSection(
                 data: suggestions,
-                explanations: viewModel.explanations,
+                explanations: viewModel.explanations(for: request),
                 titleStyle: theme.secondaryText,
-                applyingIDs: viewModel.applyingSuggestionIDs
+                isApplying: viewModel.isApplyingSuggestion
             ) { suggestion in
                 Task { await viewModel.apply(suggestion, to: listEntries, format: deck.format) }
             }
-            .task(id: suggestions.suggestions) {
-                await viewModel.explain(suggestions.suggestions, deckName: deck.name)
+            .task(id: request) {
+                await viewModel.explain(request)
             }
         }
     }
@@ -286,6 +287,7 @@ struct DeckDetailContentView: View {
                 }
             }
         }
+        .id(deck.currentVersion?.number)
     }
 
     private func moreMenu(exportText: String) -> some View {

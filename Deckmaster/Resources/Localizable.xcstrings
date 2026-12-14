@@ -7932,19 +7932,19 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld de %2$lld llistes de la comunitat en juguen %3$lld; aquest deck en juga %4$lld."
+            "value" : "%1$lld de %2$lld llistes de la comunitat inclouen aquesta carta. La quantitat habitual és de %3$lld i el teu deck en porta %4$lld."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld of %2$lld community lists play %3$lld; this deck plays %4$lld."
+            "value" : "%1$lld of %2$lld community lists include this card, typically running %3$lld. Your deck has %4$lld."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld de %2$lld listas de la comunidad juegan %3$lld; este deck juega %4$lld."
+            "value" : "%1$lld de %2$lld listas de la comunidad incluyen esta carta. La cantidad habitual es de %3$lld y tu deck lleva %4$lld."
           }
         }
       }
@@ -8129,19 +8129,19 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una llista amb partides es conserva tal com era. Si en canvies les cartes, es desa una versió nova."
+            "value" : "Si acceptes un suggeriment, es desa una versió nova. Els canvis manuals també creen una versió nova si ja has jugat amb la llista."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A list that has been played is kept as it was. Changing its cards saves a new version."
+            "value" : "Accepting a suggestion saves a new version. Manual edits also start a new version once you’ve played the list."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una lista con partidas se conserva tal cual. Si cambias sus cartas, se guarda una versión nueva."
+            "value" : "Al aceptar una sugerencia se guarda una nueva versión. Los cambios manuales también crean una nueva versión si ya has jugado con la lista."
           }
         }
       }
@@ -8500,6 +8500,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron descargar algunas expansiones. Vuelve a intentarlo para terminar."
+          }
+        }
+      }
+    },
+    "error.deckChanged.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El deck ha canviat. Revisa els suggeriments actualitzats."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The deck has changed. Review the updated suggestions."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El deck ha cambiado. Revisa las sugerencias actualizadas."
           }
         }
       }

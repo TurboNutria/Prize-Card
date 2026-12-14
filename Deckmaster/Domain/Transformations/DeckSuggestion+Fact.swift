@@ -10,7 +10,8 @@ nonisolated extension DeckSuggestion {
         case .mulliganRisk(let basicCount, let chance):
             "The deck has \(basicCount) Basic Pokémon, so \(Int((chance * 100).rounded()))% of opening hands have none."
         case .staple(let name, let listsPlaying, let listCount, let typicalCount, let deckCount, let fix):
-            "\(listsPlaying) of \(listCount) recent tournament lists of this archetype play \(typicalCount) \(name); this deck plays \(deckCount). "
+            "\(listsPlaying) of \(listCount) recent tournament lists include \(name). "
+                + "Typical count among those lists: \(typicalCount). This deck plays \(deckCount). "
                 + "Fix: add \(fix.copies)" + (fix.cuts.isEmpty ? "." : ", cutting " + fix.cuts.map { "\($0.count) \($0.name)" }.joined(separator: " and ") + ".")
         }
         return SuggestionFact(id: id, text: text)

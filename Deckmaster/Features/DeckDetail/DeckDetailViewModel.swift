@@ -7,9 +7,11 @@ import Observation
 final class DeckDetailViewModel {
     let deckID: UUID
     private(set) var actionError: LocalizedStringResource?
-    /// Suggestions being applied, so their buttons wait.
-    private(set) var applyingSuggestionIDs: Set<String> = []
+    /// Every suggestion on screen uses the same starting list.
+    private(set) var isApplyingSuggestion = false
+    private(set) var appliedSuggestion: ApplyDeckFixUseCase.Applied?
     /// The model's order and sentences for the suggestions it was last given.
+    private var explanationRequest: ExplainSuggestionsUseCase.Request?
     private(set) var explanations: SuggestionExplanations?
 
     private let loadCardDetails: LoadCardDetailsUseCase
@@ -56,7 +58,7 @@ final class DeckDetailViewModel {
                 resolveDeckList: ResolveDeckListUseCase(resolver: dependencies.resolver, cardDetails: dependencies.cardDetails),
                 saveDeckList: SaveDeckListUseCase(decks: dependencies.decks)
             ),
-            explainSuggestions: ExplainSuggestionsUseCase(advisor: dependencies.advisor)
+            explainSuggestions: dependencies.explainSuggestions
         )
     }
 
@@ -82,10 +84,11 @@ final class DeckDetailViewModel {
 
     /// Adds the suggestion's copies. Once saved, the deck no longer triggers it.
     func apply(_ suggestion: DeckSuggestion, to entries: [DeckEntry], format: GameFormat) async {
-        guard let fix = suggestion.fix, applyingSuggestionIDs.insert(suggestion.id).inserted else { return }
-        defer { applyingSuggestionIDs.remove(suggestion.id) }
+        guard let fix = suggestion.fix, !isApplyingSuggestion else { return }
+        isApplyingSuggestion = true
+        defer { isApplyingSuggestion = false }
         do {
-            try await applyDeckFix.execute(fix, to: entries, deckID: deckID, format: format)
+            appliedSuggestion = try await applyDeckFix.execute(fix, to: entries, deckID: deckID, format: format)
             actionError = nil
         } catch is CancellationError {
             return
@@ -96,9 +99,17 @@ final class DeckDetailViewModel {
 
     /// Run whenever the suggestions change. Until the model answers (or if it
     /// can't), the page shows them in their own order and words.
-    func explain(_ suggestions: [DeckSuggestion], deckName: String) async {
+    func explain(_ request: ExplainSuggestionsUseCase.Request) async {
+        guard !Task.isCancelled else { return }
+        explanationRequest = request
         explanations = nil
-        explanations = await explainSuggestions.execute(suggestions, deckName: deckName)
+        let result = await explainSuggestions.execute(request)
+        guard !Task.isCancelled, request == explanationRequest else { return }
+        explanations = result
+    }
+
+    func explanations(for request: ExplainSuggestionsUseCase.Request) -> SuggestionExplanations? {
+        request == explanationRequest ? explanations : nil
     }
 
     func setArchived(_ isArchived: Bool) {
