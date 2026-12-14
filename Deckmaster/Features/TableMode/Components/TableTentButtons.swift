@@ -1,16 +1,16 @@
 import SwiftUI
 
-/// The tent's button side: Win and Loss share the height, with Tie, time
-/// called and Undo in a row below.
+/// The tent's button side: Win and Loss share the height, with Tie and Undo in
+/// a row below, and Time called on a row of its own during a round, so its
+/// words fit on the narrow cover screen.
 struct TableTentButtons: View {
     private enum Constants {
         static let spacing: CGFloat = 12
         static let rowHeight: CGFloat = 56
         static let undoWidth: CGFloat = 64
-        /// Narrower beside Time called, which needs the room for its words.
-        static let tieWidth: CGFloat = 96
-        static let minimumScale = 0.7
+        static let minimumScale = 0.8
         static let undoSymbol = "arrow.uturn.backward"
+        static let timeCalledSymbol = "stopwatch"
     }
 
     let viewModel: TableModeViewModel
@@ -21,17 +21,6 @@ struct TableTentButtons: View {
             result(.loss, isLarge: true)
             HStack(spacing: Constants.spacing) {
                 result(.tie, isLarge: false)
-                    .frame(width: viewModel.round == nil ? nil : Constants.tieWidth)
-                if viewModel.round != nil {
-                    Button { viewModel.callTime() } label: {
-                        Text(.tableModeTimeCalledButton)
-                            .font(.callout.weight(.semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(Constants.minimumScale)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    }
-                    .buttonStyle(.glass)
-                }
                 Button { viewModel.undo() } label: {
                     Image(systemName: Constants.undoSymbol)
                         .frame(width: Constants.undoWidth)
@@ -42,6 +31,17 @@ struct TableTentButtons: View {
                 .disabled(!viewModel.canUndo)
             }
             .frame(height: Constants.rowHeight)
+            if viewModel.round != nil {
+                Button { viewModel.callTime() } label: {
+                    Label(.tableModeTimeCalledButton, systemImage: Constants.timeCalledSymbol)
+                        .font(.callout.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(Constants.minimumScale)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .buttonStyle(.glass)
+                .frame(height: Constants.rowHeight)
+            }
         }
     }
 

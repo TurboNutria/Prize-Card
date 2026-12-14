@@ -78,7 +78,8 @@ enum MarketingData {
                 owned.insert(cardID)
             }
         }
-        let chase = ["sv08.5-165", "me01-179", "me01-184", "sv06.5-092", "me02-129", "sv08.5-171", "me02.5-247", "sv06.5-070", "me02.5-221", "me01-177", "sv10-231", "me02-125"]
+        let chase = ["sv08.5-165", "me01-179", "me01-184", "sv06.5-092", "me02-129", "sv08.5-171", "me02.5-247", "sv06.5-070", "me02.5-221", "me01-177", "sv10-231", "me02-125",
+                     "me01-178", "me01-180", "me01-181", "me01-182", "me01-183", "me01-185", "me01-186", "me01-187", "me01-188"]
         for (index, cardID) in chase.enumerated() where !owned.contains(cardID) {
             insertOwned(cardID, setID: String(cardID.split(separator: "-")[0]), quantity: 1, daysAgo: Double(index), context)
             owned.insert(cardID)
@@ -274,6 +275,9 @@ enum MarketingData {
                 card("sv08.5-165", "Dragapult ex"), card("me01-179", "Mega Lucario ex"), card("me01-184", "Lillie's Determination"),
                 card("sv06.5-092", "Fezandipiti ex"), card("me02-129", "Dawn"), card("sv08.5-171", "Crispin"),
                 card("me01-177", "Mega Venusaur ex"), card("sv10-231", "Team Rocket's Mewtwo ex"), card("me02-125", "Mega Charizard X ex"),
+                card("me01-178", "Mega Gardevoir ex"), card("me01-180", "Mega Absol ex"), card("me01-181", "Mega Latias ex"),
+                card("me01-182", "Mega Kangaskhan ex"), card("me01-183", "Acerola's Mischief"), card("me01-185", "Lt. Surge's Bargain"),
+                card("me01-186", "Wally's Compassion"), card("me01-187", "Mega Gardevoir ex"), card("me01-188", "Mega Lucario ex"),
             ], toBinder: chase)
         }
         if let art = try? binders.createBinder(name: "Illustration rares") {
