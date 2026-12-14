@@ -48,22 +48,7 @@ struct PlayLogRow: View {
                 .foregroundStyle(.themeAccent)
                 .accessibilityLabel(Text(.playFilterTestingOption))
         case .tournament(let tournament):
-            let category = tournament.category
-            let outline = RoundedRectangle(cornerRadius: side * (category.hasSquareStamp ? 0.18 : 0.5))
-            ViewThatFits(in: .horizontal) {
-                Text(category.stampTitle)
-                    .font(.system(size: side * 0.30, weight: .heavy, design: .rounded))
-                    .fixedSize()
-                Image(systemName: category == .online ? "globe" : "trophy")
-                    .font(.system(size: side * 0.44, weight: .semibold))
-            }
-            .padding(4)
-            .frame(width: side, height: side)
-            .overlay(outline.strokeBorder(lineWidth: 1.5))
-            .overlay(outline.strokeBorder(style: StrokeStyle(lineWidth: 0.75, dash: [2, 2])).padding(3))
-            .foregroundStyle(category.stampColor.mix(with: .primary, by: 0.25))
-            .rotationEffect(.degrees(-7))
-            .accessibilityLabel(Text(category.title))
+            TournamentCategoryBadge(category: tournament.category, side: side)
         }
     }
 }

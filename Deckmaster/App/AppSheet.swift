@@ -4,6 +4,8 @@ enum AppSheet: Identifiable {
     case newDeck
     /// A PTCGL list from the clipboard, straight to the import review.
     case newDeckFromList(String)
+    /// Straight to the page where a list is pasted.
+    case pasteDeck
     case logMatch
     case newTournament
     case newTestingSession
@@ -13,6 +15,7 @@ enum AppSheet: Identifiable {
         switch self {
         case .newDeck: "newDeck"
         case .newDeckFromList: "newDeckFromList"
+        case .pasteDeck: "pasteDeck"
         case .logMatch: "logMatch"
         case .newTournament: "newTournament"
         case .newTestingSession: "newTestingSession"

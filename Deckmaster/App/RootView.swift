@@ -22,6 +22,8 @@ struct RootView: View {
     @Query private var decks: [Deck]
     @State private var viewModel: RootViewModel
     @State private var isShowingOnboarding = false
+    /// What the trainer picked at the end of onboarding, opened once it has closed.
+    @State private var firstStep: OnboardingViewModel.FirstStep?
     @State private var postureScreen: PostureScreen?
 
     init(navigation: NavigationModel, viewModel: RootViewModel) {
@@ -52,8 +54,11 @@ struct RootView: View {
         } message: {
             Text(.clipboardNoListMessage)
         }
-        .sheet(isPresented: $isShowingOnboarding) {
-            OnboardingView(viewModel: OnboardingViewModel(dependencies: dependencies))
+        .onboardingPresentation(isPresented: $isShowingOnboarding, onDismiss: startFirstStep) {
+            OnboardingView(viewModel: OnboardingViewModel(dependencies: dependencies)) { choice in
+                firstStep = choice
+                isShowingOnboarding = false
+            }
         }
         #if os(iOS)
         .fullScreenCover(item: $postureScreen) { screen in
@@ -100,6 +105,22 @@ struct RootView: View {
     }
 
     private var needsOnboarding: Bool { profiles.isEmpty }
+
+    private func startFirstStep() {
+        guard let step = firstStep else { return }
+        firstStep = nil
+        switch step {
+        case .pasteDeck:
+            navigation.show(.section(.decks))
+            navigation.sheet = .pasteDeck
+        case .scanCards:
+            navigation.scanCards()
+        case .browseSets(let setID):
+            navigation.show(.section(.collection), then: setID.map { [.set(id: $0)] } ?? [])
+        case .explore:
+            navigation.show(.section(.collection))
+        }
+    }
 
     /// What Spotlight and Siri show of the decks: a rename, an archive, a new
     /// match or a new deck changes it.

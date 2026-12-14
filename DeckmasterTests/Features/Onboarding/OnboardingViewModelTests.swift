@@ -179,6 +179,82 @@ struct OnboardingViewModelTests {
         #expect(!viewModel.isCheckingICloud)
     }
 
+    @Test func theTourGoesPageByPageAndSkipLandsOnTheTrainer() {
+        let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)))
+        #expect(viewModel.step == .welcome)
+
+        viewModel.advance()
+        viewModel.advance()
+        #expect(viewModel.step == .decks)
+        viewModel.goBack()
+        #expect(viewModel.step == .collection)
+
+        viewModel.skipTour()
+        #expect(viewModel.step == .trainer)
+        viewModel.advance()
+        #expect(viewModel.step == .trainer)
+    }
+
+    @Test func theFirstStepOnlyComesFromSaving() {
+        let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)))
+        viewModel.skipTour()
+        viewModel.show(.firstStep)
+        #expect(viewModel.step == .trainer)
+
+        viewModel.saveAndContinue()
+        #expect(viewModel.step == .trainer)
+
+        viewModel.name = "Aura"
+        viewModel.saveAndContinue()
+        #expect(viewModel.step == .firstStep)
+        viewModel.goBack()
+        #expect(viewModel.step == .firstStep)
+    }
+
+    @Test func aProfileFromICloudDuringTheTourOffersWelcomeBack() throws {
+        let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)))
+        viewModel.advance()
+        #expect(!viewModel.showsWelcomeBack)
+
+        insertProfile("Aura", createdAt: .now)
+        viewModel.showSavedProfile(name: "Aura", avatar: .none)
+        #expect(viewModel.showsWelcomeBack)
+        #expect(viewModel.finish())
+        #expect(try context.fetch(FetchDescriptor<TrainerProfile>()).count == 1)
+
+        viewModel.showTourAnyway()
+        #expect(!viewModel.showsWelcomeBack)
+        #expect(viewModel.step == .collection)
+    }
+
+    @Test func aProfileFromICloudOnTheTrainerPageJustFillsTheForm() {
+        let viewModel = makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)))
+        viewModel.skipTour()
+        viewModel.showSavedProfile(name: "Aura", avatar: .none)
+
+        #expect(!viewModel.showsWelcomeBack)
+        #expect(viewModel.name == "Aura")
+    }
+
+    @Test func suggestionsAreCreditedToAppleIntelligenceOnlyWhereItRuns() {
+        let advisor = FakeDeckAdvisor()
+        #expect(makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)), advisor: advisor).explainsSuggestions)
+
+        advisor.availabilityBox.value = .deviceNotEligible
+        #expect(!makeViewModel(FakeCatalogIndexer(.succeed(sets: 1)), advisor: advisor).explainsSuggestions)
+    }
+
+    @Test func startingAgainLeavesARunningOrFinishedDownloadAlone() async {
+        let indexer = FakeCatalogIndexer(.succeed(sets: 1))
+        let viewModel = makeViewModel(indexer)
+        await viewModel.download()
+
+        viewModel.startDownloadIfNeeded()
+        await Task.yield()
+        #expect(indexer.runs.value == 1)
+        #expect(viewModel.downloadState == .ready)
+    }
+
     private func insertProfile(_ name: String, createdAt: Date) {
         let profile = TrainerProfile(name: name)
         profile.createdAt = createdAt
@@ -188,14 +264,16 @@ struct OnboardingViewModelTests {
 
     private func makeViewModel(
         _ indexer: FakeCatalogIndexer,
-        monitor: FakeCloudImportMonitor = FakeCloudImportMonitor()
+        monitor: FakeCloudImportMonitor = FakeCloudImportMonitor(),
+        advisor: FakeDeckAdvisor? = nil
     ) -> OnboardingViewModel {
         OnboardingViewModel(
             downloadCatalog: DownloadCatalogUseCase(indexer: indexer),
             saveProfile: SaveProfileUseCase(profiles: profiles),
             createProfile: CreateProfileIfMissingUseCase(profiles: profiles),
             firstCloudImport: FirstCloudImportUseCase(monitor: monitor),
-            savePlayerID: SavePlayerIDUseCase(profiles: profiles)
+            savePlayerID: SavePlayerIDUseCase(profiles: profiles),
+            advisorAvailability: advisor.map { AdvisorAvailabilityUseCase(advisor: $0) }
         )
     }
 }

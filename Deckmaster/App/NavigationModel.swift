@@ -24,6 +24,10 @@ final class NavigationModel {
     /// can focus its field.
     private(set) var searchRequests = 0
 
+    /// Set when something outside Collection asks for the scanner, such as
+    /// onboarding's first step. Collection opens it and clears this.
+    var isScanRequested = false
+
     /// Set when the clipboard held no PTCGL list to start a deck from.
     var isShowingNoClipboardList = false
 
@@ -78,6 +82,12 @@ final class NavigationModel {
     func searchCards() {
         show(.section(.search))
         searchRequests += 1
+    }
+
+    /// Collection, with its scanner open.
+    func scanCards() {
+        show(.section(.collection))
+        isScanRequested = true
     }
 
     /// The import review for a PTCGL list, or a note that there isn't one.

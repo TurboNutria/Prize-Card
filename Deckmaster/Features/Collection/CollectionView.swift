@@ -12,6 +12,7 @@ struct CollectionView: View {
     @Query(CatalogAvailabilityView.anyIndexedSet) private var indexedSets: [CatalogSet]
     @Query private var owned: [OwnedCard]
     @Environment(\.dependencies) private var dependencies
+    @Environment(NavigationModel.self) private var navigation: NavigationModel?
     @State private var isScanning = false
 
     var body: some View {
@@ -50,6 +51,11 @@ struct CollectionView: View {
         }
         .fullScreenCover(isPresented: $isScanning) {
             ScannerView(viewModel: ScannerViewModel(dependencies: dependencies))
+        }
+        .onChange(of: navigation?.isScanRequested, initial: true) { _, requested in
+            guard requested == true else { return }
+            navigation?.isScanRequested = false
+            isScanning = DataScannerView.isSupported && !indexedSets.isEmpty
         }
         #endif
     }
