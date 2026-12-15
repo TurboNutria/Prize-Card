@@ -1,0 +1,292 @@
+{
+ "iphone": {
+  "layout": "portrait",
+  "w": 1320,
+  "h": 2868,
+  "scale": 0.86,
+  "slides": [
+   {
+    "id": "01-collection",
+    "shot": "iphone-1-collection_framed.png",
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Col·lecció",
+    "title": "Cada carta<br>que tens",
+    "sub": "Cada expansió en anglès, amb el progrés per variant."
+   },
+   {
+    "id": "02-deck",
+    "shot": "iphone-2-deck_framed.png",
+    "theme": "blue",
+    "dot": 3,
+    "eyebrow": "Decks",
+    "title": "Crea decks<br>amb el teu binder",
+    "sub": "El que et falta surt en gris i les regles es comproven soles."
+   },
+   {
+    "id": "03-stats",
+    "shot": "iphone-3-stats_framed.png",
+    "theme": "green",
+    "dot": 3,
+    "eyebrow": "Estadístiques",
+    "title": "Coneix cada<br>enfrontament",
+    "sub": "Victòries per deck i versió, i segons qui comença."
+   },
+   {
+    "id": "04-passport",
+    "shot": "iphone-7-passport_framed.png",
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Entrenador",
+    "title": "La temporada,<br>segellada",
+    "sub": "Un passaport d’entrenador amb un segell per cada torneig."
+   },
+   {
+    "id": "05-card",
+    "shot": "iphone-5-card_framed.png",
+    "theme": "ink",
+    "dot": 3,
+    "eyebrow": "Cartes",
+    "title": "Cada variant,<br>controlada",
+    "sub": "Còpies normals, holo i reverse, amb la legalitat a Standard i Expanded."
+   },
+   {
+    "id": "06-binder",
+    "shot": "iphone-4-binder_framed.png",
+    "theme": "red",
+    "dot": 1,
+    "eyebrow": "Binders",
+    "title": "Les teves joies,<br>en ordre",
+    "sub": "Agrupa les cartes en binders com vulguis."
+   },
+   {
+    "id": "07-play",
+    "shot": "iphone-6-play_framed.png",
+    "theme": "blue",
+    "dot": 0,
+    "eyebrow": "Partides",
+    "title": "Cada partida,<br>cada copa",
+    "sub": "Registra partides al millor de tres i tornejos, ronda a ronda."
+   }
+  ]
+ },
+ "ipad": {
+  "layout": "portrait",
+  "w": 2064,
+  "h": 2752,
+  "scale": 0.8,
+  "slides": [
+   {
+    "id": "01-collection",
+    "shot": "ipad-1-collection_framed.png",
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Col·lecció",
+    "title": "Cada carta<br>que tens",
+    "sub": "Cada expansió en anglès, amb el progrés per variant."
+   },
+   {
+    "id": "02-deck",
+    "shot": "ipad-2-deck_framed.png",
+    "theme": "blue",
+    "dot": 3,
+    "eyebrow": "Decks",
+    "title": "Crea decks<br>amb el teu binder",
+    "sub": "El que et falta surt en gris i les regles es comproven soles."
+   },
+   {
+    "id": "03-stats",
+    "shot": "ipad-3-stats_framed.png",
+    "theme": "green",
+    "dot": 3,
+    "eyebrow": "Estadístiques",
+    "title": "Coneix cada<br>enfrontament",
+    "sub": "Victòries per deck i versió, i segons qui comença."
+   },
+   {
+    "id": "04-trainer",
+    "shot": "ipad-4-trainer_framed.png",
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Entrenador",
+    "title": "La temporada,<br>segellada",
+    "sub": "Cada torneig, posició i enfrontament a la teva pàgina."
+   },
+   {
+    "id": "05-card",
+    "shot": "ipad-5-card_framed.png",
+    "theme": "ink",
+    "dot": 3,
+    "eyebrow": "Cartes",
+    "title": "Cada variant,<br>controlada",
+    "sub": "Còpies per variant, legalitat i les altres impressions."
+   }
+  ]
+ },
+ "mac": {
+  "layout": "mac",
+  "w": 2880,
+  "h": 1800,
+  "scale": 0.8,
+  "slides": [
+   {
+    "id": "01-collection",
+    "shot": "mac-1-collection_framed.png",
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Col·lecció",
+    "title": "Cada carta que tens",
+    "sub": "Cada expansió en anglès, amb el progrés per variant."
+   },
+   {
+    "id": "02-deck",
+    "shot": "mac-2-deck_framed.png",
+    "theme": "blue",
+    "dot": 3,
+    "eyebrow": "Decks",
+    "title": "Crea decks amb el teu binder",
+    "sub": "El que et falta surt en gris i les regles es comproven soles."
+   },
+   {
+    "id": "03-stats",
+    "shot": "mac-3-stats_framed.png",
+    "theme": "green",
+    "dot": 3,
+    "eyebrow": "Estadístiques",
+    "title": "Coneix cada enfrontament",
+    "sub": "Victòries per deck i versió, i segons qui comença."
+   },
+   {
+    "id": "04-trainer",
+    "shot": "mac-4-trainer_framed.png",
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Entrenador",
+    "title": "La temporada, segellada",
+    "sub": "Cada torneig, posició i enfrontament a la teva pàgina."
+   }
+  ]
+ },
+ "duo-front": {
+  "layout": "portrait",
+  "w": 1398,
+  "h": 2034,
+  "scale": 0.7,
+  "slides": [
+   {
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Col·lecció",
+    "title": "Cada carta<br>que tens",
+    "sub": "Cada expansió en anglès, amb el progrés per variant.",
+    "id": "01-collection",
+    "shot": "duo-front-1-collection_framed.png"
+   },
+   {
+    "theme": "blue",
+    "dot": 3,
+    "eyebrow": "Decks",
+    "title": "Crea decks<br>amb el teu binder",
+    "sub": "El que et falta surt en gris i les regles es comproven soles.",
+    "id": "02-deck",
+    "shot": "duo-front-2-deck_framed.png"
+   },
+   {
+    "theme": "green",
+    "dot": 3,
+    "eyebrow": "Estadístiques",
+    "title": "Coneix cada<br>enfrontament",
+    "sub": "Victòries per deck i versió, i segons qui comença.",
+    "id": "03-stats",
+    "shot": "duo-front-3-stats_framed.png"
+   },
+   {
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Entrenador",
+    "title": "La temporada,<br>segellada",
+    "sub": "Un passaport d’entrenador amb un segell per cada torneig.",
+    "id": "04-passport",
+    "shot": "duo-front-6-passport_framed.png"
+   },
+   {
+    "theme": "ink",
+    "dot": 3,
+    "eyebrow": "Cartes",
+    "title": "Cada variant,<br>controlada",
+    "sub": "Còpies normals, holo i reverse, amb la legalitat a Standard i Expanded.",
+    "id": "05-card",
+    "shot": "duo-front-8-card_framed.png"
+   },
+   {
+    "theme": "red",
+    "dot": 1,
+    "eyebrow": "Binders",
+    "title": "Les teves joies,<br>en ordre",
+    "sub": "Agrupa les cartes en binders com vulguis.",
+    "id": "06-binder",
+    "shot": "duo-front-7-binder_framed.png"
+   },
+   {
+    "theme": "blue",
+    "dot": 0,
+    "eyebrow": "Partides",
+    "title": "Cada partida,<br>cada copa",
+    "sub": "Registra partides al millor de tres i tornejos, ronda a ronda.",
+    "id": "07-play",
+    "shot": "duo-front-5-play_framed.png"
+   },
+   {
+    "id": "08-tent",
+    "layout": "duo",
+    "theme": "green",
+    "dot": 0,
+    "eyebrow": "Mode tenda",
+    "title": "Posa’l dret,<br>apunta el joc",
+    "sub": "Plega’l com una tenda i apunta cada joc a la pantalla exterior.",
+    "devices": [
+     {
+      "shot": "duo-tent_framed.png",
+      "width": 0.9,
+      "top": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ "duo-open": {
+  "layout": "landscape",
+  "w": 2853,
+  "h": 2007,
+  "scale": 0.56,
+  "slides": [
+   {
+    "id": "01-binder",
+    "shot": "duo-book-binder_framed.png",
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Binders",
+    "title": "Obre’l com<br>un binder",
+    "sub": "Agafa’l com un llibre i veuràs dues pàgines de nou fundes."
+   },
+   {
+    "id": "02-table",
+    "shot": "duo-laptop-table_framed.png",
+    "theme": "green",
+    "dot": 0,
+    "eyebrow": "Mode taula",
+    "title": "Un marcador<br>sobre la taula",
+    "sub": "Mig obert sobre la taula: el marcador a dalt i un toc per joc a baix."
+   },
+   {
+    "id": "03-collection",
+    "shot": "duo-open-collection_framed.png",
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Col·lecció",
+    "title": "Cada carta<br>que tens",
+    "sub": "Cada expansió en anglès, amb el progrés per variant."
+   }
+  ]
+ }
+}

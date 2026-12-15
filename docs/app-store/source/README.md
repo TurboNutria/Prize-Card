@@ -16,3 +16,11 @@ Keep the seed under 1,000 cards: under an en_ES region, the collection count sho
 ## Header
 
 `banner-5244x2950.png` is `banner.html` rendered at 2.05× and cropped to Apple's 5244×2950 header size.
+
+## Spanish and Catalan
+
+`es/` and `ca/` hold the same sets for the es-ES and ca product pages (no Mac set yet). The seed names its binders, tournaments and testing session in the app's language, so delete `Marketing-v2/UserData.store` and relaunch between languages (the catalog can stay). The iPhone and Duo run with `-AppleLanguages (es)` / `(ca)`; the iPad and the watch need the simulator's own language changed, so the status bar date and watch UI follow.
+
+Render with `APPLOC=es python3 compose.py <set>` (or `ca`): it reads `slides-es.json` / `slides-ca.json`, framed shots from `framed/<loc>/` and writes to `out/<loc>/`. `banner-es.html` and `banner-ca.html` are the localized banners. Keep subtitles to about 60 characters so they stay on one line on the iPad, and titles to two lines.
+
+Table mode on the Duo opens on the testing session; switch it to "League Challenge, next round", pick Lucario Hariyama, 1st, and log a win to match the English shot. The watch shots still need the temporary `-WatchMarketingOpen event` hook in `HomeView` (see the Apple Watch section).

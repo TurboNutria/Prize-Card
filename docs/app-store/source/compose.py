@@ -6,9 +6,11 @@ rendered with headless Chrome. Usage: python3 compose.py <set> [slide ids...]
 import json, subprocess, sys, pathlib, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FRAMED = ROOT / "framed"
-OUT = ROOT / "out"
-PAGES = ROOT / "compose" / "pages"
+import os
+LOC = os.environ.get("APPLOC", "")
+FRAMED = ROOT / "framed" / LOC
+OUT = ROOT / "out" / LOC
+PAGES = ROOT / "compose" / "pages" / LOC
 ICON = "/Users/aurasilos/Developer/Deckmaster/Deckmaster/Deckmaster/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -59,6 +61,7 @@ def text_block(s, left, top, width, align="left"):
 
 def render(name, w, h, body, css_vars):
     PAGES.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     css = BASE_CSS % css_vars
     page = PAGES / f"{name}.html"
@@ -182,7 +185,7 @@ def size_of(path):
 
 
 if __name__ == "__main__":
-    config = json.loads((ROOT / "compose" / "slides.json").read_text())
+    config = json.loads((ROOT / "compose" / (f"slides-{LOC}.json" if LOC else "slides.json")).read_text())
     which, only = sys.argv[1], set(sys.argv[2:])
     spec = config[which]
     for s in spec["slides"]:

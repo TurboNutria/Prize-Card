@@ -1,0 +1,292 @@
+{
+ "iphone": {
+  "layout": "portrait",
+  "w": 1320,
+  "h": 2868,
+  "scale": 0.86,
+  "slides": [
+   {
+    "id": "01-collection",
+    "shot": "iphone-1-collection_framed.png",
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Colección",
+    "title": "Cada carta<br>que tienes",
+    "sub": "Cada expansión en inglés, con su progreso por variante."
+   },
+   {
+    "id": "02-deck",
+    "shot": "iphone-2-deck_framed.png",
+    "theme": "blue",
+    "dot": 3,
+    "eyebrow": "Decks",
+    "title": "Crea decks<br>con tu binder",
+    "sub": "Lo que te falta sale en gris y las reglas se comprueban solas."
+   },
+   {
+    "id": "03-stats",
+    "shot": "iphone-3-stats_framed.png",
+    "theme": "green",
+    "dot": 3,
+    "eyebrow": "Estadísticas",
+    "title": "Conoce cada<br>enfrentamiento",
+    "sub": "Victorias por deck y versión, y según quién empieza."
+   },
+   {
+    "id": "04-passport",
+    "shot": "iphone-7-passport_framed.png",
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Entrenador",
+    "title": "Tu temporada,<br>sellada",
+    "sub": "Un pasaporte de entrenador con un sello por cada torneo."
+   },
+   {
+    "id": "05-card",
+    "shot": "iphone-5-card_framed.png",
+    "theme": "ink",
+    "dot": 3,
+    "eyebrow": "Cartas",
+    "title": "Cada variante,<br>controlada",
+    "sub": "Copias normales, holo y reverse, con su legalidad en Standard y Expanded."
+   },
+   {
+    "id": "06-binder",
+    "shot": "iphone-4-binder_framed.png",
+    "theme": "red",
+    "dot": 1,
+    "eyebrow": "Binders",
+    "title": "Tus joyas,<br>en orden",
+    "sub": "Agrupa las cartas en binders como quieras."
+   },
+   {
+    "id": "07-play",
+    "shot": "iphone-6-play_framed.png",
+    "theme": "blue",
+    "dot": 0,
+    "eyebrow": "Partidas",
+    "title": "Cada partida,<br>cada copa",
+    "sub": "Registra partidas al mejor de tres y torneos, ronda a ronda."
+   }
+  ]
+ },
+ "ipad": {
+  "layout": "portrait",
+  "w": 2064,
+  "h": 2752,
+  "scale": 0.8,
+  "slides": [
+   {
+    "id": "01-collection",
+    "shot": "ipad-1-collection_framed.png",
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Colección",
+    "title": "Cada carta<br>que tienes",
+    "sub": "Cada expansión en inglés, con su progreso por variante."
+   },
+   {
+    "id": "02-deck",
+    "shot": "ipad-2-deck_framed.png",
+    "theme": "blue",
+    "dot": 3,
+    "eyebrow": "Decks",
+    "title": "Crea decks<br>con tu binder",
+    "sub": "Lo que te falta sale en gris y las reglas se comprueban solas."
+   },
+   {
+    "id": "03-stats",
+    "shot": "ipad-3-stats_framed.png",
+    "theme": "green",
+    "dot": 3,
+    "eyebrow": "Estadísticas",
+    "title": "Conoce cada<br>enfrentamiento",
+    "sub": "Victorias por deck y versión, y según quién empieza."
+   },
+   {
+    "id": "04-trainer",
+    "shot": "ipad-4-trainer_framed.png",
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Entrenador",
+    "title": "Tu temporada,<br>sellada",
+    "sub": "Cada torneo, posición y enfrentamiento en tu página."
+   },
+   {
+    "id": "05-card",
+    "shot": "ipad-5-card_framed.png",
+    "theme": "ink",
+    "dot": 3,
+    "eyebrow": "Cartas",
+    "title": "Cada variante,<br>controlada",
+    "sub": "Copias por variante, legalidad y las demás impresiones."
+   }
+  ]
+ },
+ "mac": {
+  "layout": "mac",
+  "w": 2880,
+  "h": 1800,
+  "scale": 0.8,
+  "slides": [
+   {
+    "id": "01-collection",
+    "shot": "mac-1-collection_framed.png",
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Colección",
+    "title": "Cada carta que tienes",
+    "sub": "Cada expansión en inglés, con su progreso por variante."
+   },
+   {
+    "id": "02-deck",
+    "shot": "mac-2-deck_framed.png",
+    "theme": "blue",
+    "dot": 3,
+    "eyebrow": "Decks",
+    "title": "Crea decks con tu binder",
+    "sub": "Lo que te falta sale en gris y las reglas se comprueban solas."
+   },
+   {
+    "id": "03-stats",
+    "shot": "mac-3-stats_framed.png",
+    "theme": "green",
+    "dot": 3,
+    "eyebrow": "Estadísticas",
+    "title": "Conoce cada enfrentamiento",
+    "sub": "Victorias por deck y versión, y según quién empieza."
+   },
+   {
+    "id": "04-trainer",
+    "shot": "mac-4-trainer_framed.png",
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Entrenador",
+    "title": "Tu temporada, sellada",
+    "sub": "Cada torneo, posición y enfrentamiento en tu página."
+   }
+  ]
+ },
+ "duo-front": {
+  "layout": "portrait",
+  "w": 1398,
+  "h": 2034,
+  "scale": 0.7,
+  "slides": [
+   {
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Colección",
+    "title": "Cada carta<br>que tienes",
+    "sub": "Cada expansión en inglés, con su progreso por variante.",
+    "id": "01-collection",
+    "shot": "duo-front-1-collection_framed.png"
+   },
+   {
+    "theme": "blue",
+    "dot": 3,
+    "eyebrow": "Decks",
+    "title": "Crea decks<br>con tu binder",
+    "sub": "Lo que te falta sale en gris y las reglas se comprueban solas.",
+    "id": "02-deck",
+    "shot": "duo-front-2-deck_framed.png"
+   },
+   {
+    "theme": "green",
+    "dot": 3,
+    "eyebrow": "Estadísticas",
+    "title": "Conoce cada<br>enfrentamiento",
+    "sub": "Victorias por deck y versión, y según quién empieza.",
+    "id": "03-stats",
+    "shot": "duo-front-3-stats_framed.png"
+   },
+   {
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Entrenador",
+    "title": "Tu temporada,<br>sellada",
+    "sub": "Un pasaporte de entrenador con un sello por cada torneo.",
+    "id": "04-passport",
+    "shot": "duo-front-6-passport_framed.png"
+   },
+   {
+    "theme": "ink",
+    "dot": 3,
+    "eyebrow": "Cartas",
+    "title": "Cada variante,<br>controlada",
+    "sub": "Copias normales, holo y reverse, con su legalidad en Standard y Expanded.",
+    "id": "05-card",
+    "shot": "duo-front-8-card_framed.png"
+   },
+   {
+    "theme": "red",
+    "dot": 1,
+    "eyebrow": "Binders",
+    "title": "Tus joyas,<br>en orden",
+    "sub": "Agrupa las cartas en binders como quieras.",
+    "id": "06-binder",
+    "shot": "duo-front-7-binder_framed.png"
+   },
+   {
+    "theme": "blue",
+    "dot": 0,
+    "eyebrow": "Partidas",
+    "title": "Cada partida,<br>cada copa",
+    "sub": "Registra partidas al mejor de tres y torneos, ronda a ronda.",
+    "id": "07-play",
+    "shot": "duo-front-5-play_framed.png"
+   },
+   {
+    "id": "08-tent",
+    "layout": "duo",
+    "theme": "green",
+    "dot": 0,
+    "eyebrow": "Modo tienda",
+    "title": "Ponlo de pie,<br>anota el juego",
+    "sub": "Pliégalo como una tienda y anota cada juego en la pantalla exterior.",
+    "devices": [
+     {
+      "shot": "duo-tent_framed.png",
+      "width": 0.9,
+      "top": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ "duo-open": {
+  "layout": "landscape",
+  "w": 2853,
+  "h": 2007,
+  "scale": 0.56,
+  "slides": [
+   {
+    "id": "01-binder",
+    "shot": "duo-book-binder_framed.png",
+    "theme": "yellow",
+    "dot": 2,
+    "eyebrow": "Binders",
+    "title": "Ábrelo como<br>un binder",
+    "sub": "Sujétalo como un libro y verás dos páginas de nueve fundas."
+   },
+   {
+    "id": "02-table",
+    "shot": "duo-laptop-table_framed.png",
+    "theme": "green",
+    "dot": 0,
+    "eyebrow": "Modo mesa",
+    "title": "Un marcador<br>sobre la mesa",
+    "sub": "Medio abierto sobre la mesa: el marcador arriba y un toque por juego abajo."
+   },
+   {
+    "id": "03-collection",
+    "shot": "duo-open-collection_framed.png",
+    "theme": "red",
+    "dot": 3,
+    "eyebrow": "Colección",
+    "title": "Cada carta<br>que tienes",
+    "sub": "Cada expansión en inglés, con su progreso por variante."
+   }
+  ]
+ }
+}
