@@ -14,7 +14,7 @@ final class EditDeckListViewModel {
     private(set) var draft: DeckListDraft
     private(set) var saveError: LocalizedStringResource?
 
-    private let deckID: UUID
+    let deckID: UUID
     private let original: DeckListDraft
     /// The section each card is stored under, for cards whose details haven't
     /// arrived yet: entries leave their category nil so the rules know what
@@ -45,6 +45,10 @@ final class EditDeckListViewModel {
 
     var hasChanges: Bool {
         draft != original
+    }
+
+    var completesDeck: Bool {
+        validation.isValid && !DeckValidator.validate(original.entries, format: format).isValid
     }
 
     var validation: DeckValidation {

@@ -76,7 +76,12 @@ struct EditDeckListView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(.commonDoneButton) {
-                        if viewModel.save() { dismiss() }
+                        if viewModel.save() {
+                            if viewModel.completesDeck {
+                                SoundEffects.shared.play(.deck, once: "deck.\(viewModel.deckID)")
+                            }
+                            dismiss()
+                        }
                     }
                 }
             }

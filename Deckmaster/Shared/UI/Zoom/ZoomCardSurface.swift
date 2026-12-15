@@ -27,6 +27,11 @@ struct ZoomCardSurface: View {
                     ))
             }
         }
+        .modifier(FoilGlintModifier(
+            variant: presentation.variant,
+            drag: presentation.allowsTilt ? presentation.dragTilt : nil,
+            hover: presentation.allowsTilt ? presentation.hoverTilt : nil
+        ))
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         #if os(iOS)

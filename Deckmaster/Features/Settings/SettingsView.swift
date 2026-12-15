@@ -7,6 +7,7 @@ struct SettingsView: View {
         static let backupSymbol = "externaldrive"
     }
 
+    @AppStorage(SoundEffects.enabledKey) private var soundEffects = true
     @State private var viewModel: SettingsViewModel
     @Query(sort: \TrainerProfile.createdAt) private var profiles: [TrainerProfile]
     @Environment(\.dependencies) private var dependencies
@@ -35,6 +36,11 @@ struct SettingsView: View {
                     if viewModel.canChangeAppIcon {
                         AppIconSection(selection: viewModel.appIcon, error: viewModel.appIconError) { icon in
                             Task { await viewModel.chooseAppIcon(icon) }
+                        }
+                    }
+                    Section {
+                        Toggle(isOn: $soundEffects) {
+                            Label(.settingsSoundEffects, systemImage: "speaker.wave.2")
                         }
                     }
                     Section(.settingsPlayHeader) {

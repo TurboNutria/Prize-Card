@@ -63,7 +63,7 @@ struct TrainerStampStrip: View {
 
     private func artwork(_ stamp: TournamentStamp) -> some View {
         TournamentStampView(stamp: stamp, side: side)
-            .landsLikeAStamp(stamp.id == landingID)
+            .landsLikeAStamp(stamp.id == landingID) { landingID = nil }
     }
 
     private func details(_ stamp: TournamentStamp) -> some View {

@@ -32,7 +32,10 @@ struct ImportReviewView: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button(.importReviewCreateButton) {
-                    if let id = viewModel.create() { onCreated(id) }
+                    if let id = viewModel.create() {
+                        SoundEffects.shared.play(.shuffle)
+                        onCreated(id)
+                    }
                 }
                 .disabled(!viewModel.canCreate)
             }

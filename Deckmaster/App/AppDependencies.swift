@@ -53,9 +53,13 @@ final class AppDependencies {
         defaults: UserDefaults = .standard
     ) {
         self.modelContainer = modelContainer
-        self.collection = SwiftDataCollectionRepository(context: modelContainer.mainContext)
+        self.collection = SwiftDataCollectionRepository(context: modelContainer.mainContext) { id in
+            SoundEffects.shared.play(.set, once: "set.\(id)")
+        }
         self.decks = SwiftDataDeckRepository(context: modelContainer.mainContext)
-        self.binders = SwiftDataBinderRepository(context: modelContainer.mainContext)
+        self.binders = SwiftDataBinderRepository(context: modelContainer.mainContext) {
+            SoundEffects.shared.play(.binder, once: "firstBinder")
+        }
         self.play = SwiftDataPlayRepository(context: modelContainer.mainContext)
         self.profiles = SwiftDataProfileRepository(context: modelContainer.mainContext)
         self.catalogIndexer = CatalogIndexer(modelContainer: modelContainer, client: client)

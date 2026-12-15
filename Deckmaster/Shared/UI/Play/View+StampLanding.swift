@@ -4,8 +4,8 @@ extension View {
     /// Presses the stamp onto the page: it drops in large and faint, hits
     /// with a thud and settles. Runs when `isLanding` turns true; with Reduce
     /// Motion the stamp is simply there.
-    func landsLikeAStamp(_ isLanding: Bool) -> some View {
-        modifier(StampLandingModifier(isLanding: isLanding))
+    func landsLikeAStamp(_ isLanding: Bool, onImpact: @escaping () -> Void) -> some View {
+        modifier(StampLandingModifier(isLanding: isLanding, onImpact: onImpact))
     }
 }
 
@@ -32,6 +32,7 @@ private struct StampLandingModifier: ViewModifier {
     }
 
     let isLanding: Bool
+    let onImpact: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var drops = 0
@@ -64,7 +65,10 @@ private struct StampLandingModifier: ViewModifier {
                 guard isLanding, !reduceMotion else { return }
                 drops += 1
                 try? await Task.sleep(for: .seconds(Constants.drop))
+                guard !Task.isCancelled else { return }
+                SoundEffects.shared.play(.stamp)
                 impacts += 1
+                onImpact()
             }
     }
 }

@@ -21,6 +21,11 @@ struct CardDetailTiltModifier: ViewModifier {
         let tilt = isInteractive ? direction : .zero
         content
             .modifier(CardSurfaceModifier(variant: variant, cornerRadius: cornerRadius, tilt: tilt))
+            .modifier(FoilGlintModifier(
+                variant: variant,
+                drag: isInteractive && drag != nil ? tilt : nil,
+                hover: isInteractive && pointer != nil ? tilt : nil
+            ))
             .onGeometryChange(for: CGSize.self) { $0.size } action: { size = $0 }
             .simultaneousGesture(
                 DragGesture(minimumDistance: 8, coordinateSpace: .named(dragSpace))

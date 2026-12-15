@@ -4,7 +4,10 @@ import SwiftData
 final class SwiftDataCollectionRepository: CollectionRepository {
     private let context: ModelContext
 
-    init(context: ModelContext) {
+    private let onSetCompleted: ((String) -> Void)?
+
+    init(context: ModelContext, onSetCompleted: ((String) -> Void)? = nil) {
+        self.onSetCompleted = onSetCompleted
         self.context = context
     }
 
@@ -26,6 +29,23 @@ final class SwiftDataCollectionRepository: CollectionRepository {
             context.insert(row)
         }
         try context.save()
+        if let onSetCompleted, quantity > 0, rows.isEmpty,
+           (try? completedSet(byAdding: card)) == true {
+            onSetCompleted(card.setID)
+        }
+    }
+
+    // Only local inserts can earn this cue. Sync and catalog refreshes stay silent.
+    private func completedSet(byAdding card: CollectibleCard) throws -> Bool {
+        let id = card.setID
+        let sets = FetchDescriptor<CatalogSet>(predicate: #Predicate { $0.setID == id })
+        guard let count = try context.fetch(sets).first?.officialCardCount, count > 0 else { return false }
+        let query = FetchDescriptor<OwnedCard>(predicate: #Predicate { $0.setID == id })
+        guard try context.fetchCount(query) >= count else { return false }
+        let entries = try context.fetch(query).map(\.progressEntry)
+        let main = entries.filter { SetProgress.isInMainSet(number: $0.number, officialCount: count) }
+        return main.count(where: { $0.cardID == card.cardID }) == 1
+            && Set(main.map(\.cardID)).count == count
     }
 
     func setFeatured(_ isFeatured: Bool, cardID: String) throws {
