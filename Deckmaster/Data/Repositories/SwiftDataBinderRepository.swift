@@ -8,7 +8,10 @@ final class SwiftDataBinderRepository: BinderRepository {
 
     private let context: ModelContext
 
-    init(context: ModelContext) {
+    private let onFirstBinder: (() -> Void)?
+
+    init(context: ModelContext, onFirstBinder: (() -> Void)? = nil) {
+        self.onFirstBinder = onFirstBinder
         self.context = context
     }
 
@@ -17,6 +20,7 @@ final class SwiftDataBinderRepository: BinderRepository {
         let binder = Binder(name: name, sortOrder: last + 1)
         context.insert(binder)
         try context.save()
+        if last == -1 { onFirstBinder?() }
         return binder.uuid
     }
 

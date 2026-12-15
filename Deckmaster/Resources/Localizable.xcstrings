@@ -15165,6 +15165,29 @@
         }
       }
     },
+    "settings.soundEffects" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efectes de so"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound Effects"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efectos de sonido"
+          }
+        }
+      }
+    },
     "settings.profileRow.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {
