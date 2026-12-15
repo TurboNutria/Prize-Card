@@ -13,6 +13,8 @@ struct AppSheetView: View {
             NewDeckView(viewModel: NewDeckViewModel(dependencies: dependencies)) { showDeck($0) }
         case .newDeckFromList(let list):
             NewDeckView(viewModel: NewDeckViewModel(dependencies: dependencies), pastedList: list) { showDeck($0) }
+        case .pasteDeck:
+            NewDeckView(viewModel: NewDeckViewModel(dependencies: dependencies), opensOnPaste: true) { showDeck($0) }
         case .logMatch:
             LogMatchView(viewModel: .new(dependencies: dependencies, tournamentID: nil))
         case .newTournament:

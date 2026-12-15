@@ -8,9 +8,17 @@ struct NewDeckView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var review: ImportReviewViewModel?
+    @State private var isPasting: Bool
 
-    /// With a pasted list, it opens on that list's import review.
-    init(viewModel: NewDeckViewModel, pastedList: String? = nil, onCreated: @escaping (UUID) -> Void) {
+    /// With a pasted list, it opens on that list's import review; with
+    /// `opensOnPaste`, on the page to paste one.
+    init(
+        viewModel: NewDeckViewModel,
+        pastedList: String? = nil,
+        opensOnPaste: Bool = false,
+        onCreated: @escaping (UUID) -> Void
+    ) {
+        _isPasting = State(initialValue: opensOnPaste && pastedList == nil)
         if let pastedList {
             viewModel.pastedText = pastedList
             _review = State(initialValue: viewModel.makeReview())
@@ -66,6 +74,9 @@ struct NewDeckView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(.commonCancelButton) { dismiss() }
                 }
+            }
+            .navigationDestination(isPresented: $isPasting) {
+                PasteDeckListView(viewModel: viewModel, onCreated: onCreated)
             }
             .navigationDestination(isPresented: isReviewing) {
                 if let review {

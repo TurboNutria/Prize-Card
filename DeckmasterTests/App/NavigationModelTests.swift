@@ -73,4 +73,14 @@ struct NavigationModelTests {
         #expect(navigation.selection == .section(.search))
         #expect(navigation.searchRequests == 1)
     }
+
+    @Test func scanningCardsOpensCollectionAndAsksForTheScanner() {
+        let navigation = NavigationModel()
+        navigation.show(.section(.play))
+
+        navigation.scanCards()
+
+        #expect(navigation.selection == .section(.collection))
+        #expect(navigation.isScanRequested)
+    }
 }

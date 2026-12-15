@@ -17,6 +17,12 @@ struct WinRateChart: View {
     let trend: [DeckStats.TrendPoint]
 
     @ScaledMetric(relativeTo: .body) private var height = Constants.height
+
+    /// `height` is at the default text size, and scales with it.
+    init(trend: [DeckStats.TrendPoint], height: CGFloat? = nil) {
+        self.trend = trend
+        _height = ScaledMetric(wrappedValue: height ?? Constants.height, relativeTo: .body)
+    }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// False until the chart is first on screen: the line starts flat on the
     /// 50% guide and rises to the real win rates.

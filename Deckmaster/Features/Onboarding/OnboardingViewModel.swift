@@ -1,9 +1,41 @@
 import Foundation
 import Observation
 
-/// First launch: downloads the card index while the trainer picks a name.
+/// First launch: a short tour of the app while the card index downloads,
+/// then the trainer's name and a first thing to do.
 @Observable
 final class OnboardingViewModel {
+    /// The pages, in order.
+    enum Step: Int, CaseIterable, Comparable {
+        case welcome
+        case collection
+        case decks
+        case play
+        case trainer
+        case firstStep
+
+        static func < (lhs: Step, rhs: Step) -> Bool {
+            lhs.rawValue < rhs.rawValue
+        }
+
+        /// The pages that can be skipped to the trainer's name.
+        var isTour: Bool {
+            self < .trainer
+        }
+
+        /// Pages with a dot: all but the first step, which comes after the save.
+        static let dotted: [Step] = [.welcome, .collection, .decks, .play, .trainer]
+    }
+
+    /// What the trainer picked to do first, done once onboarding closes.
+    enum FirstStep: Hashable {
+        case pasteDeck
+        case scanCards
+        /// Opens on the newest set when the index has one.
+        case browseSets(latestSetID: String?)
+        case explore
+    }
+
     enum DownloadState: Equatable {
         case idle
         case downloading(fraction: Double)
@@ -30,6 +62,11 @@ final class OnboardingViewModel {
     private(set) var downloadState: DownloadState = .idle
     private(set) var isProcessingPhoto = false
     private(set) var saveError: LocalizedStringResource?
+    private(set) var step: Step = .welcome
+    /// Set once the trainer chose the tour over the "Welcome back" page.
+    private(set) var wantsTourAnyway = false
+    /// Apple Intelligence explains suggestions here. The Decks page says so only then.
+    let explainsSuggestions: Bool
 
     private let downloadCatalog: DownloadCatalogUseCase
     private let saveProfile: SaveProfileUseCase
@@ -45,8 +82,10 @@ final class OnboardingViewModel {
         createProfile: CreateProfileIfMissingUseCase,
         firstCloudImport: FirstCloudImportUseCase,
         savePlayerID: SavePlayerIDUseCase,
+        advisorAvailability: AdvisorAvailabilityUseCase? = nil,
         prepareAvatarPhoto: PrepareAvatarPhotoUseCase = PrepareAvatarPhotoUseCase()
     ) {
+        self.explainsSuggestions = advisorAvailability?.execute().isAvailable == true
         self.savePlayerID = savePlayerID
         self.downloadCatalog = downloadCatalog
         self.saveProfile = saveProfile
@@ -62,8 +101,49 @@ final class OnboardingViewModel {
             saveProfile: SaveProfileUseCase(profiles: dependencies.profiles),
             createProfile: CreateProfileIfMissingUseCase(profiles: dependencies.profiles),
             firstCloudImport: FirstCloudImportUseCase(monitor: dependencies.cloudImport),
-            savePlayerID: SavePlayerIDUseCase(profiles: dependencies.profiles)
+            savePlayerID: SavePlayerIDUseCase(profiles: dependencies.profiles),
+            advisorAvailability: AdvisorAvailabilityUseCase(advisor: dependencies.advisor)
         )
+    }
+
+    /// A profile from iCloud turned up during the tour: the trainer has been
+    /// here before, so they're offered the way out.
+    var showsWelcomeBack: Bool {
+        isShowingSavedProfile && !wantsTourAnyway && step.isTour
+    }
+
+    var isDownloadReady: Bool {
+        downloadState == .ready
+    }
+
+    /// A page swiped to. The first step only comes from saving.
+    func show(_ next: Step) {
+        guard next != .firstStep else { return }
+        step = next
+    }
+
+    func advance() {
+        guard let next = Step(rawValue: step.rawValue + 1) else { return }
+        show(next)
+    }
+
+    func goBack() {
+        guard step != .firstStep, let previous = Step(rawValue: step.rawValue - 1) else { return }
+        show(previous)
+    }
+
+    func skipTour() {
+        show(.trainer)
+    }
+
+    func showTourAnyway() {
+        wantsTourAnyway = true
+        show(.collection)
+    }
+
+    /// Saves the profile and moves on to the first step.
+    func saveAndContinue() {
+        if finish() { step = .firstStep }
     }
 
     /// While true, a profile made on another device may still arrive.
@@ -77,11 +157,20 @@ final class OnboardingViewModel {
 
     /// Cards come from the index, so picking one waits for the download.
     var canChooseCard: Bool {
-        downloadState == .ready
+        isDownloadReady
     }
 
     var canStart: Bool {
         !trimmedName.isEmpty
+    }
+
+    /// Starts the download unless one is running or done: the flow can
+    /// appear again when the window changes size.
+    func startDownloadIfNeeded() {
+        switch downloadState {
+        case .idle, .failed: startDownload()
+        case .downloading, .ready: break
+        }
     }
 
     func startDownload() {
