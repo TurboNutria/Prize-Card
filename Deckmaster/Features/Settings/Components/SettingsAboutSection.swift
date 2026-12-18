@@ -7,12 +7,33 @@ struct SettingsAboutSection: View {
         static let unknownVersion = "–"
     }
 
+    @State private var showsTips = false
+
     var body: some View {
         Section {
             LabeledContent(.settingsVersionLabel) { Text(.settingsVersionValue(shortVersion, build)) }
-            TcgdexLinkRow()
+            Button {
+                showsTips = true
+            } label: {
+                Label(.settingsTipsTitle, systemImage: "heart")
+            }
+            .sheet(isPresented: $showsTips) {
+                TipJarView()
+            }
         } header: {
             Text(.settingsAboutHeader)
+        }
+        Section {
+            CommunityCreditRow(
+                name: Text(.settingsTcgdexLink), detail: .settingsCreditsLabel,
+                url: URL(string: "https://tcgdex.dev")!
+            )
+            CommunityCreditRow(
+                name: Text(verbatim: "Limitless"), detail: .settingsCreditsLimitless,
+                url: URL(string: "https://play.limitlesstcg.com")!
+            )
+        } header: {
+            Text(.settingsCreditsHeader)
         } footer: {
             Text(.settingsDisclaimerLabel)
         }
