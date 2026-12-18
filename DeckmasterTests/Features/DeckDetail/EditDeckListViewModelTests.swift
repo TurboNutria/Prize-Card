@@ -33,6 +33,32 @@ struct EditDeckListViewModelTests {
         #expect(viewModel.sections.map(\.category) == [.pokemon, .trainer, .energy])
     }
 
+    @Test func dropAddsOneCopyOnlyToItsSourceDraft() throws {
+        let card = PickedCard(entry: list[0], printing: PrintingReference(setCode: "TWM", number: "128"), imageBaseURL: nil)
+        let token = viewModel.beginDrag(card)
+        viewModel.acceptDrop("unrelated")
+        #expect(!viewModel.canUndo)
+        viewModel.acceptDrop(token)
+        viewModel.acceptDrop(token)
+        #expect(viewModel.draft.count(of: "sv06-128") == 5)
+        #expect(try storedCounts() == [4, 4])
+
+        viewModel.remove("sv06-128")
+        viewModel.undo()
+        #expect(viewModel.draft.count(of: "sv06-128") == 5)
+        viewModel.undo()
+        #expect(!viewModel.hasChanges)
+        #expect(!viewModel.canUndo)
+    }
+
+    @Test func addingAtTheCopyLimitDoesNotConsumeUndo() {
+        viewModel.setCount(viewModel.maxCopies, of: "sv06-128")
+        viewModel.add(PickedCard(entry: list[0], printing: PrintingReference(setCode: "TWM", number: "128"), imageBaseURL: nil))
+        #expect(viewModel.draft.count(of: "sv06-128") == viewModel.maxCopies)
+        viewModel.undo()
+        #expect(!viewModel.hasChanges)
+    }
+
     @Test func copiesAreCapped() {
         viewModel.setCount(99, of: "sv02-185")
         #expect(viewModel.draft.count(of: "sv02-185") == viewModel.maxCopies)

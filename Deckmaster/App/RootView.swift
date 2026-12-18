@@ -33,7 +33,8 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var navigation = navigation
-        Group {
+        // Keep the sheet presenter alive when folding switches the navigation tree.
+        ZStack {
             if horizontalSizeClass == .compact {
                 CompactRootView(navigation: navigation, avatar: profiles.first?.avatar ?? .none)
             } else {
@@ -46,6 +47,9 @@ struct RootView: View {
         // Every page: scrolling closes the keyboard. Sheets don't inherit it,
         // so `sheetFrame()` and `keyboardDoneButton()` set it again.
         .scrollDismissesKeyboard(.immediately)
+        .sheet(item: $navigation.deckEditor) { editor in
+            EditDeckListView(viewModel: editor)
+        }
         .sheet(item: $navigation.sheet) { sheet in
             AppSheetView(sheet: sheet, navigation: navigation)
         }
@@ -82,7 +86,7 @@ struct RootView: View {
             }
             guard scenePhase == .active, postureScreen?.fits(hingePosture) != true else { return }
             postureScreen = nil
-            guard !needsOnboarding, !isShowingOnboarding else { return }
+            guard navigation.deckEditor == nil, !needsOnboarding, !isShowingOnboarding else { return }
             postureScreen = PostureScreen(posture: hingePosture, selection: navigation.selection, path: navigation.path)
         }
         #endif

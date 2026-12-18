@@ -19,6 +19,7 @@ final class NavigationModel {
 
     /// A sheet a menu command asked for, presented by the root view.
     var sheet: AppSheet?
+    var deckEditor: EditDeckListViewModel?
 
     /// Goes up each time a command asks to search cards, so the Search page
     /// can focus its field.
