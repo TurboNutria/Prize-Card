@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Prize Card · Deck builder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#242831);font:14px var(--font-sans,system-ui)}button,input{font:inherit;color:inherit;background:transparent;border:0;border-radius:10px}button{cursor:pointer;min-height:40px;padding:0 12px}button:hover,input,.tile,.picked{background:var(--secondary,#eeeef2)}button:disabled{opacity:.4;cursor:default}header,nav,.row,footer{display:flex;align-items:center;gap:6px}header,footer{justify-content:space-between;padding:10px 0}h2,h3{margin:0;font-size:17px}small,footer,summary{font-size:12px;opacity:.8}main{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}article{min-width:0}aside{min-width:0;border:1px dashed var(--border,#bbb);border-radius:16px;padding:12px}input{width:100%;padding:12px}nav button{font-size:12px;padding:0 8px;flex:1}nav{margin:8px 0}#grid{max-height:430px;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{padding:7px;position:relative;font-size:12px;font-weight:600;touch-action:pan-y}.art{display:grid;place-items:center;aspect-ratio:1.12;border:1px solid currentColor;border-radius:7px;margin-bottom:6px;background:repeating-linear-gradient(135deg,transparent 0 6px,currentColor 6px 7px);color:var(--border,#ccc)}.art b{background:var(--card,white);color:var(--foreground,#222);border-radius:50%;width:38px;line-height:38px;font-size:22px}.tile span{position:absolute;right:4px;top:4px;background:var(--info,#2564cb);color:var(--info-foreground,white);border-radius:50%;width:24px;line-height:24px;font-size:17px}.tile em{display:block;font:11px system-ui;opacity:.7;margin-top:3px}.row{font-size:13px;border-bottom:1px solid var(--border,#ddd)}.row label{flex:1}.row button{font-size:20px;width:40px}.row b{min-width:16px;text-align:center}summary{cursor:pointer;font-weight:bold;padding:12px 0}#list{max-height:400px;overflow:auto}#meter{height:6px;border-radius:6px;background:var(--secondary,#eee);margin:10px 0;overflow:hidden}#bar{height:100%;background:var(--info,#2564cb)}.over{outline:2px solid var(--info,#2564cb)}#switch{display:none}#ghost{position:fixed;pointer-events:none;background:var(--card,white);padding:12px;border-radius:10px;box-shadow:0 4px 20px #0003;transform:translate(-50%,-115%)}@media(max-width:580px){main{display:block}#switch{display:flex}main:not(.deck) aside,main.deck article{display:none}#hint{display:none}#list{max-height:none}.tile{font-size:11px}h2{font-size:15px}}
+</style>
+<header><div><small>PRIZE CARD　 /　 EDIT DECK</small><h2>Charizard ex</h2></div><strong id=count></strong><button id=undo>↶ Undo</button></header>
+<nav id=switch><button class=picked>Find cards</button><button>My deck</button></nav>
+<main><article><input type=search placeholder="Search cards" aria-label="Search cards"><nav id=filters></nav><div id=grid></div></article>
+<aside><h3>My deck</h3><div id=meter><div id=bar></div></div><small id=left></small><div id=list></div></aside></main>
+<footer><span role=status id=msg>Tap + to add a copy.<span id=hint> Or drag a card into My deck.</span></span><button id=reset>Reset</button></footer>
+<script>
+const $=s=>document.querySelector(s), cats=['All','Pokémon','Trainer','Energy'], names=['Charmander','Charmeleon','Charizard ex','Pidgey','Pidgeot ex','Rotom V','Rare Candy','Ultra Ball','Fire Energy','Nest Ball','Arven','Iono','Boss’s Orders','Switch','Buddy-Buddy Poffin','Super Rod','Counter Catcher','Defiance Band'],initial=[4,1,2,2,2,1,3,4,8,4,4,3,2,2,4,3,4,1],kind=i=>i<6?1:i===8?3:2,historyStack=[]
+let q=initial.slice(),filter=0
+function draw(){
+let n=q.reduce((a,b)=>a+b,0)
+$('#count').textContent=n+' / 60';$('#bar').style.width=n/60*100+'%';$('#left').textContent=n===60?'60 cards · Target reached':(60-n)+' slots open';$('#undo').disabled=!historyStack.length
+$('#filters').innerHTML=cats.map((c,i)=>'<button class="'+(filter===i?'picked':'')+'">'+c+'</button>').join('')
+$('#grid').innerHTML=names.map((c,i)=>[c,i]).filter(([c,i])=>(!filter||filter===kind(i))&&c.toLowerCase().includes($('input').value.toLowerCase())).map(([c,i])=>'<button class=tile data-i="'+i+'" aria-label="Add '+c+'"><div class=art><b>'+['','◇','▤','ϟ'][kind(i)]+'</b></div><span>+</span>'+c+'<em>'+q[i]+' in deck</em></button>').join('')||'No cards found'
+let closed=[...document.querySelectorAll('details')].map(d=>!d.open),scroll=$('#list').scrollTop
+$('#list').innerHTML=cats.slice(1).map((c,k)=>{let ids=q.map((v,i)=>i).filter(i=>kind(i)===k+1&&q[i]);return '<details '+(closed[k]?'':'open')+'><summary>'+c+' · '+ids.reduce((s,i)=>s+q[i],0)+'</summary>'+ids.map(i=>'<div class=row><label>'+names[i]+'</label>'+[-1,1].map(d=>'<button data-i="'+i+'" data-d="'+d+'" aria-label="'+(d<0?'Remove ':'Add ')+names[i]+'">'+(d<0?'−':'+')+'</button>').join('<b>'+q[i]+'</b>')+'</div>').join('')+'</details>'}).join('')
+$('#list').scrollTop=scroll
+}
+function change(i,d){if(d>0&&(q.reduce((a,b)=>a+b)>=60||i!==8&&q[i]>=4)){$('#msg').textContent=q[i]>=4&&i!==8?'Four copies already in deck.':'Deck full. Remove a card first.';return}
+historyStack.push(q.slice());q[i]+=d;$('#msg').textContent=(d>0?'Added ':'Removed ')+names[i]+' · '+q[i]+' in deck';draw()}
+$('input').oninput=draw
+$('#filters').onclick=e=>{if(e.target.tagName==='BUTTON'){filter=cats.indexOf(e.target.textContent);draw()}}
+$('#switch').onclick=e=>{if(e.target.tagName==='BUTTON'){$('main').classList.toggle('deck',e.target===e.currentTarget.lastElementChild);for(let b of e.currentTarget.children)b.classList.toggle('picked',b===e.target)}}
+$('#undo').onclick=()=>{q=historyStack.pop();$('#msg').textContent='Change undone';draw()}
+$('#reset').onclick=()=>{q=initial.slice();historyStack.length=0;filter=0;$('input').value='';$('#msg').textContent='Sample deck restored';draw()}
+let suppress=false
+$('main').onclick=e=>{let b=e.target.closest('[data-i]');if(b&&!suppress)change(+b.dataset.i,Number(b.dataset.d||1))}
+const grid=$('#grid'),deck=$('aside')
+grid.onpointerdown=e=>{suppress=false;let b=e.target.closest('.tile');if(!b||!e.isPrimary||e.button||!deck.offsetWidth)return
+let g,i=+b.dataset.i;b.setPointerCapture(e.pointerId)
+b.onpointermove=a=>{if(!g&&Math.hypot(a.clientX-e.clientX,a.clientY-e.clientY)<9)return
+if(!g){suppress=true;g=document.createElement('div');g.id='ghost';g.textContent=names[i];document.body.append(g)}
+g.style.left=a.clientX+'px';g.style.top=a.clientY+'px';deck.classList.toggle('over',deck.contains(document.elementFromPoint(a.clientX,a.clientY)))}
+b.onpointerup=b.onpointercancel=a=>{b.onpointermove=null;if(g){g.remove();if(a.type==='pointerup'&&deck.matches('.over'))change(i,1);deck.classList.remove('over');setTimeout(()=>suppress=false,0)}}}
+draw()
+</script>
