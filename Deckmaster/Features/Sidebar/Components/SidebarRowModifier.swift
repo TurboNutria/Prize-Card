@@ -26,6 +26,9 @@ private struct SidebarRowModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            #if os(macOS)
+            .labelStyle(SidebarLabelStyle())
+            #endif
             .tag(item)
             #if os(iOS)
             .listRowBackground(
@@ -37,3 +40,17 @@ private struct SidebarRowModifier: ViewModifier {
             #endif
     }
 }
+
+#if os(macOS)
+private struct SidebarLabelStyle: LabelStyle {
+    // The cards fanned behind a 32-point avatar extend about 8 points on each side.
+    @ScaledMetric(relativeTo: .body) private var artworkWidth: CGFloat = 48
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 8) {
+            configuration.icon.frame(width: artworkWidth)
+            configuration.title
+        }
+    }
+}
+#endif

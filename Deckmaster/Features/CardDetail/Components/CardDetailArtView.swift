@@ -19,7 +19,9 @@ struct CardDetailArtView: View {
     var body: some View {
         VStack(spacing: Constants.spacing) {
             art
+                #if os(iOS)
                 .matchedTransitionSource(id: card.cardID, in: imageTransition)
+                #endif
                 .shadow(color: .black.opacity(Constants.shadowOpacity), radius: Constants.shadowRadius, y: Constants.shadowOffset)
             if card.imageBaseURL != nil, variants.count > 1, variants.contains(where: \.hasFoilEffect) {
                 Picker(.cardDetailArtFinishPicker, selection: finishSelection) {
@@ -45,6 +47,14 @@ struct CardDetailArtView: View {
                     image
                 }
                 .buttonStyle(.plain)
+                #if os(macOS)
+                // Rotate the whole control so its label bounds cannot crop the tilted card.
+                .modifier(CardDetailTiltModifier(
+                    variant: displayedVariant,
+                    allowsTilt: !isShowingImage,
+                    cornerRadius: CardImageView.Constants.largeCornerRadius
+                ))
+                #endif
                 .accessibilityLabel(Text(.cardDetailEnlargeImageButton))
             } else {
                 // Not a disabled button: that would dim a basic Energy's token.
@@ -65,12 +75,20 @@ struct CardDetailArtView: View {
         Binding(get: { displayedVariant }, set: { selectedVariant = $0 })
     }
 
+    private var imageVariant: CardVariant? {
+        #if os(macOS)
+        nil
+        #else
+        displayedVariant
+        #endif
+    }
+
     private var image: some View {
         CardImageView(
             imageBaseURL: card.imageBaseURL,
             quality: .high,
             cardName: card.name,
-            detailVariant: displayedVariant,
+            detailVariant: imageVariant,
             allowsDetailTilt: !isShowingImage
         )
     }
