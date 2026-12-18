@@ -1,5 +1,6 @@
 #if os(macOS)
 import AppKit
+import SwiftUI
 
 /// Fits an image in the view, then lets it be pinched, panned and double-clicked
 /// like Preview. The Mac twin of `ZoomingImageScrollView`.
@@ -52,6 +53,12 @@ final class MacZoomingImageScrollView: NSScrollView {
             // and two fingers pinch it.
             isTouchScrollingEnabled = true
             minimumNumberOfTouchesForScrolling = 1
+            let tilt = NSPanGestureRecognizer(target: self, action: #selector(tiltCard(_:)))
+            tilt.minimumNumberOfTouches = 1
+            tilt.maximumNumberOfTouches = 1
+            tilt.delegate = self
+            addGestureRecognizer(tilt)
+
             // A finger that starts panning was never a double tap.
             doubleClick.isCancellableByScrollGesture = true
         }
@@ -117,6 +124,31 @@ final class MacZoomingImageScrollView: NSScrollView {
         NSAnimationContext.runAnimationGroup { _ in
             animator().setMagnification(target, centeredAt: point)
         }
+    }
+}
+
+extension MacZoomingImageScrollView: NSGestureRecognizerDelegate {
+    // Only the tilt recognizer uses this delegate. Pointer input keeps its hover behavior.
+    func gestureRecognizer(_ gestureRecognizer: NSGestureRecognizer, shouldAttemptToRecognizeWith event: NSEvent) -> Bool {
+        event.type == .directTouch && presentation.allowsTilt && magnification <= minMagnification
+    }
+
+    // Let the scroll view take over when a second finger starts a pinch.
+    func gestureRecognizer(_ gestureRecognizer: NSGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: NSGestureRecognizer) -> Bool {
+        true
+    }
+
+    @objc private func tiltCard(_ recognizer: NSPanGestureRecognizer) {
+        guard recognizer.state == .began || recognizer.state == .changed,
+              presentation.allowsTilt, magnification <= minMagnification else {
+            withAnimation(.smooth(duration: 0.25)) { presentation.dragTilt = nil }
+            return
+        }
+        let delta = recognizer.translation(in: cardView)
+        presentation.dragTilt = CardTilt.drag(
+            CGSize(width: delta.x, height: cardView.isFlipped ? delta.y : -delta.y),
+            in: cardView.bounds.size
+        )
     }
 }
 
