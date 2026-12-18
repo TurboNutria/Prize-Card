@@ -76,7 +76,7 @@ struct DeckDetailContentView: View {
                     }
                 } cards: {
                     if data.sections.isEmpty {
-                        emptyList
+                        emptyList(data)
                     } else {
                         cardSections(data: data, theme: theme)
                     }
@@ -90,7 +90,7 @@ struct DeckDetailContentView: View {
                             actionError
                             recordSection(theme: theme)
                             if data.sections.isEmpty {
-                                emptyList
+                                emptyList(data)
                             } else {
                                 compactSummary(data: data)
                                 cardSections(data: data, theme: theme)
@@ -123,7 +123,7 @@ struct DeckDetailContentView: View {
                 Button(.logMatchTitle, systemImage: Constants.logMatchSymbol) { sheet = .logMatch }
             }
             ToolbarItem(placement: .primaryAction) {
-                Button(.deckDetailEditButton, systemImage: Constants.editSymbol) { sheet = .editList }
+                Button(.deckDetailEditButton, systemImage: Constants.editSymbol) { editList(data) }
             }
             ToolbarItem(placement: .primaryAction) {
                 CardGridOptionsMenu(sort: $sort, customOrderTitle: .cardGridListOrderOption)
@@ -133,7 +133,7 @@ struct DeckDetailContentView: View {
             }
         }
         .focusedSceneValue(\.deckCommands, DeckCommands(deckID: deck.uuid, isFavorite: deck.isFavorite, isArchived: deck.isArchived) { command in
-            run(command, exportText: PTCGLCodec.encode(data.exportList))
+            run(command, data: data, exportText: PTCGLCodec.encode(data.exportList))
         })
         // The hero card's colours theme the page on the classic base;
         // what it presents follows the chosen theme.
@@ -270,11 +270,11 @@ struct DeckDetailContentView: View {
         }
     }
 
-    private var emptyList: some View {
+    private func emptyList(_ data: DeckDetailViewData) -> some View {
         ContentUnavailableView {
             EmptyStateLabel(.deckDetailEmptyLabel, symbol: Constants.emptySymbol, tone: .decks)
         } actions: {
-            Button(.editDeckListAddButton) { sheet = .editList }
+            Button(.editDeckListAddButton) { editList(data) }
                 .themedProminentButtonStyle()
         }
     }
@@ -314,10 +314,27 @@ struct DeckDetailContentView: View {
         }
     }
 
-    private func run(_ command: DeckCommand, exportText: String) {
+    private func editList(_ data: DeckDetailViewData) {
+        guard let navigation, navigation.sheet == nil else {
+            sheet = .editList
+            return
+        }
+        navigation.deckEditor = makeEditor(data)
+    }
+
+    private func makeEditor(_ data: DeckDetailViewData) -> EditDeckListViewModel {
+        viewModel.makeEditList(
+            entries: data.entries,
+            storedSections: data.storedSections,
+            format: deck.format,
+            hasMatches: (deck.currentVersion?.matchCount ?? .zero) > .zero
+        )
+    }
+
+    private func run(_ command: DeckCommand, data: DeckDetailViewData, exportText: String) {
         switch command {
         case .logMatch: sheet = .logMatch
-        case .editList: sheet = .editList
+        case .editList: editList(data)
         case .settings: sheet = .settings
         case .copyList: Pasteboard.copy(exportText)
         case .exportPDF: sheet = .share(.pdf)
@@ -343,12 +360,7 @@ struct DeckDetailContentView: View {
                 viewModel.replace(cardID, with: picked, in: listEntries)
             }
         case .editList:
-            EditDeckListView(viewModel: viewModel.makeEditList(
-                entries: data.entries,
-                storedSections: data.storedSections,
-                format: deck.format,
-                hasMatches: (deck.currentVersion?.matchCount ?? .zero) > .zero
-            ))
+            EditDeckListView(viewModel: makeEditor(data))
         case .logMatch:
             LogMatchView(viewModel: .new(dependencies: dependencies, deckID: deck.uuid))
         case .share(let kind):

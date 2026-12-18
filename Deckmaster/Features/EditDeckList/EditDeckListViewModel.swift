@@ -3,7 +3,7 @@ import Observation
 
 /// Edits a copy of the list; Done saves it, Cancel drops it.
 @Observable
-final class EditDeckListViewModel {
+final class EditDeckListViewModel: Identifiable {
     private enum Constants {
         static let maxCopies = 60
     }
@@ -15,6 +15,38 @@ final class EditDeckListViewModel {
     private(set) var saveError: LocalizedStringResource?
 
     let deckID: UUID
+    @ObservationIgnored private var pendingDrag: (token: String, card: PickedCard)?
+
+    func beginDrag(_ card: PickedCard) -> String {
+        let token = UUID().uuidString
+        pendingDrag = (token, card)
+        return token
+    }
+
+    func acceptDrop(_ token: String) {
+        guard let pendingDrag, pendingDrag.token == token else { return }
+        self.pendingDrag = nil
+        add(pendingDrag.card)
+    }
+
+    private var history: [DeckListDraft] = []
+
+    var canUndo: Bool { !history.isEmpty }
+
+    func undo() {
+        guard let previous = history.popLast() else { return }
+        draft = previous
+        saveError = nil
+    }
+
+    private func edit(_ update: (inout DeckListDraft) -> Void) {
+        let previous = draft
+        update(&draft)
+        guard previous != draft else { return }
+        history.append(previous)
+        saveError = nil
+    }
+
     private let original: DeckListDraft
     /// The section each card is stored under, for cards whose details haven't
     /// arrived yet: entries leave their category nil so the rules know what
@@ -65,15 +97,16 @@ final class EditDeckListViewModel {
     }
 
     func setCount(_ count: Int, of cardID: String) {
-        draft.setCount(min(count, Constants.maxCopies), of: cardID)
+        edit { $0.setCount(min(count, Constants.maxCopies), of: cardID) }
     }
 
     func remove(_ cardID: String) {
-        draft.remove(cardID)
+        edit { $0.remove(cardID) }
     }
 
     func add(_ picked: PickedCard) {
-        draft.add(picked.entry)
+        guard draft.count(of: picked.entry.cardID) < maxCopies else { return }
+        edit { $0.add(picked.entry) }
     }
 
     /// False when saving failed; the error is shown and the sheet stays.

@@ -40,6 +40,20 @@ enum SampleData {
             }
         }
 
+        // Give the sample deck searchable printings and a card to add.
+        let printings: [(String, String, String, CardCategory)] = [
+            ("me06", "001", "Zekrom", .pokemon),
+            ("me05", "010", "Iono", .trainer),
+            ("me03", "020", "Arven", .trainer),
+            ("me06", "011", "Ultra Ball", .trainer),
+        ]
+        for (setID, number, name, category) in printings {
+            let card = CatalogCard(cardID: "\(setID)-\(number)", setID: setID, localID: number, name: name, sortIndex: Int(number) ?? 0)
+            card.categoryRaw = category.rawValue
+            card.detailsFetchedAt = .now
+            context.insert(card)
+        }
+
         let profile = TrainerProfile(name: "Aura")
         profile.playerID = "2847193"
         context.insert(profile)
