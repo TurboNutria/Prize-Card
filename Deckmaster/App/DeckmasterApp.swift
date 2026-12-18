@@ -32,6 +32,9 @@ struct DeckmasterApp: App {
     #endif
 
     init() {
+        if !Self.isHostingTests {
+            Task { await TipJar.observeTransactions() }
+        }
         let stores = AppStores(open: Self.makeDependencies)
         let navigation = NavigationModel()
         _stores = State(initialValue: stores)

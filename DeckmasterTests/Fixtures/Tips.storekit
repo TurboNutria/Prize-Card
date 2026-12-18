@@ -1,0 +1,115 @@
+{
+  "identifier": "D31B2D37",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "1000000000",
+      "localizations": [
+        {
+          "description": "A one-time tip for the developer of Prize Card.",
+          "displayName": "Buy me a coffee",
+          "locale": "en_US"
+        },
+        {
+          "locale": "es_ES",
+          "displayName": "Invítame a un café",
+          "description": "Propina puntual para el desarrollo de Prize Card."
+        },
+        {
+          "locale": "ca",
+          "displayName": "Convida’m a un cafè",
+          "description": "Propina puntual per al desenvolupament de Prize Card."
+        }
+      ],
+      "productID": "deckmaster.tip.coffee",
+      "referenceName": "Buy me a coffee",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "1000000001",
+      "localizations": [
+        {
+          "description": "A one-time tip for the developer of Prize Card.",
+          "displayName": "Buy me lunch",
+          "locale": "en_US"
+        },
+        {
+          "locale": "es_ES",
+          "displayName": "Invítame a comer",
+          "description": "Propina puntual para el desarrollo de Prize Card."
+        },
+        {
+          "locale": "ca",
+          "displayName": "Convida’m a dinar",
+          "description": "Propina puntual per al desenvolupament de Prize Card."
+        }
+      ],
+      "productID": "deckmaster.tip.lunch",
+      "referenceName": "Buy me lunch",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "1000000002",
+      "localizations": [
+        {
+          "description": "A one-time tip for the developer of Prize Card.",
+          "displayName": "Make my day",
+          "locale": "en_US"
+        },
+        {
+          "locale": "es_ES",
+          "displayName": "Alégrame el día",
+          "description": "Propina puntual para el desarrollo de Prize Card."
+        },
+        {
+          "locale": "ca",
+          "displayName": "Alegra’m el dia",
+          "description": "Propina puntual per al desenvolupament de Prize Card."
+        }
+      ],
+      "productID": "deckmaster.tip.generous",
+      "referenceName": "Make my day",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "1000000003",
+      "localizations": [
+        {
+          "description": "A one-time tip for the developer of Prize Card.",
+          "displayName": "Super supporter",
+          "locale": "en_US"
+        },
+        {
+          "locale": "es_ES",
+          "displayName": "Superfan",
+          "description": "Propina puntual para el desarrollo de Prize Card."
+        },
+        {
+          "locale": "ca",
+          "displayName": "Superfan",
+          "description": "Propina puntual per al desenvolupament de Prize Card."
+        }
+      ],
+      "productID": "deckmaster.tip.super",
+      "referenceName": "Super supporter",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "ESP"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

@@ -1,14 +1,17 @@
 import SwiftUI
 
-struct TcgdexLinkRow: View {
+struct CommunityCreditRow: View {
+    let name: Text
+    let detail: LocalizedStringResource
+    let url: URL
+
     private enum Constants {
-        static let url = URL(string: "https://tcgdex.dev")!
         static let symbol = "arrow.up.right"
         static let spacing: CGFloat = 4
     }
 
     var body: some View {
-        Link(destination: Constants.url) {
+        Link(destination: url) {
             LabeledContent {
                 Image(systemName: Constants.symbol)
                     .font(.footnote.weight(.semibold))
@@ -16,8 +19,8 @@ struct TcgdexLinkRow: View {
                     .accessibilityHidden(true)
             } label: {
                 VStack(alignment: .leading, spacing: Constants.spacing) {
-                    Text(.settingsTcgdexLink)
-                    Text(.settingsCreditsLabel)
+                    name
+                    Text(detail)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
