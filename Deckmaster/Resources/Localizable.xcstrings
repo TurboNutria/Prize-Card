@@ -13869,19 +13869,42 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afegeix"
+            "value" : "Afegeix la carta"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add"
+            "value" : "Add card"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añadir"
+            "value" : "Añadir carta"
+          }
+        }
+      }
+    },
+    "scanner.addAnother.button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una altra"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add another"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir otra"
           }
         }
       }
@@ -13938,19 +13961,88 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continu"
+            "value" : "Afegeix automàticament"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continuous"
+            "value" : "Add automatically"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continuo"
+            "value" : "Añadir automáticamente"
+          }
+        }
+      }
+    },
+    "scanner.found.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carta detectada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card found"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carta detectada"
+          }
+        }
+      }
+    },
+    "scanner.guide.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclou el codi de la col·lecció si en té. Separa dos dits per ampliar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include the set code if there is one. Pinch to zoom in."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluye el código de la colección si lo hay. Separa dos dedos para ampliar."
+          }
+        }
+      }
+    },
+    "scanner.guide.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part inferior de la carta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom of the card"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte inferior de la carta"
           }
         }
       }
@@ -13984,19 +14076,42 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enquadra el codi i el número"
+            "value" : "Enquadra el número de la carta"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Frame the set code and number"
+            "value" : "Align the card number"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encuadra el código y el número"
+            "value" : "Encuadra el número de la carta"
+          }
+        }
+      }
+    },
+    "scanner.next.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneja la carta següent"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan the next card"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanea la siguiente carta"
           }
         }
       }
@@ -14053,19 +14168,19 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Llegint el número de la carta…"
+            "value" : "Inclou també el nom o l’any"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reading the card number…"
+            "value" : "Include the name or year too"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leyendo el número de la carta…"
+            "value" : "Incluye también el nombre o el año"
           }
         }
       }

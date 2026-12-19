@@ -43,6 +43,8 @@ final class ScannerViewModel {
     var isContinuous = false
     var selectedVariant = CardVariant.normal
     private(set) var status = Status.lookingForCard
+    /// The last match remains available for adding even after it leaves the guide.
+    private(set) var isCardInView = false
     private(set) var session: [SessionEntry] = []
     private(set) var actionError: LocalizedStringResource?
     /// Nil until the person has answered, or the system has.
@@ -53,10 +55,11 @@ final class ScannerViewModel {
     private let loadCardDetails: LoadCardDetailsUseCase
     private let requestCameraAccess: RequestCameraAccessUseCase
     private var pendingLines: [String]?
+    private var lastMatch: (lines: [String], match: ScanMatch)?
     private var processing: Task<Void, Never>?
     private var candidate: ScanMatch?
     private var readingsWithoutCard = 0
-    private var lastAutoAddedCardID: String?
+    private var lastAddedCardID: String?
     private var binderCardIDs: Set<String>
 
     init(
@@ -123,11 +126,11 @@ final class ScannerViewModel {
         pendingLines = lines
         guard processing == nil else { return }
         processing = Task {
-            while let lines = pendingLines {
+            while !Task.isCancelled, let lines = pendingLines {
                 pendingLines = nil
                 await process(lines)
             }
-            processing = nil
+            if !Task.isCancelled { processing = nil }
         }
     }
 
@@ -135,19 +138,31 @@ final class ScannerViewModel {
         processing?.cancel()
         processing = nil
         pendingLines = nil
+        lastMatch = nil
+        candidate = nil
     }
 
     func process(_ lines: [String]) async {
+        // Tracking updates can move the text without changing it. Each update
+        // still counts for confirmation, but needs no parsing or catalog fetch.
+        if let lastMatch, lastMatch.lines == lines {
+            apply(lastMatch.match, readNumber: true)
+            return
+        }
+        lastMatch = nil
         let reading: MatchScannedCardUseCase.Reading
         do {
             reading = try await matchScannedCard.execute(lines: lines)
         } catch {
+            guard !Task.isCancelled else { return }
             Logger.scanner.error("Matching failed: \(String(describing: error), privacy: .public)")
-            reading = MatchScannedCardUseCase.Reading(clues: PrintedCardClues.parse(lines), match: nil)
+            apply(nil, readNumber: false)
+            return
         }
         guard !Task.isCancelled else { return }
         let clues = reading.clues
         let found = reading.match
+        if let found { lastMatch = (lines, found) }
         let code = clues.setCode ?? Constants.missingClue
         let number = clues.number?.key ?? Constants.missingClue
         let official = clues.officialCount.map(String.init) ?? Constants.missingClue
@@ -169,6 +184,9 @@ final class ScannerViewModel {
                 record(match.card, variant: .normal)
             }
             actionError = nil
+            // Turning on auto-add while this card is still in view shouldn't
+            // duplicate a copy the user just added manually.
+            if isCardInView { lastAddedCardID = match.card.cardID }
             completeDetails(of: match.card)
         } catch {
             actionError = userMessage(for: error)
@@ -218,7 +236,8 @@ final class ScannerViewModel {
             candidate = nil
             readingsWithoutCard += 1
             if readingsWithoutCard >= Constants.readingsUntilCardLeft {
-                lastAutoAddedCardID = nil
+                isCardInView = false
+                lastAddedCardID = nil
                 if matchedCardID == nil {
                     status = readNumber ? .readingCard : .lookingForCard
                 }
@@ -230,15 +249,16 @@ final class ScannerViewModel {
         let isConfirmed = found.isExact || candidate?.card.cardID == found.card.cardID
         candidate = found
         guard isConfirmed else { return }
+        isCardInView = true
 
         if matchedCardID != found.card.cardID {
-            lastAutoAddedCardID = nil
+            lastAddedCardID = nil
             selectedVariant = .normal
             status = .matched(found)
             completeDetails(of: found.card)
         }
-        if isContinuous, lastAutoAddedCardID != found.card.cardID {
-            lastAutoAddedCardID = found.card.cardID
+        if isContinuous, lastAddedCardID != found.card.cardID {
+            lastAddedCardID = found.card.cardID
             addCurrentCard()
         }
     }

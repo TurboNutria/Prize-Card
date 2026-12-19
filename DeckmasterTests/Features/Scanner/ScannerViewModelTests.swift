@@ -46,6 +46,24 @@ struct ScannerViewModelTests {
         #expect(viewModel.status == .matched(match))
     }
 
+    @Test func repeatedTextConfirmsOnceWithOneLookupAndClearsAfterAMiss() async {
+        let match = ScanMatch(card: masquerain, isExact: false)
+        let lines = ["SVP EN", "085"]
+        viewModel.isContinuous = true
+        matcher.results.value = [match, nil, match]
+
+        await viewModel.process(lines)
+        #expect(viewModel.addedCount == 0)
+        await viewModel.process(lines)
+        await viewModel.process(lines)
+        #expect(viewModel.addedCount == 1)
+        #expect(matcher.results.value.count == 2)
+
+        await viewModel.process([])
+        await viewModel.process(lines)
+        #expect(matcher.results.value.isEmpty)
+    }
+
     @Test func addingRecordsTheSessionAndWritesTheCollection() async throws {
         await read(ScanMatch(card: masquerain, isExact: true))
         viewModel.selectedVariant = .reverse
@@ -114,6 +132,27 @@ struct ScannerViewModelTests {
         await read(match)
 
         #expect(viewModel.addedCount == 2)
+    }
+
+    @Test func enablingAutoAddAfterAManualAddDoesNotDuplicateTheCard() async {
+        let match = ScanMatch(card: masquerain, isExact: true)
+        await read(match)
+        viewModel.addCurrentCard()
+        viewModel.isContinuous = true
+        await read(match)
+        #expect(viewModel.addedCount == 1)
+    }
+
+    @Test func guideResetsWhileTheLastMatchRemainsAvailable() async {
+        let match = ScanMatch(card: iono, isExact: true)
+        await read(match)
+        await read(nil)
+        #expect(viewModel.isCardInView)
+        for _ in 1..<ScannerViewModel.Constants.readingsUntilCardLeft { await read(nil) }
+        #expect(viewModel.isCardInView == false)
+        #expect(viewModel.status == .matched(match))
+        await read(match)
+        #expect(viewModel.isCardInView)
     }
 
     @Test func aBriefMisreadKeepsTheCardOnScreen() async {
@@ -218,6 +257,6 @@ struct ScannerViewModelTests {
 
     private func read(_ match: ScanMatch?, into scanner: ScannerViewModel? = nil) async {
         matcher.results.value = [match]
-        await (scanner ?? viewModel).process(["any text"])
+        await (scanner ?? viewModel).process(match.map { [$0.card.name] } ?? [])
     }
 }

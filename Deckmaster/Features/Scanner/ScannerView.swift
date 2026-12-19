@@ -1,12 +1,13 @@
-// The scanner needs a camera and VisionKit's data scanner: iPhone and iPad only.
 #if os(iOS)
 import SwiftUI
 
-/// Full screen camera. Cards are added from the tray, or automatically in continuous mode.
+/// The camera stays in place when the result changes or the tray grows.
 struct ScannerView: View {
     @State private var viewModel: ScannerViewModel
     @State private var isShowingReview = false
+    @State private var guideFrame = CGRect.zero
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(viewModel: ScannerViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -17,32 +18,25 @@ struct ScannerView: View {
             Group {
                 switch viewModel.isCameraAllowed {
                 case true?:
-                    DataScannerView { viewModel.recognized($0) }
-                        .ignoresSafeArea()
+                    DataScannerView(isPaused: isShowingReview, guideFrame: guideFrame) { lines in
+                        if !isShowingReview { viewModel.recognized(lines) }
+                    }
+                    .ignoresSafeArea(edges: .bottom)
+                    .accessibilityHidden(true)
+                    .overlay { controls }
                 case false?:
                     CameraAccessDeniedView()
                 case nil:
                     ProgressView()
                 }
             }
-            .overlay {
-                if viewModel.isCameraAllowed == true {
-                    // Centred on the screen, so the guide stays put while the tray grows.
-                    ScanStatusView(status: viewModel.status)
-                        .ignoresSafeArea(.container, edges: .bottom)
-                }
-            }
-            .safeAreaInset(edge: .bottom) {
-                ScanTrayView(viewModel: viewModel) {
-                    isShowingReview = true
-                }
-            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(.themeGroupedBackground)
             .navigationTitle(.scannerRootTitle)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.themeGroupedBackground, for: .navigationBar)
+            .toolbarBackgroundVisibility(.visible, for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Toggle(.scannerContinuousToggle, isOn: $viewModel.isContinuous)
-                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(.commonDoneButton) { dismiss() }
                 }
@@ -52,8 +46,34 @@ struct ScannerView: View {
             }
         }
         .sensoryFeedback(.success, trigger: viewModel.addedCount) { old, new in new > old }
+        .onChange(of: viewModel.status) { _, status in
+            if case .matched(let match) = status {
+                AccessibilityNotification.Announcement(match.card.name).post()
+            }
+        }
         .task { await viewModel.checkCameraAccess() }
         .onDisappear { viewModel.stop() }
+    }
+
+    /// Keep a clear target even with the largest text sizes. In landscape
+    /// the controls sit to the side, leaving the full height for the camera.
+    private var controls: some View {
+        GeometryReader { proxy in
+            let wide = proxy.size.width > proxy.size.height
+            let guideFraction: CGFloat = typeSize.isAccessibilitySize ? 0.48 : 0.40
+            let layout = wide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+            layout {
+                ScanStatusView(status: viewModel.status, isCardInView: viewModel.isCardInView, guideFrame: $guideFrame)
+                    .frame(height: wide ? nil : proxy.size.height * guideFraction)
+                ScanTrayView(viewModel: viewModel) {
+                    viewModel.stop()
+                    isShowingReview = true
+                }
+                .padding(12)
+                .frame(maxWidth: wide ? min(420, proxy.size.width * 0.5) : .infinity,
+                       maxHeight: .infinity, alignment: wide ? .center : .bottom)
+            }
+        }
     }
 }
 #endif

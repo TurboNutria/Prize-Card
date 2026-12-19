@@ -14,6 +14,12 @@ struct CatalogCardFormattingTests {
         #expect(card.printedNumber(officialCount: official) == expected)
     }
 
+    @Test(arguments: ["svp", "mep"])
+    func promosOmitTheSetSize(setID: String) {
+        let card = CatalogCard(cardID: "\(setID)-001", setID: setID, localID: "001", name: "Card", sortIndex: 0)
+        #expect(card.printedNumber(officialCount: 225) == "001")
+    }
+
     @Test func ownedCardsRecoverTheirNumberFromTheID() {
         let card = OwnedCard(cardID: "30th-c-027", variant: .normal, quantity: 1)
         card.setID = "30th-c"
