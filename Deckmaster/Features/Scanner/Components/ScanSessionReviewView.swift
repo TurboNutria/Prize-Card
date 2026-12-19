@@ -15,6 +15,14 @@ struct ScanSessionReviewView: View {
     var body: some View {
         NavigationStack {
             List {
+                if let error = viewModel.actionError {
+                    Label {
+                        Text(error)
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill").symbolTone(.danger)
+                    }
+                    .themedRowBackground()
+                }
                 ForEach(viewModel.session) { entry in
                     ScanSessionRow(
                         entry: entry,

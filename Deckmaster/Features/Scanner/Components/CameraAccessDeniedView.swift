@@ -21,6 +21,7 @@ struct CameraAccessDeniedView: View {
                     openURL(url)
                 }
             }
+            .themedProminentButtonStyle()
         }
     }
 }

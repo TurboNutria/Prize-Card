@@ -1,91 +1,82 @@
-// The scanner needs a camera and VisionKit's data scanner: iPhone and iPad only.
 #if os(iOS)
 import SwiftUI
 
-/// The bottom tray: the recognised card, any error, and what this session added.
+/// The same controls stay available before and after the first match.
 struct ScanTrayView: View {
-    private enum Constants {
-        static let spacing: CGFloat = 16
-        static let padding: CGFloat = 16
-        static let cornerRadius: CGFloat = 28
-        static let bottomPadding: CGFloat = 8
-        static let reviewSymbol = "chevron.forward"
-        static let errorSymbol = "exclamationmark.triangle"
-        static let animation = Animation.easeOut(duration: 0.2)
-        static let entranceOffset: CGFloat = 16
-    }
-
     @Bindable var viewModel: ScannerViewModel
     let onReview: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        VStack(spacing: .zero) {
-            if isVisible {
-                tray
-                    .transition(.opacity.combined(with: .offset(y: Constants.entranceOffset)))
-            }
+        ViewThatFits(in: .vertical) {
+            contents.fixedSize(horizontal: false, vertical: true)
+            ScrollView { contents }
+                .scrollBounceBehavior(.basedOnSize)
+                .clipShape(.rect(cornerRadius: 28))
         }
-        .animation(Constants.animation, value: isVisible)
-        .animation(Constants.animation, value: matchedCardID)
-        .animation(Constants.animation, value: viewModel.session.isEmpty)
+        .frame(maxWidth: 480)
+        .background {
+            RoundedRectangle(cornerRadius: 28)
+                .fill(.themeSurface)
+                .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
+        }
+        .tintedBorder(.rect(cornerRadius: 28))
     }
 
-    private var tray: some View {
-        // Anything that comes and goes sits above the card: the tray grows upwards,
-        // so the Add button stays under the thumb.
-        VStack(alignment: .leading, spacing: Constants.spacing) {
+    private var contents: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            // Grow upwards so the Add button and auto-add switch stay put.
             if !viewModel.session.isEmpty {
                 Button(action: onReview) {
-                    HStack {
+                    let layout = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading))
+                        : AnyLayout(HStackLayout())
+                    layout {
                         Text(.scannerReviewSessionButton(viewModel.addedCount))
                             .monospacedDigit()
-                            .contentTransition(.numericText(value: Double(viewModel.addedCount)))
-                        Spacer()
-                        Text(.scannerReviewButton)
-                            .foregroundStyle(.secondary)
-                        Image(systemName: Constants.reviewSymbol)
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.tertiary)
+                        if !typeSize.isAccessibilitySize { Spacer() }
+                        HStack {
+                            Text(.scannerReviewButton)
+                            Image(systemName: "chevron.forward").font(.footnote.bold())
+                        }
                     }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.themeAccent)
+                    .padding(.horizontal, 12)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .background(.themeGroupedBackground, in: .rect(cornerRadius: 14))
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                if matchedCardID != nil { Divider() }
             }
             if let error = viewModel.actionError {
                 Label {
                     Text(error)
                 } icon: {
-                    Image(systemName: Constants.errorSymbol).symbolVariant(.fill).symbolTone(.danger)
+                    Image(systemName: "exclamationmark.triangle.fill").symbolTone(.danger)
                 }
-                .font(.footnote)
-                .foregroundStyle(.red)
+                .font(.subheadline)
             }
             if case .matched(let match) = viewModel.status {
-                ScanMatchView(
-                    cardID: match.card.cardID,
-                    selectedVariant: $viewModel.selectedVariant,
-                    showsVariants: viewModel.addsCopies,
-                    isAlreadyAdded: !viewModel.canAdd(match.card.cardID)
-                ) {
-                    viewModel.addCurrentCard()
-                }
-                .id(match.card.cardID)
-                .transition(.opacity)
+                ScanMatchView(card: match.card, viewModel: viewModel)
+                    .id(match.card.cardID)
+            } else {
+                ScanInstructionsView()
             }
+            Divider()
+            Toggle(isOn: $viewModel.isContinuous) {
+                Label {
+                    Text(.scannerContinuousToggle)
+                } icon: {
+                    Image(systemName: "bolt.fill").foregroundStyle(.themeAccent)
+                }
+            }
+            .toggleStyle(.switch)
+            .tint(ThemeColor.themeFill)
+            .frame(minHeight: 44)
         }
-        .padding(Constants.padding)
-        .background(.regularMaterial, in: .rect(cornerRadius: Constants.cornerRadius))
-        .padding(.horizontal)
-        .padding(.bottom, Constants.bottomPadding)
-    }
-
-    private var isVisible: Bool {
-        matchedCardID != nil || !viewModel.session.isEmpty || viewModel.actionError != nil
-    }
-
-    private var matchedCardID: String? {
-        if case .matched(let match) = viewModel.status { match.card.cardID } else { nil }
+        .foregroundStyle(.themeText)
+        .padding(16)
     }
 }
 #endif

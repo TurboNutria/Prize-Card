@@ -14,7 +14,7 @@ actor CardMatcher: ModelActor, CardMatching {
 
     private var setIDsByCode: [String: [String]] = [:]
     private var setIDsByOfficialCount: [Int: [String]] = [:]
-    private var releaseDates: [String: Date] = [:]
+    private var releaseYears: [String: Int] = [:]
     private var hasLoadedSets = false
 
     init(modelContainer: ModelContainer) {
@@ -23,14 +23,23 @@ actor CardMatcher: ModelActor, CardMatching {
     }
 
     func match(_ clues: PrintedCardClues) throws -> ScanMatch? {
-        guard let number = clues.number else { return nil }
+        guard let number = clues.number else {
+            return try promoByName(clues)
+        }
         try loadSetsIfNeeded()
 
         for code in clues.setCodes {
-            guard let setIDs = setIDsByCode[code] else { continue }
+            guard var setIDs = setIDsByCode[code] else { continue }
+            // A neighbouring card can supply a real code. For ordinary numbers
+            // it must agree with the printed total. Subsets have their own total.
+            if number.prefix.isEmpty, let count = clues.officialCount,
+               let matchingSets = setIDsByOfficialCount[count] {
+                setIDs = setIDs.filter(matchingSets.contains)
+                guard !setIDs.isEmpty else { continue }
+            }
             let cards = try cards(in: setIDs, numberKey: number.key)
             if cards.count == 1, let card = cards.first {
-                return ScanMatch(card: card.collectible, isExact: true)
+                return ScanMatch(card: card.collectible, isExact: !clues.isInferred)
             }
         }
 
@@ -45,15 +54,43 @@ actor CardMatcher: ModelActor, CardMatching {
         // sets down, and the name printed on the card picks the printing.
         guard let official = clues.officialCount, let setIDs = setIDsByOfficialCount[official] else { return nil }
         let candidates = try cards(in: setIDs, numberKey: number.key)
-        let named = candidates.filter { card in
-            clues.normalizedLines.contains { $0.contains(card.normalizedName) }
-        }
         // The catalog's names are English, so a card printed in another
         // language rarely shows one. Number and count alone are enough when
         // only one printing has them; a second reading still has to agree.
-        let pool = named.isEmpty && candidates.count == 1 ? candidates : named
-        let newest = pool.max { (releaseDates[$0.setID] ?? .distantPast) < (releaseDates[$1.setID] ?? .distantPast) }
-        return newest.map { ScanMatch(card: $0.collectible, isExact: false) }
+        guard candidates.count > 1 else {
+            return candidates.first.map { ScanMatch(card: $0.collectible, isExact: false) }
+        }
+        // A title on its own line is stronger than an "Evolves from" mention.
+        // The copyright year can distinguish printings even with only the
+        // bottom edge visible. Never guess the newest one in a tie.
+        let lines = clues.normalizedLines
+        let titles = candidates.filter { lines.contains($0.normalizedName) }
+        var pool = titles.isEmpty ? candidates : titles
+        if pool.count > 1, let year = clues.copyrightYear {
+            let dated = pool.filter { releaseYears[$0.setID] == year }
+            if !dated.isEmpty { pool = dated }
+        }
+        if pool.count > 1 {
+            pool = pool.filter { card in lines.contains { $0.contains(card.normalizedName) } }
+        }
+        guard pool.count == 1, let card = pool.first else { return nil }
+        return ScanMatch(card: card.collectible, isExact: false)
+    }
+
+    /// With no readable number, only trust a complete name on its own line
+    /// that identifies exactly one printing within the visible promo set.
+    private func promoByName(_ clues: PrintedCardClues) throws -> ScanMatch? {
+        guard let code = clues.setCode, code == "SVP" || code == "MEP" else { return nil }
+        try loadSetsIfNeeded()
+        guard let setIDs = setIDsByCode[code] else { return nil }
+        let names = clues.normalizedLines
+        var request = FetchDescriptor<CatalogCard>(
+            predicate: #Predicate { setIDs.contains($0.setID) && names.contains($0.normalizedName) }
+        )
+        request.fetchLimit = 2
+        let cards = try modelContext.fetch(request)
+        guard cards.count == 1, let card = cards.first else { return nil }
+        return ScanMatch(card: card.collectible, isExact: false)
     }
 
     private func cards(in setIDs: [String], numberKey: String) throws -> [CatalogCard] {
@@ -64,10 +101,12 @@ actor CardMatcher: ModelActor, CardMatching {
 
     private func loadSetsIfNeeded() throws {
         guard !hasLoadedSets else { return }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
         for set in try modelContext.fetch(FetchDescriptor<CatalogSet>()) {
             if let code = set.ptcglCode { setIDsByCode[code, default: []].append(set.setID) }
             setIDsByOfficialCount[set.officialCardCount, default: []].append(set.setID)
-            releaseDates[set.setID] = set.releaseDate
+            releaseYears[set.setID] = set.releaseDate.map { calendar.component(.year, from: $0) }
         }
         hasLoadedSets = true
     }

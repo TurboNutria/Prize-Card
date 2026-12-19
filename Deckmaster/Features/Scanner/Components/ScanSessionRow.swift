@@ -52,6 +52,11 @@ struct ScanSessionRow: View {
                     }
                     .labelsHidden()
                 }
+            } else {
+                Button(.scannerUndoButton, action: onUndo)
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(.themeAccent)
+                    .frame(minHeight: 44)
             }
         } label: {
             HStack(spacing: Constants.spacing) {
