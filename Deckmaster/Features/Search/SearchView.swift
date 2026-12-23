@@ -66,7 +66,7 @@ private struct SearchResultsView: View {
         let visibleSets = filter == .all ? matchingSets : []
         WideLayoutReader { isWide in
             if isWide {
-                ScrollView {
+                CardGridScrollView {
                     VStack(alignment: .leading, spacing: Constants.gridSpacing) {
                         if !exactCards.isEmpty {
                             ExactNumberMatchesSection(cards: exactCards, setsByID: setsByID, quantities: quantities, isGrid: true)
@@ -80,8 +80,6 @@ private struct SearchResultsView: View {
                     }
                     .padding()
                 }
-                .keepsScrollPositionInBackground()
-                .cardGridPinchToZoom()
                 .background(.themeGroupedBackground)
             } else {
                 List {

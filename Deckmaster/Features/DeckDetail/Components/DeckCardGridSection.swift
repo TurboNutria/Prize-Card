@@ -16,7 +16,7 @@ struct DeckCardGridSection: View {
     let titleStyle: Color
     let onAction: (DeckCardAction, DeckDetailViewData.Cell) -> Void
 
-    @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
+    @Environment(\.cardGridZoom) private var zoom
     @ScaledMetric(relativeTo: .body) private var textScale = 1.0
 
     var body: some View {
@@ -26,7 +26,11 @@ struct DeckCardGridSection: View {
                 .foregroundStyle(titleStyle)
                 .padding(.horizontal, Constants.headerPadding)
                 .accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: zoom.minimumWidth(scaledBy: textScale)), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing) {
+            CardRowsLayout(
+                minimumWidth: zoom.minimumWidth(scaledBy: textScale),
+                columnSpacing: Constants.columnSpacing,
+                rowSpacing: Constants.rowSpacing
+            ) {
                 ForEach(section.cells) { cell in
                     NavigationLink(value: Route.card(id: cell.id)) {
                         DeckCardCell(cell: cell)

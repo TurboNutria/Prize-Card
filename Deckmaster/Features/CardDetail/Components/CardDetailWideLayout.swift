@@ -33,6 +33,7 @@ struct CardDetailWideLayout<Art: View, Details: View>: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollIndicators(.hidden)
+            .wideDetailScrollEdge()
             .keepsScrollPositionInBackground()
         }
         .padding(.horizontal, Constants.horizontalPadding)

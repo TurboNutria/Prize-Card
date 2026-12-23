@@ -54,7 +54,7 @@ struct BinderDetailContentView: View {
         let coverCardIDs = binder.displayedCoverCardIDs
         let coverCards = coverCards(for: coverCardIDs)
         let theme = CardHue.dominant(among: coverCards.map(\.hue)).map(CardTheme.init(hue:))
-        return ScrollView {
+        return CardGridScrollView {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 BinderDetailHeaderView(
                     name: binder.name,
@@ -95,8 +95,6 @@ struct BinderDetailContentView: View {
             .frame(maxWidth: Constants.maxContentWidth)
             .frame(maxWidth: .infinity)
         }
-        .keepsScrollPositionInBackground()
-        .cardGridPinchToZoom()
         .background {
             if let theme {
                 BinderCoverBackdropView(imageBaseURLs: coverCards.compactMap(\.imageBaseURL), theme: theme, headerGeometry: headerGeometry)

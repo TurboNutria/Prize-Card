@@ -39,7 +39,7 @@ struct CardGridOptionsMenu: View {
     }
 
     private func step(_ steps: Int) {
-        withAnimation(.snappy) { zoom = zoom.zoomed(by: steps) }
+        zoom = zoom.zoomed(by: steps)
     }
 
     private func title(for order: CardSortOrder) -> LocalizedStringResource {
