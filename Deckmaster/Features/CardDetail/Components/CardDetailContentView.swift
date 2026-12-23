@@ -7,21 +7,26 @@ struct CardDetailContentView: View {
         static let horizontalPadding: CGFloat = 16
         static let topPadding: CGFloat = 32
         static let bottomPadding: CGFloat = 24
+        static let scrolledThreshold: CGFloat = 1
         /// Keeps rows readable on an iPad or Mac too narrow for the wide layout.
         static let maxContentWidth: CGFloat = 700
     }
 
     let card: CatalogCard
+    let sets: [CatalogSet]
+    /// Other printings are only downloaded for the card swiping stops on.
+    let isSettled: Bool
     let viewModel: CardDetailViewModel
 
     @Query private var owned: [OwnedCard]
-    @Query private var sets: [CatalogSet]
     @Query private var sameName: [CatalogCard]
     @State private var headerGeometry = HeaderGeometry()
     @State private var selectedVariant: CardVariant?
 
-    init(card: CatalogCard, viewModel: CardDetailViewModel) {
+    init(card: CatalogCard, sets: [CatalogSet], isSettled: Bool, viewModel: CardDetailViewModel) {
         self.card = card
+        self.sets = sets
+        self.isSettled = isSettled
         self.viewModel = viewModel
         let cardID = card.cardID
         let name = card.normalizedName
@@ -64,6 +69,8 @@ struct CardDetailContentView: View {
                         .labeledContentStyle(RowLabeledContentStyle(valueStyle: theme.secondaryText))
                     }
                 }
+                // This layout fades its details out below the title bar instead.
+                .onAppear { viewModel.isScrolled = false }
             } else {
                 ScrollView {
                     GlassEffectContainer {
@@ -87,22 +94,17 @@ struct CardDetailContentView: View {
                     }
                 }
                 .keepsScrollPositionInBackground()
+                .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > Constants.scrolledThreshold } action: {
+                    viewModel.isScrolled = $1
+                }
             }
         }
         .borderTint(theme.accent)
         .background {
             CardArtBackdropView(imageBaseURL: card.imageBaseURL, theme: theme, headerGeometry: headerGeometry)
         }
-        .navigationTitle(card.name)
-        .inlineNavigationTitle()
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                FeatureButton(isFeatured: owned.contains { $0.isFeatured }, isEnabled: total > 0) {
-                    viewModel.setFeatured($0)
-                }
-            }
-        }
-        .task(id: printingCandidateIDs) {
+        .task(id: isSettled ? printingCandidateIDs : []) {
+            guard isSettled, !printingCandidateIDs.isEmpty else { return }
             await viewModel.loadPrintings(printingCandidateIDs)
         }
     }

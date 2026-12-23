@@ -11,10 +11,21 @@ struct CardGridScrollView<Content: View>: View {
 
     @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.returnCard) private var returnCard
     @GestureState private var location: CGPoint?
     @State private var preview = CardGridPinch()
 
     var body: some View {
+        ScrollViewReader { proxy in
+            grid
+                .onChange(of: returnCard?.cardID) { _, cardID in
+                    // Only as far as needed: a card already in view stays put.
+                    if let cardID { proxy.scrollTo(cardID) }
+                }
+        }
+    }
+
+    private var grid: some View {
         ScrollView {
             content
                 .environment(\.cardGridZoom, zoom)

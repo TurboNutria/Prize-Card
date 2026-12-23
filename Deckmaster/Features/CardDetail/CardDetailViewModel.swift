@@ -9,6 +9,8 @@ final class CardDetailViewModel {
     }
 
     let cardID: String
+    /// Whether the page's content has gone under the title bar.
+    var isScrolled = false
     private(set) var detailsState: LoadState = .idle
     private(set) var actionError: LocalizedStringResource?
 

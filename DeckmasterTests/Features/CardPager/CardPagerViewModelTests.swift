@@ -1,0 +1,61 @@
+import Foundation
+import SwiftData
+import Testing
+@testable import Deckmaster
+
+struct CardPagerViewModelTests {
+    private let context: ModelContext
+
+    init() throws {
+        context = ModelContext(try StoreFactory.makeContainer(at: .inMemory))
+    }
+
+    @Test func swipesThroughTheListInItsOrder() {
+        let pager = makePager("b", siblings: ["c", "b", "a"])
+
+        #expect(pager.cardIDs == ["c", "b", "a"])
+        #expect(pager.currentID == "b")
+        #expect(pager.settledID == "b")
+    }
+
+    @Test func aCardOpenedOnItsOwnHasNothingToSwipeTo() {
+        #expect(makePager("a", siblings: []).cardIDs == ["a"])
+        #expect(makePager("a", siblings: ["b", "c"]).cardIDs == ["a"], "A list without the card isn't its list")
+    }
+
+    @Test func aCardListedTwiceIsOnePage() {
+        #expect(makePager("b", siblings: ["a", "b", "a"]).cardIDs == ["a", "b"])
+    }
+
+    @Test func settlesOnlyWhenTheSwipeEnds() {
+        let pager = makePager("a", siblings: ["a", "b"])
+
+        pager.currentID = "b"
+        #expect(pager.settledID == "a")
+        pager.settle()
+
+        #expect(pager.settledID == "b")
+    }
+
+    @Test func aCardKeepsItsPage() {
+        let pager = makePager("a", siblings: ["a", "b"])
+
+        #expect(pager.page(for: "b") === pager.page(for: "b"))
+        #expect(pager.page(for: "b").cardID == "b")
+    }
+
+    private func makePager(_ cardID: String, siblings: [String]) -> CardPagerViewModel {
+        let collection = SwiftDataCollectionRepository(context: context)
+        let binders = SwiftDataBinderRepository(context: context)
+        return CardPagerViewModel(cardID: cardID, siblings: siblings) {
+            CardDetailViewModel(
+                cardID: $0,
+                loadCardDetails: LoadCardDetailsUseCase(cardDetails: FakeCardDetailsLoader()),
+                setCardQuantity: SetCardQuantityUseCase(collection: collection),
+                setCardFeatured: SetCardFeaturedUseCase(collection: collection),
+                createBinder: CreateBinderUseCase(binders: binders),
+                addCardsToBinder: AddCardsToBinderUseCase(binders: binders)
+            )
+        }
+    }
+}

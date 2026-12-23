@@ -29,7 +29,8 @@ extension View {
     /// The page's side: a card grows out of the art that opened it. Every
     /// other page slides in: zooming into binders, sets and decks too was too
     /// much movement. Every link to a card anchors on its art, so there's
-    /// always a source to grow from.
+    /// always a source to grow from. The route can change while the page is
+    /// open: it shrinks back to the current one.
     func routeZoomDestination(_ route: Route) -> some View {
         modifier(RouteZoomDestinationModifier(route: route))
     }
@@ -37,9 +38,12 @@ extension View {
 
 private struct RouteZoomNamespaceModifier: ViewModifier {
     @Namespace private var namespace
+    @State private var returnCard = ReturnCard()
 
     func body(content: Content) -> some View {
-        content.environment(\.routeZoomNamespace, namespace)
+        content
+            .environment(\.routeZoomNamespace, namespace)
+            .environment(\.returnCard, returnCard)
     }
 }
 

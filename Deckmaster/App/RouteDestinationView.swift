@@ -12,8 +12,8 @@ struct RouteDestinationView: View {
                 AllCardsView(viewModel: AllCardsViewModel(dependencies: dependencies))
             case .set(let id):
                 SetDetailView(setID: id)
-            case .card(let id):
-                CardDetailView(viewModel: CardDetailViewModel(cardID: id, dependencies: dependencies))
+            case .card(let id, let siblings):
+                CardPagerView(viewModel: CardPagerViewModel(cardID: id, siblings: siblings, dependencies: dependencies))
             case .binder(let id):
                 BinderDetailView(viewModel: BinderDetailViewModel(binderID: id, dependencies: dependencies))
             case .deck(let id):
@@ -37,6 +37,5 @@ struct RouteDestinationView: View {
             }
         }
         .navigationBackground(.themeBackground)
-        .routeZoomDestination(route)
     }
 }
