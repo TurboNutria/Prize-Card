@@ -7,6 +7,11 @@ import Observation
 /// matching the list's filter doesn't vanish while it's being looked at.
 @Observable
 final class CardPagerViewModel {
+    enum Constants {
+        /// Points per second from which a swipe is a flick, however short.
+        static let flickVelocity: CGFloat = 200
+    }
+
     let cardIDs: [String]
     /// The card taking up most of the screen, updated mid-swipe.
     var currentID: String
@@ -37,6 +42,20 @@ final class CardPagerViewModel {
         let page = makePage(cardID)
         pages[cardID] = page
         return page
+    }
+
+    /// Where a swipe that began on `index` comes to rest: at most one card
+    /// away. `pages` is how far it went, in cards. A flick back the other way
+    /// before lifting returns to where it began.
+    func swipeTarget(from index: Int, pages: CGFloat, velocity: CGFloat) -> Int {
+        let step = if velocity > Constants.flickVelocity {
+            pages >= 0 ? 1 : 0
+        } else if velocity < -Constants.flickVelocity {
+            pages <= 0 ? -1 : 0
+        } else {
+            Int(min(max(pages, -1), 1).rounded())
+        }
+        return min(max(index + step, 0), cardIDs.count - 1)
     }
 
     func settle() {

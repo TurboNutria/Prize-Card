@@ -37,6 +37,27 @@ struct CardPagerViewModelTests {
         #expect(pager.settledID == "b")
     }
 
+    @Test(arguments: [
+        (pages: 0.05, velocity: 900.0, target: 2, "A short flick is enough"),
+        (pages: 1.8, velocity: 5000.0, target: 2, "A hard one still moves a single card"),
+        (pages: -0.05, velocity: -900.0, target: 0, "Back"),
+        (pages: 0.6, velocity: -900.0, target: 1, "Flicked back before lifting"),
+        (pages: 0.3, velocity: 0.0, target: 1, "Let go before halfway"),
+        (pages: 0.7, velocity: 0.0, target: 2, "Let go past halfway"),
+    ])
+    func aSwipeMovesOneCardAtMost(pages: Double, velocity: Double, target: Int, reason: String) {
+        let pager = makePager("b", siblings: ["a", "b", "c", "d"])
+
+        #expect(pager.swipeTarget(from: 1, pages: pages, velocity: velocity) == target, Comment(rawValue: reason))
+    }
+
+    @Test func aSwipeStopsAtTheEnds() {
+        let pager = makePager("a", siblings: ["a", "b"])
+
+        #expect(pager.swipeTarget(from: 0, pages: -0.5, velocity: -900) == 0)
+        #expect(pager.swipeTarget(from: 1, pages: 0.5, velocity: 900) == 1)
+    }
+
     @Test func aCardKeepsItsPage() {
         let pager = makePager("a", siblings: ["a", "b"])
 
