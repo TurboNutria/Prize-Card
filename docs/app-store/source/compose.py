@@ -105,7 +105,7 @@ def portrait(name, s, w, h, framed_w, framed_h, scale):
 
 
 def landscape(name, s, w, h, framed_w, framed_h, scale):
-    """Mac or banner slide: caption on the left, device on the right."""
+    """Mac slide: caption on the left, device on the right."""
     t = THEMES[s["theme"]]
     u = w / 2880
     band = int(h * 0.62)

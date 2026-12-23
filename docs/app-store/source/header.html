@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Prize Card header</title>
+<!-- App Store creative asset. Query: ?kind=header|universal&loc=en|es|ca[&guides=1]
+     Sizes and safe areas come from Apple's creative assets specifications. Render with header.py. -->
+<style>
+@font-face{font-family:SFV;src:url("file:///Library/Fonts/SF-Pro.ttf");font-weight:1 1000;font-stretch:30% 150%}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#f3f3f1}
+svg{display:block}
+text{font-family:SFV,sans-serif;font-weight:850;font-variation-settings:"wdth" 132;letter-spacing:-.012em;fill:#fff}
+</style></head><body><script>
+const q = new URLSearchParams(location.search);
+const KINDS = {
+  // arc: radius of the hand, in card widths. rows: pale cards on the table below it.
+  // stripe: top of the ink stripe. type: font size. first: baseline of line one. card: width of a hero card. cards: y of the arc's top card centre.
+  header:    {w:3840, h:1646, safe:[1097,493,1646,661],  type:154, first:612,  card:384, cards:1096, stripe:1096, ink:104, arc:9.5},
+  universal: {w:5244, h:2950, safe:[1921,660,1402,962],  type:168, first:794,  card:338, cards:1330, stripe:1330, ink:130, arc:14, rows:true},
+};
+const COPY = {
+  en: ["Every card,", "every match"],
+  es: ["Cada carta,", "cada partida"],
+  ca: ["Cada carta,", "cada partida"],
+};
+const k = KINDS[q.get("kind") || "header"], copy = COPY[q.get("loc") || "en"];
+const cx = k.safe[0] + k.safe[2] / 2;
+
+const GLYPHS = { // drawn in a 100 x 100 box, white
+  binder: `<g>${[[20,8],[54,8],[20,54],[54,54]].map(([x,y])=>`<rect x="${x}" y="${y}" width="27" height="38" rx="5"/>`).join("")}</g>`,
+  deck: `<g><rect x="17" y="17" width="44" height="62" rx="7" transform="rotate(-14 39 48)" opacity=".55"/><rect x="38" y="18" width="46" height="65" rx="7" transform="rotate(8 61 50)"/></g>`,
+  stats: `<g><rect x="12" y="56" width="20" height="34" rx="5"/><rect x="40" y="35" width="20" height="55" rx="5"/><rect x="68" y="10" width="20" height="80" rx="5"/></g>`,
+  cup: `<g><path d="M28 10h44v26c0 15-9 26-22 26S28 51 28 36z"/><path d="M28 18H14c0 18 5 28 18 30M72 18h14c0 18-5 28-18 30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M45 58h10v18H45z"/><rect x="29" y="75" width="42" height="14" rx="5"/></g>`,
+};
+const COLOURS = {
+  green:  ["#4fc257","#2b8237"], blue: ["#3b93ee","#1d58b0"],
+  red:    ["#f4503f","#b9231c"], yellow: ["#fbce3c","#dc9b0c"],
+};
+// Paper-coloured card for the rows behind the hand.
+const blank = `
+  <rect x="-50" y="-70" width="100" height="140" rx="10" fill="#fbfbfa"/>
+  <rect x="-45" y="-65" width="90" height="130" rx="6.5" fill="#e9e8e4"/>
+  <circle cx="34.5" cy="-54.5" r="4.6" fill="#fbfbfa"/>
+  <rect x="-37" y="-44" width="74" height="58" rx="4.5" fill="#f4f3f1"/>
+  <rect x="-37" y="25" width="62" height="6.4" rx="3.2" fill="#f4f3f1"/>
+  <rect x="-37" y="39" width="42" height="6.4" rx="3.2" fill="#f4f3f1"/>`;
+// One card in the icon's proportions (100 x 140), centred on the origin.
+const card = (c, glyph) => `
+  <rect x="-50" y="-70" width="100" height="140" rx="10" fill="#fff"/>
+  <rect x="-45" y="-65" width="90" height="130" rx="6.5" fill="url(#${c})"/>
+  <circle cx="34.5" cy="-54.5" r="4.6" fill="#fff" fill-opacity=".95"/>
+  <rect x="-37" y="-44" width="74" height="58" rx="4.5" fill="#fff" fill-opacity=".34"/>
+  ${glyph ? `<g transform="translate(-20 -35) scale(.40)" fill="#fff">${GLYPHS[glyph]}</g>` : ""}
+  <rect x="-37" y="25" width="62" height="6.4" rx="3.2" fill="#fff" fill-opacity=".55"/>
+  <rect x="-37" y="39" width="42" height="6.4" rx="3.2" fill="#fff" fill-opacity=".34"/>`;
+
+// The cards sit on a shallow arc that runs off both edges. The middle four carry the message.
+const s = k.card / 100, R = k.card * k.arc, step = 59.5 / k.arc;
+const hand = [["green","binder"],["blue","deck"],["red","stats"],["yellow","cup"]];
+const names = Object.keys(COLOURS);
+const n = Math.ceil((k.w / 2 + k.card) / (R * Math.sin(step * Math.PI / 180))) + 1;
+let cards = [];
+for (let i = -n; i < n + 4; i++) {
+  const a = (i - 1.5) * step, r = a * Math.PI / 180;
+  if (Math.abs(a) > 62) continue;
+  const hero = i >= 0 && i < 4, c = hero ? hand[i][0] : names[((i % 4) + 4) % 4];
+  const out = hero ? 0 : i < 0 ? -i : i - 3;
+  const x = cx + R * Math.sin(r), y = k.cards + R * (1 - Math.cos(r)) + out * k.card * .06;
+  cards.push([hero ? 10 + i : -out, `<g filter="url(#${hero ? "lift" : "far"})"><g transform="translate(${x} ${y}) rotate(${a}) scale(${s * (hero ? 1 : .94)})">${card(c, hero && hand[i][1])}</g></g>`]);
+}
+cards = cards.sort((a, b) => a[0] - b[0]).map(c => c[1]).join("");
+
+// More of the collection on the table: concentric rows, so the lower canvas isn't empty.
+let table = "";
+for (let row = 1; k.rows && row * k.card * 1.58 + k.cards < k.h + R; row++) {
+  const rr = R - row * k.card * 1.58; if (rr < k.card * 2 || row > 6) break;
+  const st = 1.09 * k.card / rr;
+  for (let i = -40; i <= 40; i++) {
+    const r = (i + (row % 2 ? 0 : .5)) * st; if (Math.abs(r) > 1.2) continue;
+    const x = cx + rr * Math.sin(r), y = k.cards + R - rr * Math.cos(r);
+    if (Math.abs(x - cx) > k.w / 2 + k.card || y > k.h + k.card) continue;
+    table += `<g transform="translate(${x} ${y}) rotate(${r * 180 / Math.PI}) scale(${s})">${blank}</g>`;
+  }
+}
+const guides = q.get("guides") ? `<rect x="${k.safe[0]}" y="${k.safe[1]}" width="${k.safe[2]}" height="${k.safe[3]}" fill="#0f0" fill-opacity=".18" stroke="#0f0" stroke-width="6"/>` : "";
+document.body.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${k.w}" height="${k.h}" viewBox="0 0 ${k.w} ${k.h}">
+<defs>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ea382d"/><stop offset="1" stop-color="#c81f19"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".62" r=".5"><stop offset="0" stop-color="#ff7a5e" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a5e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f6f4"/><stop offset="1" stop-color="#e6e5e1"/></linearGradient>
+  ${names.map(c => `<linearGradient id="${c}" x1=".3" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${COLOURS[c][0]}"/><stop offset="1" stop-color="${COLOURS[c][1]}"/></linearGradient>`).join("")}
+  <filter id="lift" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="${s*9}" stdDeviation="${s*8}" flood-color="#1a0503" flood-opacity=".42"/><feDropShadow dx="0" dy="${s*1.2}" stdDeviation="${s*1.2}" flood-color="#1a0503" flood-opacity=".22"/></filter>
+  <filter id="soft" x="0" y="0" width="100%" height="100%"><feDropShadow dx="0" dy="${s*3}" stdDeviation="${s*4}" flood-color="#2a2622" flood-opacity=".16"/></filter>
+  <filter id="far" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="${s*6}" stdDeviation="${s*6}" flood-color="#1a0503" flood-opacity=".3"/></filter>
+</defs>
+<rect width="${k.w}" height="${k.stripe}" fill="url(#band)"/><rect width="${k.w}" height="${k.stripe}" fill="url(#glow)"/>
+<rect y="${k.stripe}" width="${k.w}" height="${k.ink}" fill="#1b1b1f"/>
+<rect y="${k.stripe + k.ink}" width="${k.w}" height="${k.h - k.stripe - k.ink}" fill="url(#table)"/>
+<g filter="url(#soft)">${table}</g>
+${cards}
+${copy.map((l, i) => `<text x="${cx}" y="${k.first + i * k.type * 1.02}" font-size="${k.type}" text-anchor="middle">${l}</text>`).join("")}
+${guides}</svg>`;
+</script></body></html>
