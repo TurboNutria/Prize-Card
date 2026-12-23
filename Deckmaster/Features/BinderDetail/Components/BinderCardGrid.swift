@@ -5,8 +5,6 @@ import SwiftUI
 /// it out of the binder.
 struct BinderCardGrid: View {
     private enum Constants {
-        static let columnSpacing: CGFloat = 10
-        static let rowSpacing: CGFloat = 14
         static let addToCoverSymbol = "book.closed"
         static let removeFromCoverSymbol = "book.closed.fill"
         static let removeSymbol = "trash"
@@ -19,9 +17,6 @@ struct BinderCardGrid: View {
     let onToggleCover: (String) -> Void
     let onRemove: (String) -> Void
     let onMove: ([String], String?) -> Void
-
-    @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
-    @ScaledMetric(relativeTo: .body) private var textScale = 1.0
 
     var body: some View {
         // Dragging to reorder needs iOS 27 or macOS 27; before that the order is fixed.
@@ -39,7 +34,7 @@ struct BinderCardGrid: View {
     }
 
     private func grid(@ViewBuilder content: () -> some View) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: zoom.minimumWidth(scaledBy: textScale)), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing, content: content)
+        LazyCardGrid(content: content)
             .animation(Motion.layout, value: items.map(\.id))
     }
 

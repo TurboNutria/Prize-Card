@@ -34,7 +34,7 @@ struct AllCardsContentView: View {
                     Text(.allCardsEmptyDescription)
                 }
             } else {
-                ScrollView {
+                CardGridScrollView {
                     LazyVStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                         ForEach(data.sections) { section in
                             AllCardsSectionView(section: section)
@@ -42,8 +42,6 @@ struct AllCardsContentView: View {
                     }
                     .padding()
                 }
-                .keepsScrollPositionInBackground()
-                .cardGridPinchToZoom()
             }
         }
         .navigationTitle(.allCardsTitle)

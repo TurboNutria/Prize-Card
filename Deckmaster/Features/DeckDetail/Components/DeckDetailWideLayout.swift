@@ -31,18 +31,18 @@ struct DeckDetailWideLayout<Rail: View, Cards: View>: View {
             minLeadingWidth: min(Constants.minRailWidth, railWidth),
             spacing: Constants.columnSpacing
         ) {
-            column { rail }
-            column { cards }
+            ScrollView { column(rail) }
+                .keepsScrollPositionInBackground()
+                .wideDetailScrollEdge()
+            CardGridScrollView { column(cards) }
+                .wideDetailScrollEdge()
         }
     }
 
-    private func column(@ViewBuilder _ content: () -> some View) -> some View {
-        ScrollView {
-            content()
-                .padding(.horizontal, Constants.horizontalPadding)
-                .padding(.top, Constants.topPadding)
-                .padding(.bottom, Constants.bottomPadding)
-        }
-        .keepsScrollPositionInBackground()
+    private func column(_ content: some View) -> some View {
+        content
+            .padding(.horizontal, Constants.horizontalPadding)
+            .padding(.top, Constants.topPadding)
+            .padding(.bottom, Constants.bottomPadding)
     }
 }

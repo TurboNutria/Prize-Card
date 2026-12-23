@@ -32,7 +32,7 @@ struct OtherPrintingsRow: View {
     var body: some View {
         let quantities = owned.reduce(into: [String: Int]()) { $0[$1.cardID, default: 0] += $1.quantity }
         if wraps {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: width), spacing: Constants.spacing, alignment: .top)], spacing: Constants.spacing) {
+            CardRowsLayout(minimumWidth: width, columnSpacing: Constants.spacing, rowSpacing: Constants.spacing) {
                 cells(quantities: quantities)
             }
             .padding(.vertical, Constants.verticalPadding)

@@ -83,7 +83,7 @@ struct DeckDetailContentView: View {
                 }
                 .transition(.opacity)
             } else {
-                ScrollView {
+                CardGridScrollView {
                     GlassEffectContainer {
                         VStack(spacing: Constants.compactSpacing) {
                             header(hero: hero, data: data, theme: theme, isCompact: true)
@@ -104,11 +104,9 @@ struct DeckDetailContentView: View {
                         .frame(maxWidth: .infinity)
                     }
                 }
-                .keepsScrollPositionInBackground()
                 .transition(.opacity)
             }
         }
-        .cardGridPinchToZoom()
         .borderTint(theme.accent)
         .background {
             CardArtBackdropView(imageBaseURL: card(deck.backdropCardID)?.imageBaseURL, theme: theme, headerGeometry: headerGeometry)

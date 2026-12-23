@@ -4,8 +4,6 @@ import SwiftUI
 struct SetDetailView: View {
     private enum Constants {
         static let spacing: CGFloat = 16
-        static let columnSpacing: CGFloat = 10
-        static let rowSpacing: CGFloat = 14
         static let notFoundSymbol = "rectangle.stack.badge.minus"
     }
 
@@ -13,9 +11,6 @@ struct SetDetailView: View {
     @Query private var cards: [CatalogCard]
     @Query private var owned: [OwnedCard]
     @State private var filter = OwnershipFilter.all
-
-    @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
-    @ScaledMetric(relativeTo: .body) private var textScale = 1.0
 
     init(setID: String) {
         _sets = Query(filter: #Predicate<CatalogSet> { $0.setID == setID })
@@ -26,7 +21,7 @@ struct SetDetailView: View {
     var body: some View {
         if let set = sets.first {
             let data = SetDetailViewData(set: set, cards: cards, owned: owned, filter: filter)
-            ScrollView {
+            CardGridScrollView {
                 VStack(alignment: .leading, spacing: Constants.spacing) {
                     SetDetailHeaderView(set: set, progress: progress(for: set), secretRareCount: data.secretRareCount)
                     Picker(.setDetailFilterPicker, selection: $filter) {
@@ -35,7 +30,7 @@ struct SetDetailView: View {
                         }
                     }
                     .pickerStyle(.segmented)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: zoom.minimumWidth(scaledBy: textScale)), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing) {
+                    LazyCardGrid {
                         ForEach(data.items) { item in
                             NavigationLink(value: Route.card(id: item.id)) {
                                 SetCardCell(item: item)
@@ -47,8 +42,6 @@ struct SetDetailView: View {
                 }
                 .padding()
             }
-            .keepsScrollPositionInBackground()
-            .cardGridPinchToZoom()
             .navigationTitle(set.name)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {

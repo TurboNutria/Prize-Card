@@ -5,14 +5,9 @@ struct AllCardsSectionView: View {
     private enum Constants {
         static let headerSpacing: CGFloat = 8
         static let symbolSpacing: CGFloat = 6
-        static let columnSpacing: CGFloat = 10
-        static let rowSpacing: CGFloat = 14
     }
 
     let section: AllCardsViewData.Section
-
-    @AppStorage(CardGridZoom.storageKey) private var zoom = CardGridZoom.medium
-    @ScaledMetric(relativeTo: .body) private var textScale = 1.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.headerSpacing) {
@@ -20,7 +15,7 @@ struct AllCardsSectionView: View {
                 .font(.headline)
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: zoom.minimumWidth(scaledBy: textScale)), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing) {
+            LazyCardGrid {
                 ForEach(section.items) { item in
                     NavigationLink(value: Route.card(id: item.id)) {
                         AllCardsCardCell(item: item)
