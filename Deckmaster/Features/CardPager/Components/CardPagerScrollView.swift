@@ -12,6 +12,11 @@ struct CardPagerScrollView: View {
     let viewModel: CardPagerViewModel
     let sets: [CatalogSet]
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    #if os(macOS)
+    /// Only `.key` while no sheet covers the window.
+    @Environment(\.controlActiveState) private var windowState
+    #endif
     @State private var isPaging = false
     @State private var position = ScrollPosition()
     /// The page to open on, as a fraction of the way through.
@@ -54,6 +59,7 @@ struct CardPagerScrollView: View {
                             sets: sets,
                             isSettled: cardID == viewModel.settledID
                         )
+                        .environment(\.allowsBackdropTilt, cardID == viewModel.settledID)
                         .safeAreaPadding(insets)
                         .frame(width: pageSize.width, height: pageSize.height)
                         .offset(x: CGFloat(index) * pageSize.width)
@@ -79,6 +85,7 @@ struct CardPagerScrollView: View {
             .defaultScrollAnchor(startAnchor, for: .initialOffset)
             .scrollPosition($position)
             .scrollIndicators(.hidden)
+            .scrollEdgeEffectStyle(.soft, for: .top)
             // The pages always reach under the title bar, which on its own
             // would keep the bar's band on even with nothing scrolled under it.
             .scrollEdgeEffectHidden(!viewModel.page(for: viewModel.currentID).isScrolled, for: .top)
@@ -87,6 +94,7 @@ struct CardPagerScrollView: View {
                 if isPaging != self.isPaging {
                     withAnimation(.smooth(duration: Constants.tiltResetDuration)) { self.isPaging = isPaging }
                 }
+                if phase == .interacting { viewModel.cancelStepping() }
                 if phase == .idle { viewModel.settle() }
             }
             #if os(macOS)
@@ -102,13 +110,42 @@ struct CardPagerScrollView: View {
                 guard isPaging, let index, viewModel.cardIDs.indices.contains(index) else { return }
                 viewModel.currentID = viewModel.cardIDs[index]
             }
+            .onChange(of: viewModel.steppingIndex) { _, index in
+                guard let index else { return }
+                step(to: index, pageWidth: pageSize.width)
+            }
             // Rotating, folding or resizing: the same card, at the new width.
             .onChange(of: pageSize.width) { _, width in
                 position.scrollTo(x: CGFloat(viewModel.currentIndex) * width)
             }
             .environment(\.isCardPaging, isPaging)
+            .focusedSceneValue(\.cardCommands, commands)
             .ignoresSafeArea()
         }
+    }
+
+    /// None under a sheet: its text fields need the arrow keys.
+    private var commands: CardCommands? {
+        #if os(macOS)
+        guard windowState == .key else { return nil }
+        #endif
+        return CardCommands(
+            hasPrevious: viewModel.currentIndex > 0,
+            hasNext: viewModel.currentIndex < viewModel.cardIDs.count - 1,
+            step: viewModel.step
+        )
+    }
+
+    /// The arrow keys: the same slide a swipe ends with.
+    private func step(to index: Int, pageWidth: CGFloat) {
+        let offset = CGFloat(index) * pageWidth
+        guard !reduceMotion else {
+            position.scrollTo(x: offset)
+            viewModel.settle()
+            return
+        }
+        withAnimation(.smooth(duration: Constants.tiltResetDuration)) { isPaging = true }
+        withAnimation(Constants.settleAnimation) { position.scrollTo(x: offset) }
     }
 
     #if os(macOS)
@@ -117,6 +154,7 @@ struct CardPagerScrollView: View {
         switch phase {
         case .began:
             swipe.isFollowing = true
+            viewModel.cancelStepping()
             swipe.startIndex = viewModel.currentIndex
             swipe.startOffset = swipe.offset
             withAnimation(.smooth(duration: Constants.tiltResetDuration)) { isPaging = true }

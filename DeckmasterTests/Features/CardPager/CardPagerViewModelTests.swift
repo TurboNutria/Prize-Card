@@ -58,6 +58,42 @@ struct CardPagerViewModelTests {
         #expect(pager.swipeTarget(from: 1, pages: 0.5, velocity: 900) == 1)
     }
 
+    @Test func arrowKeysMoveOneCardAPress() {
+        let pager = makePager("a", siblings: ["a", "b", "c", "d"])
+
+        pager.step(by: 1)
+        #expect(pager.steppingIndex == 1)
+        #expect(pager.currentID == "a", "The card changes as the page slides in")
+        pager.step(by: 1)
+        #expect(pager.steppingIndex == 2, "A press before the first arrives adds to it")
+        pager.settle()
+
+        #expect(pager.currentID == "c")
+        #expect(pager.settledID == "c")
+        #expect(pager.steppingIndex == nil)
+    }
+
+    @Test func arrowKeysStopAtTheEnds() {
+        let pager = makePager("a", siblings: ["a", "b"])
+
+        pager.step(by: -1)
+        #expect(pager.steppingIndex == nil)
+        pager.step(by: 1)
+        pager.step(by: 1)
+        #expect(pager.steppingIndex == 1)
+    }
+
+    @Test func aSwipeTakesOverFromTheArrowKeys() {
+        let pager = makePager("a", siblings: ["a", "b", "c"])
+
+        pager.step(by: 2)
+        pager.cancelStepping()
+        pager.currentID = "b"
+        pager.settle()
+
+        #expect(pager.currentID == "b")
+    }
+
     @Test func aCardKeepsItsPage() {
         let pager = makePager("a", siblings: ["a", "b"])
 

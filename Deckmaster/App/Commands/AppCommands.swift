@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The menu bar: File opens what the pages' + buttons open, Edit finds
-/// cards, and Deck acts on the deck page in front.
+/// cards, and Deck and Card act on the deck or card page in front.
 struct AppCommands: Commands {
     private enum Constants {
         static let newDeckShortcut: KeyEquivalent = "n"
@@ -14,6 +14,7 @@ struct AppCommands: Commands {
     let navigation: NavigationModel
 
     @FocusedValue(\.deckCommands) private var deck
+    @FocusedValue(\.cardCommands) private var card
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
@@ -40,6 +41,9 @@ struct AppCommands: Commands {
         }
         CommandMenu(Text(.commandsDeckMenu)) {
             DeckMenuContent(deck: deck)
+        }
+        CommandMenu(Text(.commandsCardMenu)) {
+            CardMenuContent(card: card)
         }
     }
 

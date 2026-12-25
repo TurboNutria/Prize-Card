@@ -17,6 +17,8 @@ final class CardPagerViewModel {
     var currentID: String
     /// The last card a swipe came to rest on.
     private(set) var settledID: String
+    /// Where the arrow keys are taking the pager, until it gets there.
+    private(set) var steppingIndex: Int?
 
     @ObservationIgnored private var pages: [String: CardDetailViewModel] = [:]
     @ObservationIgnored private let makePage: (String) -> CardDetailViewModel
@@ -68,7 +70,24 @@ final class CardPagerViewModel {
         return min(max(index + step, 0), cardIDs.count - 1)
     }
 
+    /// Presses add up: three quick ones move three cards.
+    func step(by offset: Int) {
+        let index = steppingIndex ?? currentIndex
+        let target = min(max(index + offset, 0), cardIDs.count - 1)
+        guard target != index else { return }
+        steppingIndex = target
+    }
+
+    /// A swipe takes over from the arrow keys.
+    func cancelStepping() {
+        steppingIndex = nil
+    }
+
     func settle() {
+        if let steppingIndex {
+            currentID = cardIDs[steppingIndex]
+            self.steppingIndex = nil
+        }
         guard settledID != currentID else { return }
         settledID = currentID
     }

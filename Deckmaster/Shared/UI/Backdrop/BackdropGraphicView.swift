@@ -16,6 +16,7 @@ struct BackdropGraphicView: View {
     let mood: BackdropMood
 
     @Environment(\.backdropPattern) private var pattern
+    @Environment(\.allowsBackdropTilt) private var allowsTilt
     @Environment(\.colorScheme) private var scheme
     @Environment(\.displayScale) private var displayScale
     @Environment(\.scenePhase) private var scenePhase
@@ -49,6 +50,11 @@ struct BackdropGraphicView: View {
     }
 
     private var followsTilt: Bool {
-        mood == .lively && !reduceMotion && scenePhase == .active
+        mood == .lively && allowsTilt && !reduceMotion && scenePhase == .active
     }
+}
+
+extension EnvironmentValues {
+    /// False for pages kept ready off screen, so only one reads the motion sensors.
+    @Entry var allowsBackdropTilt = true
 }
