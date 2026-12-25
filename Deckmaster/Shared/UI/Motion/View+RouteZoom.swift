@@ -38,12 +38,10 @@ extension View {
 
 private struct RouteZoomNamespaceModifier: ViewModifier {
     @Namespace private var namespace
-    @State private var returnCard = ReturnCard()
 
     func body(content: Content) -> some View {
         content
             .environment(\.routeZoomNamespace, namespace)
-            .environment(\.returnCard, returnCard)
     }
 }
 

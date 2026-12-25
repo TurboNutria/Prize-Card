@@ -13,6 +13,8 @@ struct DeckCardGridSection: View {
     }
 
     let section: DeckDetailViewData.Section
+    /// Every section's cards, to swipe through from any of them.
+    let siblings: [String]
     let titleStyle: Color
     let onAction: (DeckCardAction, DeckDetailViewData.Cell) -> Void
 
@@ -32,7 +34,7 @@ struct DeckCardGridSection: View {
                 rowSpacing: Constants.rowSpacing
             ) {
                 ForEach(section.cells) { cell in
-                    NavigationLink(value: Route.card(id: cell.id)) {
+                    NavigationLink(value: Route.card(id: cell.id, siblings: siblings)) {
                         DeckCardCell(cell: cell)
                     }
                     .id(cell.id)

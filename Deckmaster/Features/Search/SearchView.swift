@@ -62,6 +62,7 @@ private struct SearchResultsView: View {
                 return (setsByID[lhs.setID]?.releaseDate ?? .distantPast) > (setsByID[rhs.setID]?.releaseDate ?? .distantPast)
             }
         let exactCards = exactMatches.filter { filter.includes(quantity: quantities[$0.cardID, default: 0]) }
+        let cardIDs = (exactCards + cards).map(\.cardID)
         let matchingSets = setsMatchingName
         let visibleSets = filter == .all ? matchingSets : []
         WideLayoutReader { isWide in
@@ -69,10 +70,10 @@ private struct SearchResultsView: View {
                 CardGridScrollView {
                     VStack(alignment: .leading, spacing: Constants.gridSpacing) {
                         if !exactCards.isEmpty {
-                            ExactNumberMatchesSection(cards: exactCards, setsByID: setsByID, quantities: quantities, isGrid: true)
+                            ExactNumberMatchesSection(cards: exactCards, siblings: cardIDs, setsByID: setsByID, quantities: quantities, isGrid: true)
                         }
                         if !cards.isEmpty {
-                            SearchCardGridSection(title: .searchCardsHeader, cards: cards, setsByID: setsByID, quantities: quantities)
+                            SearchCardGridSection(title: .searchCardsHeader, cards: cards, siblings: cardIDs, setsByID: setsByID, quantities: quantities)
                         }
                         if !visibleSets.isEmpty {
                             SearchSetTilesSection(sets: visibleSets)
@@ -85,12 +86,12 @@ private struct SearchResultsView: View {
                 List {
                     Group {
                         if !exactCards.isEmpty {
-                            ExactNumberMatchesSection(cards: exactCards, setsByID: setsByID, quantities: quantities, isGrid: false)
+                            ExactNumberMatchesSection(cards: exactCards, siblings: cardIDs, setsByID: setsByID, quantities: quantities, isGrid: false)
                         }
                         if !cards.isEmpty {
                             Section(.searchCardsHeader) {
-                                ForEach(cards) { card in
-                                    NavigationLink(value: Route.card(id: card.cardID)) {
+                                ForEach(cards, id: \.cardID) { card in
+                                    NavigationLink(value: Route.card(id: card.cardID, siblings: cardIDs)) {
                                         SearchCardRow(card: card, set: setsByID[card.setID], quantity: quantities[card.cardID, default: 0])
                                     }
                                     .routeZoomTarget(.card(id: card.cardID))
@@ -110,6 +111,7 @@ private struct SearchResultsView: View {
                     .themedRowBackground()
                 }
                 .themedGroupedList()
+                .scrollsToReturnCard()
             }
         }
         .overlay {

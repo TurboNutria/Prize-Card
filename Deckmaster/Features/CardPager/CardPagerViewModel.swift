@@ -36,6 +36,16 @@ final class CardPagerViewModel {
         }
     }
 
+    var currentIndex: Int {
+        cardIDs.firstIndex(of: currentID) ?? 0
+    }
+
+    /// The card showing and the ones either side of it.
+    var nearbyIndices: [Int] {
+        let index = currentIndex
+        return Array(max(index - 1, 0)...min(index + 1, cardIDs.count - 1))
+    }
+
     /// The same view model each time, so the toolbar and the page share one.
     func page(for cardID: String) -> CardDetailViewModel {
         if let page = pages[cardID] { return page }

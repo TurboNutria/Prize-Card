@@ -27,6 +27,7 @@ struct BinderBookContentView: View {
     @Query private var owned: [OwnedCard]
     @State private var spread = 0
     @State private var openCard: OpenCard?
+    @State private var returnCard = ReturnCard()
     @State private var sleeveLighting = BinderSleeveLighting()
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -44,7 +45,8 @@ struct BinderBookContentView: View {
     }
 
     var body: some View {
-        let pages = BinderPages.pages(of: BinderDetailViewData(binder: binder, catalog: catalog, owned: owned).items)
+        let items = BinderDetailViewData(binder: binder, catalog: catalog, owned: owned).items
+        let pages = BinderPages.pages(of: items)
         VStack(spacing: 0) {
             header(pageCount: pages.count)
             BinderPageCurl(pageCount: pages.count, spread: $spread) { index in
@@ -79,9 +81,14 @@ struct BinderBookContentView: View {
             // Cards removed elsewhere can take the last spread away.
             spread = min(spread, count / BinderPages.Constants.pagesPerSpread - 1)
         }
+        // Swiping through the cards turns the book under them to match.
+        .onChange(of: returnCard.cardID) { _, cardID in
+            guard let index = items.firstIndex(where: { $0.id == cardID }) else { return }
+            spread = BinderPages.spread(ofCardAt: index)
+        }
         .sheet(item: $openCard) { card in
             NavigationStack {
-                RouteDestinationView(route: .card(id: card.id))
+                RouteDestinationView(route: .card(id: card.id, siblings: items.map(\.id)))
                     .navigationDestination(for: Route.self) { RouteDestinationView(route: $0) }
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
@@ -89,6 +96,7 @@ struct BinderBookContentView: View {
                         }
                     }
             }
+            .environment(\.returnCard, returnCard)
             .routeZoomNamespace()
         }
     }

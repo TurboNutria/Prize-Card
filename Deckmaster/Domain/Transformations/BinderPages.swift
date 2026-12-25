@@ -16,4 +16,9 @@ nonisolated enum BinderPages {
         let pockets: [Card?] = cards.map(Optional.some) + Array(repeating: nil, count: pocketCount - cards.count)
         return stride(from: 0, to: pocketCount, by: perPage).map { Array(pockets[$0..<($0 + perPage)]) }
     }
+
+    /// The spread showing the card at `index` in the binder's order.
+    static func spread(ofCardAt index: Int) -> Int {
+        index / (Constants.pocketsPerPage * Constants.pagesPerSpread)
+    }
 }

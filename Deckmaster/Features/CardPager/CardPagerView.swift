@@ -5,11 +5,14 @@ import SwiftUI
 /// list's cards, and going back returns to the one showing.
 struct CardPagerView: View {
     @State private var viewModel: CardPagerViewModel
+    private let onSwipe: (String) -> Void
     /// Read once here rather than by every page.
     @Query private var sets: [CatalogSet]
+    @State private var hasAppeared = false
     @Environment(\.returnCard) private var returnCard
 
-    init(viewModel: CardPagerViewModel) {
+    init(viewModel: CardPagerViewModel, onSwipe: @escaping (String) -> Void) {
+        self.onSwipe = onSwipe
         _viewModel = State(initialValue: viewModel)
     }
 
@@ -23,9 +26,15 @@ struct CardPagerView: View {
         }
         .modifier(CardPagerToolbarModifier(viewModel: viewModel.page(for: viewModel.currentID)))
         .routeZoomDestination(.card(id: viewModel.currentID))
-        .onAppear { returnCard?.cardID = nil }
+        .onAppear {
+            // Back from a deck or binder opened here: swiping through its
+            // cards may have moved the list under this page too.
+            returnCard?.cardID = hasAppeared ? viewModel.currentID : nil
+            hasAppeared = true
+        }
         .onChange(of: viewModel.currentID) { _, cardID in
             returnCard?.cardID = cardID
+            onSwipe(cardID)
         }
     }
 }

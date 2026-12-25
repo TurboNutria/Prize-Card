@@ -1,6 +1,8 @@
 import SwiftUI
 
-/// The cards side by side, one per screen. Only those near the one showing exist.
+/// The cards side by side, one per screen. Only the one showing and its
+/// neighbours exist, placed by hand: a lazy stack keeps old page widths after
+/// a resize, and then loses track of which card is where.
 struct CardPagerScrollView: View {
     private enum Constants {
         static let tiltResetDuration = 0.25
@@ -11,7 +13,9 @@ struct CardPagerScrollView: View {
     let sets: [CatalogSet]
 
     @State private var isPaging = false
-    @State private var position: ScrollPosition
+    @State private var position = ScrollPosition()
+    /// The page to open on, as a fraction of the way through.
+    @State private var startAnchor: UnitPoint
     #if os(macOS)
     /// The trackpad swipe under way. Written on every scroll frame, so it
     /// lives outside SwiftUI's observation.
@@ -28,32 +32,41 @@ struct CardPagerScrollView: View {
     init(viewModel: CardPagerViewModel, sets: [CatalogSet]) {
         self.viewModel = viewModel
         self.sets = sets
-        _position = State(initialValue: ScrollPosition(id: viewModel.currentID))
+        let lastIndex = max(viewModel.cardIDs.count - 1, 1)
+        _startAnchor = State(initialValue: UnitPoint(x: CGFloat(viewModel.currentIndex) / CGFloat(lastIndex), y: 0))
     }
 
     var body: some View {
         // The pager runs edge to edge and hands each page the insets back, so
         // the pages scroll under the bars as they do on their own.
         GeometryReader { geometry in
+            let insets = geometry.safeAreaInsets
+            let pageSize = CGSize(
+                width: geometry.size.width + insets.leading + insets.trailing,
+                height: geometry.size.height + insets.top + insets.bottom
+            )
             ScrollView(.horizontal) {
-                LazyHStack(spacing: 0) {
-                    ForEach(viewModel.cardIDs, id: \.self) { cardID in
+                ZStack(alignment: .topLeading) {
+                    ForEach(viewModel.nearbyIndices, id: \.self) { index in
+                        let cardID = viewModel.cardIDs[index]
                         CardDetailView(
                             viewModel: viewModel.page(for: cardID),
                             sets: sets,
                             isSettled: cardID == viewModel.settledID
                         )
-                        .safeAreaPadding(geometry.safeAreaInsets)
-                        .containerRelativeFrame([.horizontal, .vertical])
+                        .safeAreaPadding(insets)
+                        .frame(width: pageSize.width, height: pageSize.height)
+                        .offset(x: CGFloat(index) * pageSize.width)
+                        .transition(.identity)
                     }
                 }
-                .scrollTargetLayout()
+                .frame(width: CGFloat(viewModel.cardIDs.count) * pageSize.width, height: pageSize.height, alignment: .topLeading)
                 #if os(macOS)
                 .background {
                     TrackpadSwipeMonitor { forward in
-                        forward ? currentIndex < viewModel.cardIDs.count - 1 : currentIndex > 0
+                        forward ? viewModel.currentIndex < viewModel.cardIDs.count - 1 : viewModel.currentIndex > 0
                     } onSwipe: {
-                        follow($0, pageWidth: geometry.size.width + geometry.safeAreaInsets.leading + geometry.safeAreaInsets.trailing)
+                        follow($0, pageWidth: pageSize.width)
                     }
                 }
                 #endif
@@ -63,6 +76,7 @@ struct CardPagerScrollView: View {
             #else
             .scrollTargetBehavior(.paging)
             #endif
+            .defaultScrollAnchor(startAnchor, for: .initialOffset)
             .scrollPosition($position)
             .scrollIndicators(.hidden)
             // The pages always reach under the title bar, which on its own
@@ -89,25 +103,21 @@ struct CardPagerScrollView: View {
                 viewModel.currentID = viewModel.cardIDs[index]
             }
             // Rotating, folding or resizing: the same card, at the new width.
-            .onChange(of: geometry.size.width + geometry.safeAreaInsets.leading + geometry.safeAreaInsets.trailing) {
-                position.scrollTo(id: viewModel.currentID)
+            .onChange(of: pageSize.width) { _, width in
+                position.scrollTo(x: CGFloat(viewModel.currentIndex) * width)
             }
             .environment(\.isCardPaging, isPaging)
-            .ignoresSafeArea(.container)
+            .ignoresSafeArea()
         }
     }
 
     #if os(macOS)
-    private var currentIndex: Int {
-        viewModel.cardIDs.firstIndex(of: viewModel.currentID) ?? 0
-    }
-
     private func follow(_ phase: TrackpadSwipeMonitor.Phase, pageWidth: CGFloat) {
         guard pageWidth > 0 else { return }
         switch phase {
         case .began:
             swipe.isFollowing = true
-            swipe.startIndex = currentIndex
+            swipe.startIndex = viewModel.currentIndex
             swipe.startOffset = swipe.offset
             withAnimation(.smooth(duration: Constants.tiltResetDuration)) { isPaging = true }
         case .moved(let distance):
@@ -122,7 +132,7 @@ struct CardPagerScrollView: View {
                 isPaging = false
                 viewModel.settle()
             } else {
-                withAnimation(Constants.settleAnimation) { position.scrollTo(id: viewModel.currentID) }
+                withAnimation(Constants.settleAnimation) { position.scrollTo(x: CGFloat(index) * pageWidth) }
             }
         }
     }

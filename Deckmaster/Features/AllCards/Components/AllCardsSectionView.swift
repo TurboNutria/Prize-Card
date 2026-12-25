@@ -1,29 +1,38 @@
 import SwiftUI
 
-/// A set, or "Pokémon · 20", over its cards at the chosen zoom.
+/// A set, or "Pokémon · 20", over its cards. Goes in a `LazyCardGrid`.
 struct AllCardsSectionView: View {
     private enum Constants {
+        /// Between a section's last row and the next header, and between a
+        /// header and its cards.
+        static let sectionSpacing: CGFloat = 24
         static let headerSpacing: CGFloat = 8
         static let symbolSpacing: CGFloat = 6
     }
 
     let section: AllCardsViewData.Section
+    /// Every section's cards, to swipe through from any of them.
+    let siblings: [String]
+    let isFirst: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Constants.headerSpacing) {
+        Section {
+            ForEach(section.items) { item in
+                NavigationLink(value: Route.card(id: item.id, siblings: siblings)) {
+                    AllCardsCardCell(item: item)
+                }
+                .buttonStyle(.plain)
+                .routeZoomTarget(.card(id: item.id))
+            }
+        } header: {
             header
                 .font(.headline)
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
-            LazyCardGrid {
-                ForEach(section.items) { item in
-                    NavigationLink(value: Route.card(id: item.id)) {
-                        AllCardsCardCell(item: item)
-                    }
-                    .buttonStyle(.plain)
-                    .routeZoomTarget(.card(id: item.id))
-                }
-            }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                // The grid already puts its row spacing around the header.
+                .padding(.top, isFirst ? 0 : Constants.sectionSpacing - CardGridSpacing.row)
+                .padding(.bottom, Constants.headerSpacing - CardGridSpacing.row)
         }
     }
 

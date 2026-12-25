@@ -17,8 +17,9 @@ struct HeaderBackdropView: View {
     @State private var top: CGFloat = .zero
 
     var body: some View {
-        ZStack(alignment: .top) {
-            theme.background
+        // An overlay, so an image taller than the page can't stretch it: in a
+        // card pager that left the bottom safe area without a background.
+        theme.background.overlay(alignment: .top) {
             if let backdrop, let bottom = headerGeometry.bottom {
                 let height = max(bottom - top + HeaderFadeMask.fadeLength, .zero)
                 Color.clear
