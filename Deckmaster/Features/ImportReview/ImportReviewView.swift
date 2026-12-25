@@ -108,6 +108,7 @@ struct ImportReviewView: View {
                 EmptyStateLabel(.importReviewFailedLabel, symbol: Constants.failedSymbol, tone: .danger)
             } description: {
                 Text(message)
+                    .foregroundStyle(.themeSecondaryText)
             } actions: {
                 Button(.commonTryAgainButton) {
                     Task { await viewModel.load() }

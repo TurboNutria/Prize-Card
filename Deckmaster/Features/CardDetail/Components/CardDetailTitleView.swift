@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The card's name over "151 · 133/165 · Common".
+/// The card's name over "151 · 133/165 · Common", on glass.
 struct CardDetailTitleView: View {
     private enum Constants {
         static let spacing: CGFloat = 10
@@ -23,6 +23,7 @@ struct CardDetailTitleView: View {
         }
         .multilineTextAlignment(alignment == .leading ? .leading : .center)
         .frame(maxWidth: .infinity, alignment: Alignment(horizontal: alignment, vertical: .center))
+        .glassPlate()
     }
 
     private var subtitle: String {

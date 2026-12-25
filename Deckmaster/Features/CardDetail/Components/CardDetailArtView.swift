@@ -30,6 +30,7 @@ struct CardDetailArtView: View {
                     }
                 }
                 .pickerStyle(.menu)
+                .buttonStyle(.glass)
             }
         }
         .fullScreenCoverOrSheet(isPresented: $isShowingImage) {

@@ -41,7 +41,7 @@ struct OnboardingDownloadLine: View {
             }
         }
         .font(.footnote)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.themeSecondaryText)
         .accessibilityElement(children: .combine)
     }
 }

@@ -17,7 +17,7 @@ struct ThemeRow: View {
             HStack {
                 ThemeSwatchView()
                     .frame(width: swatchSide, height: swatchSide)
-                    .environment(\.appTheme, theme)
+                    .appTheme(theme)
                     .accessibilityHidden(true)
                 Text(theme.name)
                 Spacer()

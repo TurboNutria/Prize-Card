@@ -1,5 +1,7 @@
 import SwiftUI
 
+/// A row of filters on a capsule of glass, with the chosen one pressed into
+/// it. As wide as its filters, or scrolling when they don't fit.
 struct FilterBar<Selection: Hashable>: View {
     struct Option: Identifiable {
         let filter: Selection
@@ -8,23 +10,30 @@ struct FilterBar<Selection: Hashable>: View {
         var id: Selection { filter }
     }
 
+    /// Computed: a generic type can't store statics.
+    private enum Constants {
+        static var side: CGFloat { 44 }
+        static var horizontalPadding: CGFloat { 16 }
+        static var pillInset: CGFloat { 4 }
+        static var pillOpacity: Double { 0.16 }
+        static var pillID: String { "selection" }
+    }
+
     let options: [Option]
     @Binding var selection: Selection
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Namespace private var underline
+    @Namespace private var pill
 
     var body: some View {
         ScrollViewReader { proxy in
-            ScrollView(.horizontal) {
-                HStack(spacing: 20) {
-                    ForEach(options) { option in
-                        filterButton(option)
-                            .id(option.id)
-                    }
-                }
+            ViewThatFits(in: .horizontal) {
+                filters
+                ScrollView(.horizontal) { filters }
+                    .scrollIndicators(.hidden)
             }
-            .scrollIndicators(.hidden)
+            .clipShape(.capsule)
+            .glassPanel(.capsule)
             .onChange(of: selection) { _, selected in
                 withAnimation(reduceMotion ? nil : Motion.pop) {
                     proxy.scrollTo(selected)
@@ -34,6 +43,15 @@ struct FilterBar<Selection: Hashable>: View {
         .sensoryFeedback(.selection, trigger: selection)
     }
 
+    private var filters: some View {
+        HStack(spacing: .zero) {
+            ForEach(options) { option in
+                filterButton(option)
+                    .id(option.id)
+            }
+        }
+    }
+
     private func filterButton(_ option: Option) -> some View {
         let isSelected = option.filter == selection
         return Button {
@@ -41,17 +59,19 @@ struct FilterBar<Selection: Hashable>: View {
         } label: {
             Text(option.title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(isSelected ? AnyShapeStyle(.themeHighlight) : AnyShapeStyle(.secondary))
-                .frame(minWidth: 44, minHeight: 44)
-                .overlay(alignment: .bottom) {
+                .foregroundStyle(isSelected ? .themeText : .themeSecondaryText)
+                .lineLimit(1)
+                .padding(.horizontal, Constants.horizontalPadding)
+                .frame(minWidth: Constants.side, minHeight: Constants.side)
+                .background {
                     if isSelected {
                         Capsule()
-                            .fill(.themeHighlight)
-                            .frame(height: 2)
-                            .matchedGeometryEffect(id: "selection", in: underline)
+                            .fill(.primary.opacity(Constants.pillOpacity))
+                            .padding(Constants.pillInset)
+                            .matchedGeometryEffect(id: Constants.pillID, in: pill)
                     }
                 }
-                .contentShape(.rect)
+                .contentShape(.capsule)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

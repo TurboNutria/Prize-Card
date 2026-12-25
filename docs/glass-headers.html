@@ -1,0 +1,453 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Prize Card · Glass headers</title>
+<!--
+  Interactive wireframe: the collection, set and binder headers as glass over a lit graphic.
+  The graphic is a shader, written so it ports to a SwiftUI colorEffect.
+  The glass numbers (--bend, --veil, --rim) were fitted to captures of the real
+  .glassEffect(.regular) on iOS 27. Card art and set logos are drawn stand-ins.
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#242831);font:14px/1.45 var(--font-sans,system-ui)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+.wrap{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:26px;align-items:start}
+
+/* ---- beside the phone ---- */
+aside{display:grid;gap:18px}
+aside h2{margin:0 0 8px;font-size:13px;font-weight:600}
+aside p{margin:0}
+.quiet{color:var(--muted-foreground,#6b7280);font-size:13px}
+.graphics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.graphics button{font-size:13px;text-align:center}
+.graphics canvas{display:block;width:100%;aspect-ratio:1/1.12;border-radius:14px;margin-bottom:6px;outline:1px solid var(--border,#d6d8de);outline-offset:-1px}
+.graphics [aria-pressed=true] canvas{outline:2px solid var(--ring,#2564cb);outline-offset:2px}
+.graphics [aria-pressed=true]{font-weight:600}
+#why{margin-top:8px;min-height:3em}
+.seg{display:flex;padding:2px;border-radius:10px;background:var(--secondary,#eeeef2)}
+.seg button{flex:1;padding:6px 8px;border-radius:8px;text-align:center;font-size:13px}
+.seg [aria-pressed=true]{background:var(--background,#fff);box-shadow:0 1px 2px #0003;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.themes{display:flex;gap:10px}
+.themes button{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px #0002}
+.themes [aria-pressed=true]{outline:2px solid var(--ring,#2564cb);outline-offset:2px}
+button:focus-visible{outline:2px solid var(--ring,#2564cb);outline-offset:2px}
+ol{margin:0;padding:0 0 0 18px;display:grid;gap:7px}
+li::marker{color:var(--muted-foreground,#6b7280)}
+
+/* ---- the phone, drawn at 402 x 874 points and scaled to fit ---- */
+.phone{--k:.87;position:relative;width:100%;aspect-ratio:402/874;overflow:hidden;border-radius:calc(56px*var(--k));background:var(--page);color:var(--text);box-shadow:0 0 0 1px var(--border,#d6d8de);
+  --sys:-apple-system,system-ui,sans-serif;font-family:var(--sys);-webkit-user-select:none;user-select:none}
+.phone canvas{position:absolute;inset:0;width:100%;height:100%}
+.screen{position:absolute;left:0;top:0;width:402px;height:874px;transform:scale(var(--k));transform-origin:0 0;overflow:hidden}
+.phone[data-scheme=dark]{--second:color-mix(in srgb,var(--text) 88%,transparent);--track:rgba(255,255,255,.20);--thumb:rgba(255,255,255,.21);--well:rgba(0,0,0,.26);
+  --bend:blur(14px) contrast(.637) saturate(1.875) brightness(.915);--veil:color-mix(in srgb,var(--page) 22%,transparent);
+  --rim:inset 0 .8px .4px rgba(255,255,255,.34),inset 0 -.8px .4px rgba(255,255,255,.18),inset 0 7px 9px -7px rgba(255,255,255,.16),0 0 0 .5px rgba(0,0,0,.28),0 6px 16px rgba(0,0,0,.12)}
+.phone[data-scheme=light]{--second:color-mix(in srgb,var(--text) 74%,transparent);--track:rgba(60,60,67,.16);--thumb:#fff;--well:rgba(60,60,80,.10);
+  --bend:blur(14px) saturate(3.79);--veil:rgba(255,255,255,.736);
+  --rim:inset 0 1px .6px #fff,inset 0 -1px .6px #fff,0 0 0 .5px rgba(50,70,120,.34),0 6px 16px rgba(30,40,80,.13)}
+.glass{border-radius:var(--r,16px);background:var(--veil);-webkit-backdrop-filter:var(--bend);backdrop-filter:var(--bend);box-shadow:var(--rim)}
+@supports (corner-shape:squircle){.shelf,.plate,.tile,.tile::after{corner-shape:superellipse(1.4);border-radius:calc(var(--r,16px)*1.22)!important}}
+
+.view{position:absolute;inset:0;z-index:0;overflow:hidden auto;scrollbar-width:none;padding:0 16px 120px;transition:transform .45s cubic-bezier(.22,.85,.28,1),visibility .45s}
+.view::-webkit-scrollbar{display:none}
+.view[data-at=left]{transform:translateX(-402px);visibility:hidden}
+.view[data-at=right]{transform:translateX(402px);visibility:hidden}
+h1,h2.sect,p{margin:0}
+.title{font-size:34px;line-height:41px;font-weight:700;letter-spacing:.2px;padding-top:120px}
+.sect{font-size:20px;line-height:25px;font-weight:600;font-stretch:expanded;color:var(--ink)}
+.mono{font:12px/16px ui-monospace,"SF Mono",Menlo,monospace;color:var(--second)}
+.second{color:var(--second)}
+
+/* binders */
+.shelf{--r:28px;margin-top:16px;padding:14px 0 14px;overflow:hidden}
+.shelf header{display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 16px;height:34px}
+.new{height:34px;padding:0 13px;border-radius:17px;font-size:17px;line-height:34px;background:var(--well);color:var(--text)}
+.covers{display:flex;gap:10px;align-items:start;overflow:auto hidden;scrollbar-width:none;padding:12px 16px 2px}
+.covers::-webkit-scrollbar{display:none}
+.covers button{flex:none;width:104px;white-space:nowrap;font-size:13px;line-height:18px;font-weight:500}
+.covers small{display:block;font-size:12px;line-height:16px;font-weight:400;color:var(--second)}
+.cover{--w:104px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--w)*.04);padding:calc(var(--w)*.06) calc(var(--w)*.045);aspect-ratio:110/154;margin-bottom:8px;border-radius:7px;overflow:hidden;align-content:space-between;
+  background:linear-gradient(170deg,color-mix(in oklab,var(--accent) 22%,#7c8796),color-mix(in oklab,var(--accent) 30%,#1b2230));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.22)}
+.cover.all{display:grid;place-items:center;align-content:center;grid-template-columns:1fr;color:var(--accent);background:repeating-radial-gradient(circle at 78% 18%,transparent 0 6px,rgba(255,255,255,.07) 6px 7px),linear-gradient(90deg,color-mix(in oklab,var(--accent) 45%,var(--surface)) 0 8%,color-mix(in oklab,var(--accent) 16%,var(--surface)) 8%)}
+.cover svg{width:36px}
+.card{display:block;aspect-ratio:63/88;border-radius:4.6%/3.3%;background-size:100% 100%;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+
+/* sets */
+.era{margin-top:22px}
+.era .cap{--r:19px;position:sticky;top:116px;z-index:4;width:max-content;height:38px;line-height:38px;padding:0 16px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;height:124px;padding:12px;transition:scale .25s,filter .25s}
+.tile:active{scale:1.03;filter:brightness(1.08)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);pointer-events:none}
+.top{display:flex;align-items:center;gap:4px;height:16px}
+.top em{font:700 6.5px/9px var(--sys);font-stretch:condensed;width:16px;text-align:center;border-radius:2px;background:#16181d;color:#fff;box-shadow:0 0 0 .5px #fff6}
+.top span:last-child{margin-left:auto}
+.prog{height:4px;border-radius:2px;background:var(--track);margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+.field{height:64px;margin-top:8px;display:grid;place-items:center}
+.logo{isolation:isolate;text-align:center;font:italic 900 var(--f,18px)/.98 var(--sys);font-stretch:expanded;text-transform:uppercase;letter-spacing:-.03em;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+.logo b{display:block;position:relative;padding:0 .12em;background:linear-gradient(180deg,#fff 16%,color-mix(in oklab,var(--a) 72%,#fff) 46%,var(--a) 62%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#10131f;-webkit-text-stroke:.26em #10131f;stroke-linejoin:round}
+.done{position:absolute;right:12px;bottom:12px;padding:2px 7px 2px 5px;border-radius:10px;font-size:11px;line-height:15px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+
+/* set and binder pages */
+.hero{height:112px;margin-top:54px;display:grid;place-items:center}
+.plate{--r:28px;padding:16px}
+.plate .row{display:flex;align-items:baseline;justify-content:space-between}
+.plate .row b{font-size:20px;line-height:25px;font-variant-numeric:tabular-nums}
+.plate .row span{font-size:15px;color:var(--second)}
+.plate p{font-size:13px;line-height:18px;margin-top:8px;color:var(--second)}
+.filter{display:flex;margin-top:14px;padding:2px;height:32px;border-radius:16px;background:var(--well)}
+.filter span{flex:1;text-align:center;font-size:14px;line-height:28px;border-radius:14px}
+.filter .on{background:var(--thumb);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;margin-top:18px;text-align:center;font-size:12px;line-height:15px}
+.grid div{position:relative}
+.grid .card{margin-bottom:5px}
+.grid .miss .card{filter:grayscale(1) brightness(.62)}
+.phone[data-scheme=light] .miss .card{filter:grayscale(1) brightness(.95) contrast(.7)}
+.grid u{position:absolute;right:4px;top:4px;padding:0 7px;border-radius:9px;line-height:18px;font-weight:600;text-decoration:none;color:#fff;background:rgba(20,22,28,.62)}
+.bhead{position:relative;height:134px;margin-top:132px}
+.bhead .cover{--w:96px;position:absolute;left:14px;top:0;width:96px;margin:0;z-index:1;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 10px 24px rgba(0,0,0,.38)}
+.bhead .plate{position:absolute;left:0;right:0;bottom:-14px;height:104px;padding:22px 16px 0 126px}
+.bhead h1{font-size:26px;line-height:32px;letter-spacing:.2px}
+.bhead p{font-size:15px;line-height:20px;margin:2px 0 0}
+#binder .grid{margin-top:32px}
+
+/* floating chrome */
+.edge{position:absolute;left:0;right:0;top:0;height:150px;opacity:var(--s,0);pointer-events:none}
+.edge::before,.edge::after{content:"";position:absolute;inset:0;-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));-webkit-mask:linear-gradient(#000 var(--m),transparent);mask:linear-gradient(#000 var(--m),transparent)}
+.edge::before{--b:5px;--m:66%}.edge::after{--b:18px;--m:62%;bottom:28px;background:color-mix(in srgb,var(--page) 74%,transparent)}
+.status{position:absolute;left:0;right:0;top:0;height:54px;pointer-events:none;font-size:17px;font-weight:600}
+.status b{position:absolute;left:58px;top:22px;line-height:22px;font-weight:600}
+.status i{position:absolute;left:154px;top:14px;width:94px;height:36px;border-radius:18px;background:#000}
+.status svg{position:absolute;right:36px;top:25px;height:14px}
+.inline{position:absolute;left:0;right:0;top:73px;text-align:center;font-size:17px;line-height:22px;font-weight:600;opacity:var(--s,0);pointer-events:none}
+.nav{--r:22px;position:absolute;top:62px;height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:24px;color:var(--accent);transition:opacity .3s}
+.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav.back{left:16px;color:var(--text)}.nav.more{right:16px}.nav.more[data-n="3"]{padding:0 16px}
+.nav[data-off]{opacity:0;pointer-events:none}
+.tabs{--r:31px;position:absolute;left:21px;right:21px;top:791px;height:62px;display:flex;padding:4px;font-size:10px;line-height:12px;font-weight:500;text-align:center}
+.tabs span{flex:1;padding-top:7px;border-radius:27px}
+.tabs svg{display:block;height:24px;margin:0 auto 4px;fill:currentColor}
+.tabs .on{color:var(--accent);background:var(--well);flex:1.35}
+.tabs i{display:block;width:24px;height:24px;margin:0 auto 4px;border-radius:50%;background:conic-gradient(from 40deg,#e2436a,#f3cb3f,#2fb08a,#2386e0,#7e57c8,#e2436a)}
+
+/* today's design, for comparison */
+.phone:not([data-graphic=today]) .old{display:none}
+.phone[data-graphic=today]{--second:color-mix(in srgb,var(--text) 58%,transparent)}
+[data-graphic=today] .new-only{display:none}
+[data-graphic=today] .shelf,[data-graphic=today] .cap,[data-graphic=today] .plate{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:0!important}
+[data-graphic=today] .shelf{margin:18px -16px 0;padding:0}
+[data-graphic=today] .shelf header{padding:0 16px;height:34px}
+[data-graphic=today] .covers{gap:12px}[data-graphic=today] .covers button{width:110px}[data-graphic=today] .covers .cover{--w:110px}
+[data-graphic=today] .new{background:var(--veil);-webkit-backdrop-filter:var(--bend);backdrop-filter:var(--bend);box-shadow:var(--rim)}
+[data-graphic=today] .era{margin-top:30px}
+[data-graphic=today] .era .cap{position:static;padding:0;height:25px;line-height:25px}
+[data-graphic=today] .hero{height:auto;margin:0;display:block;place-items:start}
+[data-graphic=today] #set .plate{padding:17px 0 0}
+[data-graphic=today] .bhead .cover{left:0}
+[data-graphic=today] .bhead .plate{bottom:0;padding:0 0 0 112px;height:58px}
+[data-graphic=today] #binder .grid{margin-top:20px}
+[data-graphic=today] .edge{height:115px;border-bottom:.5px solid var(--track)}
+[data-graphic=today] .edge::before{--b:20px;-webkit-mask:none;mask:none;background:color-mix(in srgb,var(--page) 80%,transparent)}[data-graphic=today] .edge::after{display:none}
+.phone.nogl:not([data-graphic=today]){background:linear-gradient(160deg,color-mix(in oklab,var(--accent) 55%,var(--page)),var(--page) 45%,color-mix(in oklab,var(--hi) 45%,var(--page)))}
+
+@media(max-width:620px){.wrap{grid-template-columns:minmax(0,1fr)}.phone{max-width:402px;margin:0 auto}aside{display:contents}#pick{order:-2}#set-up{order:-1}#notes{order:1}}
+.phone.opening *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.view,.nav,.tile{transition:none}}
+</style>
+
+<main class=wrap>
+<div class="phone opening" id=phone data-scheme=dark data-graphic=folds>
+  <canvas id=gl aria-hidden=true></canvas>
+  <div class=screen>
+    <div class=view id=collection data-at=on></div>
+    <div class=view id=set data-at=right></div>
+    <div class=view id=binder data-at=right></div>
+    <div class=edge></div>
+    <div class=inline id=inline>Collection</div>
+    <button class="nav back glass" id=back aria-label="Back to the collection" data-off><svg viewBox="0 0 20 20"><path d="M12.5 3 6 10l6.5 7"/></svg></button>
+    <div class="nav more glass" id=more data-off></div>
+    <div class=status aria-hidden=true><b>9:41</b><i></i><svg viewBox="0 0 70 14" fill=currentColor><path d="M0 9h3v5H0zM5 6h3v8H5zM10 3h3v11h-3zM15 0h3v14h-3z"/><path d="M33 3c3 0 5.700 1.100 7.700 3l-1.700 1.800A8.800 8.800 0 0 0 33 5.400a8.800 8.800 0 0 0-6 2.400L25.300 6A11.200 11.200 0 0 1 33 3zm0 4.300c1.800 0 3.400.7 4.600 1.800L33 14l-4.600-4.900A6.700 6.700 0 0 1 33 7.300z"/><rect x=47 y=1 width=20 height=12 rx=3.500 /><path d="M68.200 5v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=.5 /></svg></div>
+    <nav class="tabs glass" id=tabs aria-label="Tab bar (not wired)"></nav>
+  </div>
+</div>
+
+<aside>
+  <section id=pick><h2>Graphic</h2><div class=graphics id=graphics></div><p class=quiet id=why></p></section>
+  <section id=set-up style="display:grid;gap:12px">
+    <div class=seg id=pages role=group aria-label=Page></div>
+    <div class=pair><div class=themes id=themes role=group aria-label=Theme></div><div class=seg id=schemes role=group aria-label=Appearance></div></div>
+  </section>
+  <section id=notes><h2>What changes here</h2><ol id=list></ol>
+    <p class=quiet style="margin-top:12px">Scroll the phone and tap a set or a binder. Moving the pointer over it stands in for tilting: that’s the only time the graphic moves. With Reduce Transparency on, pages stay flat as they are today.</p></section>
+</aside>
+</main>
+
+<script id=fs type=x-shader>#version 300 es
+precision highp float;
+out vec4 o;
+uniform vec2 uTilt; uniform float uPx,uH,uDark,uScroll;uniform vec3 uCalm; uniform int uKind,uTech,uOld;
+uniform vec3 uPage,uInk,uA[4],uB[4],uM[9];              // colours arrive in OKLab
+
+vec3 srgb(vec3 k){
+  float l=k.x+.3963377774*k.y+.2158037573*k.z,m=k.x-.1055613458*k.y-.0638541728*k.z,s=k.x-.0894841775*k.y-1.2914855480*k.z;
+  l*=l*l;m*=m*m;s*=s*s;
+  vec3 c=clamp(vec3(4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.7076147010*s),0.,1.);
+  return mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
+}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
+
+// A graphic returns light (0..1) and hue (0 main colour .. 1 highlight). One unit is the screen's width.
+vec2 folds(vec2 q,float aa){
+  vec2 r=rot(-.42)*(q-vec2(.5,.17));
+  float L=.30,H=smoothstep(-.6,.8,r.x);
+  for(int i=0;i<12;i++){
+    float f=float(i),a=.085+.03*sin(f*1.7+.6),k=2.5+.55*sin(f*2.3),ph=f*1.35+.5,x=r.x+uTilt.x*.03;
+    float c=r.y-(-.78+.285*f)-a*sin(x*k+ph)-.028*sin(x*5.3+f*2.4);
+    float dc=a*k*cos(x*k+ph)+.148*cos(x*5.3+f*2.4),d=c/sqrt(1.+dc*dc);
+    L*=1.-.62*exp(min(d,0.)*11.)*step(d,aa);            // the shadow it drops on the fold behind
+    float t=clamp(d/.36,0.,1.),along=.5+.5*sin(x*2.1+f*1.9+uTilt.x*2.2-uTilt.y*1.2);
+    float lit=mix(.60,.20,smoothstep(0.,.95,t))+exp(-pow((t-.13)/.12,2.))*(.12+.40*along);
+    lit*=.74+.26*smoothstep(0.,.05,t);                  // the very edge turns away from the light
+    float cover=smoothstep(-aa,aa,d);
+    L=mix(L,lit,cover);H=mix(H,clamp(.5+.62*r.x+.24*sin(f*2.2),0.,1.),cover);
+  }
+  return vec2(L,H);
+}
+float box(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
+vec2 cards(vec2 q,float aa){
+  float L=.30,H=clamp(q.x,0.,1.);
+  vec2 pivot=vec2(1.02,2.62)+uTilt*.014,hs=vec2(.46,1.10);
+  for(int i=0;i<8;i++){
+    float f=float(i);
+    vec2 v=rot(-1.02+f*.185+uTilt.x*.022*(f-3.5))*(q-pivot);v.y+=1.264;
+    float d=box(v,hs,.052),s=box(v+vec2(.045,-.01),hs,.08);
+    L*=1.-.62*smoothstep(.15,-.04,s)*step(0.,d);        // the shadow it drops on the card below
+    vec2 n=v/hs;
+    float body=.34-.12*n.y-.12*n.x+.36*exp(-pow((n.x*.75+n.y*.5-.1+uTilt.x*.9+.3*sin(f*1.7))/.40,2.));
+    body+=.30*smoothstep(-.016,-.002,d)*(.30+.70*smoothstep(.7,-1.,n.x+n.y))+.10*smoothstep(aa*1.4,0.,abs(d+.040)-.0016);
+    float cover=smoothstep(aa,-aa,d);
+    L=mix(L,body,cover);H=mix(H,clamp(f/7.+.14*n.y,0.,1.),cover);
+  }
+  return vec2(L,H);
+}
+vec2 graphic(vec2 p){float aa=.9/(402.*uPx);return uKind==1?folds(p/402.,aa):cards(p/402.,aa);}
+
+vec3 ramp(float t,vec3 s[4]){t=clamp(t,0.,1.)*3.;return t<1.?mix(s[0],s[1],t):t<2.?mix(s[1],s[2],t-1.):mix(s[2],s[3],t-2.);}
+const float bayer[16]=float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
+float order(vec2 c){return (bayer[int(mod(c.y,4.))*4+int(mod(c.x,4.))]+.5)/16.;}
+float spots(vec2 p){
+  float s=0.;vec2 b=floor(p/120.);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 n=b+vec2(x,y),c=(n+vec2(hash(n+1.),hash(n+2.)))*120.;
+    float d=distance(p,c)/mix(26.,58.,hash(n+3.));s=max(s,(1.-smoothstep(.82,1.,d))*(.45+.55*d*d)*hash(n+4.));}
+  return s;
+}
+// Each theme shades the same graphic its own way, carrying over today's header patterns.
+vec3 shade(vec2 p){
+  vec2 g=graphic(p);
+  if(uTech==1){                                         // Pokédex: a halftone screen, dots grow in the shade
+    mat2 R=rot(.7854);vec2 r=R*p/6.5,c=floor(r)+.5;float L=graphic((c*6.5)*R).x,rad=.62*sqrt(clamp(1.-L*1.05,0.,1.));
+    g.x=clamp(g.x+mix(.08,-.12,smoothstep(rad+.09,rad-.09,length(r-c))),0.,1.);
+  }else if(uTech==2){                                   // Green: ordered dither in five tones, 3 pt pixels
+    vec2 c=floor(p/3.);g=vec2(floor(graphic((c+.5)*3.).x*5.+order(c))/5.,g.y);
+  }else if(uTech==3)g.x=clamp(g.x+spots(p)*.16,0.,1.);  // Pastels: airbrushed, with soft spots of light
+  float quiet=max(1.-smoothstep(24.,96.,p.y),1.-smoothstep(0.,80.,box(p-vec2(100.,138.),vec2(112.,30.),20.)));
+  g.x*=1.-.27*uDark*quiet;                              // dimmer behind the status bar and the title
+  return mix(ramp(g.x,uA),ramp(g.x,uB),g.y);
+}
+
+// What ships today: a 300 pt wash that scrolls away, nothing, or a blur of the binder's art.
+vec3 mesh(vec2 t){t=clamp(t,0.,1.)*2.;vec2 i=min(floor(t),1.),f=t-i;f=f*f*(3.-2.*f);int k=int(i.y)*3+int(i.x);
+  return mix(mix(uM[k],uM[k+1],f.x),mix(uM[k+3],uM[k+4],f.x),f.y);}
+vec3 today(vec2 p){
+  p.y+=uScroll;if(uOld==1)return uPage;
+  float h=uOld==2?212.:300.;vec3 c=mesh(vec2(p.x/402.,p.y/h));
+  if(uOld==0){
+    float ink=0.,fade=clamp(p.y/h,0.,1.);
+    if(uTech==1){float r=mix(2.,.5,fade);ink=(1.-smoothstep(r-.6,r+.2,length(fract(p/10.)-.5)*10.))*mix(.12,.16,uDark);}
+    if(uTech==2)ink=step(order(floor(p/3.)),(1.-fade)*.55)*mix(.10,.14,uDark);
+    if(uTech==3)ink=spots(p)*mix(.5,.18,uDark);
+    c=mix(c,uInk,ink);
+  }
+  return mix(uPage,c,1.-smoothstep(h-64.,h,p.y));
+}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uH-gl_FragCoord.y)/uPx;
+  vec3 c=uKind==0?today(p):mix(shade(p),uPage,smoothstep(uCalm.x,uCalm.y,p.y)*uCalm.z);
+  float n=hash(gl_FragCoord.xy*.731)+hash(gl_FragCoord.yx*.317)-1.;
+  o=vec4(srgb(c)+n*(uKind==0?.008:.016),1.);
+}
+</script>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),phone=$('#phone'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const css=n=>'#'+n.toString(16).padStart(6,'0');
+
+/* ---------- colour ---------- */
+const lab=h=>{const[r,g,b]=[h>>16&255,h>>8&255,h&255].map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4),
+  l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+  return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+// Four tones at fixed lightness, so text contrast never depends on the colour that comes in: [lightness, share of the colour's chroma].
+const TONES={dark:[[.210,.45],[.325,.80],[.465,1],[.600,.92]],light:[[.800,.62],[.875,.42],[.945,.18],[.990,.04]]};
+const SHELL=[[.735,.95],[.900,.30],[.962,.08],[.990,.02]];             // Pokédex in light mode: a white shell, red only in the creases
+function tones(hex,turn=0,set=TONES[S.scheme]){
+  const[,a,b]=lab(hex),C=Math.min(Math.max(Math.hypot(a,b),.05),.17),H=Math.atan2(b,a)+turn,gold=H>1.1&&H<1.95?1:0;
+  return set.map(([L,k])=>{const h=H-gold*.55*Math.max(0,.72-L);return[L,C*k*Math.cos(h),C*k*Math.sin(h)]});   // shaded yellows lean amber, not olive
+}
+
+/* ---------- sample content ---------- */
+const THEMES={                                                          // from ThemePalette.swift
+  classic:{name:'Classic',tech:0,light:[0xF2F2F7,0xFFFFFF,0x0062CC,0x0062CC,0x000000],dark:[0x1D2129,0x2C313A,0x4D9DFF,0x4D9DFF,0xFFFFFF]},
+  pastelPink:{name:'Pastel Pink',tech:3,light:[0xFDE8F0,0xFEFCFD,0xB24574,0x8160B5,0x4B2534],dark:[0x20121B,0x35222E,0xF7AFC9,0xCCB9F1,0xF7EBEF]},
+  pastelBlue:{name:'Pastel Blue',tech:3,light:[0xE1F2FB,0xFAFDFF,0x1870A1,0x248372,0x1C3648],dark:[0x071A22,0x162C37,0x99D4F3,0x93DFCE,0xE7F0F5]},
+  pokedex:{name:'Pokédex',tech:1,light:[0xF3EFEF,0xFFFFFF,0xD21427,0x1F6DB9,0x191515],dark:[0x161313,0x272323,0xFB5F64,0x70AFF4,0xF4F1F1]},
+  green:{name:'Green',tech:2,light:[0xE9F0D6,0xF9FCF0,0x306230,0x5C7F12,0x0F380F],dark:[0x111C0E,0x212D1B,0x9BBC0F,0xC4E06A,0xE3F0C8]}};
+const ERAS=[['Mega Evolution',[                                         // code, name, owned, of, two logo colours, month, secret rares
+  ['DLR','Delta Reign',70,103,0x1FA38A,0x3E7BD6],['30C','30th Celebration',43,128,0xE6A825,0xE2583D],
+  ['30C','30th Classic Collection',24,30,0x3A62C9,0xD33E8A],['PBL','Pitch Black',24,84,0x5B3FA8,0xB8467B],
+  ['CRI','Chaos Rising',44,86,0x0899D6,0x5A35C8,'May 2026',36],['POR','Perfect Order',88,88,0x6DB53A,0xE2BF2E],
+  ['ASC','Ascended Heroes',40,217,0xF0B02A,0x43BE94],['PFL','Phantasmal Flames',67,94,0xA63191,0x3A4FC0,'Nov 2025',36]]],
+ ['Scarlet & Violet',[
+  ['BLK','Black Bolt',0,86,0x2FA6D8,0x4A5FC8],['WHT','White Flare',1,86,0xE0287A,0xE2703A],
+  ['DRI','Destined Rivals',108,182,0xE2622B,0xC02A4A],['JTG','Journey Together',0,159,0x2FB08A,0x3F7BD8],
+  ['PRE','Prismatic Evolutions',122,131,0xE2436A,0x862574],['SSP','Surging Sparks',0,191,0xF0A81C,0xC8301A]]]];
+const SETS=ERAS.flatMap(e=>e[1]);
+const BINDERS=[['All cards',938],['Chase cards',18,0xE8662B,0xC23A6E],['Illustration rares',4,0x3FA86A,0xD9A520],['Ghost types',3,0x7E57C8,0x2F7FD8]];
+const S={graphic:'folds',theme:'classic',scheme:'dark',page:'collection',set:7,binder:1};
+
+/* drawn stand-ins for card art */
+const INKS=[['#9BCF4A','#3F7F2C'],['#F58A45','#B5321C'],['#5CBCEB','#1C62A8'],['#F6D24A','#C77F10'],['#B884D8','#5B3391'],['#D09A62','#74421F'],['#66788A','#222C36'],['#E58AB0','#A03468']];
+function card(seed,full){
+  let n=seed*9301+49297;const r=()=>(n=(n*9301+49297)%233280)/233280;r();
+  const[a,b]=INKS[seed%8],[c,d]=INKS[(seed+2+seed%3)%8],[e]=INKS[(seed+5)%8],cx=31.5+r()*6-3,cy=full?40:28;
+  const rays=Array.from({length:11},(_,i)=>{const t=i/11*6.283+r()*.35,w=.16+r()*.2;return`<path d="M${cx} ${cy}L${cx+90*Math.cos(t)} ${cy+90*Math.sin(t)}L${cx+90*Math.cos(t+w)} ${cy+90*Math.sin(t+w)}z" fill="${[e,'#fff',c,a][i%4]}" opacity="${full?.75:.35}"/>`}).join('');
+  const s=full?1.25:.86,head=['M-8-3-11-17-1-9zM8-3 11-17 1-9z','M-7-6C-20-13-19 4-10 8zM7-6C20-13 19 4 10 8z','M-6-6C-9-14-17-15-19-22-9-21-3-16-1-9zM6-6C9-14 17-15 19-22 9-21 3-16 1-9z','M-8-4-14-10-9-11-8-17-3-12 0-19 3-12 8-17 9-11 14-10 8-4z'][seed%4];
+  const pet=`<g transform="translate(${cx} ${cy+1}) scale(${s})" fill="${b}"><circle r="21" fill="#fff" opacity=".30"/><path d="${head}M-14 26C-14 6 14 6 14 26z"/><ellipse rx="10" ry="9"/></g>`;
+  const lines=(y,k,o)=>Array.from({length:k},(_,i)=>`<rect x="8" y="${y+i*4}" width="${i%2?30+r()*10:44}" height="1.600" rx=".8" fill="${full?'#fff':'#1a1c22'}" opacity="${o}"/>`).join('');
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63 88"><defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef0f3"/><stop offset=".5" stop-color="#a9b0ba"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient><linearGradient id="g" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${full?b:a}"/></linearGradient><linearGradient id="k" x2="0" y2="1"><stop stop-color="${c}"/><stop offset="1" stop-color="${full?b:d}"/></linearGradient><clipPath id="w"><rect x="${full?2:5}" y="${full?2:10}" width="${full?59:53}" height="${full?84:33}" rx="${full?2:1}"/></clipPath></defs><rect width="63" height="88" fill="url(#f)"/><rect x="2" y="2" width="59" height="84" rx="2" fill="url(#g)"/><g clip-path="url(#w)"><rect width="63" height="88" fill="url(#k)"/>${rays}${full?'':`<ellipse cx="${20+r()*20}" cy="47" rx="40" ry="10" fill="${d}"/>`}${pet}</g><rect x="8" y="5" width="${18+r()*10}" height="2.800" rx="1.400" fill="${full?'#fff':'#1a1c22'}" opacity=".8"/>${full?lines(66,4,.85):lines(52,5,.42)}</svg>`;
+  return`<i class=card style="background-image:url('data:image/svg+xml,${encodeURIComponent(svg)}')"></i>`;
+}
+const cover=i=>i?`<div class=cover>${[1,2,3,6].map(k=>card(i*11+k*3,true)).join('')}</div>`:`<div class="cover all"><svg viewBox="0 0 36 44" fill=none stroke=currentColor stroke-width=4><path d="M9 33H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v2"/><rect x=11 y=11 width=23 height=31 rx=4 /></svg></div>`;
+const logo=([,name,,,a,b],size)=>{const w=name.split(' '),half=Math.ceil(w.length/2),rows=w.length<2?w:[w.slice(0,half).join(' '),w.slice(half).join(' ')];
+  const f=Math.min(size,(size>24?250:148)/Math.max(...rows.map(t=>t.length))/.80);
+  return`<div class=logo style="--a:${css(a)};--b:${css(b)};--f:${f.toFixed(1)}px" aria-label="${name}">${rows.map(t=>`<b data-t="${t}">${t}</b>`).join('')}</div>`};
+const bar=(n,of)=>`<div class=prog><i style="width:${of?n/of*100:0}%"></i></div>`;
+
+/* ---------- pages ---------- */
+$('#collection').innerHTML=`<h1 class=title>Collection</h1>
+<section class="shelf glass"><header><h2 class=sect>Binders</h2><button class=new tabindex=-1>New binder</button></header>
+<div class=covers>${BINDERS.map(([n,c],i)=>`<button data-binder=${i}>${cover(i)}${n}<small>${c} cards</small></button>`).join('')}</div></section>
+${ERAS.map(([era,sets])=>`<section class=era><h2 class="sect cap glass">${era}</h2><div class=tiles>${sets.map(s=>`<button class="tile glass" data-set=${SETS.indexOf(s)}>
+<div class="top mono"><em>${s[0]}</em><span>${s[0]}</span><span>${s[2]}/${s[3]}</span></div>${bar(s[2],s[3])}<div class=field>${logo(s,19)}</div>${s[2]>=s[3]?'<span class=done>✓ Complete</span>':''}</button>`).join('')}</div></section>`).join('')}`;
+function fillSet(){
+  const s=SETS[S.set],[code,name,own,of,,,month,secret]=s;
+  $('#set').innerHTML=`<div class=hero><h1 class="title old">${name}</h1><div class=new-only>${logo(s,40)}</div></div>
+<section class="plate glass"><div class=row><b>${own} of ${of}</b><span>${[Math.round(own/of*100)+'%',code,month].filter(Boolean).join(' · ')}</span></div>${bar(own,of)}
+${secret?`<p>+${secret} secret rares beyond the set number</p>`:''}<div class=filter><span class=on>All</span><span>Owned</span><span>Missing</span></div></section>
+<div class=grid>${Array.from({length:15},(_,i)=>{const has=(i*7+S.set*3)%of/of<own/of;return`<div class="${has?'':'miss second'}">${card(S.set*5+i,i%6==2)}${has?`<u>×${1+(i*5+2)%7%2}</u>`:''}${String(i+1).padStart(3,0)}/${of}</div>`}).join('')}</div>`;
+  $('#set').scrollTop=0;
+}
+function fillBinder(){
+  const[name,count]=BINDERS[S.binder];
+  $('#binder').innerHTML=`<section class=bhead>${cover(S.binder)}<div class="plate glass"><h1>${name}</h1><p class=second>${count} cards</p></div></section>
+<div class=grid>${Array.from({length:Math.min(count,15)},(_,i)=>`<div>${card(S.binder*11+i*3+3,S.binder>0||i%4==0)}<u>×${1+(i==3)}</u></div>`).join('')}</div>`;
+  $('#binder').scrollTop=0;
+}
+
+/* tab icons are the app's own symbols */
+const TAB={Collection:['5 -73 69 75','M16.17-71.53H63.03Q73.59-71.53 73.59-60.97V-9.49Q73.59 1.07 63.03 1.07H16.17Q5.61 1.07 5.61-9.49V-60.97Q5.61-71.53 16.17-71.53ZM18.64-67.9Q16.5-67.9 16.5-65.75V-4.7Q16.5-2.56 18.64-2.56H19.14Q21.29-2.56 21.29-4.7V-65.75Q21.29-67.9 19.14-67.9ZM28.46-60.89Q25-60.89 25-57.42V-42.74Q25-39.27 28.46-39.27H37.37Q40.84-39.27 40.84-42.74V-57.42Q40.84-60.89 37.37-60.89ZM28.46-31.19Q25-31.19 25-27.72V-13.04Q25-9.57 28.46-9.57H37.37Q40.84-9.57 40.84-13.04V-27.72Q40.84-31.19 37.37-31.19ZM52.39-60.89Q48.92-60.89 48.92-57.42V-42.74Q48.92-39.27 52.39-39.27H61.3Q64.76-39.27 64.76-42.74V-57.42Q64.76-60.89 61.3-60.89ZM52.39-31.19Q48.92-31.19 48.92-27.72V-13.04Q48.92-9.57 52.39-9.57H61.3Q64.76-9.57 64.76-13.04V-27.72Q64.76-31.19 61.3-31.19Z'],
+ Decks:['-5 -73 89 75','M16.17-56.14 3.25-52.13C2.26-51.83 1.71-50.78 2.02-49.8L15.64-5.86C16.15-4.21 15.23-2.45 13.57-1.94 11.92-1.43 10.16-2.35 9.65-4L-3.97-47.94C-5.3-52.23-2.9-56.79 1.39-58.12L16.17-62.7ZM63.03-62.7 77.81-58.12C82.1-56.79 84.5-52.23 83.17-47.94L69.55-4C69.04-2.35 67.28-1.43 65.63-1.94 63.97-2.45 63.05-4.21 63.56-5.86L77.18-49.8C77.49-50.78 76.94-51.83 75.95-52.13L63.03-56.14ZM27.56-70.05H51.65Q58.91-70.05 58.91-62.78V-14.44Q58.91-7.18 51.65-7.18H27.56Q20.3-7.18 20.3-14.44V-62.78Q20.3-70.05 27.56-70.05ZM28.21-63.77Q26.57-63.77 26.57-62.13V-15.1Q26.57-13.45 28.21-13.45H50.98Q52.63-13.45 52.63-15.1V-62.13Q52.63-63.77 50.98-63.77Z'],
+ Play:['2 -73 75 75','M21.78-70.87H57.42Q62.7-70.87 62.7-65.59V-62.95H71.28Q76.23-62.95 76.23-57.67 76.23-34.57 56.03-30.94 51.81-24.01 43.23-22.03V-12.46L54.78-8.5Q58.41-7.25 58.41-3.72V-1.9Q58.41.58 55.77.58H23.43Q20.79.58 20.79-1.9V-3.72Q20.79-7.25 24.42-8.5L35.97-12.46V-22.03Q27.39-24.01 23.17-30.94 2.97-34.57 2.97-57.67 2.97-62.95 7.92-62.95H16.5V-65.59Q16.5-70.87 21.78-70.87ZM16.5-56.68H9.24Q9.9-42.86 20.13-39.07 16.5-46.12 16.5-56.68ZM62.7-56.68Q62.7-46.12 59.07-39.07 69.3-42.86 69.96-56.68ZM22.77-64.6V-52.39Q22.77-27.81 39.6-27.81 56.43-27.81 56.43-52.39V-64.6ZM36.13-57.83 48.02-55.1Q50.32-54.57 49.76-52.26L46.13-36.71Q45.61-34.41 43.3-34.93L31.42-37.67Q29.11-38.2 29.63-40.51L33.26-56.05Q33.82-58.36 36.13-57.83Z'],
+ Trainer:0,Search:['0 0 24 24','M10 2a8 8 0 1 0 4.900 14.320l5.390 5.390a1.400 1.400 0 0 0 1.980-1.980l-5.390-5.390A8 8 0 0 0 10 2zm0 2.400a5.600 5.600 0 1 1 0 11.200 5.600 5.600 0 0 1 0-11.200z']};
+$('#tabs').innerHTML=Object.entries(TAB).map(([n,d],i)=>`<span${i?'':' class=on'}>${d?`<svg viewBox="${d[0]}" fill-rule=evenodd><path d="${d[1]}"/></svg>`:'<i></i>'}${n}</span>`).join('');
+const MORE={set:'<svg viewBox="0 0 20 20"><circle cx=8.500 cy=8.500 r=6 /><path d="M13 13l5 5M8.500 6v5M6 8.500h5"/></svg>',
+ binder:'<svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg><svg viewBox="0 0 20 20"><path d="M6 17V3M2.500 6.500 6 3l3.500 3.500M14 3v14M10.500 13.500 14 17l3.500-3.500"/></svg><svg viewBox="0 0 20 20" style="stroke-width:3.200"><path d="M3.500 10h0M10 10h0M16.500 10h0"/></svg>'};
+
+/* ---------- the shader ---------- */
+const cv=$('#gl'),gl=cv.getContext('webgl2',{alpha:false,antialias:false});let U=null;
+if(gl){
+  const p=gl.createProgram(),add=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s.trim());gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));gl.attachShader(p,x)};
+  add(gl.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}');add(gl.FRAGMENT_SHADER,$('#fs').textContent);gl.linkProgram(p);
+  if(gl.getProgramParameter(p,gl.LINK_STATUS)){gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    U=new Proxy({},{get:(c,n)=>c[n]??=gl.getUniformLocation(p,n)})}
+}
+if(!U)phone.classList.add('nogl');
+
+const KINDS=['today','folds','cards'],tilt={x:0,y:0,tx:0,ty:0};
+let now=null,from=null,to=null,start=0,queued=0;
+function palette(){                                                     // the colours the current page is lit in
+  const t=THEMES[S.theme],[page,,accent,hi]=t[S.scheme];
+  const own=S.page=='set'?SETS[S.set].slice(4,6):S.page=='binder'&&S.binder?BINDERS[S.binder].slice(2):null;
+  const[a,b]=own||[accent,hi],same=a==b,set=!own&&S.theme=='pokedex'&&S.scheme=='light'?SHELL:undefined;
+  const P=lab(page),A=lab(a),B=lab(b),m=mix(A,B,.5),w=(c,k)=>mix(c,P,k);
+  const wash=S.page=='binder'?[w(A,.35),w(m,.5),w(B,.35),w(m,.55),w(A,.6),w(B,.5),w(B,.6),w(m,.7),w(A,.65)]
+    :[w(A,.62),w(A,.74),w(B,.7),w(A,.8),w(m,.84),w(B,.82),w(A,.84),w(m,.94),P];
+  return{A:tones(a,same?-.12:0,set).flat(),B:tones(b,same?.42:0,set).flat(),M:wash.flat(),P};
+}
+function paint(kind,w,h,px){
+  const t=THEMES[S.theme],ink=lab(t[S.scheme][t.tech==3?(S.scheme=='dark'?3:1):2]);
+  gl.viewport(0,0,w,h);gl.uniform1f(U.uPx,px);gl.uniform1f(U.uH,h);gl.uniform1f(U.uDark,S.scheme=='dark'?1:0);
+  gl.uniform1f(U.uScroll,kind?0:$('#'+S.page).scrollTop);gl.uniform2f(U.uTilt,tilt.x,tilt.y);
+  gl.uniform3fv(U.uCalm,S.page=='collection'?[330,860,.42]:[230,520,.52]);   // settles into the page colour, sooner behind card grids
+  gl.uniform1i(U.uKind,kind);gl.uniform1i(U.uTech,t.tech);gl.uniform1i(U.uOld,{collection:0,set:1,binder:2}[S.page]);
+  gl.uniform3fv(U.uPage,now.P);gl.uniform3fv(U.uInk,ink);gl.uniform3fv(U.uA,now.A);gl.uniform3fv(U.uB,now.B);gl.uniform3fv(U.uM,now.M);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function frame(time){
+  queued=0;if(!U)return;
+  const t=still?1:Math.min((time-start)/450,1),e=t*t*(3-2*t);
+  now=from&&t<1?Object.fromEntries(Object.keys(to).map(k=>[k,mix(from[k],to[k],e)])):to;
+  tilt.x+=(tilt.tx-tilt.x)*.14;tilt.y+=(tilt.ty-tilt.y)*.14;
+  const d=Math.min(devicePixelRatio||1,2),w=Math.round(phone.clientWidth*d),h=Math.round(phone.clientHeight*d);
+  if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+  if(t==1&&thumbs.stale){thumbs.stale=false;for(const c of document.querySelectorAll('#graphics canvas')){
+    const tw=c.width=Math.round(c.clientWidth*d),th=c.height=Math.round(c.clientHeight*d);paint(+c.dataset.kind,tw,th,tw/402);c.getContext('2d').drawImage(cv,0,h-th,tw,th,0,0,tw,th)}}
+  paint(KINDS.indexOf(S.graphic),w,h,w/402);
+  if(t<1||Math.hypot(tilt.tx-tilt.x,tilt.ty-tilt.y)>.004)redraw();
+}
+const thumbs={stale:true},redraw=()=>queued||=requestAnimationFrame(frame);
+function recolour(){from=now;to=palette();start=performance.now();thumbs.stale=true;if(!from)start=-1e9;redraw()}
+
+/* ---------- controls ---------- */
+const WHY={today:'The wash that ships now. It ends after 300 points and scrolls away, so the glass below it has nothing to pick up.',
+ folds:'Satin folds. Big soft shapes survive the blur, so every panel gets its own light and shade. Says less about cards.',
+ cards:'A lit hand of prize cards, the app’s own motif. Crisper and more distinctive, but its edges cross the title and the panels.'};
+const NOTES={collection:['<b>One graphic behind the whole page.</b> It stays put while you scroll, and each theme shades it its own way.','<b>Binders sit on a glass shelf.</b> “New binder” is set into it rather than floating, since glass on glass goes muddy.','<b>Eras become glass capsules</b> that stay under the title while you’re in that era.','<b>Set tiles keep their glass,</b> now with something behind it. In dark mode it takes a little of the page colour, so the small text stays readable.'],
+ set:['<b>The set’s own colours,</b> taken from its logo. Today this page is flat.','<b>The logo takes the title’s place.</b> The name moves into the bar once you scroll.','<b>Progress and filter share one glass plate.</b>'],
+ binder:['<b>Colours from the cover cards.</b> Today it’s a blur of the same art that stops halfway down the header.','<b>The cover stands in front of a glass plate</b> that holds the name and the count.']};
+const press=(box,v)=>{for(const b of $(box).children)b.setAttribute('aria-pressed',b.value==v)};
+function sync(){
+  const t=THEMES[S.theme],[page,surface,accent,hi,text]=t[S.scheme];
+  Object.assign(phone.dataset,{scheme:S.scheme,graphic:S.graphic});
+  for(const[k,v]of Object.entries({page,surface,accent,hi,text}))phone.style.setProperty('--'+k,css(v));
+  phone.style.setProperty('--ink',`color-mix(in oklab,${css(accent)} 62%,${css(text)})`);
+  for(const v of['collection','set','binder'])$('#'+v).dataset.at=v==S.page?'on':v=='collection'?'left':'right';
+  $('#back').toggleAttribute('data-off',S.page=='collection');$('#more').toggleAttribute('data-off',S.page=='collection');
+  if(MORE[S.page]){$('#more').innerHTML=MORE[S.page];$('#more').dataset.n=S.page=='set'?1:3}
+  $('#inline').textContent={collection:'Collection',set:SETS[S.set][1],binder:BINDERS[S.binder][0]}[S.page];
+  $('#why').textContent=WHY[S.graphic];$('#list').innerHTML=NOTES[S.page].map(n=>`<li>${n}</li>`).join('');
+  press('#graphics',S.graphic);press('#pages',S.page);press('#themes',S.theme);press('#schemes',S.scheme);
+  scrolled();recolour();
+}
+function scrolled(){const y=$('#'+S.page).scrollTop;phone.style.setProperty('--s',Math.min(Math.max((y-26)/34,0),1));if(S.graphic=='today')redraw()}
+const go=change=>{const p=S.page,s=S.set,b=S.binder;Object.assign(S,change);if(S.set!=s)fillSet();if(S.binder!=b)fillBinder();sync()};
+const choices=(box,key,list)=>{$(box).innerHTML=list.map(([v,h,x=''])=>`<button value=${v} ${x}>${h}</button>`).join('');$(box).onclick=e=>{const b=e.target.closest('button');b&&go({[key]:b.value})}};
+choices('#graphics','graphic',KINDS.map((k,i)=>[k,`<canvas data-kind=${i}></canvas>${k[0].toUpperCase()+k.slice(1)}`]));
+choices('#pages','page',[['collection','Collection'],['set','Set'],['binder','Binder']]);
+choices('#schemes','scheme',[['light','Light'],['dark','Dark']]);
+choices('#themes','theme',Object.entries(THEMES).map(([k,t])=>[k,'',`title="${t.name}" aria-label="${t.name}" style="--a:${css(t.light[2])};--b:${css(t.dark[3])}"`]));
+$('#collection').onclick=e=>{const b=e.target.closest('[data-set],[data-binder]');if(b)go(b.dataset.set?{page:'set',set:+b.dataset.set}:{page:'binder',binder:+b.dataset.binder})};
+$('#back').onclick=()=>go({page:'collection'});
+for(const v of document.querySelectorAll('.view'))v.addEventListener('scroll',scrolled,{passive:true});
+if(!still){
+  phone.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const r=phone.getBoundingClientRect();tilt.tx=(e.clientX-r.left)/r.width*2-1;tilt.ty=(e.clientY-r.top)/r.height*2-1;redraw()});
+  phone.addEventListener('pointerleave',()=>{tilt.tx=tilt.ty=0;redraw()});
+}
+const ask=new URLSearchParams(location.search);for(const[k,v]of ask)if(k in S)S[k]=isNaN(v)?v:+v;   // ?page=set&theme=green&scheme=light&y=200 opens on that state
+new ResizeObserver(()=>{phone.style.setProperty('--k',phone.clientWidth/402);thumbs.stale=true;redraw()}).observe(phone);
+fillSet();fillBinder();sync();if(ask.has('y'))$('#'+S.page).scrollTop=+ask.get('y');
+requestAnimationFrame(()=>requestAnimationFrame(()=>phone.classList.remove('opening')));
+</script>

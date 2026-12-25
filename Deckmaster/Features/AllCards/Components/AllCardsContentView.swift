@@ -32,6 +32,7 @@ struct AllCardsContentView: View {
                     EmptyStateLabel(.allCardsEmptyLabel) { FirstUseIllustration(.binder) }
                 } description: {
                     Text(.allCardsEmptyDescription)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             } else {
                 CardGridScrollView {
@@ -44,6 +45,7 @@ struct AllCardsContentView: View {
                 }
             }
         }
+        .themeBackdrop(.grid)
         .navigationTitle(.allCardsTitle)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {

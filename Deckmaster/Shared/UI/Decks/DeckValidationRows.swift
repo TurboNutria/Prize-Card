@@ -15,7 +15,6 @@ struct DeckValidationRows: View {
         if showsSuccess && validation.isValid {
             Label {
                 Text(.deckRulesMetLabel)
-                    .foregroundStyle(.green)
             } icon: {
                 Image(systemName: Constants.validSymbol).symbolTone(.success).drawsOnAppear()
             }
@@ -30,7 +29,7 @@ struct DeckValidationRows: View {
         if validation.hasCardsWithoutDetails {
             Label(.deckRulesDetailsPendingLabel, systemImage: Constants.pendingSymbol)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
     }
 }

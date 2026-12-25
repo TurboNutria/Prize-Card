@@ -1,5 +1,7 @@
 import SwiftUI
 
+/// The deck's hero card, name and format on a plate of glass. With room, the
+/// card is larger and stands proud of the plate.
 struct DeckDetailHeaderView: View {
     private enum Constants {
         static let imageWidth: CGFloat = 180
@@ -8,6 +10,8 @@ struct DeckDetailHeaderView: View {
         static let shadowOpacity = 0.25
         static let shadowRadius: CGFloat = 16
         static let shadowOffset: CGFloat = 8
+        /// How much of the large card's height rises above the plate.
+        static let overhangShare: CGFloat = 0.55
     }
 
     let deck: Deck
@@ -42,6 +46,11 @@ struct DeckDetailHeaderView: View {
             .multilineTextAlignment(isCompact ? .leading : .center)
         }
         .frame(maxWidth: .infinity, alignment: isCompact ? .leading : .center)
+        .glassPlate(overhang: overhang)
+    }
+
+    private var overhang: CGFloat {
+        isCompact || hero == nil ? .zero : imageWidth / CardImageView.Constants.aspectRatio * Constants.overhangShare
     }
 
     /// "Standard · 60 cards · v3 · Archived".

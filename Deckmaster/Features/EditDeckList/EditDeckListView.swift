@@ -39,6 +39,7 @@ struct EditDeckListView: View {
                     }
                     deckList(split: split)
                 }
+                .themeBackdrop(.quiet)
                 .toolbar {
                     if !split {
                         #if os(iOS)
@@ -51,10 +52,6 @@ struct EditDeckListView: View {
             }
             .navigationTitle(.editDeckListTitle)
             .inlineNavigationTitle()
-            #if os(iOS)
-            .toolbarBackground(.themeGroupedBackground, for: .navigationBar)
-            .toolbarBackgroundVisibility(.visible, for: .navigationBar)
-            #endif
             .toolbar {
                 ToolbarItem(placement: .automatic) {
                     Button(.quickLogUndoButton, systemImage: "arrow.uturn.backward") {
@@ -110,7 +107,7 @@ struct EditDeckListView: View {
                     if viewModel.hasMatches {
                         Label(.editDeckListPlayedLabel, systemImage: Constants.playedSymbol)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondaryText)
                     }
                 } footer: {
                     if let saveError = viewModel.saveError {
@@ -134,19 +131,18 @@ struct EditDeckListView: View {
             }
             .themedRowBackground()
         }
-        .themedGroupedList()
+        .scrollContentBackground(.hidden)
         .contentMargins(.horizontal, split ? DeckEditorLayout.margin : nil, for: .scrollContent)
         .contentMargins(.top, split ? 0 : nil, for: .scrollContent)
         .animation(.default, value: viewModel.validation.isValid)
         .animation(Motion.layout, value: viewModel.sections.flatMap { $0.entries.map(\.cardID) })
         .sensoryFeedback(.success, trigger: viewModel.validation.isValid) { wasValid, isValid in !wasValid && isValid }
-        .safeAreaInset(edge: .top, spacing: 0) {
+        .safeAreaBar(edge: .top, spacing: 0) {
             if split {
                 countLabel
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .frame(minHeight: DeckEditorLayout.controlHeight)
                     .padding(DeckEditorLayout.margin)
-                    .background(.themeGroupedBackground)
             }
         }
         .dropDestination(for: String.self) { items, _ in

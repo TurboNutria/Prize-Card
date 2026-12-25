@@ -18,7 +18,7 @@ struct MatchGameRow: View {
             Spacer()
             if let wentFirst = game.wentFirst {
                 Text(wentFirst ? .matchDetailWentFirstLabel : .matchDetailWentSecondLabel)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         }
         .accessibilityElement(children: .combine)

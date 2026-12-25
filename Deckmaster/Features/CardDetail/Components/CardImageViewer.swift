@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The card's high-resolution art filling the screen, to pinch and pan.
+/// The card's high-resolution art filling the screen, to pinch and pan, over
+/// a backdrop in its colours.
 struct CardImageViewer: View {
     private enum Constants {
         /// A card's corners are rounded about 3 mm on its 63 mm width.
@@ -44,7 +45,7 @@ struct CardImageViewer: View {
             #if os(macOS)
             .frame(minWidth: Constants.macMinSize.width, minHeight: Constants.macMinSize.height)
             #endif
-            .background(.themeBackground)
+            .artBackdrop(imageBaseURL.map { .cards([$0]) })
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .close) { dismiss() }

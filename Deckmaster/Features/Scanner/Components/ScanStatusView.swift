@@ -40,12 +40,7 @@ struct ScanStatusView: View {
             .multilineTextAlignment(.center)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
-            .background {
-                RoundedRectangle(cornerRadius: 22)
-                    .fill(.themeSurface)
-                    .shadow(color: .black.opacity(0.15), radius: 6, y: 2)
-            }
-            .tintedBorder(.rect(cornerRadius: 22))
+            .cameraGlassPanel(.rect(cornerRadius: 22))
             .contentTransition(.opacity)
         }
         .padding(.horizontal, 24)

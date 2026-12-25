@@ -24,7 +24,7 @@ struct BinderCardPickerView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             .navigationTitle(.binderPickerTitle)
             .inlineNavigationTitle()
             .searchableAlwaysVisible(text: $searchText, prompt: Text(.binderPickerSearchPrompt))

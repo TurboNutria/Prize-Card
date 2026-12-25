@@ -4,7 +4,7 @@ import SwiftUI
 struct CardDetailHeaderView: View {
     private enum Constants {
         static let imageWidth: CGFloat = 260
-        static let spacing: CGFloat = 10
+        static let spacing: CGFloat = 20
     }
 
     let card: CatalogCard

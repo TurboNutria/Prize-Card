@@ -25,7 +25,7 @@ struct OnboardingFirstStepPage: View {
                         .font(.screenTitle)
                         .accessibilityAddTraits(.isHeader)
                     Text(.onboardingFirstStepSubtitle)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 VStack(spacing: Constants.rowSpacing) {

@@ -21,10 +21,11 @@ struct MatchDetailHeaderView: View {
             Text(subtitle)
                 .font(.subheadline)
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
+        .glassPlate()
         .accessibilityElement(children: .combine)
     }
 

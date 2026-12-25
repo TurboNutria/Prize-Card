@@ -24,12 +24,13 @@ struct AvatarCardPickerView: View {
                     EmptyStateLabel(.profileSearchCardTitle, symbol: Constants.searchSymbol, tone: .search)
                 } description: {
                     Text(.profileSearchCardDescription)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             } else {
                 AvatarCollectionContent(cardIDs: collectionCardIDs, selectedCardID: selectedCardID, onChoose: onChoose)
             }
         }
-        .navigationBackground(.themeBackground)
+        .themeBackdrop(.quiet)
         .navigationTitle(.profileChooseCardTitle)
         .searchableAlwaysVisible(text: $searchText, prompt: Text(.profileCardSearchPrompt))
     }

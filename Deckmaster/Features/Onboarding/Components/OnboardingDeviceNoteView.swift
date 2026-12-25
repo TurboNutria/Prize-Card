@@ -18,6 +18,6 @@ struct OnboardingDeviceNoteView: View {
         .font(.subheadline)
         .padding(Constants.padding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.fill.quaternary, in: .rect(cornerRadius: Constants.cornerRadius, style: .continuous))
+        .glassPanel(.rect(cornerRadius: Constants.cornerRadius, style: .continuous))
     }
 }

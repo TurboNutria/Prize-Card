@@ -43,16 +43,16 @@ struct TournamentSidebarRow: View {
             Text(tournament.name)
             Text(tournament.dateAndDeckText)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .sidebarCaption()
         }
     }
 
     private var status: some View {
         Group {
             if !tournament.isFinished {
-                Text(.tournamentInProgressLabel).foregroundStyle(.themeHighlight)
+                Text(.tournamentInProgressLabel).foregroundStyle(.themeHighlightInk)
             } else if let placing = tournament.placingText {
-                Text(placing).foregroundStyle(.secondary)
+                Text(placing).sidebarCaption()
             }
         }
         .font(.subheadline)

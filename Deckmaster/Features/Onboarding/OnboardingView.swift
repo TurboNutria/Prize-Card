@@ -3,7 +3,8 @@ import SwiftUI
 
 /// First launch: a welcome, three tour pages while the card index downloads,
 /// the trainer's name, then a first thing to do. It can't be swiped away.
-/// Narrow windows fill the screen; wide ones show the same pages on a card.
+/// Narrow windows fill the screen; wide ones show the same pages on a sheet
+/// of glass.
 struct OnboardingView: View {
     private enum Constants {
         static let wideWidth: CGFloat = 720
@@ -12,9 +13,6 @@ struct OnboardingView: View {
         static let widePadding: CGFloat = 28
         static let spacing: CGFloat = 16
         static let actionSpacing: CGFloat = 8
-        static let shadowOpacity = 0.18
-        static let shadowRadius: CGFloat = 40
-        static let shadowY: CGFloat = 20
     }
 
     @State private var viewModel: OnboardingViewModel
@@ -60,21 +58,20 @@ struct OnboardingView: View {
         flow
             .padding(Constants.widePadding)
             .frame(width: Constants.wideWidth, height: Constants.wideHeight)
-            .background(.themeGroupedBackground)
+            .themeBackdrop()
         #else
         if isWide {
             flow
                 .padding(Constants.widePadding)
                 .frame(maxWidth: Constants.wideWidth, maxHeight: Constants.wideHeight)
-                .background(.themeGroupedBackground, in: .rect(cornerRadius: Constants.wideCornerRadius, style: .continuous))
-                .shadow(color: .black.opacity(Constants.shadowOpacity), radius: Constants.shadowRadius, y: Constants.shadowY)
+                .glassPanel(.rect(cornerRadius: Constants.wideCornerRadius, style: .continuous))
                 .padding()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(.themeBackground)
+                .themeBackdrop()
         } else {
             flow
                 .padding(.vertical)
-                .background(.themeGroupedBackground)
+                .themeBackdrop()
         }
         #endif
     }
@@ -189,7 +186,7 @@ struct OnboardingView: View {
                     .font(.headline)
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.glass)
+            .glassButtonStyle()
             .controlSize(.extraLarge)
             .padding(.horizontal, barPadding)
         }

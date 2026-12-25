@@ -32,7 +32,7 @@ struct PrintingPickerView: View {
                     ContentUnavailableView { EmptyStateLabel(.cardDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
                 }
             }
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             .navigationTitle(.printingPickerTitle)
             .inlineNavigationTitle()
             .toolbar {

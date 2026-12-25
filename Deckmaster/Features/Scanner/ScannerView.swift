@@ -31,11 +31,9 @@ struct ScannerView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             .navigationTitle(.scannerRootTitle)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.themeGroupedBackground, for: .navigationBar)
-            .toolbarBackgroundVisibility(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(.commonDoneButton) { dismiss() }

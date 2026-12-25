@@ -33,6 +33,7 @@ struct DeckDetailView: View {
             }
         } else {
             ContentUnavailableView { EmptyStateLabel(.deckDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
+                .themeBackdrop(.quiet)
         }
     }
 }

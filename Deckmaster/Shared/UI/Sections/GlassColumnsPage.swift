@@ -5,7 +5,7 @@ private enum GlassColumnsPageConstants {
     static let leadingWidth: CGFloat = 360
     static let maxLeadingFraction: CGFloat = 0.45
     static let columnSpacing: CGFloat = 8
-    static let sectionSpacing: CGFloat = 32
+    static let sectionSpacing: CGFloat = 24
     static let horizontalPadding: CGFloat = 16
     static let topPadding: CGFloat = 16
     static let bottomPadding: CGFloat = 24
@@ -28,7 +28,6 @@ struct GlassColumnsPage<Leading: View, Trailing: View>: View {
             column(maxWidth: .infinity) { leading }
             column(maxWidth: Constants.maxTrailingWidth) { trailing }
         }
-        .background(.themeGroupedBackground)
     }
 
     private func column(maxWidth: CGFloat, @ViewBuilder _ content: () -> some View) -> some View {

@@ -25,8 +25,9 @@ struct CardImageView: View {
     @State private var failedURL: URL?
 
     var body: some View {
+        let image = shownImage
         Group {
-            if let image = shownImage {
+            if let image {
                 let artwork = Image(platformImage: image)
                     .resizable()
                     .scaledToFit()
@@ -52,12 +53,14 @@ struct CardImageView: View {
         }
         .aspectRatio(Constants.aspectRatio, contentMode: .fit)
         .routeZoomAnchor(in: .rect(cornerRadius: cornerRadius))
-        .task(id: imageBaseURL) {
-            guard let imageBaseURL, shownImage == nil else { return }
+        // Goes by what was drawn, not by another look in memory: art another
+        // view loads there meanwhile still has to be shown here, and art
+        // dropped from there loaded again.
+        .task(id: image == nil ? imageBaseURL : nil) {
+            guard let imageBaseURL, image == nil else { return }
             failedURL = nil
             do {
-                let image = try await artwork.card(imageBaseURL, quality: quality)
-                loaded = (imageBaseURL, image)
+                loaded = (imageBaseURL, try await artwork.card(imageBaseURL, quality: quality))
             } catch {
                 // Retries already happened in the cache; the next appearance tries again.
                 failedURL = imageBaseURL

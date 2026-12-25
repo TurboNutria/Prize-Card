@@ -46,7 +46,7 @@ struct OnboardingTourPage<Scene: View>: View {
                 section.navigationImage(selected: true)
             }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(.themeAccent)
+            .foregroundStyle(.themeInk)
             Text(title)
                 .font(.screenTitle)
                 .fixedSize(horizontal: false, vertical: true)
@@ -59,7 +59,7 @@ struct OnboardingTourPage<Scene: View>: View {
                     OnboardingDeviceNoteView(note: note)
                 }
             }
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondaryText)
             .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

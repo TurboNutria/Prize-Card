@@ -46,7 +46,7 @@ struct AllCardsTileView: View {
                 Text(.collectionAllCardsCountLabel(cardCount))
                     .rollingNumber(cardCount)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         }
         .frame(width: width)

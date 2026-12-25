@@ -22,6 +22,7 @@ struct TestingSessionDetailView: View {
             TestingSessionDetailContentView(session: session, viewModel: viewModel)
         } else {
             ContentUnavailableView { EmptyStateLabel(.testingSessionNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
+                .themeBackdrop(.quiet)
         }
     }
 }

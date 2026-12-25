@@ -23,7 +23,7 @@ struct TableTentCaption: View {
                     caption
                     Image(systemName: Constants.symbol)
                         .font(.caption.bold())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             }
             .buttonStyle(.plain)

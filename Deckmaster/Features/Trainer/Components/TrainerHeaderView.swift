@@ -1,13 +1,16 @@
 import SwiftUI
 
-/// The avatar, name, Player ID and start date, with the way to edit them:
-/// centred at the top of the page, or in one row across a wide one.
+/// The avatar, name, Player ID and start date, with the way to edit them, on
+/// glass: centred at the top of the page with the avatar rising over the
+/// edge, or in one row across a wide one.
 struct TrainerHeaderView: View {
     private enum Constants {
         static let avatarSide: CGFloat = 96
         static let spacing: CGFloat = 8
         static let buttonTopPadding: CGFloat = 4
         static let rowSpacing: CGFloat = 16
+        /// How much of the avatar rises over the glass.
+        static let avatarOverhang = 0.6
     }
 
     let profile: TrainerProfile?
@@ -29,6 +32,7 @@ struct TrainerHeaderView: View {
             editButton
         }
         .multilineTextAlignment(axis == .vertical ? .center : .leading)
+        .glassPlate(overhang: axis == .vertical ? avatarSide * Constants.avatarOverhang : .zero)
         #if os(iOS)
         .sheet(isPresented: $isEditing) {
             NavigationStack {
@@ -58,13 +62,13 @@ struct TrainerHeaderView: View {
     private var detailsText: some View {
         Text(details)
             .font(.subheadline)
-            .foregroundStyle(.primary.opacity(0.78))
+            .foregroundStyle(.themeSecondaryText)
             .monospacedDigit()
     }
 
     private var editButton: some View {
         Button(.trainerEditProfileButton) { edit() }
-            .buttonStyle(.glass)
+            .insetButtonStyle()
     }
 
     private var name: String {

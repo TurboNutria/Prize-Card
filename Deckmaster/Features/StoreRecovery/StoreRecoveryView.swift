@@ -19,54 +19,60 @@ struct StoreRecoveryView: View {
 
     var body: some View {
         Form {
-            Section {
-                ContentUnavailableView {
-                    EmptyStateLabel(.storeRecoveryTitle, symbol: Constants.symbol, tone: .warning)
-                } description: {
-                    Text(.storeRecoveryMessage)
-                } actions: {
-                    Button(.commonTryAgainButton) { viewModel.perform(.retry) }
-                        .themedProminentButtonStyle()
+            Group {
+                Section {
+                    ContentUnavailableView {
+                        EmptyStateLabel(.storeRecoveryTitle, symbol: Constants.symbol, tone: .warning)
+                    } description: {
+                        Text(.storeRecoveryMessage)
+                            .foregroundStyle(.themeSecondaryText)
+                    } actions: {
+                        Button(.commonTryAgainButton) { viewModel.perform(.retry) }
+                            .themedProminentButtonStyle()
+                    }
+                    if viewModel.isStillFailing {
+                        Text(.storeRecoveryStillFailingMessage).foregroundStyle(.red)
+                    }
+                    if let actionError = viewModel.actionError {
+                        Text(actionError).foregroundStyle(.red)
+                    }
                 }
-                if viewModel.isStillFailing {
-                    Text(.storeRecoveryStillFailingMessage).foregroundStyle(.red)
+                Section {
+                    Button(.storeRecoveryRebuildCatalogButton, systemImage: Constants.rebuildSymbol) {
+                        viewModel.perform(.rebuildCatalog)
+                    }
+                } footer: {
+                    Text(.storeRecoveryRebuildCatalogFooter)
                 }
-                if let actionError = viewModel.actionError {
-                    Text(actionError).foregroundStyle(.red)
+                Section {
+                    Button(.storeRecoveryRestoreButton, systemImage: Constants.restoreSymbol, role: .destructive) {
+                        isConfirmingRestore = true
+                    }
+                    .confirmationDialog(.storeRecoveryRestoreConfirmTitle, isPresented: $isConfirmingRestore, titleVisibility: .visible) {
+                        Button(.storeRecoveryRestoreButton, role: .destructive) { viewModel.perform(.restoreFromICloud) }
+                    } message: {
+                        Text(.storeRecoveryRestoreConfirmMessage)
+                    }
+                } footer: {
+                    Text(.storeRecoveryRestoreFooter)
+                }
+                Section {
+                    DisclosureGroup {
+                        Text(verbatim: viewModel.errorDetails)
+                            .font(.footnote.monospaced())
+                            .textSelection(.enabled)
+                    } label: {
+                        Text(.storeRecoveryDetailsLabel)
+                    }
                 }
             }
-            Section {
-                Button(.storeRecoveryRebuildCatalogButton, systemImage: Constants.rebuildSymbol) {
-                    viewModel.perform(.rebuildCatalog)
-                }
-            } footer: {
-                Text(.storeRecoveryRebuildCatalogFooter)
-            }
-            Section {
-                Button(.storeRecoveryRestoreButton, systemImage: Constants.restoreSymbol, role: .destructive) {
-                    isConfirmingRestore = true
-                }
-                .confirmationDialog(.storeRecoveryRestoreConfirmTitle, isPresented: $isConfirmingRestore, titleVisibility: .visible) {
-                    Button(.storeRecoveryRestoreButton, role: .destructive) { viewModel.perform(.restoreFromICloud) }
-                } message: {
-                    Text(.storeRecoveryRestoreConfirmMessage)
-                }
-            } footer: {
-                Text(.storeRecoveryRestoreFooter)
-            }
-            Section {
-                DisclosureGroup {
-                    Text(verbatim: viewModel.errorDetails)
-                        .font(.footnote.monospaced())
-                        .textSelection(.enabled)
-                } label: {
-                    Text(.storeRecoveryDetailsLabel)
-                }
-            }
+            .themedRowBackground()
         }
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
         .frame(maxWidth: Constants.maxWidth)
         .frame(maxWidth: .infinity)
+        .themeBackdrop(.quiet)
     }
 }
 

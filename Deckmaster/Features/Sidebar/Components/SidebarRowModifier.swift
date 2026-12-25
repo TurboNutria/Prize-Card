@@ -11,6 +11,17 @@ extension View {
     func sidebarRow(_ item: SidebarItem) -> some View {
         modifier(SidebarRowModifier(item: item))
     }
+
+    /// What a row says under or beside its name. On the Mac the system's own
+    /// style follows the selection's colours; on iOS the theme's stays
+    /// readable over the backdrop's.
+    func sidebarCaption() -> some View {
+        #if os(macOS)
+        foregroundStyle(.secondary)
+        #else
+        foregroundStyle(.themeSecondaryText)
+        #endif
+    }
 }
 
 private struct SidebarRowModifier: ViewModifier {

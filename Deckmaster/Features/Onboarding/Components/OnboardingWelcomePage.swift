@@ -17,7 +17,7 @@ struct OnboardingWelcomePage: View {
                     .accessibilityAddTraits(.isHeader)
                 Text(.onboardingWelcomeSubtitle)
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)

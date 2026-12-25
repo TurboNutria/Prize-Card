@@ -39,7 +39,7 @@ struct DeckStatsView: View {
                 if stats.goingFirst.total + stats.goingSecond.total > .zero {
                     turnsSection(stats)
                 }
-                GlassSection(title: Text(.deckStatsMatchupsHeader), titleStyle: .secondary) {
+                GlassSection(title: Text(.deckStatsMatchupsHeader)) {
                     ForEach(stats.matchups) { matchup in
                         MatchupRow(matchup: matchup)
                     }
@@ -51,7 +51,7 @@ struct DeckStatsView: View {
                 }
             }
             if !tournaments.isEmpty {
-                GlassSection(title: Text(.deckStatsTournamentsHeader), titleStyle: .secondary) {
+                GlassSection(title: Text(.deckStatsTournamentsHeader)) {
                     ForEach(tournaments) { tournament in
                         GlassNavigationRow(value: .tournament(id: tournament.uuid)) {
                             TournamentRow(tournament: tournament)
@@ -63,6 +63,7 @@ struct DeckStatsView: View {
                 TestingStatsSections(sessions: testingSessions)
             }
         }
+        .themeBackdrop()
         .labeledContentStyle(RowLabeledContentStyle())
         .scrollLocked(when: stats.record.total == .zero && testingSessions.isEmpty)
         .overlay {
@@ -71,6 +72,7 @@ struct DeckStatsView: View {
                     EmptyStateLabel(.deckStatsEmptyLabel, symbol: Constants.emptySymbol, tone: .play)
                 } description: {
                     Text(.deckStatsEmptyDescription)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             } else if !summaries.isEmpty && stats.record.total == .zero && testingSessions.isEmpty {
                 ContentUnavailableView { EmptyStateLabel(.deckStatsFilterEmptyLabel, symbol: Constants.emptySymbol, tone: .play) }
@@ -102,7 +104,7 @@ struct DeckStatsView: View {
 
     /// Only when some game noted who went first.
     private func turnsSection(_ stats: DeckStats) -> some View {
-        GlassSection(title: Text(.deckStatsTurnsHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.deckStatsTurnsHeader)) {
             TurnRecordRow(title: .deckStatsGoingFirstLabel, record: stats.goingFirst)
             TurnRecordRow(title: .deckStatsGoingSecondLabel, record: stats.goingSecond)
         } footer: {
@@ -120,7 +122,7 @@ struct DeckStatsView: View {
                         .rollingNumbers(winRate)
                 }
                 Text([stats.record.recordText, String(localized: .commonMatchCountLabel(stats.record.total))].joined(separator: TextSeparator.middleDot))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
                     .monospacedDigit()
                     .rollingNumbers(stats.record.recordText)
             }

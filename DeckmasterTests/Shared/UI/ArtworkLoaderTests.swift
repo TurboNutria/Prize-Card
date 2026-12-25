@@ -26,19 +26,36 @@ struct ArtworkLoaderTests {
         #expect(await loader.backdrop(of: dreepy) == nil)
     }
 
-    @Test func aCoverLeavesOutArtThatCantLoad() async {
+    @Test func aPagesColoursComeFromTheCardsThatLoad() async throws {
         images.failing.value = [TCGdexAssets.cardImage(dreepy, quality: .low)]
 
-        let cover = await loader.cover(of: [dreepy, drakloak])
+        let colors = try #require(await loader.colors(of: .cards([dreepy, drakloak])))
 
         #expect(images.requests.value == [TCGdexAssets.cardImage(dreepy, quality: .low), TCGdexAssets.cardImage(drakloak, quality: .low)])
-        #expect(cover != nil)
+        #expect(abs(colors.main.hue - OKLab(.red).hue) < 0.05)
     }
 
-    @Test func aCoverWithNoArtIsNil() async {
-        images.failing.value = [TCGdexAssets.cardImage(dreepy, quality: .low)]
+    @Test func aSetsColoursComeFromItsLogo() async throws {
+        let colors = try #require(await loader.colors(of: .setLogo(logo)))
 
-        #expect(await loader.cover(of: [dreepy]) == nil)
+        #expect(images.requests.value == [TCGdexAssets.setImage(logo)])
+        #expect(abs(colors.main.hue - OKLab(.red).hue) < 0.05)
+    }
+
+    @Test func aTrainersColoursComeFromTheirPhoto() async throws {
+        let photo = try SamplePhoto.png(width: 20, height: 10)
+
+        let colors = try #require(await loader.colors(of: .photo(photo)))
+
+        #expect(abs(colors.main.hue - OKLab(.systemBlue).hue) < 0.05)
+    }
+
+    @Test func artThatCantLoadGivesNoColours() async {
+        images.failing.value = [TCGdexAssets.cardImage(dreepy, quality: .low), TCGdexAssets.setImage(logo)]
+
+        #expect(await loader.colors(of: .cards([dreepy])) == nil)
+        #expect(await loader.colors(of: .setLogo(logo)) == nil)
+        #expect(await loader.colors(of: .photo(Data())) == nil)
     }
 
     @Test func setImagesUseTheSetURL() async throws {

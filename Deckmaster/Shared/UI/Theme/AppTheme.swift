@@ -29,12 +29,19 @@ nonisolated enum AppTheme: String, CaseIterable, Identifiable {
 
 nonisolated extension EnvironmentValues {
     @Entry var appTheme: AppTheme = .classic
+    @Entry var backdropPattern: ThemePattern = .none
 }
 
 extension View {
     /// Paints the views inside with a theme: its main colour as the tint, its
     /// text colour as the foreground, and its surfaces through `.theme…` styles.
     func appTheme(_ theme: AppTheme) -> some View {
+        themePalette(theme)
+            .environment(\.backdropPattern, theme.pattern)
+    }
+
+    /// Artwork can replace the colours without changing the selected theme's print.
+    func themePalette(_ theme: AppTheme) -> some View {
         tint(ThemeColor.themeAccent)
             .foregroundStyle(.themeText)
             .environment(\.appTheme, theme)

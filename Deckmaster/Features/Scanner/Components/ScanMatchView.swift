@@ -46,7 +46,7 @@ struct ScanMatchView: View {
                             Text(strip(card: card, set: sets.first))
                                 .font(.subheadline.monospaced().bold())
                         }
-                        .foregroundStyle(.themeAccent)
+                        .foregroundStyle(.themeInk)
                         Text(.scannerOwnedCountLabel(ownedCount))
                             .font(.footnote)
                             .monospacedDigit()
@@ -91,7 +91,7 @@ struct ScanMatchView: View {
                     viewModel.removeCopy(of: entry)
                 }
                 .buttonStyle(.bordered)
-                .foregroundStyle(.themeAccent)
+                .foregroundStyle(.themeInk)
             }
             Button(action: viewModel.addCurrentCard) {
                 Label {

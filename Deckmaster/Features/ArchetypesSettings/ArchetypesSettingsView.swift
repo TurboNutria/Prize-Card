@@ -38,7 +38,7 @@ struct ArchetypesSettingsView<Leading: View>: View {
                 leading
                 Section {
                     if custom.isEmpty {
-                        Text(.archetypesEmptyLabel).foregroundStyle(.secondary)
+                        Text(.archetypesEmptyLabel).foregroundStyle(.themeSecondaryText)
                     }
                     ForEach(custom.map(\.choice)) { choice in
                         ArchetypeRow(choice: choice, isSelected: false)

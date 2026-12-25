@@ -25,7 +25,9 @@ struct ProxyDeckPickerView: View {
                 ProxyDeckRow(name: deck.name, cardCount: deck.cardCount, isSelected: viewModel.selected.contains(deck.uuid)) {
                     viewModel.toggle(deck.uuid)
                 }
+                .themedRowBackground()
             }
+            .themedGroupedList()
             .navigationTitle(.proxyDeckPickerTitle)
             .inlineNavigationTitle()
             .toolbar {

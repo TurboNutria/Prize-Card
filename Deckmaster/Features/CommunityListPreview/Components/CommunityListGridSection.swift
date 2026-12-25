@@ -6,7 +6,6 @@ struct CommunityListGridSection: View {
     private enum Constants {
         static let cellWidth: CGFloat = 100
         static let headerSpacing: CGFloat = 8
-        static let headerPadding: CGFloat = 16
         static let columnSpacing: CGFloat = 10
         static let rowSpacing: CGFloat = 14
     }
@@ -19,8 +18,7 @@ struct CommunityListGridSection: View {
         VStack(alignment: .leading, spacing: Constants.headerSpacing) {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, Constants.headerPadding)
+                .foregroundStyle(.themeInk)
                 .accessibilityAddTraits(.isHeader)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: cellWidth), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing) {
                 ForEach(section.cells) { cell in

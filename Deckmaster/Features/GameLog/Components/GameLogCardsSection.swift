@@ -13,14 +13,14 @@ struct GameLogCardsSection: View {
     @ScaledMetric(relativeTo: .body) private var minimumWidth = Constants.minimumWidth
 
     var body: some View {
-        GlassSection(title: Text(.gameLogOpponentCardsHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.gameLogOpponentCardsHeader)) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: minimumWidth), spacing: Constants.spacing)], spacing: Constants.spacing) {
                 ForEach(names, id: \.self) { name in
                     VStack(spacing: 4) {
                         GameLogCardThumbnail(name: name, art: art[name])
                         Text(name)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondaryText)
                             .lineLimit(2, reservesSpace: true)
                             .multilineTextAlignment(.center)
                     }

@@ -24,7 +24,7 @@ struct TournamentDetailHeaderView: View {
                 if !tournament.isFinished {
                     Label(.tournamentInProgressLabel, systemImage: Constants.inProgressSymbol)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.themeHighlight)
+                        .foregroundStyle(.themeHighlightInk)
                 }
                 Text(tournament.name)
                     .font(.display(.title, weight: .semibold))
@@ -36,9 +36,10 @@ struct TournamentDetailHeaderView: View {
                 }
             }
             .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondaryText)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .glassPlate()
         .accessibilityElement(children: .combine)
     }
 

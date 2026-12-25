@@ -11,6 +11,7 @@ struct SetDetailView: View {
     @Query private var cards: [CatalogCard]
     @Query private var owned: [OwnedCard]
     @State private var filter = OwnershipFilter.all
+    @State private var isLogoScrolledPast = false
 
     init(setID: String) {
         _sets = Query(filter: #Predicate<CatalogSet> { $0.setID == setID })
@@ -22,14 +23,19 @@ struct SetDetailView: View {
         if let set = sets.first {
             let data = SetDetailViewData(set: set, cards: cards, owned: owned, filter: filter)
             CardGridScrollView {
-                VStack(alignment: .leading, spacing: Constants.spacing) {
-                    SetDetailHeaderView(set: set, progress: progress(for: set), secretRareCount: data.secretRareCount)
-                    Picker(.setDetailFilterPicker, selection: $filter) {
-                        ForEach(OwnershipFilter.allCases) { option in
-                            Text(option.title).tag(option)
+                VStack(spacing: Constants.spacing) {
+                    SetDetailLogoView(set: set)
+                        .reportsScrolledPast($isLogoScrolledPast)
+                    VStack(spacing: Constants.spacing) {
+                        SetDetailHeaderView(set: set, progress: progress(for: set), secretRareCount: data.secretRareCount)
+                        Picker(.setDetailFilterPicker, selection: $filter) {
+                            ForEach(OwnershipFilter.allCases) { option in
+                                Text(option.title).tag(option)
+                            }
                         }
+                        .pickerStyle(.segmented)
                     }
-                    .pickerStyle(.segmented)
+                    .glassPlate()
                     LazyCardGrid {
                         ForEach(data.items) { item in
                             NavigationLink(value: Route.card(id: item.id)) {
@@ -42,14 +48,26 @@ struct SetDetailView: View {
                 }
                 .padding()
             }
+            .artBackdrop(set.logoURL.map(BackdropArt.setLogo), mood: .grid)
             .navigationTitle(set.name)
+            .inlineNavigationTitle()
             .toolbar {
+                #if os(iOS)
+                // The logo spells the name until it scrolls away.
+                ToolbarItem(placement: .principal) {
+                    Text(set.name)
+                        .font(.headline)
+                        .opacity(isLogoScrolledPast ? 1 : .zero)
+                        .animation(.easeInOut, value: isLogoScrolledPast)
+                }
+                #endif
                 ToolbarItem(placement: .primaryAction) {
                     CardGridOptionsMenu()
                 }
             }
         } else {
             ContentUnavailableView { EmptyStateLabel(.setDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
+                .themeBackdrop(.quiet)
         }
     }
 

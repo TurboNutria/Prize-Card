@@ -55,7 +55,11 @@ struct OnboardingTrainerPage: View {
             }
             .themedRowBackground()
         }
-        .themedGroupedList()
+        // Over the backdrop every page shares.
+        .scrollContentBackground(.hidden)
+        #if os(macOS)
+        .formStyle(.grouped)
+        #endif
         .keyboardDoneButton()
     }
 
@@ -67,7 +71,7 @@ struct OnboardingTrainerPage: View {
                 .accessibilityAddTraits(.isHeader)
             Text(.onboardingTrainerSubtitle)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .textCase(nil)
         .padding(.bottom)

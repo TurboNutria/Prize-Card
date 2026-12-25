@@ -41,7 +41,7 @@ struct TrainerRecordRow: View {
         Text(detailText)
             .font(.subheadline)
             .monospacedDigit()
-            .foregroundStyle(.primary.opacity(0.78))
+            .foregroundStyle(.themeSecondaryText)
     }
 
     private var badges: some View {

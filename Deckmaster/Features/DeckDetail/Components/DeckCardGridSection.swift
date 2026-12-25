@@ -4,7 +4,6 @@ import SwiftUI
 struct DeckCardGridSection: View {
     private enum Constants {
         static let headerSpacing: CGFloat = 8
-        static let headerPadding: CGFloat = 16
         static let columnSpacing: CGFloat = 12
         static let rowSpacing: CGFloat = 16
         static let printingSymbol = "square.stack.3d.up"
@@ -24,7 +23,6 @@ struct DeckCardGridSection: View {
             Text(title)
                 .font(.headline)
                 .foregroundStyle(titleStyle)
-                .padding(.horizontal, Constants.headerPadding)
                 .accessibilityAddTraits(.isHeader)
             CardRowsLayout(
                 minimumWidth: zoom.minimumWidth(scaledBy: textScale),

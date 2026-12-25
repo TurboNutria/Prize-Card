@@ -22,14 +22,14 @@ struct MatchRow: View {
                 if let detail {
                     Text(detail)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             }
             Spacer()
             if !match.games.isEmpty {
                 Text(WinLossRecord(match.games.map(\.result)).scoreText)
                     .monospaced()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         }
         .accessibilityElement(children: .combine)

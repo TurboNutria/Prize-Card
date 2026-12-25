@@ -29,6 +29,7 @@ struct CardPickerView: View {
                         EmptyStateLabel(.cardPickerPromptLabel, symbol: Constants.promptSymbol, tone: .search)
                     } description: {
                         Text(.cardPickerPromptDescription)
+                            .foregroundStyle(.themeSecondaryText)
                     }
                 } else {
                     CardPickerResultsView(query: query) { picked in
@@ -37,7 +38,7 @@ struct CardPickerView: View {
                     }
                 }
             }
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             .searchableAlwaysVisible(text: $searchText, prompt: Text(.collectionSearchPrompt))
             .searchFocused($isSearchFocused)
             .navigationTitle(title)

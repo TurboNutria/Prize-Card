@@ -20,7 +20,7 @@ struct SetCompleteRibbon: View {
         }
         .bold()
         .lineLimit(1)
-        .foregroundStyle(.themeHighlight)
+        .foregroundStyle(.themeHighlightInk)
         .padding(.horizontal, Constants.horizontalPadding)
         .padding(.vertical, Constants.verticalPadding)
         .background(.themeHighlight.opacity(Constants.backgroundOpacity), in: .capsule)

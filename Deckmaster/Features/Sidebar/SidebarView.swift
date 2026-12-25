@@ -41,10 +41,12 @@ struct SidebarView: View {
         #else
         .listStyle(.plain)
         .navigationTitle(trainerName)
+        // The page's backdrop runs under the sidebar, which the system frosts
+        // as one sheet of glass. The Duo's would be an opaque column otherwise.
+        .navigationBackground(.clear)
         #endif
         .environment(\.sidebarSelection, selection)
         .scrollContentBackground(.hidden)
-        .background(.themeSidebar)
     }
 
     private var trainerName: String {

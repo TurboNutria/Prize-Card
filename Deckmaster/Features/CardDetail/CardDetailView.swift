@@ -20,9 +20,10 @@ struct CardDetailView: View {
             if let card = cards.first {
                 // The card's own colours theme this page, on the classic base.
                 CardDetailContentView(card: card, viewModel: viewModel)
-                    .appTheme(.classic)
+                    .themePalette(.classic)
             } else {
                 ContentUnavailableView { EmptyStateLabel(.cardDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
+                    .themeBackdrop(.quiet)
             }
         }
         .task { await viewModel.loadDetails() }

@@ -9,7 +9,7 @@ struct TestingStatsSections: View {
     var body: some View {
         let versions = TestingStatsCalculator.versions(in: sessions.flatMap { $0.matches ?? [] }.map(\.summary))
         if !versions.isEmpty {
-            GlassSection(title: Text(.deckStatsTestingHeader), titleStyle: .secondary) {
+            GlassSection(title: Text(.deckStatsTestingHeader)) {
                 ForEach(versions) { version in
                     TestingVersionRow(version: version)
                 }
@@ -17,7 +17,7 @@ struct TestingStatsSections: View {
                 Text(.deckStatsTestingFooter)
             }
         }
-        GlassSection(title: Text(.deckStatsTestingSessionsHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.deckStatsTestingSessionsHeader)) {
             ForEach(sessions) { session in
                 GlassNavigationRow(value: .testingSession(id: session.uuid)) {
                     TestingSessionRow(session: session, detail: session.versionsText ?? session.dateAndDeckText)

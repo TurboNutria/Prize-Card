@@ -5,12 +5,17 @@ import SwiftUI
 /// every screen in place.
 nonisolated struct ThemeColor: ShapeStyle {
     nonisolated enum Role {
-        case sidebar, background, groupedBackground, surface, accent, fill, onAccent, highlight, onHighlight, text, ink
+        case background, groupedBackground, surface, accent, fill, onAccent, highlight, onHighlight, text, secondaryText, ink, highlightInk
     }
 
     private enum Constants {
         /// How much of the text colour darkens (or, in dark mode, lightens) the ink.
         static let inkTextMix = 0.38
+        /// Highlights start paler, and are read on a selected row too.
+        static let highlightInkTextMix = 0.5
+        /// Stronger than the system's secondary text, which was made for flat pages.
+        static let lightSecondaryText = 0.74
+        static let darkSecondaryText = 0.88
     }
 
     let role: Role
@@ -18,32 +23,36 @@ nonisolated struct ThemeColor: ShapeStyle {
     func resolve(in environment: EnvironmentValues) -> Color {
         let palette = environment.appTheme.palette
         let scheme = environment.colorScheme
-        guard role != .ink else {
-            let accent = Color(platformColor: palette.accent.color(for: scheme))
-            return accent.mix(with: Color(platformColor: palette.text.color(for: scheme)), by: Constants.inkTextMix)
+        let color = Color(platformColor: pair(for: role, in: palette).color(for: scheme))
+        let text = Color(platformColor: palette.text.color(for: scheme))
+        switch role {
+        case .ink:
+            return color.mix(with: text, by: Constants.inkTextMix)
+        case .highlightInk:
+            return color.mix(with: text, by: Constants.highlightInkTextMix)
+        case .secondaryText:
+            return color.opacity(scheme == .dark ? Constants.darkSecondaryText : Constants.lightSecondaryText)
+        default:
+            return color
         }
-        return Color(platformColor: pair(for: role, in: palette).color(for: scheme))
     }
 
     private func pair(for role: Role, in palette: ThemePalette) -> ThemePalette.Pair {
         switch role {
-        case .sidebar: palette.sidebar
         case .background: palette.background
         case .groupedBackground: palette.groupedBackground
         case .surface: palette.surface
-        case .accent: palette.accent
+        case .accent, .ink: palette.accent
         case .fill: palette.fill
         case .onAccent: palette.onAccent
-        case .highlight: palette.highlight
+        case .highlight, .highlightInk: palette.highlight
         case .onHighlight: palette.onHighlight
-        case .text, .ink: palette.text
+        case .text, .secondaryText: palette.text
         }
     }
 }
 
 extension ShapeStyle where Self == ThemeColor {
-    /// Behind the sidebar list.
-    static var themeSidebar: ThemeColor { ThemeColor(role: .sidebar) }
     /// Behind plain screens such as grids.
     static var themeBackground: ThemeColor { ThemeColor(role: .background) }
     /// Behind grouped lists, forms and tiled pages.
@@ -56,15 +65,21 @@ extension ShapeStyle where Self == ThemeColor {
     static var themeFill: ThemeColor { ThemeColor(role: .fill) }
     /// Text and symbols on `themeFill`.
     static var themeOnAccent: ThemeColor { ThemeColor(role: .onAccent) }
-    /// What's chosen or under way: checkmarks, selected chips, "In progress".
+    /// What's chosen or under way, as a symbol or a fill: checkmarks, selected chips.
     static var themeHighlight: ThemeColor { ThemeColor(role: .highlight) }
     /// Text and symbols on a fill of the highlight, such as a selection badge.
     static var themeOnHighlight: ThemeColor { ThemeColor(role: .onHighlight) }
-    /// Section titles: the main colour deepened towards the text, so each
-    /// page carries the theme without colouring its content.
+    /// Section titles, and links on glass: the main colour deepened towards
+    /// the text, so each page carries the theme without colouring its content.
     static var themeInk: ThemeColor { ThemeColor(role: .ink) }
+    /// The highlight as text, "In progress" or "Complete": deepened too, as
+    /// glass over the backdrop takes some of its contrast.
+    static var themeHighlightInk: ThemeColor { ThemeColor(role: .highlightInk) }
     /// Text. Already the foreground everywhere: use it where a view resets it, such as inside a button.
     static var themeText: ThemeColor { ThemeColor(role: .text) }
+    /// Captions, counts and details. Over glass and the backdrop the system's
+    /// `.secondary` is too faint.
+    static var themeSecondaryText: ThemeColor { ThemeColor(role: .secondaryText) }
 }
 
 nonisolated extension PlatformColor {

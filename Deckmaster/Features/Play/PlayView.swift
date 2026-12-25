@@ -10,7 +10,7 @@ struct PlayView: View {
         static let tournamentSymbol = "trophy"
         static let testingSymbol = "testtube.2"
         static let emptySymbol = "trophy"
-        static let mapDisclosureSpacing: CGFloat = 12
+        static let sectionHeaderSpacing: CGFloat = 12
         static let listFraction: CGFloat = 0.55
         static let mapPadding: CGFloat = 16
         static let mapBottomPadding: CGFloat = 24
@@ -24,7 +24,6 @@ struct PlayView: View {
     @State private var filter = PlayFilter.all
     @State private var showsVenues = false
     @State private var sheet: PlaySheet?
-    @State private var washScrollTop = ScrollTop()
     @Environment(\.dependencies) private var dependencies
 
     var body: some View {
@@ -36,18 +35,15 @@ struct PlayView: View {
             TwoColumnLayout(leadingFraction: showsMapColumn ? Constants.listFraction : 1, spacing: .zero) {
                 GlassPage {
                     list(data, offersVenueMap: !showsMapColumn)
-                } backdrop: {
-                    ThemeWashView(scrollTop: washScrollTop)
                 }
-                .tracksScrollTop(washScrollTop)
                 if showsMapColumn {
                     map(data, fillsHeight: true)
                         .padding([.top, .trailing], Constants.mapPadding)
                         .padding(.bottom, Constants.mapBottomPadding)
                 }
             }
-            .background(.themeGroupedBackground)
         }
+        .themeBackdrop()
         .scrollLocked(when: data.isEmpty || (data.months.isEmpty && data.inProgress.isEmpty && data.testingInProgress.isEmpty))
         .overlay {
             if data.isEmpty {
@@ -55,6 +51,7 @@ struct PlayView: View {
                     EmptyStateLabel(.playEmptyLabel) { FirstUseIllustration(.playmat) }
                 } description: {
                     Text(.playEmptyDescription)
+                        .foregroundStyle(.themeSecondaryText)
                 } actions: {
                     GlassEffectContainer {
                         VStack {
@@ -107,7 +104,7 @@ struct PlayView: View {
             .accessibilityElement(children: .contain)
             .accessibilityLabel(Text(.playFilterLabel))
             if !data.inProgress.isEmpty || !data.testingInProgress.isEmpty {
-                GlassSection(title: Text(.playInProgressHeader), titleStyle: .secondary) {
+                logSection(Text(.playInProgressHeader)) {
                     ForEach(data.inProgress) { tournament in
                         InProgressTournamentRows(tournament: tournament) {
                             sheet = .logMatch(tournamentID: tournament.uuid)
@@ -121,34 +118,37 @@ struct PlayView: View {
                 }
             }
             if offersVenueMap, !data.venues.isEmpty {
-                DisclosureGroup(isExpanded: $showsVenues) {
-                    if showsVenues {
-                        map(data, fillsHeight: false)
-                            .padding(.top, Constants.mapDisclosureSpacing)
+                GlassSection {
+                    DisclosureGroup(isExpanded: $showsVenues) {
+                        if showsVenues {
+                            map(data, fillsHeight: false)
+                                .padding(.top, Constants.sectionHeaderSpacing)
+                        }
+                    } label: {
+                        Label(.playVenueMapLabel, systemImage: Constants.venueSymbol)
                     }
-                } label: {
-                    Label(.playVenueMapLabel, systemImage: Constants.venueSymbol)
-                        .frame(minHeight: 44)
                 }
             }
             ForEach(data.months) { month in
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    Text(monthTitle(month.id))
-                        .font(.sectionTitle)
-                        .foregroundStyle(.themeInk)
-                        .accessibilityAddTraits(.isHeader)
-                        .padding(.bottom, 4)
+                logSection(Text(monthTitle(month.id))) {
                     ForEach(month.items) { item in
-                        if item.id != month.items.first?.id { Divider() }
                         NavigationLink(value: item.route) {
                             PlayLogRow(item: item)
-                                .padding(.vertical, 12)
                                 .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
                     }
                 }
             }
+        }
+    }
+
+    private func logSection(_ title: Text, @ViewBuilder rows: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: Constants.sectionHeaderSpacing) {
+            title.font(.sectionTitle)
+                .foregroundStyle(.themeInk)
+                .accessibilityAddTraits(.isHeader)
+            GlassSection(content: rows)
         }
     }
 

@@ -21,11 +21,14 @@ struct CardSearchView: View {
                     EmptyStateLabel(.searchPromptTitle) { FirstUseIllustration(.loupe) }
                 } description: {
                     Text(.searchPromptDescription)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             } else {
                 SearchView(query: query, filter: $searchFilter)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .themeBackdrop(.quiet)
         #if os(iOS)
         .safeAreaInset(edge: .top, spacing: .zero) {
             SearchScopePicker(filter: $searchFilter)

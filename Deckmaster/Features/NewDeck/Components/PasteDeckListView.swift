@@ -28,7 +28,7 @@ struct PasteDeckListView: View {
                 }
             }
             .padding(.horizontal)
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             // Paste sits below the text, not in the top bar: on a narrow
             // window the top bar only has room for Back, the title and Review.
             // Here it also stays above the keyboard.
@@ -42,7 +42,7 @@ struct PasteDeckListView: View {
                     if !decoded.list.entries.isEmpty {
                         Text(.pasteListCardCountLabel(decoded.list.cardCount))
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondaryText)
                             .monospacedDigit()
                     }
                 }

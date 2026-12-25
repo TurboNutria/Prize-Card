@@ -22,6 +22,7 @@ struct MatchDetailView: View {
             MatchDetailContentView(match: match, viewModel: viewModel)
         } else {
             ContentUnavailableView { EmptyStateLabel(.matchDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
+                .themeBackdrop(.quiet)
         }
     }
 }

@@ -67,7 +67,7 @@ struct DeckCardChoiceView: View {
             }
             .padding()
         }
-        .background(.themeGroupedBackground)
+        .themeBackdrop(.quiet)
         .navigationTitle(title)
         .inlineNavigationTitle()
     }

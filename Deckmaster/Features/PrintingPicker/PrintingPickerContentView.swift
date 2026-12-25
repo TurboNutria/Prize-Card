@@ -54,7 +54,7 @@ struct PrintingPickerContentView: View {
                                 }
                             Text(verbatim: "\(setsByID[printing.setID]?.ptcglCode ?? printing.setID) \(printing.localID)")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.themeSecondaryText)
                                 .lineLimit(Constants.labelLineLimit)
                         }
                     }

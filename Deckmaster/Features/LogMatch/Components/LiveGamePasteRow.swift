@@ -11,7 +11,7 @@ struct LiveGamePasteRow: View {
                 Text(.logMatchLivePasteLabel)
                 Text(.logMatchLivePasteHint)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             Spacer()
             PasteButton(payloadType: String.self) { strings in

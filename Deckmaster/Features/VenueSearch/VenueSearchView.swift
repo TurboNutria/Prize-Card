@@ -43,6 +43,7 @@ struct VenueSearchView: View {
                     EmptyStateLabel(.venueSearchPromptLabel, symbol: Constants.promptSymbol, tone: .play)
                 } description: {
                     Text(.venueSearchPromptDescription)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             }
         }
