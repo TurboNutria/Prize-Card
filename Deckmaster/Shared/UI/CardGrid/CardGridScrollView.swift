@@ -65,6 +65,7 @@ struct CardGridScrollView<Content: View>: View {
         #else
         .sensoryFeedback(.selection, trigger: zoom)
         #endif
+        .scrollsToReturnCard()
     }
 }
 

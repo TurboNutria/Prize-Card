@@ -4,7 +4,8 @@ import Foundation
 enum Route: Hashable, Codable {
     case allCards
     case set(id: String)
-    case card(id: String)
+    /// `siblings` are the list's cards in order, to swipe through.
+    case card(id: String, siblings: [String] = [])
     case binder(id: UUID)
     case deck(id: UUID)
     case deckVersions(deckID: UUID)

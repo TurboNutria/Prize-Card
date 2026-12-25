@@ -39,8 +39,9 @@ struct BinderCardGrid: View {
     }
 
     private var cells: ForEach<[BinderDetailViewData.Item], BinderDetailViewData.Item.ID, some View> {
-        ForEach(items) { item in
-            NavigationLink(value: Route.card(id: item.id)) {
+        let cardIDs = items.map(\.id)
+        return ForEach(items) { item in
+            NavigationLink(value: Route.card(id: item.id, siblings: cardIDs)) {
                 BinderCardCell(item: item)
             }
             .buttonStyle(.plain)

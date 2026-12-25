@@ -3,7 +3,6 @@ import SwiftUI
 
 struct AllCardsContentView: View {
     private enum Constants {
-        static let sectionSpacing: CGFloat = 24
         static let sortStorageKey = "allCards.sortOrder"
         static let sortOptions: [CardSortOrder] = [.set, .name]
     }
@@ -26,6 +25,7 @@ struct AllCardsContentView: View {
 
     var body: some View {
         let data = AllCardsViewData(owned: owned, catalog: catalog, sets: sets, sort: sort)
+        let cardIDs = data.sections.flatMap { $0.items.map(\.id) }
         Group {
             if data.sections.isEmpty {
                 ContentUnavailableView {
@@ -36,9 +36,11 @@ struct AllCardsContentView: View {
                 }
             } else {
                 CardGridScrollView {
-                    LazyVStack(alignment: .leading, spacing: Constants.sectionSpacing) {
+                    // One grid for every section: a lazy grid inside another
+                    // lazy container can't be scrolled to a card not loaded yet.
+                    LazyCardGrid {
                         ForEach(data.sections) { section in
-                            AllCardsSectionView(section: section)
+                            AllCardsSectionView(section: section, siblings: cardIDs, isFirst: section.id == data.sections.first?.id)
                         }
                     }
                     .padding()

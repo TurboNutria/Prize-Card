@@ -83,4 +83,28 @@ struct NavigationModelTests {
         #expect(navigation.selection == .section(.collection))
         #expect(navigation.isScanRequested)
     }
+
+    @Test func aCardPageRemembersWhereItWasSwipedWhenTheLayoutChanges() {
+        let navigation = NavigationModel()
+        let card = Route.card(id: "sv10-1", siblings: ["sv10-1", "sv10-2"])
+        let id = UUID()
+        navigation.show(.binder(id: id), then: [card])
+
+        navigation.setSwipedCard("sv10-2", on: card)
+        navigation.setCompact(true)
+
+        #expect(navigation.path == [.binder(id: id), card])
+        #expect(navigation.swipedCard(on: card) == "sv10-2")
+    }
+
+    @Test func closingACardPageForgetsWhereItWasSwiped() {
+        let navigation = NavigationModel()
+        let card = Route.card(id: "sv10-1", siblings: ["sv10-1", "sv10-2"])
+        navigation.show(.section(.collection), then: [.allCards, card])
+        navigation.setSwipedCard("sv10-2", on: card)
+
+        navigation.path = [.allCards]
+
+        #expect(navigation.swipedCard(on: card) == nil, "Opening the same card again starts on it")
+    }
 }

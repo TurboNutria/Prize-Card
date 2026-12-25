@@ -8,6 +8,8 @@ struct SearchCardGridSection: View {
 
     let title: LocalizedStringResource
     let cards: [CatalogCard]
+    /// All the cards found, to swipe through from any of them.
+    let siblings: [String]
     let setsByID: [String: CatalogSet]
     let quantities: [String: Int]
 
@@ -18,8 +20,8 @@ struct SearchCardGridSection: View {
                 .foregroundStyle(.themeInk)
                 .accessibilityAddTraits(.isHeader)
             LazyCardGrid {
-                ForEach(cards) { card in
-                    NavigationLink(value: Route.card(id: card.cardID)) {
+                ForEach(cards, id: \.cardID) { card in
+                    NavigationLink(value: Route.card(id: card.cardID, siblings: siblings)) {
                         SearchCardCell(card: card, set: setsByID[card.setID], quantity: quantities[card.cardID, default: 0])
                     }
                     .buttonStyle(.plain)

@@ -17,6 +17,11 @@ final class NavigationModel {
 
     private var paths: [SidebarItem: [Route]] = [:]
 
+    /// The card swiped to on each open card page. Folding the phone or
+    /// resizing the window can rebuild the pages from their routes, which
+    /// only know the card they were opened with.
+    @ObservationIgnored private var swipedCards: [Route: String] = [:]
+
     /// A sheet a menu command asked for, presented by the root view.
     var sheet: AppSheet?
     var deckEditor: EditDeckListViewModel?
@@ -44,6 +49,16 @@ final class NavigationModel {
 
     func setPath(_ path: [Route], for item: SidebarItem) {
         paths[item] = path
+        swipedCards = swipedCards.filter { route, _ in paths.values.contains { $0.contains(route) } }
+    }
+
+    func swipedCard(on route: Route) -> String? {
+        swipedCards[route]
+    }
+
+    func setSwipedCard(_ cardID: String, on route: Route) {
+        guard path.contains(route) else { return }
+        swipedCards[route] = cardID
     }
 
     /// A sidebar row or tab tap. Tapping the one shown goes back to its first

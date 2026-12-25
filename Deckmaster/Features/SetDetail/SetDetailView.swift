@@ -22,6 +22,7 @@ struct SetDetailView: View {
     var body: some View {
         if let set = sets.first {
             let data = SetDetailViewData(set: set, cards: cards, owned: owned, filter: filter)
+            let cardIDs = data.items.map(\.id)
             CardGridScrollView {
                 VStack(spacing: Constants.spacing) {
                     SetDetailLogoView(set: set)
@@ -38,7 +39,7 @@ struct SetDetailView: View {
                     .glassPlate()
                     LazyCardGrid {
                         ForEach(data.items) { item in
-                            NavigationLink(value: Route.card(id: item.id)) {
+                            NavigationLink(value: Route.card(id: item.id, siblings: cardIDs)) {
                                 SetCardCell(item: item)
                             }
                             .buttonStyle(.plain)

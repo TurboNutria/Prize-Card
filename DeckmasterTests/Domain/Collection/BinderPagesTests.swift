@@ -24,4 +24,10 @@ struct BinderPagesTests {
     @Test func fullSpreadsGetNoBlankPage() {
         #expect(BinderPages.pages(of: Array(1...18)).count == 2)
     }
+
+    @Test func aSpreadHoldsEighteenCards() {
+        #expect(BinderPages.spread(ofCardAt: 0) == 0)
+        #expect(BinderPages.spread(ofCardAt: 17) == 0)
+        #expect(BinderPages.spread(ofCardAt: 18) == 1)
+    }
 }

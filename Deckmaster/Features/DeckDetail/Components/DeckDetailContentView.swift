@@ -275,9 +275,10 @@ struct DeckDetailContentView: View {
     }
 
     private func cardSections(data: DeckDetailViewData, theme: CardTheme) -> some View {
-        VStack(spacing: Constants.sectionSpacing) {
+        let cardIDs = data.sections.flatMap { $0.cells.map(\.id) }
+        return VStack(spacing: Constants.sectionSpacing) {
             ForEach(data.sections) { section in
-                DeckCardGridSection(section: section, titleStyle: theme.secondaryText) { action, cell in
+                DeckCardGridSection(section: section, siblings: cardIDs, titleStyle: theme.secondaryText) { action, cell in
                     perform(action, on: cell)
                 }
             }

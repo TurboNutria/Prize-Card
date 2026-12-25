@@ -31,6 +31,12 @@ struct BinderPageCurl<Page: View>: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: UIPageViewController, context: Context) {
         context.coordinator.parent = self
+        if spread != context.coordinator.shownSpread {
+            // Turned by something other than a swipe over the spine.
+            context.coordinator.shownSpread = spread
+            controller.setViewControllers(context.coordinator.pages(forSpread: spread), direction: .forward, animated: false)
+            return
+        }
         // Cards added or removed elsewhere show on the pages already open.
         for case let host as PageHost in controller.viewControllers ?? [] {
             host.rootView = AnyView(page(host.index))
@@ -39,9 +45,12 @@ struct BinderPageCurl<Page: View>: UIViewControllerRepresentable {
 
     final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
         var parent: BinderPageCurl
+        /// The spread the controller has open.
+        var shownSpread: Int
 
         init(parent: BinderPageCurl) {
             self.parent = parent
+            shownSpread = parent.spread
         }
 
         func pages(forSpread spread: Int) -> [UIViewController] {
@@ -64,7 +73,8 @@ struct BinderPageCurl<Page: View>: UIViewControllerRepresentable {
 
         func pageViewController(_ pageViewController: UIPageViewController, didFinishAnimating finished: Bool, previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
             guard completed, let left = pageViewController.viewControllers?.first as? PageHost else { return }
-            parent.spread = left.index / BinderPages.Constants.pagesPerSpread
+            shownSpread = left.index / BinderPages.Constants.pagesPerSpread
+            parent.spread = shownSpread
         }
     }
 

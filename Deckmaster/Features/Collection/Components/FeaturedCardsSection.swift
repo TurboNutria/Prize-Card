@@ -14,6 +14,7 @@ struct FeaturedCardsSection: View {
     }
 
     var body: some View {
+        let siblings = cards.map(\.cardID)
         VStack(alignment: .leading, spacing: Constants.spacing) {
             Text(.collectionFeaturedHeader)
                 .font(.sectionTitle)
@@ -21,8 +22,8 @@ struct FeaturedCardsSection: View {
                 .accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: Constants.cardSpacing) {
-                    ForEach(cards) { card in
-                        NavigationLink(value: Route.card(id: card.cardID)) {
+                    ForEach(cards, id: \.cardID) { card in
+                        NavigationLink(value: Route.card(id: card.cardID, siblings: siblings)) {
                             FeaturedCardCell(card: card)
                         }
                         .buttonStyle(.plain)
@@ -31,6 +32,7 @@ struct FeaturedCardsSection: View {
                 }
             }
             .scrollIndicators(.hidden)
+            .scrollsToReturnCard()
         }
     }
 }
