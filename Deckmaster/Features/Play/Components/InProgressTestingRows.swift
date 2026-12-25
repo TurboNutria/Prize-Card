@@ -3,7 +3,7 @@ import SwiftUI
 /// A testing session being played: the row that opens it, and Log match below.
 struct InProgressTestingRows: View {
     private enum Constants {
-        static let addSymbol = "plus.circle.fill"
+        static let addSymbol = "plus.circle"
     }
 
     let session: TestingSession
@@ -14,5 +14,6 @@ struct InProgressTestingRows: View {
             PlayLogRow(item: .testingSession(session))
         }
         Button(.logMatchTitle, systemImage: Constants.addSymbol, action: onLogMatch)
+            .foregroundStyle(.themeInk)
     }
 }

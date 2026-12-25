@@ -35,7 +35,7 @@ struct CardBindersSection: View {
         GlassSection(title: Text(.cardDetailInBindersLabel), titleStyle: theme.secondaryText) {
             if inBinders.isEmpty {
                 Text(.cardDetailNoBindersValue)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             ForEach(inBinders) { binder in
                 GlassNavigationRow(value: .binder(id: binder.uuid)) {

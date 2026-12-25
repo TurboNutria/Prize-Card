@@ -35,7 +35,7 @@ struct BinderCoverPickerView: View {
                         .accessibilityHidden(true)
                     Text(.binderCoverFooter)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                         .multilineTextAlignment(.center)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: cellWidth), spacing: Constants.columnSpacing)], spacing: Constants.rowSpacing) {
                         ForEach(items) { item in
@@ -49,7 +49,7 @@ struct BinderCoverPickerView: View {
                 }
                 .padding()
             }
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             .navigationTitle(.binderCoverTitle)
             .inlineNavigationTitle()
             .toolbar {

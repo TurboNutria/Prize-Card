@@ -35,7 +35,7 @@ struct ImportLineRow: View {
         switch resolved.match {
         case .exact:
             Text(verbatim: resolved.printing?.displayText ?? "")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         case .byName:
             HStack(spacing: Constants.iconSpacing) {
                 Image(systemName: Constants.byNameSymbol).symbolTone(.warning)

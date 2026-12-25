@@ -16,7 +16,7 @@ struct LogMatchGameRow: View {
                 if game.logID != nil {
                     Label(.logMatchLiveGameBadge, systemImage: Constants.liveSymbol)
                         .labelStyle(.iconOnly)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                 }
                 Spacer()
                 Picker(.logMatchTurnLabel, selection: $game.wentFirst) {

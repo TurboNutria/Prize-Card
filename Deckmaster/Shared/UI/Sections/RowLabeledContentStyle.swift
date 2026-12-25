@@ -7,7 +7,11 @@ struct RowLabeledContentStyle: LabeledContentStyle {
         static let minimumGap: CGFloat = 16
     }
 
-    var valueStyle: Color = .secondary
+    private let valueStyle: AnyShapeStyle
+
+    init(valueStyle: some ShapeStyle = .themeSecondaryText) {
+        self.valueStyle = AnyShapeStyle(valueStyle)
+    }
 
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: Constants.minimumGap) {

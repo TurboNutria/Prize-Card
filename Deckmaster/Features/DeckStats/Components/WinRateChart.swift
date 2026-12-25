@@ -32,10 +32,10 @@ struct WinRateChart: View {
         Chart {
             RuleMark(y: .value(Text(.deckStatsWinRateLabel), Constants.half))
                 .lineStyle(StrokeStyle(dash: Constants.dash))
-                .foregroundStyle(Color.secondary)
+                .foregroundStyle(.themeSecondaryText)
             ForEach(versionStarts, id: \.index) { start in
                 RuleMark(x: .value(Text(.deckStatsMatchAxisLabel), start.index))
-                    .foregroundStyle(Color.secondary.opacity(Constants.versionLineOpacity))
+                    .foregroundStyle(.themeSecondaryText.opacity(Constants.versionLineOpacity))
             }
             ForEach(Array(trend.enumerated()), id: \.offset) { index, point in
                 LineMark(
@@ -73,7 +73,7 @@ struct WinRateChart: View {
                         if let x = proxy.position(forX: start.index) {
                             Text(.deckDetailVersionLabel(start.number))
                                 .font(.caption2.monospaced())
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.themeSecondaryText)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                                 .offset(
                                     x: plot.minX + x + Constants.versionLabelInset,

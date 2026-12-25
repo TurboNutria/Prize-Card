@@ -11,6 +11,8 @@ extension View {
                         .frame(height: 16)
                     Color.black
                 }
+                // The columns scroll on under the home indicator.
+                .ignoresSafeArea(edges: .bottom)
             }
     }
 }

@@ -80,7 +80,6 @@ private struct SearchResultsView: View {
                     }
                     .padding()
                 }
-                .background(.themeGroupedBackground)
             } else {
                 List {
                     Group {
@@ -109,7 +108,7 @@ private struct SearchResultsView: View {
                     }
                     .themedRowBackground()
                 }
-                .themedGroupedList()
+                .scrollContentBackground(.hidden)
             }
         }
         .overlay {

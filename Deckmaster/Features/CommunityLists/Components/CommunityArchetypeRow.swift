@@ -19,7 +19,7 @@ struct CommunityArchetypeRow: View {
                 Text(group.name)
                 Text(detail)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         }
     }

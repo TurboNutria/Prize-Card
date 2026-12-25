@@ -15,12 +15,7 @@ struct ScanTrayView: View {
                 .clipShape(.rect(cornerRadius: 28))
         }
         .frame(maxWidth: 480)
-        .background {
-            RoundedRectangle(cornerRadius: 28)
-                .fill(.themeSurface)
-                .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
-        }
-        .tintedBorder(.rect(cornerRadius: 28))
+        .cameraGlassPanel(.rect(cornerRadius: 28))
     }
 
     private var contents: some View {
@@ -41,10 +36,10 @@ struct ScanTrayView: View {
                         }
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.themeAccent)
+                    .foregroundStyle(.themeInk)
                     .padding(.horizontal, 12)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .background(.themeGroupedBackground, in: .rect(cornerRadius: 14))
+                    .background(.fill.tertiary, in: .rect(cornerRadius: 14))
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)

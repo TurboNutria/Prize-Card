@@ -6,7 +6,7 @@ struct PassportOptionsSection: View {
     @Bindable var viewModel: PassportViewModel
 
     var body: some View {
-        VStack {
+        GlassSection {
             Toggle(.passportRecordToggle, isOn: $viewModel.includesRecord)
             if !viewModel.content.stamps.isEmpty {
                 Toggle(.passportStampsToggle, isOn: $viewModel.includesStamps)
@@ -16,6 +16,5 @@ struct PassportOptionsSection: View {
                 Toggle(.passportPlayerIdToggle, isOn: $viewModel.includesPlayerID)
             }
         }
-        .padding(.horizontal)
     }
 }

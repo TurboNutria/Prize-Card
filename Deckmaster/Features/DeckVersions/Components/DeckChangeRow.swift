@@ -14,7 +14,7 @@ struct DeckChangeRow: View {
             Spacer()
             if change.kind == .changed {
                 Text(verbatim: "\(change.oldCount) → \(change.newCount)")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             Text(change.delta, format: .number.sign(strategy: .always()))
                 .fontWeight(.semibold)

@@ -19,7 +19,7 @@ struct UnreadableLineRow: View {
             }
             Text(verbatim: line.text)
                 .font(.footnote.monospaced())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .accessibilityElement(children: .combine)
     }

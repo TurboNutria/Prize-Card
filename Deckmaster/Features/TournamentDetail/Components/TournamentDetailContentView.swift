@@ -9,7 +9,6 @@ struct TournamentDetailContentView: View {
         static let finishSymbol = "flag.checkered"
         static let deleteSymbol = "trash"
         static let shareSymbol = "square.and.arrow.up"
-        static let headerPadding: CGFloat = 16
     }
 
     let tournament: Tournament
@@ -25,7 +24,7 @@ struct TournamentDetailContentView: View {
         WideLayoutReader { isWide in
             if isWide {
                 GlassColumnsPage {
-                    header
+                    TournamentDetailHeaderView(tournament: tournament)
                     summary
                     notes
                     actions
@@ -34,7 +33,7 @@ struct TournamentDetailContentView: View {
                 }
             } else {
                 GlassPage {
-                    header
+                    TournamentDetailHeaderView(tournament: tournament)
                     summary
                     roundsSection(rounds)
                     notes
@@ -42,6 +41,7 @@ struct TournamentDetailContentView: View {
                 }
             }
         }
+        .themeBackdrop()
         .labeledContentStyle(RowLabeledContentStyle())
         .navigationTitle(tournament.name)
         .inlineNavigationTitle()
@@ -76,11 +76,6 @@ struct TournamentDetailContentView: View {
         }
     }
 
-    private var header: some View {
-        TournamentDetailHeaderView(tournament: tournament)
-            .padding(.horizontal, Constants.headerPadding)
-    }
-
     private var summary: some View {
         GlassSection {
             LabeledContent {
@@ -96,7 +91,7 @@ struct TournamentDetailContentView: View {
     }
 
     private func roundsSection(_ rounds: [Match]) -> some View {
-        GlassSection(title: Text(.tournamentRoundsHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.tournamentRoundsHeader)) {
             ForEach(rounds) { match in
                 GlassNavigationRow(value: .match(id: match.uuid)) {
                     MatchRow(match: match, title: roundTitle(match), detail: match.opponentArchetypeName.map { String(localized: .playVersusLabel($0)) })
@@ -111,7 +106,7 @@ struct TournamentDetailContentView: View {
     @ViewBuilder
     private var notes: some View {
         if !tournament.notes.isEmpty {
-            GlassSection(title: Text(.matchDetailNotesHeader), titleStyle: .secondary) {
+            GlassSection(title: Text(.matchDetailNotesHeader)) {
                 Text(tournament.notes)
             }
         }

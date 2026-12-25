@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-/// Card art, set logos and blurred backdrops for the views that show them.
+/// Card art, set logos and what's made from them, for the views that show them.
 /// Each is read from memory first, so a view never waits for, or flashes a
 /// placeholder over, art that is already decoded.
 struct ArtworkLoader {
@@ -38,21 +38,28 @@ struct ArtworkLoader {
         return try await loadSetImage.execute(baseURL: baseURL)
     }
 
+    /// The colours of a page's art, for its backdrop. Art that can't be had is
+    /// left out; nil when that leaves none, or nothing in it has a colour.
+    func colors(of art: BackdropArt) async -> DominantColors? {
+        var images: [(bitmap: CGImage, crop: CGRect?)] = []
+        switch art {
+        case .cards(let baseURLs):
+            for url in baseURLs {
+                guard let bitmap = try? await card(url, quality: .low).bitmap else { continue }
+                images.append((bitmap, CardArtworkCrop.rect(in: CGSize(width: bitmap.width, height: bitmap.height))))
+            }
+        case .setLogo(let baseURL):
+            if let bitmap = try? await setImage(baseURL).bitmap { images.append((bitmap, nil)) }
+        case .photo(let data):
+            if let bitmap = await PlatformImage.decoded(from: data)?.bitmap { images.append((bitmap, nil)) }
+        }
+        return await DominantColors.of(images)
+    }
+
     /// The card's low-quality art, blurred. Nil if the art can't be had.
     func backdrop(of baseURL: URL) async -> PlatformImage? {
         guard let image = try? await card(baseURL, quality: .low) else { return nil }
         return await CardBackdrop.make(from: image)
-    }
-
-    /// A binder's cover cards laid out as on the cover, then blurred. Art that
-    /// can't be had is left out.
-    func cover(of baseURLs: [URL]) async -> PlatformImage? {
-        var images: [PlatformImage] = []
-        for url in baseURLs {
-            if let image = try? await card(url, quality: .low) { images.append(image) }
-        }
-        guard !Task.isCancelled else { return nil }
-        return await CardBackdrop.makeCover(from: images)
     }
 }
 

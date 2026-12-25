@@ -27,7 +27,7 @@ struct BinderTileView: View {
                 Text(.bindersCardCountLabel(binder.uniqueCardCount))
                     .rollingNumber(binder.uniqueCardCount)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         }
         .frame(width: width)

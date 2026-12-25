@@ -14,7 +14,7 @@ struct DeckSuggestionsSection: View {
         GlassSection(title: Text(.deckSuggestionsHeader), titleStyle: titleStyle) {
             if data.suggestions.isEmpty {
                 Text(.deckSuggestionsNoneLabel)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             ForEach(explanations?.ordering(data.suggestions) ?? data.suggestions) { suggestion in
                 DeckSuggestionRow(

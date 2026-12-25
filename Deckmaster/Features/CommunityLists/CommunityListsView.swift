@@ -69,6 +69,7 @@ struct CommunityListsView: View {
                 EmptyStateLabel(.communityListsFailedLabel, symbol: Constants.failedSymbol, tone: .danger)
             } description: {
                 Text(message)
+                    .foregroundStyle(.themeSecondaryText)
             } actions: {
                 Button(.commonTryAgainButton) {
                     Task { await viewModel.refresh() }
@@ -79,6 +80,7 @@ struct CommunityListsView: View {
                 EmptyStateLabel(.communityListsEmptyLabel, symbol: Constants.emptySymbol, tone: .decks)
             } description: {
                 Text(.communityListsEmptyDescription(String(localized: viewModel.format.title)))
+                    .foregroundStyle(.themeSecondaryText)
             } actions: {
                 Button(.commonTryAgainButton) {
                     Task { await viewModel.refresh() }

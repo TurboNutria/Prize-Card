@@ -16,7 +16,7 @@ struct DeckVersionRow: View {
                 .font(.headline)
             Text(subtitle)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .accessibilityElement(children: .combine)
     }

@@ -13,6 +13,7 @@ struct AllCardsSectionView: View {
         VStack(alignment: .leading, spacing: Constants.headerSpacing) {
             header
                 .font(.headline)
+                .foregroundStyle(.themeInk)
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
             LazyCardGrid {

@@ -29,7 +29,7 @@ struct DeckSuggestionRow: View {
                 }
                 Text(suggestion.detail)
                     .font(explanation == nil ? .subheadline : .footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)

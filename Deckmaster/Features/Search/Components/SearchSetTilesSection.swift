@@ -18,7 +18,7 @@ struct SearchSetTilesSection: View {
         VStack(alignment: .leading, spacing: Constants.headerSpacing) {
             Text(.searchSetsHeader)
                 .font(.headline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeInk)
                 .accessibilityAddTraits(.isHeader)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: tileMinWidth), spacing: Constants.spacing)], spacing: Constants.spacing) {
                 ForEach(sets) { set in
@@ -26,7 +26,7 @@ struct SearchSetTilesSection: View {
                         SearchSetRow(set: set)
                             .padding(.horizontal, Constants.tilePadding)
                             .frame(maxWidth: .infinity, minHeight: Constants.tileMinHeight, alignment: .leading)
-                            .background(.themeSurface, in: .tileRect)
+                            .contentPanel(.tileRect)
                             .contentShape(.tileRect)
                     }
                     .buttonStyle(.plain)

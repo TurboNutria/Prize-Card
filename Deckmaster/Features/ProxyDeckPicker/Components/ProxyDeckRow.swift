@@ -17,13 +17,13 @@ struct ProxyDeckRow: View {
             HStack {
                 Image(systemName: isSelected ? Constants.selectedSymbol : Constants.unselectedSymbol)
                     .imageScale(.large)
-                    .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                    .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.themeSecondaryText))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading) {
                     Text(name)
                     Text(.deckCardCountLabel(cardCount))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                         .monospacedDigit()
                 }
                 Spacer()

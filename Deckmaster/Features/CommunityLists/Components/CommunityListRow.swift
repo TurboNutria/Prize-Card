@@ -12,7 +12,7 @@ struct CommunityListRow: View {
                 .lineLimit(2)
             Text(summary.dateAndRecordText)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
                 .monospacedDigit()
         }
         .accessibilityElement(children: .combine)

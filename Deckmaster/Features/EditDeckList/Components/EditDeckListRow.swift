@@ -13,7 +13,7 @@ struct EditDeckListRow: View {
                 Spacer()
                 Text(entry.count, format: .number)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
                     .rollingNumber(entry.count)
             }
         }

@@ -30,7 +30,7 @@ struct MatchupRow: View {
             if let name = matchup.name {
                 Text(name)
             } else {
-                Text(.deckStatsUnknownOpponentLabel).foregroundStyle(.secondary)
+                Text(.deckStatsUnknownOpponentLabel).foregroundStyle(.themeSecondaryText)
             }
             Spacer()
             if matchup.showsWinRate, let winRate = matchup.record.winRate {
@@ -39,7 +39,7 @@ struct MatchupRow: View {
             }
             Text(matchup.record.recordText)
                 .monospaced()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .accessibilityElement(children: .combine)
     }

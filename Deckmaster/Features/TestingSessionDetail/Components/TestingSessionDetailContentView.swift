@@ -9,7 +9,6 @@ struct TestingSessionDetailContentView: View {
         static let finishSymbol = "flag.checkered"
         static let deleteSymbol = "trash"
         static let shareSymbol = "square.and.arrow.up"
-        static let headerPadding: CGFloat = 16
     }
 
     let session: TestingSession
@@ -25,7 +24,7 @@ struct TestingSessionDetailContentView: View {
         WideLayoutReader { isWide in
             if isWide {
                 GlassColumnsPage {
-                    header
+                    TestingSessionDetailHeaderView(session: session)
                     summary
                     versionsSection(versions)
                     notes
@@ -35,7 +34,7 @@ struct TestingSessionDetailContentView: View {
                 }
             } else {
                 GlassPage {
-                    header
+                    TestingSessionDetailHeaderView(session: session)
                     summary
                     versionsSection(versions)
                     matchesSection
@@ -44,6 +43,7 @@ struct TestingSessionDetailContentView: View {
                 }
             }
         }
+        .themeBackdrop()
         .labeledContentStyle(RowLabeledContentStyle())
         .navigationTitle(session.name)
         .inlineNavigationTitle()
@@ -74,11 +74,6 @@ struct TestingSessionDetailContentView: View {
         }
     }
 
-    private var header: some View {
-        TestingSessionDetailHeaderView(session: session)
-            .padding(.horizontal, Constants.headerPadding)
-    }
-
     private var summary: some View {
         GlassSection {
             LabeledContent {
@@ -95,7 +90,7 @@ struct TestingSessionDetailContentView: View {
     @ViewBuilder
     private func versionsSection(_ versions: [TestingVersionRecord]) -> some View {
         if !versions.isEmpty {
-            GlassSection(title: Text(.testingSessionByVersionHeader), titleStyle: .secondary) {
+            GlassSection(title: Text(.testingSessionByVersionHeader)) {
                 ForEach(versions) { version in
                     TestingVersionRow(version: version)
                 }
@@ -106,7 +101,7 @@ struct TestingSessionDetailContentView: View {
     }
 
     private var matchesSection: some View {
-        GlassSection(title: Text(.testingSessionMatchesHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.testingSessionMatchesHeader)) {
             ForEach(sortedMatches) { match in
                 GlassNavigationRow(value: .match(id: match.uuid)) {
                     MatchRow(match: match, title: match.opponentTitle, detail: detail(of: match))
@@ -119,7 +114,7 @@ struct TestingSessionDetailContentView: View {
     @ViewBuilder
     private var notes: some View {
         if !session.notes.isEmpty {
-            GlassSection(title: Text(.matchDetailNotesHeader), titleStyle: .secondary) {
+            GlassSection(title: Text(.matchDetailNotesHeader)) {
                 Text(session.notes)
             }
         }

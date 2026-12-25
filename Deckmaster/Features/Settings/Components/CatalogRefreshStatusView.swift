@@ -10,7 +10,7 @@ struct CatalogRefreshStatusView: View {
             ProgressView(value: fraction) {
                 Text(fraction, format: .wholePercent)
                     .monospacedDigit()
-                    .foregroundStyle(Color.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         case .failed(let message):
             Text(message)
@@ -23,7 +23,7 @@ struct CatalogRefreshStatusView: View {
                     Text(.settingsNeverUpdatedLabel)
                 }
             }
-            .foregroundStyle(Color.secondary)
+            .foregroundStyle(.themeSecondaryText)
         }
     }
 }

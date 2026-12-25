@@ -28,6 +28,7 @@ struct CommunityListPreviewView: View {
                 loaded
             }
         }
+        .themeBackdrop(.quiet)
         .scrollLocked(when: viewModel.state != .loaded)
         .overlay { overlay }
         .navigationTitle(.communityPreviewTitle)
@@ -53,10 +54,10 @@ struct CommunityListPreviewView: View {
             owned: owned.map(\.copies),
             format: viewModel.format
         )
-        GlassSection(title: Text(.deckDetailRulesHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.deckDetailRulesHeader)) {
             DeckValidationRows(validation: data.validation)
         }
-        GlassSection(title: Text(.deckDetailCollectionHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.deckDetailCollectionHeader)) {
             DeckCollectionRow(cardCount: data.cardCount, missingCount: data.missingCount)
         } footer: {
             if data.notFoundCount > .zero {
@@ -78,6 +79,7 @@ struct CommunityListPreviewView: View {
                 EmptyStateLabel(.importReviewFailedLabel, symbol: Constants.failedSymbol, tone: .danger)
             } description: {
                 Text(message)
+                    .foregroundStyle(.themeSecondaryText)
             } actions: {
                 Button(.commonTryAgainButton) {
                     Task { await viewModel.load() }

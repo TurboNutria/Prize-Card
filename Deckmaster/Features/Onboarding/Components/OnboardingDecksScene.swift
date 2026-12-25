@@ -25,7 +25,7 @@ struct OnboardingDecksScene: View {
                     Text(.onboardingDecksFormatLabel(Constants.deckSize, Constants.deckSize))
                         .font(.caption.weight(.semibold))
                         .monospacedDigit()
-                        .foregroundStyle(.themeAccent)
+                        .foregroundStyle(.themeInk)
                 }
                 HStack(spacing: Constants.cellSpacing) {
                     ForEach(OnboardingTourSamples.deckCells) { cell in

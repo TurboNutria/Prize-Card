@@ -33,7 +33,7 @@ struct ImageCacheRow: View {
                             }
                         }
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                         .monospacedDigit()
                     }
                 }

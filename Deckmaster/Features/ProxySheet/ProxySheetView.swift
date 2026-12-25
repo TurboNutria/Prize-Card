@@ -23,7 +23,7 @@ struct ProxySheetView: View {
             options
             preview
         }
-        .background(.themeGroupedBackground)
+        .themeBackdrop(.quiet)
         .navigationTitle(.proxiesTitle)
         .inlineNavigationTitle()
         .toolbar {
@@ -54,7 +54,7 @@ struct ProxySheetView: View {
             HStack {
                 Text(summary)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
                     .monospacedDigit()
                 Spacer()
                 Picker(.proxiesPaperLabel, selection: $viewModel.paper) {
@@ -65,8 +65,10 @@ struct ProxySheetView: View {
             }
             Text(.proxiesFooter)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
+        .padding()
+        .glassPanel(.containerRect)
         .padding()
     }
 
@@ -79,6 +81,7 @@ struct ProxySheetView: View {
                 EmptyStateLabel(.proxiesCompleteLabel, symbol: Constants.completeSymbol, tone: .success)
             } description: {
                 Text(viewModel.source.completeDescription)
+                    .foregroundStyle(.themeSecondaryText)
             }
         } else {
             ProgressView(.proxiesLoadingLabel)

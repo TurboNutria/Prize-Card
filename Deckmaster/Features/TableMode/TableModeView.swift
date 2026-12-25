@@ -2,9 +2,9 @@ import SwiftData
 import SwiftUI
 
 /// The Duo half open like a laptop: the scoreboard stands up on the top half,
-/// the buttons lie on the table on the bottom half. Each half is exactly half
-/// the window, so the fold falls between them. Standing as a tent, the outer
-/// screen gets a smaller layout of the same controls.
+/// the buttons lie on the table on the bottom half, over one graphic. Each
+/// half is exactly half the window, so the fold falls between them. Standing
+/// as a tent, the outer screen gets a smaller layout of the same controls.
 struct TableModeView: View {
     private enum Constants {
         static let closePadding: CGFloat = 20
@@ -41,7 +41,6 @@ struct TableModeView: View {
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                             TableControls(viewModel: viewModel) { isPickingOpponent = true }
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                .background(.themeSurface)
                         }
                         .ignoresSafeArea()
                     }
@@ -54,7 +53,7 @@ struct TableModeView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.themeBackground)
+        .themeBackdrop(.quiet)
         .overlay(alignment: .topLeading) {
             Button(.commonDoneButton, systemImage: Constants.closeSymbol) { dismiss() }
                 .labelStyle(.iconOnly)

@@ -15,6 +15,7 @@ struct CameraAccessDeniedView: View {
             EmptyStateLabel(.scannerCameraDeniedTitle, symbol: Constants.symbol, tone: .warning)
         } description: {
             Text(.scannerCameraDeniedDescription)
+                .foregroundStyle(.themeSecondaryText)
         } actions: {
             Button(.scannerOpenSettingsButton) {
                 if let url = URL(string: UIApplication.openSettingsURLString) {

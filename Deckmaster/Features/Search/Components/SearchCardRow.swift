@@ -24,7 +24,7 @@ struct SearchCardRow: View {
                 Text(card.name)
                 Text(verbatim: "\(set?.ptcglCode ?? set?.name ?? card.setID) \(card.localID)")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             Spacer(minLength: Constants.trailingSpacing)
             if quantity > 0 {

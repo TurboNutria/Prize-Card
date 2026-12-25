@@ -23,6 +23,7 @@ struct GameLogView: View {
             GameLogContentView(gameLog: log, viewModel: viewModel)
         } else {
             ContentUnavailableView { EmptyStateLabel(.gameLogNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
+                .themeBackdrop(.quiet)
         }
     }
 }

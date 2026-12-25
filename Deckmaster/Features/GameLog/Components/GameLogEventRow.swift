@@ -34,12 +34,12 @@ struct GameLogEventRow: View {
                 line(event)
                     .font(event.isRoutine ? .subheadline : .body)
                     .fontWeight(event.isDecisive ? .semibold : nil)
-                    .foregroundStyle(event.isRoutine ? .secondary : .primary)
+                    .foregroundStyle(event.isRoutine ? .themeSecondaryText : .themeText)
                 items(event)
                 ForEach(Array(event.details.enumerated()), id: \.offset) { _, detail in
                     line(detail)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                     items(detail)
                 }
             }
@@ -59,7 +59,7 @@ struct GameLogEventRow: View {
         if !event.items.isEmpty {
             Text(event.action.listsCards ? event.items.formatted(.list(type: .and)) : event.items.joined(separator: TextSeparator.middleDot))
                 .font(.footnote)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.themeSecondaryText)
         }
     }
 }

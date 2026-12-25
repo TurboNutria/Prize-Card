@@ -6,8 +6,10 @@ struct TrainerStampStrip: View {
     private enum Constants {
         static let side: CGFloat = 82
         static let spacing: CGFloat = 10
-        /// Room for a tilted stamp's corners, which the scroll view would clip.
+        /// Room for a tilted stamp's corners.
         static let tiltMargin: CGFloat = 8
+        /// How far a stamp rises over the strip as it drops onto the page.
+        static let landingHeadroom: CGFloat = 40
         /// How much of the strip must show before a new stamp lands.
         static let visibleFraction = 0.8
     }
@@ -44,10 +46,10 @@ struct TrainerStampStrip: View {
                             .buttonStyle(.plain)
                         }
                     }
-                    .padding(Constants.tiltMargin)
+                    .padding(.vertical, Constants.tiltMargin)
                 }
                 .scrollIndicators(.hidden)
-                .scrollClipDisabled()
+                .glassRowScroll(headroom: Constants.landingHeadroom)
             }
         }
         // Once the strip is really on screen: the Trainer page builds it while

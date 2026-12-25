@@ -11,11 +11,11 @@ struct TurnRecordRow: View {
                 if let winRate = record.winRate {
                     Text(winRate, format: .wholePercent)
                         .monospacedDigit()
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.themeText)
                 }
                 Text(record.scoreText)
                     .monospaced()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         }
     }

@@ -11,6 +11,7 @@ struct ComingSoonView: View {
             EmptyStateLabel(title, symbol: systemImage, tone: tone)
         } description: {
             Text(.commonComingSoonLabel)
+                .foregroundStyle(.themeSecondaryText)
         }
         .navigationTitle(Text(title))
     }

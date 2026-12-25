@@ -3,7 +3,7 @@ import SwiftUI
 /// A tournament being played: the row that opens it, and Add round below.
 struct InProgressTournamentRows: View {
     private enum Constants {
-        static let addSymbol = "plus.circle.fill"
+        static let addSymbol = "plus.circle"
     }
 
     let tournament: Tournament
@@ -14,6 +14,7 @@ struct InProgressTournamentRows: View {
             PlayLogRow(item: .tournament(tournament))
         }
         Button(.tournamentAddRoundButton(nextRound), systemImage: Constants.addSymbol, action: onAddRound)
+            .foregroundStyle(.themeInk)
     }
 
     private var nextRound: Int {

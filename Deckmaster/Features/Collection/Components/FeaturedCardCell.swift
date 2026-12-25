@@ -23,7 +23,7 @@ struct FeaturedCardCell: View {
                 if let rarity = card.rarity {
                     Text(rarity)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                         .lineLimit(Constants.rarityLineLimit)
                 }
             }

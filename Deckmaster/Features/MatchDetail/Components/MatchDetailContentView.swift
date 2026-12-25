@@ -23,6 +23,7 @@ struct MatchDetailContentView: View {
                 page
             }
         }
+        .themeBackdrop()
         .navigationTitle(.matchDetailTitle)
         .inlineNavigationTitle()
         .toolbar {
@@ -56,7 +57,7 @@ struct MatchDetailContentView: View {
                 LabeledContent(.matchDetailEventLabel, value: eventText)
             }
             if !match.games.isEmpty {
-                GlassSection(title: Text(.logMatchGamesHeader), titleStyle: .secondary) {
+                GlassSection(title: Text(.logMatchGamesHeader)) {
                     ForEach(Array(match.games.enumerated()), id: \.offset) { index, game in
                         if let logID = game.logID {
                             GlassNavigationRow(value: .gameLog(id: logID)) {
@@ -70,7 +71,7 @@ struct MatchDetailContentView: View {
                 }
             }
             if !match.notes.isEmpty {
-                GlassSection(title: Text(.matchDetailNotesHeader), titleStyle: .secondary) {
+                GlassSection(title: Text(.matchDetailNotesHeader)) {
                     Text(match.notes)
                 }
             }

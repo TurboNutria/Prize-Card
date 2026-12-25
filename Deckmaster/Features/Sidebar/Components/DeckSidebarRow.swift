@@ -41,7 +41,7 @@ struct DeckSidebarRow: View {
             Text(deck.name)
             Text(deck.summaryText)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .sidebarCaption()
         }
     }
 
@@ -50,7 +50,7 @@ struct DeckSidebarRow: View {
         if record.total > .zero {
             Text(record.recordText)
                 .font(.subheadline.monospaced())
-                .foregroundStyle(.secondary)
+                .sidebarCaption()
         }
     }
 }

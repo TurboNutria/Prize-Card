@@ -36,7 +36,7 @@ struct ArchetypeRefreshRow: View {
                     Text(.settingsNeverUpdatedLabel)
                 }
             }
-            .foregroundStyle(Color.secondary)
+            .foregroundStyle(.themeSecondaryText)
         }
     }
 }

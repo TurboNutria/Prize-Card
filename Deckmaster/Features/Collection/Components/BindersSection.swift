@@ -1,12 +1,13 @@
 import SwiftData
 import SwiftUI
 
-/// A scrollable shelf with a creation action in its header.
+/// A shelf of glass to scroll along, with a creation action in its header.
 struct BindersSection: View {
     private enum Constants {
         static let tileWidth: CGFloat = 110
         static let spacing: CGFloat = 12
         static let tileSpacing: CGFloat = 12
+        static let padding: CGFloat = 16
     }
 
     let ownedCardCount: Int
@@ -26,6 +27,7 @@ struct BindersSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.spacing) {
             header
+                .padding(.horizontal, Constants.padding)
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: Constants.tileSpacing) {
                     NavigationLink(value: Route.allCards) {
@@ -40,13 +42,20 @@ struct BindersSection: View {
                     }
                 }
             }
+            .contentMargins(.horizontal, Constants.padding, for: .scrollContent)
             .scrollIndicators(.hidden)
             if binders.isEmpty {
                 Text(.collectionBindersEmptyLabel)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
+                    .padding(.horizontal, Constants.padding)
             }
         }
+        .padding(.vertical, Constants.padding)
+        // Tiles scroll out under the glass's rounded edge.
+        .clipShape(.containerRect)
+        .glassPanel(.containerRect)
+        .headerDepth(.containerRect)
         .newBinderSheet(isPresented: $isCreating) { name in
             guard let binderID = viewModel.create(named: name) else { return }
             navigation?.path.append(.binder(id: binderID))
@@ -64,8 +73,9 @@ struct BindersSection: View {
                 .foregroundStyle(.themeInk)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Button(.sidebarNewBinderButton) { isCreating = true }
-                .buttonStyle(.glass)
+            Button(.sidebarNewBinderButton, systemImage: "plus") { isCreating = true }
+                .foregroundStyle(.themeInk)
+                .insetButtonStyle()
         }
     }
 }

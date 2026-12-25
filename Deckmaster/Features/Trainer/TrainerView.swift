@@ -23,7 +23,6 @@ struct TrainerView: View {
     @Query private var sets: [CatalogSet]
     @State private var isShowingPassport = false
     @State private var isRecordScrolledPast = false
-    @State private var headerGeometry = HeaderGeometry()
     @Environment(\.dependencies) private var dependencies
     #if os(iOS)
     @State private var isShowingSettings = false
@@ -44,7 +43,8 @@ struct TrainerView: View {
             // The same page and sections either way: they move between one
             // column and two, and the scroll position and backdrop stay put.
             GlassPage(maxContentWidth: isWide ? Constants.wideMaxContentWidth : Constants.maxContentWidth) {
-                header(profile, axis: isWide ? .horizontal : .vertical)
+                TrainerHeaderView(profile: profile, axis: isWide ? .horizontal : .vertical)
+            } content: {
                 SectionColumnsLayout(isSplit: isWide, spacing: Constants.sectionSpacing, columnSpacing: Constants.columnSpacing) {
                     TrainerPlaySection(stats: data.stats, signatureDeck: data.signatureDeck, isRecordScrolledPast: $isRecordScrolledPast)
                     tournamentsSection(data)
@@ -52,10 +52,9 @@ struct TrainerView: View {
                     TrainerCollectionSection(collection: data.stats.collection, decks: data.stats.decks)
                         .sectionColumn(.trailing)
                 }
-            } backdrop: {
-                backdrop(profile)
             }
         }
+        .trainerBackdrop(profile?.avatar ?? .none)
         .recordCapsule(isShown: isRecordScrolledPast && data.stats.record.total > .zero) {
             RecordCapsuleView(recordText: data.stats.record.recordText, recentResults: data.stats.recentResults)
         }
@@ -83,17 +82,6 @@ struct TrainerView: View {
         .sheet(isPresented: $isShowingPassport) {
             PassportView(profile: profile, stats: data.stats, signatureDeck: data.signatureDeck)
         }
-    }
-
-    private func header(_ profile: TrainerProfile?, axis: Axis) -> some View {
-        TrainerHeaderView(profile: profile, axis: axis)
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
-                headerGeometry.bottom = $0
-            }
-    }
-
-    private func backdrop(_ profile: TrainerProfile?) -> some View {
-        TrainerBackdropView(avatar: profile?.avatar ?? .none, headerGeometry: headerGeometry)
     }
 
     @ViewBuilder

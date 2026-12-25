@@ -58,7 +58,7 @@ struct MatchupAdviceSections: View {
         let state = viewModel.adviceState(for: facts)
         let advice: MatchupAdvice? = if case .loaded(let advice) = state { advice } else { nil }
 
-        GlassSection(title: Text(.deckStatsAdviceHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.deckStatsAdviceHeader)) {
             if facts.isEnough {
                 ForEach(facts.hardest, id: \.self) { matchup in
                     LabeledContent { Text(matchupText(matchup)) } label: { Text(.deckStatsAdviceHardestLabel) }
@@ -69,14 +69,14 @@ struct MatchupAdviceSections: View {
                 adviceRow(state: state, facts: facts)
             } else {
                 Text(.deckStatsAdviceNotEnoughLabel)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         } footer: {
             availabilityFooter(showsCredit: advice != nil)
         }
 
         if !facts.techCandidates.isEmpty {
-            GlassSection(title: Text(.deckStatsTechsHeader), titleStyle: .secondary) {
+            GlassSection(title: Text(.deckStatsTechsHeader)) {
                 ForEach(facts.techCandidates) { candidate in
                     if let tech = advice?.techs.first(where: { $0.id == candidate.id }),
                        let evidence = tech.candidate.evidence {
@@ -107,8 +107,8 @@ struct MatchupAdviceSections: View {
                 Button(.commonTryAgainButton) {
                     Task { await viewModel.advise(facts) }
                 }
-                // The row style greys its value; a button keeps the tint.
-                .foregroundStyle(.tint)
+                // The row style greys its value; a button keeps the theme's colour.
+                .foregroundStyle(.themeInk)
             } label: {
                 Text(.deckStatsAdviceFailedLabel)
             }

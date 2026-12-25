@@ -4,7 +4,8 @@ import SwiftUI
 /// Featured cards, the collection and binder shelf, and the set catalog by era.
 struct CollectionView: View {
     private enum Constants {
-        static let sectionSpacing: CGFloat = 28
+        static let spacing: CGFloat = 12
+        static let sectionSpacing: CGFloat = 16
         static let scanSymbol = "camera.viewfinder"
     }
 
@@ -17,9 +18,10 @@ struct CollectionView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: Constants.sectionSpacing) {
+            LazyVStack(alignment: .leading, spacing: Constants.spacing, pinnedViews: .sectionHeaders) {
                 if !featuredCardIDs.isEmpty {
                     FeaturedCardsSection(cardIDs: featuredCardIDs)
+                        .padding(.bottom, Constants.sectionSpacing)
                 }
                 BindersSection(
                     ownedCardCount: ownedCardCount,
@@ -27,6 +29,7 @@ struct CollectionView: View {
                 )
                 if indexedSets.isEmpty || dependencies.catalogUpdater.state != .idle {
                     CatalogAvailabilityView()
+                        .glassPlate()
                 }
                 ForEach(series) { era in
                     if let sets = era.sets, !sets.isEmpty {
@@ -37,8 +40,7 @@ struct CollectionView: View {
             .padding()
         }
         .keepsScrollPositionInBackground()
-        .themeWash()
-        .background(.themeGroupedBackground)
+        .themeBackdrop()
         .navigationTitle(.collectionRootTitle)
         #if os(iOS)
         .toolbar {

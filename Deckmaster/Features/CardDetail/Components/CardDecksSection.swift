@@ -21,7 +21,7 @@ struct CardDecksSection: View {
         GlassSection(title: Text(.cardDetailInDecksLabel), titleStyle: theme.secondaryText) {
             if usages.isEmpty {
                 Text(.cardDetailNoDecksValue)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             ForEach(usages) { usage in
                 GlassNavigationRow(value: .deck(id: usage.id)) {

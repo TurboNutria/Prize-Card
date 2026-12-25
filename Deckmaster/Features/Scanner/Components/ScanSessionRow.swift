@@ -55,7 +55,7 @@ struct ScanSessionRow: View {
             } else {
                 Button(.scannerUndoButton, action: onUndo)
                     .buttonStyle(.borderless)
-                    .foregroundStyle(.themeAccent)
+                    .foregroundStyle(.themeInk)
                     .frame(minHeight: 44)
             }
         } label: {
@@ -68,7 +68,7 @@ struct ScanSessionRow: View {
                     if showsCopies {
                         Text(entry.variant.displayName)
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondaryText)
                     }
                 }
             }

@@ -22,7 +22,7 @@ struct ArchetypeRow: View {
             detail
                 .font(.subheadline)
                 .monospacedDigit()
-                .foregroundStyle(Color.secondary)
+                .foregroundStyle(.themeSecondaryText)
             if isSelected {
                 Image(systemName: Constants.selectedSymbol)
                     .foregroundStyle(.themeHighlight)
