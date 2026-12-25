@@ -25,8 +25,6 @@ nonisolated struct ThemePalette {
         }
     }
 
-    /// Behind the sidebar list.
-    let sidebar: Pair
     /// Behind plain screens such as grids.
     let background: Pair
     /// Behind grouped lists, forms and tiled pages.
@@ -67,7 +65,6 @@ nonisolated private extension ThemePalette {
     static var classic: ThemePalette {
         let accent = Pair(light: 0x0062CC, dark: 0x4D9DFF)
         return ThemePalette(
-            sidebar: Pair(light: .platformBackground, dark: PlatformColor(hex: 0x232930)),
             background: Pair(light: .platformBackground, dark: PlatformColor(hex: 0x1D2129)),
             groupedBackground: Pair(light: .platformGroupedBackground, dark: PlatformColor(hex: 0x1D2129)),
             surface: Pair(light: .platformGroupedSurface, dark: PlatformColor(hex: 0x2C313A)),
@@ -84,7 +81,6 @@ nonisolated private extension ThemePalette {
     static var pastelPink: ThemePalette {
         let accent = Pair(light: 0xB24574, dark: 0xF7AFC9)
         return ThemePalette(
-            sidebar: Pair(light: 0xFCE3ED, dark: 0x2A1924),
             background: Pair(light: 0xFFF3F8, dark: 0x20121B),
             groupedBackground: Pair(light: 0xFDE8F0, dark: 0x20121B),
             surface: Pair(light: 0xFEFCFD, dark: 0x35222E),
@@ -101,7 +97,6 @@ nonisolated private extension ThemePalette {
     static var pastelBlue: ThemePalette {
         let accent = Pair(light: 0x1870A1, dark: 0x99D4F3)
         return ThemePalette(
-            sidebar: Pair(light: 0xDBEFFA, dark: 0x0E222C),
             background: Pair(light: 0xEFF8FE, dark: 0x071A22),
             groupedBackground: Pair(light: 0xE1F2FB, dark: 0x071A22),
             surface: Pair(light: 0xFAFDFF, dark: 0x162C37),
@@ -117,7 +112,6 @@ nonisolated private extension ThemePalette {
     /// The first-generation device: red shell, white screen, blue lens.
     static var pokedex: ThemePalette {
         ThemePalette(
-            sidebar: Pair(light: 0xFEDFDE, dark: 0x32191A),
             background: Pair(light: 0xFAF8F8, dark: 0x161313),
             groupedBackground: Pair(light: 0xF3EFEF, dark: 0x161313),
             surface: Pair(light: 0xFFFFFF, dark: 0x272323),
@@ -134,7 +128,6 @@ nonisolated private extension ThemePalette {
     static var green: ThemePalette {
         let accent = Pair(light: 0x306230, dark: 0x9BBC0F)
         return ThemePalette(
-            sidebar: Pair(light: 0xE3EDC8, dark: 0x192615),
             background: Pair(light: 0xF1F6E4, dark: 0x111C0E),
             groupedBackground: Pair(light: 0xE9F0D6, dark: 0x111C0E),
             surface: Pair(light: 0xF9FCF0, dark: 0x212D1B),

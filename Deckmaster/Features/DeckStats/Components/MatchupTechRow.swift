@@ -19,7 +19,7 @@ struct MatchupTechRow: View {
             }
             Text(.deckStatsTechListsLabel(candidate.listsPlaying, candidate.listCount))
                 .font(reason == nil ? .subheadline : .footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .accessibilityElement(children: .combine)
     }

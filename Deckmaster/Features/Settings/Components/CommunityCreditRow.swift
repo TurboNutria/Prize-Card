@@ -22,7 +22,7 @@ struct CommunityCreditRow: View {
                     name
                     Text(detail)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             }
         }

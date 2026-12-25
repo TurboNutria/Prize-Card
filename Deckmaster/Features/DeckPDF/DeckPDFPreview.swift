@@ -10,7 +10,7 @@ struct DeckPDFPreview: View {
 
     var body: some View {
         PDFPreview(data: file.data)
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             .navigationTitle(file.deckName)
             .inlineNavigationTitle()
             .toolbar {

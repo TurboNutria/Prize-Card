@@ -16,7 +16,7 @@ struct TableOpponentButton: View {
                 VStack(alignment: .leading) {
                     Text(.tableModeOpponentLabel)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                     Group {
                         if let name {
                             Text(name)
@@ -29,7 +29,7 @@ struct TableOpponentButton: View {
                 }
                 Spacer(minLength: 0)
                 Image(systemName: Constants.chevron)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             .padding(.horizontal)
             .frame(maxWidth: .infinity, minHeight: Constants.height)

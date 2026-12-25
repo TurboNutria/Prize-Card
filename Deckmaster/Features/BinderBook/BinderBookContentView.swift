@@ -69,7 +69,7 @@ struct BinderBookContentView: View {
                 .allowsHitTesting(false)
             }
         }
-        .background(.themeGroupedBackground)
+        .themeBackdrop(.quiet)
         .statusBarHidden()
         .task(id: tracksSleeveTilt) {
             sleeveLighting.tilt = .zero
@@ -115,7 +115,7 @@ struct BinderBookContentView: View {
             Text(.binderBookPagesLabel(left, left + 1, pageCount))
                 .font(.subheadline)
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .padding(Constants.headerPadding)
     }

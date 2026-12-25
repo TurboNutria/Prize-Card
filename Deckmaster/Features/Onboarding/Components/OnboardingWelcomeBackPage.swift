@@ -23,7 +23,7 @@ struct OnboardingWelcomeBackPage: View {
                     .font(.screenTitle)
                     .accessibilityAddTraits(.isHeader)
                 Text(.onboardingWelcomeBackMessage)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)

@@ -27,7 +27,7 @@ struct CardPagerToolbarModifier: ViewModifier {
                             viewModel.setFeatured($0)
                         }
                         // The card pages' own look, whatever the app's theme.
-                        .appTheme(.classic)
+                        .themePalette(.classic)
                     }
                 }
             }

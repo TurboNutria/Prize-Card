@@ -23,7 +23,7 @@ struct BinderSidebarRow: View {
                 Text(binder.name)
                 Text(.bindersCardCountLabel(binder.uniqueCardCount))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .sidebarCaption()
             }
         } icon: {
             BinderCoverView(cardIDs: binder.displayedCoverCardIDs, name: binder.name)

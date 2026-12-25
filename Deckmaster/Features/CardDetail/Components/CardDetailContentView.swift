@@ -20,7 +20,6 @@ struct CardDetailContentView: View {
 
     @Query private var owned: [OwnedCard]
     @Query private var sameName: [CatalogCard]
-    @State private var headerGeometry = HeaderGeometry()
     @State private var selectedVariant: CardVariant?
 
     init(card: CatalogCard, sets: [CatalogSet], isSettled: Bool, viewModel: CardDetailViewModel) {
@@ -50,9 +49,6 @@ struct CardDetailContentView: View {
             if isWide {
                 CardDetailWideLayout {
                     CardDetailArtView(card: card, variants: variants, selectedVariant: $selectedVariant)
-                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
-                            headerGeometry.bottom = $0
-                        }
                 } details: {
                     GlassEffectContainer {
                         VStack(spacing: Constants.sectionSpacing) {
@@ -76,9 +72,6 @@ struct CardDetailContentView: View {
                     GlassEffectContainer {
                         VStack(spacing: Constants.sectionSpacing) {
                             CardDetailHeaderView(card: card, set: set, theme: theme, variants: variants, selectedVariant: $selectedVariant)
-                                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
-                                    headerGeometry.bottom = $0
-                                }
                             ownedSection(quantities: quantities, total: total, theme: theme)
                             playabilitySection(set: set, reprints: reprints, theme: theme)
                             CardDecksSection(card: card, theme: theme)
@@ -99,10 +92,7 @@ struct CardDetailContentView: View {
                 }
             }
         }
-        .borderTint(theme.accent)
-        .background {
-            CardArtBackdropView(imageBaseURL: card.imageBaseURL, theme: theme, headerGeometry: headerGeometry)
-        }
+        .artBackdrop(card.imageBaseURL.map { .cards([$0]) }, placeholder: DominantColors(hue: card.hue))
         .task(id: isSettled ? printingCandidateIDs : []) {
             guard isSettled, !printingCandidateIDs.isEmpty else { return }
             await viewModel.loadPrintings(printingCandidateIDs)

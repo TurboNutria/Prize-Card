@@ -14,7 +14,7 @@ struct GameLogPrizeRaceSection: View {
     @ScaledMetric(relativeTo: .body) private var height = Constants.height
 
     var body: some View {
-        GlassSection(title: Text(.gameLogPrizeRaceHeader), titleStyle: .secondary) {
+        GlassSection(title: Text(.gameLogPrizeRaceHeader)) {
             Chart {
                 ForEach(race, id: \.turn) { count in
                     LineMark(

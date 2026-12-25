@@ -57,11 +57,11 @@ private struct NewBinderView: View {
                         .submitLabel(.done)
                         .onSubmit(confirm)
                         .padding(16)
-                        .background(.themeSurface, in: .rect(cornerRadius: 18))
+                        .glassPanel(.rect(cornerRadius: 18), isInteractive: true)
                 }
                 .padding(20)
             }
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             .navigationTitle(.bindersNewTitle)
             .inlineNavigationTitle()
             .toolbar {
@@ -75,7 +75,7 @@ private struct NewBinderView: View {
             }
             .onAppear { isNaming = true }
         }
-        .presentationDetents([.height(350)])
+        .partialHeightSheet(.height(350))
         .presentationSizing(.form)
     }
 

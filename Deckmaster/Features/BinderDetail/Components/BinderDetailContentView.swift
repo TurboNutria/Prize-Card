@@ -28,7 +28,6 @@ struct BinderDetailContentView: View {
     @State private var isRenaming = false
     @State private var isConfirmingDelete = false
     @State private var isScanning = false
-    @State private var headerGeometry = HeaderGeometry()
     @Environment(NavigationModel.self) private var navigation: NavigationModel?
     @Environment(\.dependencies) private var dependencies
 
@@ -53,18 +52,15 @@ struct BinderDetailContentView: View {
         let data = BinderDetailViewData(binder: binder, catalog: catalog, owned: owned, sets: sets, sort: sort)
         let coverCardIDs = binder.displayedCoverCardIDs
         let coverCards = coverCards(for: coverCardIDs)
-        let theme = CardHue.dominant(among: coverCards.map(\.hue)).map(CardTheme.init(hue:))
+        let hue = CardHue.dominant(among: coverCards.map(\.hue))
         return CardGridScrollView {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 BinderDetailHeaderView(
                     name: binder.name,
                     coverCardIDs: coverCardIDs,
                     cardCount: data.items.count,
-                    secondaryStyle: theme?.secondaryText ?? Color.secondary
+                    secondaryStyle: hue.map { AnyShapeStyle(CardTheme(hue: $0).secondaryText) } ?? AnyShapeStyle(.themeSecondaryText)
                 )
-                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
-                    headerGeometry.bottom = $0
-                }
                 if let actionError = viewModel.actionError {
                     Text(actionError).foregroundStyle(.red)
                 }
@@ -73,6 +69,7 @@ struct BinderDetailContentView: View {
                         EmptyStateLabel(.binderDetailEmptyLabel) { FirstUseIllustration(.binder) }
                     } description: {
                         Text(.binderDetailEmptyDescription)
+                            .foregroundStyle(.themeSecondaryText)
                     } actions: {
                         Button(.binderDetailAddCardsButton) { sheet = .addCards }
                             .themedProminentButtonStyle()
@@ -95,13 +92,7 @@ struct BinderDetailContentView: View {
             .frame(maxWidth: Constants.maxContentWidth)
             .frame(maxWidth: .infinity)
         }
-        .background {
-            if let theme {
-                BinderCoverBackdropView(imageBaseURLs: coverCards.compactMap(\.imageBaseURL), theme: theme, headerGeometry: headerGeometry)
-            } else {
-                Rectangle().fill(.themeGroupedBackground).ignoresSafeArea()
-            }
-        }
+        .artBackdrop(coverCards.isEmpty ? nil : .cards(coverCards.compactMap(\.imageBaseURL)), placeholder: hue.map(DominantColors.init(hue:)), mood: .grid)
         .navigationTitle(binder.name)
         .inlineNavigationTitle()
         .toolbar {
@@ -117,7 +108,7 @@ struct BinderDetailContentView: View {
         }
         // The cover cards' colours theme the page on the classic base;
         // what it presents follows the chosen theme.
-        .appTheme(.classic)
+        .themePalette(.classic)
         .task(id: cardIDsToSort) {
             await viewModel.loadDetails(for: cardIDsToSort)
         }

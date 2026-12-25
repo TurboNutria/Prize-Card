@@ -22,7 +22,7 @@ struct SearchCardCell: View {
                     .font(.caption)
                 Text(verbatim: "\(set?.ptcglCode ?? set?.name ?? card.setID) \(card.localID)")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
                     .monospacedDigit()
             }
             .lineLimit(Constants.lineLimit)

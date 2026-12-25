@@ -12,7 +12,7 @@ struct CommunityListSourceRows: View {
                 .font(.title2.bold())
             Text(summary.tournamentName)
             Text(summary.dateAndRecordText)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
                 .monospacedDigit()
         }
         .accessibilityElement(children: .combine)

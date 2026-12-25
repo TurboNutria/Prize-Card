@@ -32,6 +32,7 @@ struct GameLogContentView: View {
                 Color.clear
             }
         }
+        .themeBackdrop()
         .navigationTitle(title)
         .inlineNavigationTitle()
         .task(id: gameLog.text) {

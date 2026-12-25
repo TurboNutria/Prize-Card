@@ -25,13 +25,13 @@ struct TableMatchupLine: View {
             .lineLimit(1)
         Text(.tableModeVsLabel)
             .font(.callout)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondaryText)
         Group {
             if let opponentName {
                 Text(opponentName)
             } else {
                 Text(.tableModeNoOpponentLabel)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         }
         .font(.display(.title))

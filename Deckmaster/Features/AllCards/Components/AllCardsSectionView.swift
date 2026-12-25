@@ -27,6 +27,7 @@ struct AllCardsSectionView: View {
         } header: {
             header
                 .font(.headline)
+                .foregroundStyle(.themeInk)
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)

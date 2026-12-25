@@ -39,6 +39,7 @@ struct DeckVersionsView: View {
             .navigationTitle(.deckVersionsTitle)
         } else {
             ContentUnavailableView { EmptyStateLabel(.deckDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
+                .themeBackdrop(.quiet)
         }
     }
 

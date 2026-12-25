@@ -16,7 +16,7 @@ struct ArchetypeNoneRow: View {
     var body: some View {
         HStack {
             Image(systemName: Constants.symbol)
-                .foregroundStyle(Color.secondary)
+                .foregroundStyle(.themeSecondaryText)
                 .frame(width: iconSide)
                 .accessibilityHidden(true)
             Text(title)

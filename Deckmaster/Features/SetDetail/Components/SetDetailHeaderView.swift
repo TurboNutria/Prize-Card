@@ -26,7 +26,7 @@ struct SetDetailHeaderView: View {
                 Spacer()
                 Text(summary(fraction: fraction))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             if isComplete, dynamicTypeSize.isAccessibilitySize {
                 ribbon
@@ -35,7 +35,7 @@ struct SetDetailHeaderView: View {
             if secretRareCount > 0 {
                 Text(.setDetailSecretRaresLabel(secretRareCount))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         }
         .accessibilityElement(children: .combine)

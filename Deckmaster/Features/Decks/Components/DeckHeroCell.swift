@@ -1,7 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// A deck in the Decks grid: its hero card over its background art.
+/// A deck in the Decks grid: its hero card on glass, with its background art
+/// washing in from the leading edge. Place it inside a `GlassEffectContainer`
+/// with the other decks.
 struct DeckHeroCell: View {
     private enum Constants {
         static let minHeight: CGFloat = 104
@@ -73,6 +75,7 @@ struct DeckHeroCell: View {
             DeckBackdropView(imageBaseURL: card(deck.backdropCardID)?.imageBaseURL)
         }
         .clipShape(Constants.cover)
+        .glassPanel(Constants.cover, isInteractive: true)
         .contentShape(Constants.cover)
         #if os(iOS)
         .contentShape(.contextMenuPreview, Constants.cover)

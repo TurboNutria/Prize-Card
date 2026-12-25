@@ -5,26 +5,39 @@ private enum GlassSectionConstants {
     static let rowHorizontalPadding: CGFloat = 16
     static let rowVerticalPadding: CGFloat = 12
     static let rowMinHeight: CGFloat = 52
-    static let headerSpacing: CGFloat = 8
-    static let headerPadding: CGFloat = 16
+    static let titleTopPadding: CGFloat = 16
+    static let titleBottomPadding: CGFloat = 4
 }
 
-/// A group of rows on a glass card, with hairlines between the rows, and an
-/// optional title above and footer below.
-/// Place it inside a `GlassEffectContainer` with the page's other sections.
+/// Related rows share one lightly tinted surface with hairlines between them.
 struct GlassSection<Content: View, Footer: View>: View {
     let title: Text?
-    let titleStyle: Color
+    let titleStyle: AnyShapeStyle
     @ViewBuilder let content: Content
     @ViewBuilder let footer: Footer
 
+    /// Titles take the theme's ink, unless the page has colours of its own.
+    init(
+        title: Text? = nil,
+        titleStyle: some ShapeStyle = .themeInk,
+        @ViewBuilder content: () -> Content,
+        @ViewBuilder footer: () -> Footer
+    ) {
+        self.title = title
+        self.titleStyle = AnyShapeStyle(titleStyle)
+        self.content = content()
+        self.footer = footer()
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: GlassSectionConstants.headerSpacing) {
+        VStack(alignment: .leading, spacing: .zero) {
             if let title {
                 title
                     .font(.headline)
                     .foregroundStyle(titleStyle)
-                    .padding(.horizontal, GlassSectionConstants.headerPadding)
+                    .padding(.horizontal, GlassSectionConstants.rowHorizontalPadding)
+                    .padding(.top, GlassSectionConstants.titleTopPadding)
+                    .padding(.bottom, GlassSectionConstants.titleBottomPadding)
                     .accessibilityAddTraits(.isHeader)
             }
             VStack(spacing: .zero) {
@@ -41,28 +54,35 @@ struct GlassSection<Content: View, Footer: View>: View {
                     }
                 }
             }
-            .glassEffect(.regular, in: .containerRect)
-            .tintedBorder(.containerRect)
             footer
                 .font(.footnote)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, GlassSectionConstants.headerPadding)
+                .foregroundStyle(.themeSecondaryText)
+                .padding(.horizontal, GlassSectionConstants.rowHorizontalPadding)
+                .padding(.bottom, GlassSectionConstants.rowVerticalPadding)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentPanel(.rect(cornerRadius: CornerRadius.section))
     }
 }
 
 extension GlassSection where Footer == EmptyView {
-    init(title: Text, titleStyle: Color, @ViewBuilder content: () -> Content) {
-        self.init(title: title, titleStyle: titleStyle, content: content, footer: { EmptyView() })
-    }
-
-    init(@ViewBuilder content: () -> Content) {
-        self.init(title: nil, titleStyle: .secondary, content: content, footer: { EmptyView() })
+    init(title: Text? = nil, titleStyle: some ShapeStyle = .themeInk, @ViewBuilder content: () -> Content) {
+        self.init(title: title, titleStyle: titleStyle, content: content) { EmptyView() }
     }
 }
 
-extension GlassSection {
-    init(@ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {
-        self.init(title: nil, titleStyle: .secondary, content: content, footer: footer)
+extension View {
+    /// Runs a section's sideways-scrolling row out to the glass's edges, where
+    /// it's cut. What it scrolls still starts in line with the other rows, and
+    /// may stand `headroom` taller than the row.
+    func glassRowScroll(headroom: CGFloat = .zero) -> some View {
+        contentMargins(.horizontal, GlassSectionConstants.rowHorizontalPadding, for: .scrollContent)
+            .scrollClipDisabled()
+            .padding(.horizontal, -GlassSectionConstants.rowHorizontalPadding)
+            .mask {
+                Rectangle()
+                    .padding(.horizontal, -GlassSectionConstants.rowHorizontalPadding)
+                    .padding(.vertical, -headroom)
+            }
     }
 }

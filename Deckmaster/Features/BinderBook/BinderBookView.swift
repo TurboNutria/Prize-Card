@@ -22,6 +22,7 @@ struct BinderBookView: View {
             BinderBookContentView(binder: binder)
         } else {
             ContentUnavailableView { EmptyStateLabel(.binderDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
+                .themeBackdrop(.quiet)
         }
     }
 }

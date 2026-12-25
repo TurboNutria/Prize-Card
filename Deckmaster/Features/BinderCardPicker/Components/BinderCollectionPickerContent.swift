@@ -30,6 +30,7 @@ struct BinderCollectionPickerContent: View {
                 EmptyStateLabel(.binderPickerEmptyLabel, symbol: Constants.emptySymbol, tone: .collection)
             } description: {
                 Text(.binderPickerEmptyDescription)
+                    .foregroundStyle(.themeSecondaryText)
             }
         } else {
             BinderCardPickerGrid(sections: data.sections, binderCardIDs: binderCardIDs, selection: $selection)

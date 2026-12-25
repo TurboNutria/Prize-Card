@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A way to start, as a large row: a filled symbol, a title and a line.
+/// A way to start, as a large row of glass: a filled symbol, a title and a line.
 struct OnboardingFirstStepRow: View {
     private enum Constants {
         static let spacing: CGFloat = 14
@@ -33,13 +33,13 @@ struct OnboardingFirstStepRow: View {
                         .font(.headline)
                     Text(detail)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .multilineTextAlignment(.leading)
             }
             .padding(Constants.padding)
-            .background(.themeSurface, in: .rect(cornerRadius: Constants.cornerRadius, style: .continuous))
+            .glassPanel(.rect(cornerRadius: Constants.cornerRadius, style: .continuous), isInteractive: true)
             .contentShape(.rect(cornerRadius: Constants.cornerRadius))
             .opacity(isEnabled ? 1 : Constants.disabledOpacity)
         }

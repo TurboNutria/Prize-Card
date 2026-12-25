@@ -22,6 +22,7 @@ struct TournamentDetailView: View {
             TournamentDetailContentView(tournament: tournament, viewModel: viewModel)
         } else {
             ContentUnavailableView { EmptyStateLabel(.tournamentDetailNotFoundLabel, symbol: Constants.notFoundSymbol, tone: .neutral) }
+                .themeBackdrop(.quiet)
         }
     }
 }

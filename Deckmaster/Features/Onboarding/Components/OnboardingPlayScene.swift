@@ -21,7 +21,7 @@ struct OnboardingPlayScene: View {
                             .font(.subheadline.weight(.semibold))
                         Text(.onboardingPlayNextRoundLabel)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondaryText)
                     }
                     Spacer(minLength: .zero)
                     Text(verbatim: OnboardingTourSamples.tournamentRecord)
@@ -43,7 +43,7 @@ struct OnboardingPlayScene: View {
                     VStack(alignment: .leading, spacing: Constants.statsSpacing) {
                         Text(.deckStatsWinRateLabel)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondaryText)
                         Text(OnboardingTourSamples.trend.last?.winRate ?? .zero, format: .wholePercent)
                             .font(.record)
                         Text(.onboardingPlayFirstSecondLabel(
@@ -51,7 +51,7 @@ struct OnboardingPlayScene: View {
                             OnboardingTourSamples.goingSecond.formatted(.wholePercent)
                         ))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                     }
                     .fixedSize()
                     WinRateChart(trend: OnboardingTourSamples.trend, height: Constants.chartHeight)

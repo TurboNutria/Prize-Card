@@ -25,7 +25,7 @@ struct PlayLogRow: View {
             layout {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(item.logTitle).font(.body.weight(.medium))
-                    Text(item.logDetail).font(.subheadline).foregroundStyle(.secondary)
+                    Text(item.logDetail).font(.subheadline).foregroundStyle(.themeSecondaryText)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if let score = item.logScore {

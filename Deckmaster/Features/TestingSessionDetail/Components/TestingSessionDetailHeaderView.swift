@@ -18,9 +18,10 @@ struct TestingSessionDetailHeaderView: View {
                 .font(.display(.title, weight: .semibold))
             Text(session.date.formatted(.playDay))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .glassPlate()
         .accessibilityElement(children: .combine)
     }
 
@@ -29,13 +30,13 @@ struct TestingSessionDetailHeaderView: View {
         if session.isFinished {
             Label {
                 Text(.testingSessionFinishedLabel)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             } icon: {
                 Image(systemName: Constants.finishedSymbol).symbolTone(.success)
             }
         } else {
             Label(.testingSessionInProgressLabel, systemImage: Constants.inProgressSymbol)
-                .foregroundStyle(.tint)
+                .foregroundStyle(.themeInk)
         }
     }
 }

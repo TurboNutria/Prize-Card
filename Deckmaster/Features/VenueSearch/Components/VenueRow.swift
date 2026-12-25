@@ -14,7 +14,7 @@ struct VenueRow: View {
                 if let city = venue.city {
                     Text(city)
                         .font(.subheadline)
-                        .foregroundStyle(Color.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             }
         } icon: {

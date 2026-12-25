@@ -8,7 +8,7 @@ struct TestingVersionRow: View {
     var body: some View {
         HStack {
             Text(version.versionTitle)
-                .foregroundStyle(version.versionNumber == nil ? .secondary : .primary)
+                .foregroundStyle(version.versionNumber == nil ? .themeSecondaryText : .themeText)
             Spacer()
             if version.showsWinRate, let winRate = version.record.winRate {
                 Text(winRate, format: .wholePercent)
@@ -16,7 +16,7 @@ struct TestingVersionRow: View {
             }
             Text(version.record.recordText)
                 .monospaced()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .accessibilityElement(children: .combine)
     }

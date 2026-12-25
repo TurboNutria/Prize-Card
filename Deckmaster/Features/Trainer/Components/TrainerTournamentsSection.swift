@@ -7,7 +7,7 @@ struct TrainerTournamentsSection: View {
     let hasVenues: Bool
 
     var body: some View {
-        GlassSection(title: Text(.trainerTournamentsHeader(stats.stamps.count)).font(.sectionTitle).foregroundStyle(.themeInk), titleStyle: .primary) {
+        GlassSection(title: Text(.trainerTournamentsHeader(stats.stamps.count)).font(.sectionTitle), titleStyle: .themeText) {
             TrainerStampStrip(stamps: stats.stamps)
             if stats.stamps.count > 1 {
                 if let best = stats.bestFinish, let placing = best.placingText {
@@ -37,7 +37,7 @@ struct TrainerTournamentsSection: View {
                 }
             }
         }
-        .labeledContentStyle(RowLabeledContentStyle(valueStyle: .primary.opacity(0.78)))
+        .labeledContentStyle(RowLabeledContentStyle())
     }
 
     private var cities: some View {

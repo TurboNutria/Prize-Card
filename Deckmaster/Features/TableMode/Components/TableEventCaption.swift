@@ -9,7 +9,7 @@ struct TableEventCaption: View {
     var body: some View {
         Text(title)
             .font(.headline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondaryText)
             .lineLimit(1)
     }
 

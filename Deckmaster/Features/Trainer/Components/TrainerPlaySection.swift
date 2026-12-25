@@ -10,10 +10,10 @@ struct TrainerPlaySection: View {
     @Binding var isRecordScrolledPast: Bool
 
     var body: some View {
-        GlassSection(title: Text(.trainerPlayHeader).font(.sectionTitle).foregroundStyle(.themeInk), titleStyle: .primary) {
+        GlassSection(title: Text(.trainerPlayHeader).font(.sectionTitle), titleStyle: .themeText) {
             if stats.record.total == .zero {
                 Text(.trainerNoMatchesLabel)
-                    .foregroundStyle(.primary.opacity(0.78))
+                    .foregroundStyle(.themeSecondaryText)
             } else {
                 TrainerRecordRow(stats: stats)
                     .reportsScrolledPast($isRecordScrolledPast)

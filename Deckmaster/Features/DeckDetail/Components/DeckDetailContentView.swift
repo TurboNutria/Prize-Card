@@ -1,9 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// The hero header over the backdrop's art, the deck rules, how much of it
-/// the collection covers, and the cards by section. With room for two
-/// columns the summary moves to a rail beside the cards.
+/// The hero header, the deck rules, how much of it the collection covers, and
+/// the cards by section, over a backdrop in the colours of the deck's art. With
+/// room for two columns the summary moves to a rail beside the cards.
 struct DeckDetailContentView: View {
     private enum Constants {
         static let sectionSpacing: CGFloat = 32
@@ -39,7 +39,6 @@ struct DeckDetailContentView: View {
     @Query private var owned: [OwnedCard]
     /// The archetype's community lists in the deck's format, for staples.
     @Query private var communityLists: [CachedDeckList]
-    @State private var headerGeometry = HeaderGeometry()
     @State private var isRecordScrolledPast = false
     @State private var sheet: DeckDetailSheet?
     @State private var isConfirmingDelete = false
@@ -68,10 +67,12 @@ struct DeckDetailContentView: View {
         WideLayoutReader { isWide in
             if isWide {
                 DeckDetailWideLayout {
-                    GlassEffectContainer {
-                        VStack(spacing: Constants.sectionSpacing) {
-                            header(hero: hero, data: data, theme: theme)
-                            summary(data: data, theme: theme)
+                    VStack(spacing: Constants.sectionSpacing) {
+                        header(hero: hero, data: data, theme: theme)
+                        GlassEffectContainer {
+                            VStack(spacing: Constants.sectionSpacing) {
+                                summary(data: data, theme: theme)
+                            }
                         }
                     }
                 } cards: {
@@ -84,33 +85,32 @@ struct DeckDetailContentView: View {
                 .transition(.opacity)
             } else {
                 CardGridScrollView {
-                    GlassEffectContainer {
-                        VStack(spacing: Constants.compactSpacing) {
-                            header(hero: hero, data: data, theme: theme, isCompact: true)
-                            actionError
-                            recordSection(theme: theme)
-                            if data.sections.isEmpty {
-                                emptyList(data)
-                            } else {
-                                compactSummary(data: data)
-                                cardSections(data: data, theme: theme)
-                                suggestions(data: data, theme: theme, showsEmptyState: false)
+                    VStack(spacing: Constants.compactSpacing) {
+                        header(hero: hero, data: data, theme: theme, isCompact: true)
+                        GlassEffectContainer {
+                            VStack(spacing: Constants.compactSpacing) {
+                                actionError
+                                recordSection(theme: theme)
+                                if data.sections.isEmpty {
+                                    emptyList(data)
+                                } else {
+                                    compactSummary(data: data)
+                                    cardSections(data: data, theme: theme)
+                                    suggestions(data: data, theme: theme, showsEmptyState: false)
+                                }
                             }
                         }
-                        .padding(.horizontal, Constants.horizontalPadding)
-                        .padding(.top, Constants.topPadding)
-                        .padding(.bottom, Constants.bottomPadding)
-                        .frame(maxWidth: Constants.maxContentWidth)
-                        .frame(maxWidth: .infinity)
                     }
+                    .padding(.horizontal, Constants.horizontalPadding)
+                    .padding(.top, Constants.topPadding)
+                    .padding(.bottom, Constants.bottomPadding)
+                    .frame(maxWidth: Constants.maxContentWidth)
+                    .frame(maxWidth: .infinity)
                 }
                 .transition(.opacity)
             }
         }
-        .borderTint(theme.accent)
-        .background {
-            CardArtBackdropView(imageBaseURL: card(deck.backdropCardID)?.imageBaseURL, theme: theme, headerGeometry: headerGeometry)
-        }
+        .artBackdrop(card(deck.backdropCardID)?.imageBaseURL.map { .cards([$0]) }, placeholder: hero.map { DominantColors(hue: $0.hue) })
         .recordCapsule(isShown: isRecordScrolledPast) {
             recordCapsule
         }
@@ -135,7 +135,7 @@ struct DeckDetailContentView: View {
         })
         // The hero card's colours theme the page on the classic base;
         // what it presents follows the chosen theme.
-        .appTheme(.classic)
+        .themePalette(.classic)
         .confirmationDialog(.deckDetailDeleteTitle, isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button(.deckDetailDeleteButton, role: .destructive) {
                 if viewModel.delete() { navigation?.show(.section(.decks)) }
@@ -157,9 +157,6 @@ struct DeckDetailContentView: View {
     private func header(hero: CatalogCard?, data: DeckDetailViewData, theme: CardTheme, isCompact: Bool = false) -> some View {
         DeckDetailHeaderView(deck: deck, hero: hero, cardCount: data.cardCount, theme: theme, isCompact: isCompact)
             .movesBetweenWideLayouts(Piece.header, anchor: .top)
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { [headerGeometry] in
-                headerGeometry.bottom = $0
-            }
     }
 
     /// The record floating at the top once its section scrolls away; it opens the stats.

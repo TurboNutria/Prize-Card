@@ -12,7 +12,7 @@ struct SetCardCell: View {
             CardThumbnailView(imageBaseURL: item.imageBaseURL, quantity: item.quantity, cardName: item.name, presentation: .set)
             Text(item.printedNumber)
                 .font(.caption2)
-                .foregroundStyle(item.quantity > 0 ? .primary : .secondary)
+                .foregroundStyle(item.quantity > 0 ? .themeText : .themeSecondaryText)
                 .monospacedDigit()
         }
         .accessibilityElement(children: .ignore)

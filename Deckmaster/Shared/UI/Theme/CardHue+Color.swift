@@ -21,3 +21,10 @@ extension CardHue {
         }
     }
 }
+
+nonisolated extension DominantColors {
+    /// A card type's colour, until the card's art has been read.
+    init(hue: CardHue) {
+        self.init(main: OKLab(hue.color))
+    }
+}

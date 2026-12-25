@@ -5,8 +5,9 @@ import SwiftUI
 /// while it does. A set TCGdex has no logo for gets drawn art if it's basic
 /// Energy, or its name.
 struct SetLogoView: View {
+    static let tileHeight: CGFloat = 64
+
     private enum Constants {
-        static let height: CGFloat = 64
         static let appearDuration = 0.2
     }
 
@@ -16,9 +17,18 @@ struct SetLogoView: View {
     let isComplete: Bool
 
     @Environment(\.artwork) private var artwork
-    @ScaledMetric(relativeTo: .headline) private var height = Constants.height
+    @ScaledMetric private var height: CGFloat
     @State private var logo: PlatformImage?
     @State private var isLoading = false
+
+    /// `height` is at the default text size, and scales with it.
+    init(setID: String, name: String, logoURL: URL?, isComplete: Bool, height: CGFloat = tileHeight) {
+        self.setID = setID
+        self.name = name
+        self.logoURL = logoURL
+        self.isComplete = isComplete
+        _height = ScaledMetric(wrappedValue: height, relativeTo: .headline)
+    }
 
     var body: some View {
         ZStack {

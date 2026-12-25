@@ -16,7 +16,7 @@ struct GameLogTurnsView: View {
     }
 
     private func section(_ title: Text, events: [LiveLogEvent]) -> some View {
-        GlassSection(title: title, titleStyle: .secondary) {
+        GlassSection(title: title) {
             ForEach(Array(events.enumerated()), id: \.offset) { _, event in
                 GameLogEventRow(event: event, language: log.language, art: art)
             }

@@ -17,7 +17,7 @@ struct SearchCardGridSection: View {
         VStack(alignment: .leading, spacing: Constants.headerSpacing) {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeInk)
                 .accessibilityAddTraits(.isHeader)
             LazyCardGrid {
                 ForEach(cards, id: \.cardID) { card in

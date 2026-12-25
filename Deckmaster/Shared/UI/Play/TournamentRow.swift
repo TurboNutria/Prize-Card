@@ -17,13 +17,13 @@ struct TournamentRow: View {
                 Text(tournament.name)
                 Text(tournament.dateAndDeckText)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
             Spacer()
             Text(trailingText)
                 .monospaced(showsRecord)
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .accessibilityElement(children: .combine)
     }

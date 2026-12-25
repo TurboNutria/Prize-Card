@@ -41,7 +41,7 @@ struct PassportImageView: View {
                 }
                 .padding(Constants.previewPadding)
             }
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             .overlay {
                 if rendered == nil {
                     if viewModel.state == .loaded {

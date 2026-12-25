@@ -18,13 +18,13 @@ struct TestingSessionRow: View {
                 Text(session.name)
                 Text(detail ?? session.dateAndDeckText)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
                     .monospacedDigit()
             }
             Spacer()
             Text(session.record.recordText)
                 .monospaced()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
         .accessibilityElement(children: .combine)
     }

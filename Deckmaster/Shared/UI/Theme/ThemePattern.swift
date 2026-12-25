@@ -1,9 +1,6 @@
-import SwiftUI
-
-/// A texture laid into a theme's header wash, so themes differ in more than
-/// colour. Static, faint, and only ever over the wash, never over card art.
+/// How a theme prints its backdrop, so themes differ in more than colour.
 nonisolated enum ThemePattern {
-    /// Classic stays plain.
+    /// Classic stays smooth.
     case none
     /// A printed halftone screen.
     case dots
@@ -21,29 +18,6 @@ nonisolated enum ThemePattern {
         case .glow: 3
         }
     }
-
-    /// How strongly the ink shows, lower on light pages where it reads sooner.
-    func amount(for scheme: ColorScheme) -> Float {
-        switch (self, scheme) {
-        case (.none, _): 0
-        case (.dots, .dark): 0.16
-        case (.dots, _): 0.12
-        case (.dither, .dark): 0.14
-        case (.dither, _): 0.1
-        case (.glow, .dark): 0.2
-        case (.glow, _): 0.6
-        }
-    }
-
-    /// Dots and dither print in the main colour. Glow is light: the rows'
-    /// near-white on light pages, the highlight on dark ones.
-    func inkRole(for scheme: ColorScheme) -> ThemeColor.Role {
-        switch (self, scheme) {
-        case (.glow, .dark): .highlight
-        case (.glow, _): .surface
-        default: .accent
-        }
-    }
 }
 
 nonisolated extension AppTheme {
@@ -54,36 +28,5 @@ nonisolated extension AppTheme {
         case .green: .dither
         case .pastelPink, .pastelBlue: .glow
         }
-    }
-}
-
-private struct ThemePatternModifier: ViewModifier {
-    let height: CGFloat
-    let isEnabled: Bool
-
-    @Environment(\.self) private var environment
-
-    func body(content: Content) -> some View {
-        let pattern = environment.appTheme.pattern
-        if pattern == .none {
-            content
-        } else {
-            let ink = ThemeColor(role: pattern.inkRole(for: environment.colorScheme)).resolve(in: environment)
-            content.colorEffect(ShaderLibrary.themePattern(
-                .float(pattern.kind),
-                .color(ink),
-                .float(isEnabled ? pattern.amount(for: environment.colorScheme) : .zero),
-                .float(height)
-            ))
-        }
-    }
-}
-
-extension View {
-    /// Lays the current theme's pattern over a wash `height` points tall.
-    /// Disabled, it stays in place but draws nothing, so it can fade with a
-    /// wash's colours without rebuilding the wash.
-    func themePattern(height: CGFloat, isEnabled: Bool = true) -> some View {
-        modifier(ThemePatternModifier(height: height, isEnabled: isEnabled))
     }
 }

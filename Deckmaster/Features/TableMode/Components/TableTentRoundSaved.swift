@@ -38,7 +38,7 @@ struct TableTentRoundSaved: View {
                 if case .tournament(let tournament) = destination {
                     Text(.tableModeRoundSavedLabel(tournament.name))
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
                 }
             }
             .multilineTextAlignment(.center)

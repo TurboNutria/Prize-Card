@@ -39,7 +39,7 @@ struct FinishTournamentView: View {
             }
         }
         .sheetFrame()
-        .presentationDetents([.medium])
+        .partialHeightSheet(.medium)
     }
 
     private var isPossible: Bool {

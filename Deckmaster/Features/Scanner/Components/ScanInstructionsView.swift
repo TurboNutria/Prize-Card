@@ -18,7 +18,7 @@ struct ScanInstructionsView: View {
                     .font(.subheadline)
                 Text(verbatim: "30/114  ·  SVP 085")
                     .font(.footnote.monospaced().weight(.semibold))
-                    .foregroundStyle(.themeAccent)
+                    .foregroundStyle(.themeInk)
             }
         }
         .accessibilityElement(children: .combine)

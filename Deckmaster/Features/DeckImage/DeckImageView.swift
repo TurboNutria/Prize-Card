@@ -25,11 +25,9 @@ struct DeckImageView: View {
             ScrollView {
                 VStack(spacing: Constants.previewPadding) {
                     if viewModel.content.event == nil {
-                        Toggle(.deckImageRecordToggle, isOn: $viewModel.includesRecord)
-                            .padding(.horizontal)
+                        GlassSection { Toggle(.deckImageRecordToggle, isOn: $viewModel.includesRecord) }
                     } else if !viewModel.content.sections.isEmpty {
-                        Toggle(.deckImageListToggle, isOn: $viewModel.includesList)
-                            .padding(.horizontal)
+                        GlassSection { Toggle(.deckImageListToggle, isOn: $viewModel.includesList) }
                     }
                     if let rendered {
                         Image(platformImage: rendered)
@@ -46,7 +44,7 @@ struct DeckImageView: View {
                 }
                 .padding(Constants.previewPadding)
             }
-            .background(.themeGroupedBackground)
+            .themeBackdrop(.quiet)
             .overlay {
                 if rendered == nil {
                     if viewModel.state == .loaded {

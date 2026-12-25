@@ -21,7 +21,7 @@ struct ProfileSettingsRow: View {
                     .font(.headline)
                 Text(.settingsProfileRowSubtitle)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
         }
         .padding(.vertical, Constants.verticalPadding)

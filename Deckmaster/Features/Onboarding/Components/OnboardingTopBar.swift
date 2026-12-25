@@ -24,7 +24,7 @@ struct OnboardingTopBar: View {
                 Button(.onboardingSkipButton, action: onSkip)
             }
         }
-        .buttonStyle(.glass)
+        .glassButtonStyle()
         .controlSize(.large)
         .frame(minHeight: Constants.minimumHeight)
     }

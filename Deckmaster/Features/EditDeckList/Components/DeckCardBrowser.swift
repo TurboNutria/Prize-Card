@@ -8,7 +8,7 @@ struct DeckCardBrowser: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                Image(systemName: "magnifyingglass").foregroundStyle(.themeSecondaryText)
                 TextField(.cardPickerPromptLabel, text: $search)
                     .autocorrectionDisabled()
                 if !search.isEmpty {
@@ -16,13 +16,13 @@ struct DeckCardBrowser: View {
                         Image(systemName: "xmark.circle.fill")
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
                 }
             }
             .textFieldStyle(.plain)
             .padding(.horizontal, 14)
             .frame(minHeight: DeckEditorLayout.controlHeight)
-            .background(.themeSurface, in: Capsule())
+            .glassPanel(.capsule, isInteractive: true)
             .padding(DeckEditorLayout.margin)
             CatalogPickerMatches(query: CatalogSearchQuery(search)) { cards, sets, pick in
                 ScrollView {
@@ -46,7 +46,7 @@ struct DeckCardBrowser: View {
                                     Text(card.name).font(.subheadline.weight(.medium)).lineLimit(2)
                                     Text(verbatim: "\(sets[card.setID]?.ptcglCode ?? card.setID) \(card.localID)")
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.themeSecondaryText)
                                 }
                             }
                             .buttonStyle(.plain)
@@ -63,6 +63,5 @@ struct DeckCardBrowser: View {
                 .id(search)
             }
         }
-        .background(.themeGroupedBackground)
     }
 }

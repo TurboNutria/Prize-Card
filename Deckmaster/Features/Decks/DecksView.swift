@@ -30,17 +30,19 @@ struct DecksView: View {
                 if filterOptions.count > 1 {
                     FilterBar<DecksFilter>(options: filterOptions, selection: $filter)
                 }
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: Constants.cellMinWidth), spacing: Constants.spacing)], spacing: Constants.spacing) {
-                    ForEach(shown) { deck in
-                        NavigationLink(value: Route.deck(id: deck.uuid)) {
-                            DeckHeroCell(deck: deck)
-                        }
-                        .buttonStyle(.plain)
-                        .contextMenu {
-                            DeckContextMenuView(
-                                deck: deck,
-                                viewModel: DeckContextMenuViewModel(deckID: deck.uuid, dependencies: dependencies)
-                            ) { sharing = DeckShareRequest(deck: deck, kind: $0) }
+                GlassEffectContainer {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: Constants.cellMinWidth), spacing: Constants.spacing)], spacing: Constants.spacing) {
+                        ForEach(shown) { deck in
+                            NavigationLink(value: Route.deck(id: deck.uuid)) {
+                                DeckHeroCell(deck: deck)
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu {
+                                DeckContextMenuView(
+                                    deck: deck,
+                                    viewModel: DeckContextMenuViewModel(deckID: deck.uuid, dependencies: dependencies)
+                                ) { sharing = DeckShareRequest(deck: deck, kind: $0) }
+                            }
                         }
                     }
                 }
@@ -48,8 +50,7 @@ struct DecksView: View {
             .padding()
         }
         .keepsScrollPositionInBackground()
-        .themeWash()
-        .background(.themeGroupedBackground)
+        .themeBackdrop()
         .scrollLocked(when: shown.isEmpty)
         .overlay {
             if decks.isEmpty {
@@ -59,6 +60,7 @@ struct DecksView: View {
                     }
                 } description: {
                     Text(.decksEmptyDescription)
+                        .foregroundStyle(.themeSecondaryText)
                 } actions: {
                     Button(.decksNewDeckButton) { isShowingNewDeck = true }
                         .themedProminentButtonStyle()

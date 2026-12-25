@@ -23,7 +23,7 @@ struct DeckRecordSection: View {
         GlassSection(title: Text(.deckDetailRecordHeader), titleStyle: titleStyle) {
             if stats.record.total == .zero {
                 Text(.deckDetailNoMatchesLabel)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
                 Button(.logMatchTitle, systemImage: Constants.logMatchSymbol, action: onLogMatch)
             } else {
                 NavigationLink(value: Route.deckStats(deckID: deck.uuid)) {
@@ -51,13 +51,13 @@ struct DeckRecordSection: View {
                     Image(systemName: Constants.chevronSymbol)
                         .accessibilityHidden(true)
                 }
-                .foregroundStyle(.tint)
+                .foregroundStyle(.themeInk)
             }
             layout {
                 Text(detailText(stats))
                     .font(.subheadline)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
                 if !stacked { Spacer() }
                 HStack(spacing: Constants.badgeSpacing) {
                     ForEach(Array(stats.recentResults.enumerated()), id: \.offset) { _, result in
