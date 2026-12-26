@@ -16,6 +16,7 @@ struct TestingSessionDetailContentView: View {
 
     @State private var sheet: TestingSessionDetailSheet?
     @State private var isConfirmingDelete = false
+    @Environment(ReviewPromptManager.self) private var reviewPrompt: ReviewPromptManager?
     @Environment(\.dependencies) private var dependencies
     @Environment(\.dismiss) private var dismiss
 
@@ -55,6 +56,7 @@ struct TestingSessionDetailContentView: View {
                 Button(.matchDetailEditButton) { sheet = .edit }
             }
         }
+        .cancelPendingReview(when: sheet != nil || isConfirmingDelete)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .logMatch:
@@ -123,7 +125,9 @@ struct TestingSessionDetailContentView: View {
     private var actions: some View {
         GlassSection {
             if !session.isFinished {
-                Button(.testingSessionFinishButton, systemImage: Constants.finishSymbol, action: viewModel.finish)
+                Button(.testingSessionFinishButton, systemImage: Constants.finishSymbol) {
+                    if viewModel.finish(), session.matches?.isEmpty == false { reviewPrompt?.completedTask() }
+                }
             }
             Button(.testingSessionDeleteButton, systemImage: Constants.deleteSymbol, role: .destructive) {
                 isConfirmingDelete = true

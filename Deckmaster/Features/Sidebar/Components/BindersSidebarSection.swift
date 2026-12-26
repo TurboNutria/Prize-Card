@@ -52,6 +52,7 @@ struct BindersSidebarSection: View {
             .onMove(perform: move)
             Button(.sidebarNewBinderButton, systemImage: Constants.newBinderSymbol) { isCreating = true }
         }
+        .cancelPendingReview(when: isCreating || renaming != nil || deleting != nil)
         .newBinderSheet(isPresented: $isCreating) { name in
             guard let binderID = viewModel.create(named: name) else { return }
             navigation?.show(.binder(id: binderID))

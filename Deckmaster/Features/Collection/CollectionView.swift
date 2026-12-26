@@ -51,6 +51,7 @@ struct CollectionView: View {
                 }
             }
         }
+        .cancelPendingReview(when: isScanning)
         .fullScreenCover(isPresented: $isScanning) {
             ScannerView(viewModel: ScannerViewModel(dependencies: dependencies))
         }

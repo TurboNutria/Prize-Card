@@ -93,6 +93,11 @@ struct RootView: View {
         .onChange(of: needsOnboarding, initial: true) { _, needed in
             if needed { isShowingOnboarding = true }
         }
+        .modifier(ReviewPrompts(
+            navigation: navigation,
+            isPresenting: needsOnboarding || isShowingOnboarding || postureScreen != nil,
+            storage: dependencies.reviewPrompts
+        ))
         .task(id: needsOnboarding) {
             guard !needsOnboarding else { return }
             await viewModel.refreshIfStale(catalogIsMissing: indexedSets.isEmpty)

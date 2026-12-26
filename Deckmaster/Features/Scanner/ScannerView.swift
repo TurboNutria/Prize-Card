@@ -6,6 +6,7 @@ struct ScannerView: View {
     @State private var viewModel: ScannerViewModel
     @State private var isShowingReview = false
     @State private var guideFrame = CGRect.zero
+    @Environment(ReviewPromptManager.self) private var reviewPrompt: ReviewPromptManager?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -36,7 +37,12 @@ struct ScannerView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(.commonDoneButton) { dismiss() }
+                    Button(.commonDoneButton) {
+                        if viewModel.addedCount > 0, viewModel.actionError == nil {
+                            reviewPrompt?.completedTask()
+                        }
+                        dismiss()
+                    }
                 }
             }
             .sheet(isPresented: $isShowingReview) {

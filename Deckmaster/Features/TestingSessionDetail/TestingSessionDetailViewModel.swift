@@ -23,8 +23,9 @@ final class TestingSessionDetailViewModel {
         )
     }
 
-    func finish() {
-        _ = perform { try finishSession.execute(sessionID: sessionID) }
+    @discardableResult
+    func finish() -> Bool {
+        perform { try finishSession.execute(sessionID: sessionID) }
     }
 
     func delete() -> Bool {
