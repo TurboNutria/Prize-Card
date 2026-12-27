@@ -13,6 +13,7 @@ struct BackgroundScrollPositionModifier: ViewModifier {
         var value: CGPoint?
     }
 
+    @Environment(ReviewPromptManager.self) private var reviewPrompt: ReviewPromptManager?
     @Environment(\.scenePhase) private var scenePhase
     @State private var position = ScrollPosition()
     @State private var saved = SavedOffset()
@@ -20,6 +21,9 @@ struct BackgroundScrollPositionModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .scrollPosition($position)
+            .onScrollPhaseChange { _, phase in
+                if phase == .tracking || phase == .interacting { reviewPrompt?.cancel() }
+            }
             .onScrollGeometryChange(for: CGPoint.self) { geometry in
                 // Content coordinates: what `scrollTo(point:)` takes back.
                 CGPoint(

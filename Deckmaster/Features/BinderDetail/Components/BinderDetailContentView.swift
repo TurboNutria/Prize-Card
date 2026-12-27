@@ -112,6 +112,7 @@ struct BinderDetailContentView: View {
         .task(id: cardIDsToSort) {
             await viewModel.loadDetails(for: cardIDsToSort)
         }
+        .cancelPendingReview(when: sheet != nil || isConfirmingDelete || isRenaming || isScanning)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .addCards:

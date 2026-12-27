@@ -16,6 +16,7 @@ struct EditDeckListView: View {
         static let removeSymbol = "trash"
     }
 
+    @Environment(ReviewPromptManager.self) private var reviewPrompt: ReviewPromptManager?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var viewModel: EditDeckListViewModel
     @State private var search = ""
@@ -70,6 +71,9 @@ struct EditDeckListView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(.commonDoneButton) {
                         if viewModel.save() {
+                            if viewModel.hasChanges, viewModel.validation.isValid {
+                                reviewPrompt?.completedTask()
+                            }
                             if viewModel.completesDeck {
                                 SoundEffects.shared.play(.deck, once: "deck.\(viewModel.deckID)")
                             }

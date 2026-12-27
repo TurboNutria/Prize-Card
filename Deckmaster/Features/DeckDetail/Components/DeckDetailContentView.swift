@@ -143,6 +143,7 @@ struct DeckDetailContentView: View {
         } message: {
             Text(.deckDetailDeleteMessage)
         }
+        .cancelPendingReview(when: sheet != nil || isConfirmingDelete)
         .sheet(item: $sheet) { sheet in
             sheetContent(sheet, data: data)
         }

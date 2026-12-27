@@ -16,6 +16,7 @@ struct TournamentDetailContentView: View {
 
     @State private var sheet: TournamentDetailSheet?
     @State private var isConfirmingDelete = false
+    @Environment(ReviewPromptManager.self) private var reviewPrompt: ReviewPromptManager?
     @Environment(\.dependencies) private var dependencies
     @Environment(\.dismiss) private var dismiss
 
@@ -53,6 +54,7 @@ struct TournamentDetailContentView: View {
                 Button(.matchDetailEditButton) { sheet = .edit }
             }
         }
+        .cancelPendingReview(when: sheet != nil || isConfirmingDelete)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .addRound:
@@ -61,7 +63,9 @@ struct TournamentDetailContentView: View {
                 TournamentEditorView(viewModel: .edit(tournament, dependencies: dependencies))
             case .finish:
                 FinishTournamentView { placing, playerCount in
-                    viewModel.finish(placing: placing, playerCount: playerCount)
+                    guard viewModel.finish(placing: placing, playerCount: playerCount) else { return false }
+                    if !rounds.isEmpty { reviewPrompt?.completedTask() }
+                    return true
                 }
             case .shareImage:
                 PlayShareView(tournament: tournament)

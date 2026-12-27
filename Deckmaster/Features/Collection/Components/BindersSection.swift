@@ -56,6 +56,7 @@ struct BindersSection: View {
         .clipShape(.containerRect)
         .glassPanel(.containerRect)
         .headerDepth(.containerRect)
+        .cancelPendingReview(when: isCreating)
         .newBinderSheet(isPresented: $isCreating) { name in
             guard let binderID = viewModel.create(named: name) else { return }
             navigation?.path.append(.binder(id: binderID))

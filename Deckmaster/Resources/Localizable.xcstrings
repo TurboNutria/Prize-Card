@@ -15786,6 +15786,29 @@
         }
       }
     },
+    "settings.writeReview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escriu una ressenya"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write a Review"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir una reseña"
+          }
+        }
+      }
+    },
     "sidebar.collection.header" : {
       "extractionState" : "manual",
       "localizations" : {
